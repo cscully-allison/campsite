@@ -31,6 +31,7 @@ setup(
         'langgraph>=0.0.20',
         'langchain-openai>=0.0.5',
         'langchain-anthropic>=0.3',
+        'statsmodels>=0.14',
         'lark>=1.1',
         'pydantic>=2.0',
         'requests>=2.25',

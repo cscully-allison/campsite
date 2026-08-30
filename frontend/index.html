@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campsite — Semantic Drift Review</title>
+
+<!-- Vega-Embed -->
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+<!-- highlight.js -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f0f0f5;
+  color: #1a1a2e;
+}
+
+/* ── Header ── */
+#header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  border-bottom: 2px solid #313244;
+}
+#header select {
+  background: #313244;
+  color: #cdd6f4;
+  border: 1px solid #45475a;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+#run-select { max-width: 180px; }
+#hyp-select { max-width: 340px; }
+#header button {
+  background: #313244;
+  color: #cdd6f4;
+  border: 1px solid #45475a;
+  border-radius: 5px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+#header button:hover { background: #45475a; }
+#save-btn { background: #1e6f4a; border-color: #2a9d6a; margin-left: auto; }
+#save-btn:hover { background: #2a9d6a; }
+#status { font-size: 11px; color: #a6adc8; margin-left: 4px; }
+.sep { color: #45475a; }
+
+/* ── NL Band ── */
+#nl-band {
+  flex: 0 0 auto;
+  padding: 12px 18px;
+  background: #ffffff;
+  border-bottom: 1px solid #ddd;
+  min-height: 52px;
+}
+#nl-text {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #1a1a2e;
+  letter-spacing: 0.01em;
+}
+
+/* ── Main area ── */
+#main-area {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Left column ── */
+#left-col {
+  width: 50%;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #ccc;
+  overflow: hidden;
+}
+
+/* ── IR Panel ── */
+#ir-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+.panel-label {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6c7086;
+  background: #f5f5fa;
+  border-bottom: 1px solid #e0e0ea;
+}
+#ir-raw-wrap {
+  flex: 0 0 auto;
+  overflow-x: auto;
+  padding: 8px 10px;
+  background: #1e1e2e;
+  max-height: 80px;
+}
+#ir-raw {
+  font-family: "JetBrains Mono", "Fira Mono", monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #cdd6f4;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+#ir-raw mark.ir-hi {
+  background: rgba(249, 226, 175, 0.4);
+  color: #f9e2af;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+.ast-divider { height: 1px; background: #ccc; flex: 0 0 auto; }
+#ir-ast-wrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  background: #fff;
+}
+.ast-node { padding-left: 14px; }
+.ast-row { display: flex; gap: 4px; align-items: baseline; line-height: 1.8; flex-wrap: wrap; }
+.ast-key { color: #1e66f5; font-weight: 600; font-size: 11px; }
+.ast-colon { color: #888; }
+.ast-type {
+  display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; color: #fff; background: #7287fd; border-radius: 3px;
+  padding: 1px 5px; margin-right: 4px; vertical-align: middle;
+}
+.ast-val { color: #40a02b; font-size: 11px; }
+.ast-null { color: #aaa; font-size: 11px; font-style: italic; }
+.ast-array { padding-left: 12px; }
+.ast-item { border-left: 2px solid #ebebf5; margin: 2px 0; padding-left: 6px; }
+.ast-loading { color: #aaa; font-style: italic; padding: 10px; }
+
+/* ── SI Footer ── */
+#si-footer {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid #ccc;
+  max-height: 200px;
+  min-height: 120px;
+  background: #fff;
+}
+#si-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 0;
+}
+#si-table {
+  border-collapse: collapse;
+  font-size: 11px;
+  min-width: 100%;
+  table-layout: fixed;
+}
+#si-table th {
+  background: #f0f0f8;
+  border: 1px solid #d0d0e0;
+  padding: 5px 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #555;
+}
+#si-table th:hover { background: #e0e0f0; }
+#si-table th.active-field { background: #ffe0a0; color: #7a5000; }
+#si-table td.row-label {
+  background: #f5f5fa;
+  border: 1px solid #d0d0e0;
+  padding: 4px 6px;
+  font-weight: 600;
+  color: #6c7086;
+  white-space: nowrap;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+#si-table td.cell {
+  border: 1px solid #d0d0e0;
+  padding: 0;
+  min-width: 90px;
+  max-width: 160px;
+  vertical-align: top;
+}
+#si-table td.cell input {
+  width: 100%;
+  padding: 4px 5px;
+  border: none;
+  outline: none;
+  font-size: 10px;
+  font-family: "JetBrains Mono", "Fira Mono", monospace;
+  background: transparent;
+  color: #333;
+}
+#si-table td.cell input:focus { background: #fffbea; }
+#si-table td.cell.corrected input { background: #e8f5e9; }
+#si-table td.cell.mismatch { border-color: #f38ba8; background: #fff0f2; }
+
+/* ── Right column ── */
+#right-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Tabs ── */
+#condition-tabs {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 0;
+  background: #1e1e2e;
+  padding: 6px 10px 0;
+}
+.tab-btn {
+  padding: 6px 18px;
+  border: none;
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  background: #313244;
+  color: #a6adc8;
+  transition: background 0.15s;
+}
+.tab-btn.active { background: #fff; color: #1a1a2e; }
+
+/* ── Vis (right column, full height) ── */
+#vis-wrap {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: #fafafa;
+  position: relative;
+  min-height: 0;
+}
+#vis-placeholder {
+  color: #aaa;
+  font-style: italic;
+  font-size: 12px;
+}
+#vis-spinner {
+  display: none;
+  position: absolute;
+  font-size: 12px;
+  color: #888;
+}
+
+/* ── Code (left column, lower portion) ── */
+#code-area {
+  flex: 0 0 50%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+  border-top: 1px solid #ccc;
+}
+#code-scroll {
+  flex: 1;
+  overflow: auto;
+  background: #f6f8fa;
+}
+#code-scroll pre {
+  margin: 0;
+  padding: 8px 0;
+  font-family: "JetBrains Mono", "Fira Mono", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 18px;
+  background: transparent;
+}
+#code-scroll pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+.code-ctrl-btn { font-size:11px; padding:2px 8px; border-radius:3px; border:1px solid #ccc; background:#fff; cursor:pointer; margin-left:4px; }
+.code-ctrl-btn.primary { background:#3b82f6; color:#fff; border-color:#2563eb; }
+.code-ctrl-btn:hover { filter:brightness(0.93); }
+#code-editor { width:100%; height:100%; box-sizing:border-box; font-family:"JetBrains Mono","Fira Mono","Courier New",monospace; font-size:12px; line-height:18px; border:none; outline:none; resize:none; padding:8px 10px; background:#f6f8fa; tab-size:4; }
+.code-line { display: block; line-height: 18px; padding-right: 14px; cursor: pointer; }
+.code-line.line-hi { background: rgba(249, 226, 175, 0.45); }
+.code-line.line-selected { background: rgba(147, 197, 253, 0.35); }
+.code-line.line-hi.line-selected { background: linear-gradient(90deg, rgba(249,226,175,0.45) 0%, rgba(147,197,253,0.35) 100%); }
+.line-num {
+  display: inline-block;
+  width: 3.5ch;
+  text-align: right;
+  color: #94a3b8;
+  border-right: 1px solid #e2e8f0;
+  margin-right: 12px;
+  padding-right: 6px;
+  user-select: none;
+  font-size: 11px;
+}
+
+/* ── Annotation Strip ── */
+#annotation-area {
+  flex: 0 0 auto;
+  border-top: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+#annotation-input {
+  resize: none;
+  border: none;
+  outline: none;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #333;
+  height: 168px;
+  line-height: 1.5;
+}
+#annotation-input:focus { background: #fffbea; }
+
+/* ── JSON Modal ── */
+#json-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#json-modal-inner {
+  background: #fff;
+  border-radius: 8px;
+  width: 90vw;
+  max-width: 1200px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+  overflow: hidden;
+}
+#json-modal-header {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid #e0e0e0;
+  background: #f5f5fa;
+  font-weight: 700;
+  font-size: 13px;
+  color: #1a1a2e;
+}
+#json-modal-close {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #6c7086;
+  padding: 0 4px;
+  line-height: 1;
+}
+#json-modal-close:hover { color: #1a1a2e; }
+#json-modal-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 12px;
+  overflow: auto;
+  min-height: 0;
+}
+.json-col { display: flex; flex-direction: column; gap: 4px; }
+.json-col-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #6c7086;
+}
+.json-editor {
+  flex: 1;
+  min-height: 300px;
+  font-family: "JetBrains Mono", "Fira Mono", monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  border: 1px solid #d0d0e0;
+  border-radius: 4px;
+  padding: 6px;
+  resize: vertical;
+  outline: none;
+  color: #333;
+}
+.json-editor:focus { border-color: #7287fd; background: #fffbea; }
+.json-editor.parse-error { border-color: #f38ba8; background: #fff0f2; }
+#json-modal-footer {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 10px 14px;
+  border-top: 1px solid #e0e0e0;
+  background: #f5f5fa;
+}
+#json-modal-footer button {
+  padding: 5px 14px;
+  border-radius: 5px;
+  border: 1px solid #45475a;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+#json-modal-save { background: #1e6f4a; border-color: #2a9d6a; color: #fff; }
+#json-modal-save:hover { background: #2a9d6a; }
+#json-modal-cancel { background: #313244; color: #cdd6f4; }
+#json-modal-cancel:hover { background: #45475a; }
+
+/* ── Expand button in SI cells ── */
+.expand-btn {
+  float: right;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+  color: #7287fd;
+  padding: 2px 3px;
+  line-height: 1;
+  opacity: 0.7;
+}
+.expand-btn:hover { opacity: 1; }
+
+/* ── Vis Toolbar ── */
+#vis-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  background: #f5f5fa;
+  border-bottom: 1px solid #ddd;
+  justify-content: flex-end;
+}
+#vis-toolbar button {
+  background: #313244;
+  color: #cdd6f4;
+  border: 1px solid #45475a;
+  border-radius: 4px;
+  padding: 3px 9px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+#vis-toolbar button:hover:not(:disabled) { background: #45475a; }
+#vis-toolbar button:disabled { opacity: 0.35; cursor: default; }
+
+/* ── Vis Fullscreen Modal ── */
+#vis-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.72);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#vis-modal-inner {
+  background: #fff;
+  border-radius: 8px;
+  width: 95vw;
+  height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  overflow: hidden;
+}
+#vis-modal-header {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #313244;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  font-size: 12px;
+  font-weight: 600;
+}
+#vis-modal-close {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #a6adc8;
+  padding: 0 4px;
+  line-height: 1;
+}
+#vis-modal-close:hover { color: #fff; }
+#vis-modal-body {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #fafafa;
+  min-height: 0;
+}
+
+/* ── Toast ── */
+#toast {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #1e6f4a;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  z-index: 999;
+  animation: fadeout 3s forwards;
+}
+@keyframes fadeout { 0%,70%{opacity:1} 100%{opacity:0} }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <select id="run-select" title="Select run"></select>
+  <span class="sep">|</span>
+  <button id="prev-btn" title="Previous hypothesis">◀</button>
+  <select id="hyp-select" title="Select hypothesis"></select>
+  <button id="next-btn" title="Next hypothesis">▶</button>
+  <button id="save-btn">Save Corrections</button>
+  <span id="status"></span>
+</div>
+
+<div id="nl-band">
+  <span id="nl-text">Select a run and hypothesis to begin.</span>
+</div>
+
+<div id="main-area">
+  <!-- Left column: IR + Code -->
+  <div id="left-col">
+    <div id="ir-panel">
+      <div class="panel-label">IR Hypothesis</div>
+      <div id="ir-raw-wrap"><pre id="ir-raw"></pre></div>
+      <div class="ast-divider"></div>
+      <div id="ir-ast-wrap"><span class="ast-loading">No IR loaded.</span></div>
+    </div>
+    <div id="code-area">
+      <div class="panel-label" style="display:flex;align-items:center;justify-content:space-between;padding-right:6px">
+        <span>Python Code</span>
+        <div id="code-edit-controls">
+          <button id="code-edit-btn"    class="code-ctrl-btn">Edit</button>
+          <button id="code-save-btn"    class="code-ctrl-btn primary" style="display:none">Save</button>
+          <button id="code-discard-btn" class="code-ctrl-btn"         style="display:none">Discard</button>
+        </div>
+      </div>
+      <div id="code-scroll">
+        <pre><code id="code-block" class="language-python"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right column: Visualization only -->
+  <div id="right-col">
+    <div id="condition-tabs">
+      <button class="tab-btn active" data-cond="1">IR</button>
+      <button class="tab-btn" data-cond="2">No IR</button>
+    </div>
+    <div id="vis-toolbar">
+      <button id="dl-svg-btn" disabled title="Download as SVG">SVG ↓</button>
+      <button id="dl-png-btn" disabled title="Download as PNG">PNG ↓</button>
+      <button id="fs-btn" disabled title="View fullscreen">⛶</button>
+    </div>
+    <div id="vis-wrap">
+      <span id="vis-placeholder">Visualization will appear here.</span>
+      <span id="vis-spinner">⏳ Rendering...</span>
+    </div>
+    <div id="annotation-area">
+      <div class="panel-label">Notes</div>
+      <textarea id="annotation-input" placeholder="Add notes for this hypothesis…"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- SI Footer (full width) -->
+<div id="si-footer">
+  <div class="panel-label">Semantic Invariants</div>
+  <div id="si-scroll">
+    <table id="si-table"><tbody></tbody></table>
+  </div>
+</div>
+
+<div id="vis-modal" style="display:none">
+  <div id="vis-modal-inner">
+    <div id="vis-modal-header">
+      <span id="vis-modal-title">Visualization</span>
+      <button id="vis-modal-close" title="Close">✕</button>
+    </div>
+    <div id="vis-modal-body"></div>
+  </div>
+</div>
+
+<div id="json-modal" style="display:none">
+  <div id="json-modal-inner">
+    <div id="json-modal-header">
+      <span id="json-modal-title"></span>
+      <button id="json-modal-close" title="Close">✕</button>
+    </div>
+    <div id="json-modal-body"></div>
+    <div id="json-modal-footer">
+      <button id="json-modal-save">Save</button>
+      <button id="json-modal-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ── Constants ──────────────────────────────────────────────────────────────
+
+const SI_FIELDS = [
+  'comparator','ref.type','ref.value','qty.type','qty.root',
+  'qty.uncertainty.type','qty.uncertainty.form','qty.uncertainty.propagation',
+  'qty.model','event.partition','conditions'
+]
+const ROWS = [
+  { id: 'nl',     label: 'NL' },
+  { id: 'ir',     label: 'IR' },
+  { id: 'vis_c1', label: 'VIS (IR)' },
+  { id: 'vis_c2', label: 'VIS (NO IR)' },
+]
+
+const CODE_LINE_HEIGHT = 20  // px — must match CSS line-height
+const CODE_PAD_TOP = 10      // px — must match CSS padding-top
+
+// ── State ──────────────────────────────────────────────────────────────────
+
+const S = {
+  runId: null,
+  hypList: [],
+  hypIndex: 0,
+  hypData: null,
+  condition: 1,
+  activeField: null,
+  codeEditMode: false,     // true while the code textarea is active
+  codeEditBuffer: '',      // snapshot of code at Edit-click time (for Discard)
+  activeEditCell: null,    // "rowId.fieldId" of the SI cell currently being edited
+  activeEditInput: null,   // the <input> element currently focused
+  cellLineSelections: {},  // { "vis_c1.comparator": [4,7], ... } — line selections per cell (flat keys)
+  annotation: '',
+  corrections: {},      // { nl: {fieldId: val}, ir: {}, vis_c1: {}, vis_c2: {} }
+  originalValues: {},   // same shape, populated on load (for change detection)
+  dirty: false,         // true when corrections/annotation changed since last save
+  visSpecCache: {},     // key: `${runId}/${hypId}/${cond}` → spec
+  vegaView: null,       // current vega View instance (for export)
+}
+
+let _modalField = null
+let _clickingCodeLine = false  // prevents blur from clearing activeEditCell during a code-line click
+
+// ── DOM refs ───────────────────────────────────────────────────────────────
+
+const $ = id => document.getElementById(id)
+const runSel = $('run-select')
+const hypSel = $('hyp-select')
+const nlText = $('nl-text')
+const irRaw  = $('ir-raw')
+const irAst  = $('ir-ast-wrap')
+const siTable = $('si-table')
+const visWrap = $('vis-wrap')
+const visPH   = $('vis-placeholder')
+const visSpin = $('vis-spinner')
+const codeBlock = $('code-block')
+const statusEl = $('status')
+
+// ── Startup ────────────────────────────────────────────────────────────────
+
+async function init() {
+  const runs = await fetchJSON('/api/runs')
+  runSel.innerHTML = runs.map(r => `<option value="${r}">${r}</option>`).join('')
+  if (runs.length) await selectRun(runs[0])
+}
+
+async function selectRun(runId) {
+  if (S.dirty && S.hypData) await saveCorrections()
+  S.runId = runId
+  S.visSpecCache = {}
+  const hyps = await fetchJSON(`/api/runs/${runId}/hypotheses`)
+  S.hypList = hyps
+  hypSel.innerHTML = hyps.map((h, i) =>
+    `<option value="${h.hypothesis_id}">${h.hypothesis_id}: ${h.hypothesis_text.slice(0, 55)}…</option>`
+  ).join('')
+  if (hyps.length) await selectHyp(0)
+}
+
+async function selectHyp(index) {
+  if (S.dirty && S.hypData) await saveCorrections()
+  S.hypIndex = Math.max(0, Math.min(index, S.hypList.length - 1))
+  const hyp = S.hypList[S.hypIndex]
+  hypSel.value = hyp.hypothesis_id
+  await loadHypothesis(S.runId, hyp.hypothesis_id)
+}
+
+async function loadHypothesis(runId, hypId) {
+  if (S.codeEditMode) exitCodeEditMode()
+  setStatus('Loading…')
+  const data = await fetchJSON(`/api/runs/${runId}/hypotheses/${hypId}`)
+  S.hypData = data
+  const savedCorr = deepClone(data.corrections || {})
+  S.annotation = savedCorr._annotation || ''
+  delete savedCorr._annotation
+  // Convert nested { rowId: { fieldId: [lines] } } → flat "rowId.fieldId" keys
+  S.cellLineSelections = {}
+  for (const [rowId, fields] of Object.entries(savedCorr._code_lines || {})) {
+    for (const [fieldId, lines] of Object.entries(fields)) {
+      S.cellLineSelections[`${rowId}.${fieldId}`] = lines
+    }
+  }
+  delete savedCorr._code_lines
+  S.activeEditCell = null
+  S.corrections = savedCorr
+  S.dirty = false
+  syncCodeLinesToCorrections()
+  $('annotation-input').value = S.annotation
+  buildOriginalValues(data)
+  renderNL(data.hypothesis_text)
+  renderIR(data.ir)
+  buildSITable(data)
+  S.activeField = null
+  await renderCondition(S.condition)
+  setStatus('')
+}
+
+function buildOriginalValues(data) {
+  S.originalValues = { nl: {}, ir: {}, vis_c1: {}, vis_c2: {} }
+  const c1cmp = data.ir?.comparison || []
+  const c2cmp = data.no_ir?.comparison || []
+  for (const item of c1cmp) {
+    S.originalValues.nl[item.field_id] = fmtVal(item.nl_value)
+    S.originalValues.ir[item.field_id] = fmtVal(item.ir_value)
+    S.originalValues.vis_c1[item.field_id] = fmtVal(item.vis_value)
+  }
+  for (const item of c2cmp) {
+    S.originalValues.vis_c2[item.field_id] = fmtVal(item.vis_value)
+    if (!S.originalValues.nl[item.field_id])
+      S.originalValues.nl[item.field_id] = fmtVal(item.nl_value)
+  }
+}
+
+// ── Render: NL ────────────────────────────────────────────────────────────
+
+function renderNL(text) {
+  nlText.textContent = text || '(no hypothesis text)'
+}
+
+// ── Render: IR ────────────────────────────────────────────────────────────
+
+function renderIR(c1) {
+  // Raw IR text
+  irRaw.innerHTML = ''
+  irRaw.textContent = c1?.ir_text?.trim() || '(no IR)'
+  // AST tree
+  irAst.innerHTML = ''
+  if (c1?.ir_ast) {
+    irAst.appendChild(renderASTNode(c1.ir_ast))
+  } else {
+    irAst.innerHTML = '<span class="ast-loading">No IR AST available.</span>'
+  }
+}
+
+function renderASTNode(node) {
+  const el = document.createElement('div')
+  if (node === null || node === undefined) {
+    el.className = 'ast-null'; el.textContent = 'null'; return el
+  }
+  if (typeof node !== 'object') {
+    el.className = 'ast-val'; el.textContent = String(node); return el
+  }
+  if (Array.isArray(node)) {
+    if (node.length === 0) { el.className = 'ast-null'; el.textContent = '[]'; return el }
+    el.className = 'ast-array'
+    node.forEach(item => {
+      const itemEl = document.createElement('div')
+      itemEl.className = 'ast-item'
+      itemEl.appendChild(renderASTNode(item))
+      el.appendChild(itemEl)
+    })
+    return el
+  }
+  el.className = 'ast-node'
+  const typeVal = node.type
+  if (typeVal) {
+    const badge = document.createElement('span')
+    badge.className = 'ast-type'; badge.textContent = typeVal
+    el.appendChild(badge)
+  }
+  for (const [k, v] of Object.entries(node)) {
+    if (k === 'type') continue
+    const row = document.createElement('div')
+    row.className = 'ast-row'
+    row.innerHTML = `<span class="ast-key">${k}</span><span class="ast-colon">:</span>`
+    row.appendChild(renderASTNode(v))
+    el.appendChild(row)
+  }
+  return el
+}
+
+// ── Render: SI Table ──────────────────────────────────────────────────────
+
+function buildSITable(data) {
+  const c1cmp = indexBy(data.ir?.comparison || [], 'field_id')
+  const c2cmp = indexBy(data.no_ir?.comparison || [], 'field_id')
+
+  // Build header row
+  let html = '<thead><tr><th style="min-width:70px;position:sticky;left:0;z-index:3">Rep</th>'
+  for (const fid of SI_FIELDS) {
+    const short = fid.replace('qty.uncertainty.', 'unc.').replace('event.', '')
+    html += `<th data-field="${fid}" title="${fid}">${short}</th>`
+  }
+  html += '</tr></thead><tbody>'
+
+  // Data rows
+  for (const row of ROWS) {
+    html += `<tr><td class="row-label">${row.label}</td>`
+    for (const fid of SI_FIELDS) {
+      const orig = getOrigVal(row.id, fid, c1cmp, c2cmp)
+      const corrected = (S.corrections[row.id] || {})[fid]
+      const val = corrected !== undefined ? corrected : orig
+      const isMismatch = detectMismatch(fid, row.id, c1cmp, c2cmp)
+      const isCorr = corrected !== undefined
+      const isJson = fid === 'qty.model' || fid === 'conditions'
+      html += `<td class="cell${isMismatch ? ' mismatch' : ''}${isCorr ? ' corrected' : ''}" `
+        + `data-row="${row.id}" data-field="${fid}">`
+        + (isJson ? `<button class="expand-btn" data-field="${fid}" title="Edit JSON">⤢</button>` : '')
+        + `<input type="text" value="${escAttr(val)}" data-orig="${escAttr(orig)}">`
+        + `</td>`
+    }
+    html += '</tr>'
+  }
+  html += '</tbody>'
+  siTable.innerHTML = html
+
+  // Expand buttons → JSON modal
+  siTable.querySelectorAll('.expand-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation()
+      openJSONModal(btn.dataset.field)
+    })
+  })
+
+  // Header click → provenance highlight
+  siTable.querySelectorAll('th[data-field]').forEach(th => {
+    th.addEventListener('click', () => {
+      const fid = th.dataset.field
+      if (S.activeField === fid) {
+        clearHighlights()
+        S.activeField = null
+      } else {
+        highlightProvenance(fid)
+      }
+    })
+  })
+
+  // Track cell edits + activate code-line selection for the focused cell
+  siTable.querySelectorAll('td.cell input').forEach(inp => {
+    inp.addEventListener('focus', () => {
+      const td = inp.closest('td')
+      const cellKey = `${td.dataset.row}.${td.dataset.field}`
+      S.activeEditInput = inp
+      if (S.activeEditCell !== cellKey) {
+        clearLineSelections()
+        S.activeEditCell = cellKey
+        applyLineSelectionsForActiveCell()
+      }
+    })
+
+    inp.addEventListener('blur', () => {
+      if (_clickingCodeLine) return  // click on a code line is incoming — don't clear yet
+      S.activeEditCell = null
+      S.activeEditInput = null
+      clearLineSelections()
+    })
+
+    inp.addEventListener('input', () => {
+      const row = inp.closest('td').dataset.row
+      const fid = inp.closest('td').dataset.field
+      const orig = inp.dataset.orig
+      S.corrections[row] = S.corrections[row] || {}
+      if (inp.value === orig) {
+        delete S.corrections[row][fid]
+        inp.closest('td').classList.remove('corrected')
+      } else {
+        S.corrections[row][fid] = inp.value
+        inp.closest('td').classList.add('corrected')
+      }
+      S.dirty = true
+    })
+  })
+}
+
+function getOrigVal(rowId, fid, c1cmp, c2cmp) {
+  return S.originalValues[rowId]?.[fid] ?? ''
+}
+
+function detectMismatch(fid, rowId, c1cmp, c2cmp) {
+  const item = c1cmp[fid]
+  if (!item) return false
+  if (rowId === 'nl' && item.violations?.some(v => v.type?.includes('nl_ir'))) return true
+  if (rowId === 'ir' && item.violations?.some(v => v.type?.includes('ir_vis'))) return true
+  return false
+}
+
+// ── Render: Visualization + Code ──────────────────────────────────────────
+
+async function renderCondition(cond) {
+  S.condition = cond
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.cond) === cond)
+  })
+  renderCode(cond)
+  await renderVis(cond)
+  // Re-apply active field highlight if any
+  if (S.activeField) highlightProvenance(S.activeField)
+}
+
+function condDataKey(cond) { return cond === 1 ? 'ir' : 'no_ir' }
+
+function renderCode(cond) {
+  const condKey = condDataKey(cond)
+  const code = S.hypData?.[condKey]?.python_code || ''
+  if (!code) {
+    codeBlock.innerHTML = '<em style="color:#aaa">No code available for this condition.</em>'
+    return
+  }
+  const lines = code.split('\n')
+  const padWidth = String(lines.length).length
+  const highlighted = lines.map((line, i) => {
+    const num = String(i + 1).padStart(padWidth, ' ')
+    const hl = hljs.highlight(line, { language: 'python', ignoreIllegals: true }).value
+    return `<span class="code-line" data-line="${i + 1}"><span class="line-num">${num}</span>${hl}</span>`
+  })
+  codeBlock.innerHTML = highlighted.join('')
+
+  // Wire up per-line click handlers for cell provenance selection
+  codeBlock.querySelectorAll('.code-line').forEach(el => {
+    el.addEventListener('mousedown', () => { _clickingCodeLine = true })
+    el.addEventListener('click', () => {
+      _clickingCodeLine = false
+      if (!S.activeEditCell) return
+      const n = parseInt(el.dataset.line, 10)
+      const key = S.activeEditCell
+      const existing = new Set(S.cellLineSelections[key] ?? [])
+      if (existing.has(n)) {
+        existing.delete(n)
+        el.classList.remove('line-selected')
+      } else {
+        existing.add(n)
+        el.classList.add('line-selected')
+      }
+      if (existing.size > 0) {
+        S.cellLineSelections[key] = [...existing].sort((a, b) => a - b)
+      } else {
+        delete S.cellLineSelections[key]
+      }
+      syncCodeLinesToCorrections()
+      S.dirty = true
+      // Re-focus the cell input so blur fires correctly when user clicks elsewhere
+      S.activeEditInput?.focus({ preventScroll: true })
+    })
+  })
+
+  // Re-apply saved selections for the active cell after re-render
+  applyLineSelectionsForActiveCell()
+}
+
+async function renderVis(cond) {
+  if (!S.hypData) return
+  const hypId = S.hypData.hyp_id
+  const cacheKey = `${S.runId}/${hypId}/${cond}`
+
+  S.vegaView = null
+  setVisButtons(false)
+  visPH.style.display = 'none'
+  visSpin.style.display = 'block'
+  // Clear previous embed
+  const prev = visWrap.querySelector('.vega-embed')
+  if (prev) prev.remove()
+  // Also remove old container divs
+  visWrap.querySelectorAll('div[id^="vg-"]').forEach(d => d.remove())
+
+  let spec
+  if (S.visSpecCache[cacheKey]) {
+    spec = S.visSpecCache[cacheKey]
+  } else {
+    try {
+      const resp = await fetch(
+        `/api/runs/${S.runId}/hypotheses/${hypId}/render/${cond}`,
+        { method: 'POST' }
+      )
+      const result = await resp.json()
+      if (result.error) throw new Error(result.error)
+      spec = result.spec
+      S.visSpecCache[cacheKey] = spec
+    } catch (err) {
+      visSpin.style.display = 'none'
+      visPH.style.display = 'block'
+      visPH.textContent = `⚠ ${err.message}`
+      return
+    }
+  }
+
+  visSpin.style.display = 'none'
+  if (!spec || Object.keys(spec).length === 0) {
+    visPH.style.display = 'block'
+    visPH.textContent = '(empty spec)'
+    return
+  }
+
+  const container = document.createElement('div')
+  container.style.cssText = 'max-width:100%;max-height:100%;overflow:auto'
+  visWrap.appendChild(container)
+  try {
+    const result = await vegaEmbed(container, spec, { renderer: 'canvas', actions: false })
+    S.vegaView = result.view
+    setVisButtons(true)
+  } catch (err) {
+    container.textContent = `Render error: ${err.message}`
+  }
+}
+
+// ── Vis Toolbar ───────────────────────────────────────────────────────────
+
+function setVisButtons(enabled) {
+  $('fs-btn').disabled = !enabled
+  $('dl-png-btn').disabled = !enabled
+  $('dl-svg-btn').disabled = !enabled
+}
+
+async function openVisModal() {
+  const cacheKey = `${S.runId}/${S.hypData?.hyp_id}/${S.condition}`
+  const spec = S.visSpecCache[cacheKey]
+  if (!spec) return
+  const condLabel = S.condition === 1 ? 'IR' : 'No IR'
+  $('vis-modal-title').textContent = `${S.hypData?.hyp_id || ''} — ${condLabel}`
+  const body = $('vis-modal-body')
+  body.innerHTML = '<span style="color:#aaa;font-style:italic">Rendering…</span>'
+  $('vis-modal').style.display = 'flex'
+  const container = document.createElement('div')
+  try {
+    body.innerHTML = ''
+    body.appendChild(container)
+    await vegaEmbed(container, spec, { renderer: 'svg', actions: false })
+  } catch (err) {
+    body.textContent = `Render error: ${err.message}`
+  }
+}
+
+function closeVisModal() {
+  $('vis-modal').style.display = 'none'
+  $('vis-modal-body').innerHTML = ''
+}
+
+async function downloadPNG() {
+  if (!S.vegaView) return
+  try {
+    const url = await S.vegaView.toImageURL('png', 2)
+    triggerDownload(url, `${S.hypData?.hyp_id || 'vis'}_c${S.condition}.png`)
+  } catch (err) {
+    showToast(`PNG error: ${err.message}`)
+  }
+}
+
+async function downloadSVG() {
+  if (!S.vegaView) return
+  try {
+    const svg = await S.vegaView.toSVG()
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
+    triggerDownload(url, `${S.hypData?.hyp_id || 'vis'}_c${S.condition}.svg`)
+    setTimeout(() => URL.revokeObjectURL(url), 10000)
+  } catch (err) {
+    showToast(`SVG error: ${err.message}`)
+  }
+}
+
+function triggerDownload(url, filename) {
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  a.click()
+}
+
+// ── Provenance Highlighting ───────────────────────────────────────────────
+
+function highlightProvenance(fieldId) {
+  clearHighlights()
+  S.activeField = fieldId
+
+  // Mark active header
+  siTable.querySelectorAll('th[data-field]').forEach(th => {
+    th.classList.toggle('active-field', th.dataset.field === fieldId)
+  })
+
+  // IR text highlighting
+  const irSrc = S.hypData?.ir?.si_ir?.source_locations?.[fieldId]
+  if (irSrc?.length && S.hypData?.ir?.ir_text) {
+    highlightIRText(S.hypData.ir.ir_text.trim(), irSrc)
+  }
+
+  // Code highlighting — merge automatic si_vis provenance with manual line selections
+  const condKey = condDataKey(S.condition)
+  const rowKey = S.condition === 1 ? 'vis_c1' : 'vis_c2'
+  const autoLines = S.hypData?.[condKey]?.si_vis?.source_locations?.[fieldId] ?? []
+  const manualLines = S.corrections._code_lines?.[rowKey]?.[fieldId] ?? []
+  const combinedLines = [...new Set([...autoLines, ...manualLines])]
+  if (combinedLines.length) {
+    highlightCodeLines(combinedLines)
+  }
+
+  if (!irSrc?.length && !combinedLines.length) {
+    showToast(`No provenance data for "${fieldId}"`)
+  }
+}
+
+function highlightIRText(rawIR, spans) {
+  // Sort spans by start, merge overlapping
+  const sorted = [...spans].sort((a, b) => a.start - b.start)
+  let html = ''
+  let pos = 0
+  for (const span of sorted) {
+    if (span.start < pos) continue
+    html += escHtml(rawIR.slice(pos, span.start))
+    html += `<mark class="ir-hi">${escHtml(rawIR.slice(span.start, span.end))}</mark>`
+    pos = span.end
+  }
+  html += escHtml(rawIR.slice(pos))
+  irRaw.innerHTML = html
+}
+
+function highlightCodeLines(lineNums) {
+  const lineSet = new Set(lineNums)
+  codeBlock.querySelectorAll('.code-line').forEach(el => {
+    const ln = parseInt(el.dataset.line)
+    el.classList.toggle('line-hi', lineSet.has(ln))
+  })
+  // Scroll first highlighted line into view
+  const first = codeBlock.querySelector('.code-line.line-hi')
+  if (first) first.scrollIntoView({ block: 'nearest' })
+}
+
+function clearHighlights() {
+  S.activeField = null
+  // Clear IR marks
+  if (S.hypData?.ir?.ir_text) {
+    irRaw.textContent = S.hypData.ir.ir_text.trim()
+  }
+  // Clear code highlights
+  codeBlock.querySelectorAll('.code-line.line-hi').forEach(el => el.classList.remove('line-hi'))
+  // Clear table header
+  siTable.querySelectorAll('th.active-field').forEach(th => th.classList.remove('active-field'))
+}
+
+// ── Code Line Selection ───────────────────────────────────────────────────
+
+function clearLineSelections() {
+  codeBlock.querySelectorAll('.code-line.line-selected')
+    .forEach(el => el.classList.remove('line-selected'))
+}
+
+function applyLineSelectionsForActiveCell() {
+  if (!S.activeEditCell) return
+  const lines = S.cellLineSelections[S.activeEditCell] ?? []
+  lines.forEach(n => {
+    const el = codeBlock.querySelector(`.code-line[data-line="${n}"]`)
+    if (el) el.classList.add('line-selected')
+  })
+}
+
+function syncCodeLinesToCorrections() {
+  // Convert flat "rowId.fieldId" keys → nested { rowId: { fieldId: [lines] } }
+  // to match the source_locations format used by si_vis.json
+  const nested = {}
+  for (const [key, lines] of Object.entries(S.cellLineSelections)) {
+    const dot = key.indexOf('.')
+    const rowId = key.slice(0, dot)
+    const fieldId = key.slice(dot + 1)
+    nested[rowId] = nested[rowId] || {}
+    nested[rowId][fieldId] = lines
+  }
+  if (Object.keys(nested).length > 0) {
+    S.corrections._code_lines = nested
+  } else {
+    delete S.corrections._code_lines
+  }
+}
+
+// ── Code Edit Mode ────────────────────────────────────────────────────────
+
+function enterCodeEditMode() {
+  if (S.codeEditMode) return
+  // Disable cell line-selection interactions
+  S.activeEditCell = null
+  S.activeEditInput = null
+  clearLineSelections()
+
+  S.codeEditBuffer = S.hypData?.[condDataKey(S.condition)]?.python_code || ''
+  S.codeEditMode = true
+
+  const scroll = $('code-scroll')
+  scroll.querySelector('pre').style.display = 'none'
+  const ta = document.createElement('textarea')
+  ta.id = 'code-editor'
+  ta.value = S.codeEditBuffer
+  scroll.appendChild(ta)
+  ta.focus()
+
+  $('code-edit-btn').style.display = 'none'
+  $('code-save-btn').style.display = ''
+  $('code-discard-btn').style.display = ''
+
+  document.addEventListener('mousedown', _codeEditGuard, true)
+}
+
+function exitCodeEditMode() {
+  if (!S.codeEditMode) return
+  S.codeEditMode = false
+  document.removeEventListener('mousedown', _codeEditGuard, true)
+
+  // Remove any pending prompt banner
+  const prompt = $('code-edit-prompt')
+  if (prompt) prompt.remove()
+  $('code-area').style.position = ''
+
+  $('code-edit-btn').style.display = ''
+  $('code-save-btn').style.display = 'none'
+  $('code-discard-btn').style.display = 'none'
+
+  // Restore read-only view — remove textarea, un-hide the original <pre>
+  const ta = $('code-editor')
+  if (ta) ta.remove()
+  const scroll = $('code-scroll')
+  const pre = scroll.querySelector('pre')
+  if (pre) pre.style.display = ''
+  renderCode(S.condition)
+}
+
+async function saveCode() {
+  const code = $('code-editor')?.value ?? ''
+  const hypId = S.hypData?.hyp_id
+  if (!hypId) return
+  try {
+    const resp = await fetch(
+      `/api/runs/${S.runId}/hypotheses/${hypId}/code/${S.condition}`,
+      { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }) }
+    )
+    if (!resp.ok) {
+      showToast(`Save failed (HTTP ${resp.status})`)
+      return
+    }
+    const result = await resp.json()
+    if (!result.ok) { showToast('Save failed'); return }
+  } catch (err) {
+    showToast(`Save failed: ${err.message}`)
+    return
+  }
+  // Update in-memory data and invalidate vis cache
+  S.hypData[condDataKey(S.condition)].python_code = code
+  delete S.visSpecCache[`${S.runId}/${hypId}/${S.condition}`]
+  exitCodeEditMode()
+  await renderVis(S.condition)
+  showToast('Code saved ✓')
+}
+
+function discardCode() {
+  exitCodeEditMode()
+}
+
+function _codeEditGuard(e) {
+  if (!S.codeEditMode) return
+  if ($('code-area').contains(e.target)) return
+  e.preventDefault()
+  e.stopPropagation()
+  showCodeEditPrompt()
+}
+
+function showCodeEditPrompt() {
+  if ($('code-edit-prompt')) return
+  const bar = document.createElement('div')
+  bar.id = 'code-edit-prompt'
+  bar.style.cssText = 'position:absolute;bottom:0;left:0;right:0;background:#fef3c7;border-top:1px solid #d97706;padding:6px 10px;display:flex;align-items:center;gap:8px;font-size:12px;z-index:10'
+  bar.innerHTML = '<span style="flex:1">Unsaved edits — save or discard before continuing.</span>'
+    + '<button class="code-ctrl-btn primary" onclick="saveCode()">Save</button>'
+    + '<button class="code-ctrl-btn" onclick="discardCode()">Discard</button>'
+  $('code-area').style.position = 'relative'
+  $('code-area').appendChild(bar)
+}
+
+// ── Save Corrections ──────────────────────────────────────────────────────
+
+async function saveCorrections() {
+  if (!S.hypData) return
+  const { runId } = S
+  const hypId = S.hypData.hyp_id
+  const resp = await fetch(
+    `/api/runs/${runId}/hypotheses/${hypId}/corrections`,
+    { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...S.corrections, _annotation: S.annotation }) }
+  )
+  const result = await resp.json()
+  if (result.ok) { S.dirty = false; showToast('Corrections saved ✓') }
+  else showToast('Save failed')
+}
+
+// ── Utilities ─────────────────────────────────────────────────────────────
+
+function fmtVal(val) {
+  if (val === null || val === undefined) return ''
+  if (typeof val === 'object') return JSON.stringify(val)
+  return String(val)
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+}
+
+function escAttr(str) {
+  return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+}
+
+function indexBy(arr, key) {
+  const m = {}
+  for (const item of arr) m[item[key]] = item
+  return m
+}
+
+function deepClone(obj) {
+  return JSON.parse(JSON.stringify(obj))
+}
+
+function setStatus(msg) { statusEl.textContent = msg }
+
+function showToast(msg) {
+  const t = $('toast')
+  t.textContent = msg
+  t.style.display = 'block'
+  t.style.animation = 'none'
+  void t.offsetWidth  // reflow
+  t.style.animation = 'fadeout 3s forwards'
+  setTimeout(() => { t.style.display = 'none' }, 3000)
+}
+
+async function fetchJSON(url) {
+  const r = await fetch(url)
+  if (!r.ok) throw new Error(`HTTP ${r.status}`)
+  return r.json()
+}
+
+// ── JSON Modal ────────────────────────────────────────────────────────────
+
+function openJSONModal(fieldId) {
+  _modalField = fieldId
+  $('json-modal-title').textContent = fieldId
+  const body = $('json-modal-body')
+  body.innerHTML = ''
+  for (const row of ROWS) {
+    const rawVal = (S.corrections[row.id] || {})[fieldId] !== undefined
+      ? (S.corrections[row.id] || {})[fieldId]
+      : (S.originalValues[row.id]?.[fieldId] ?? '')
+    let display = rawVal
+    try {
+      const parsed = typeof rawVal === 'string' ? JSON.parse(rawVal) : rawVal
+      display = JSON.stringify(parsed, null, 2)
+    } catch (_) { /* leave as raw string */ }
+    const col = document.createElement('div')
+    col.className = 'json-col'
+    col.dataset.row = row.id
+    col.innerHTML = `<div class="json-col-label">${row.label}</div>`
+    const ta = document.createElement('textarea')
+    ta.className = 'json-editor'
+    ta.value = display
+    ta.addEventListener('input', () => ta.classList.remove('parse-error'))
+    col.appendChild(ta)
+    body.appendChild(col)
+  }
+  $('json-modal').style.display = 'flex'
+}
+
+function closeJSONModal() {
+  $('json-modal').style.display = 'none'
+  _modalField = null
+}
+
+function saveJSONModal() {
+  const body = $('json-modal-body')
+  const cols = body.querySelectorAll('.json-col')
+  const results = []
+  let hasError = false
+  cols.forEach(col => {
+    const ta = col.querySelector('.json-editor')
+    try {
+      const parsed = JSON.parse(ta.value)
+      ta.classList.remove('parse-error')
+      results.push({ rowId: col.dataset.row, parsed, compact: JSON.stringify(parsed) })
+    } catch (_) {
+      ta.classList.add('parse-error')
+      hasError = true
+    }
+  })
+  if (hasError) { showToast('Fix JSON errors before saving'); return }
+  const fid = _modalField
+  results.forEach(({ rowId, compact }) => {
+    const orig = S.originalValues[rowId]?.[fid] ?? ''
+    S.corrections[rowId] = S.corrections[rowId] || {}
+    if (compact === orig) {
+      delete S.corrections[rowId][fid]
+    } else {
+      S.corrections[rowId][fid] = compact
+      S.dirty = true
+    }
+    // Sync back to the SI table cell
+    const cell = siTable.querySelector(`td.cell[data-row="${rowId}"][data-field="${fid}"]`)
+    if (cell) {
+      const inp = cell.querySelector('input')
+      if (inp) inp.value = compact
+      const isCorr = S.corrections[rowId][fid] !== undefined
+      cell.classList.toggle('corrected', isCorr)
+    }
+  })
+  closeJSONModal()
+}
+
+$('fs-btn').addEventListener('click', openVisModal)
+$('dl-png-btn').addEventListener('click', downloadPNG)
+$('dl-svg-btn').addEventListener('click', downloadSVG)
+$('vis-modal-close').addEventListener('click', closeVisModal)
+$('vis-modal').addEventListener('click', e => { if (e.target === $('vis-modal')) closeVisModal() })
+
+$('json-modal').addEventListener('click', e => { if (e.target === $('json-modal')) closeJSONModal() })
+$('json-modal-close').addEventListener('click', closeJSONModal)
+$('json-modal-cancel').addEventListener('click', closeJSONModal)
+$('json-modal-save').addEventListener('click', saveJSONModal)
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return
+  if ($('vis-modal').style.display !== 'none') closeVisModal()
+  else if ($('json-modal').style.display !== 'none') closeJSONModal()
+})
+
+// ── Event Listeners ───────────────────────────────────────────────────────
+
+runSel.addEventListener('change', () => selectRun(runSel.value))
+hypSel.addEventListener('change', () => {
+  const idx = S.hypList.findIndex(h => h.hypothesis_id === hypSel.value)
+  if (idx >= 0) selectHyp(idx)
+})
+$('prev-btn').addEventListener('click', () => selectHyp(S.hypIndex - 1))
+$('next-btn').addEventListener('click', () => selectHyp(S.hypIndex + 1))
+$('save-btn').addEventListener('click', saveCorrections)
+$('code-edit-btn').addEventListener('click', enterCodeEditMode)
+$('code-save-btn').addEventListener('click', saveCode)
+$('code-discard-btn').addEventListener('click', discardCode)
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => renderCondition(parseInt(btn.dataset.cond)))
+})
+
+$('annotation-input').addEventListener('input', e => { S.annotation = e.target.value; S.dirty = true })
+
+// ── Boot ──────────────────────────────────────────────────────────────────
+
+init().catch(err => { nlText.textContent = `Error: ${err.message}` })
+</script>
+</body>
+</html>

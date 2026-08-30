@@ -180,9 +180,6 @@ class Campsite(anywidget.AnyWidget):
         )
         self._summary_stats = extract_summary_statistics(o_df)
 
-        with open('hpc_data_summary.json', 'w+') as f:
-            f.write(json.dumps(self._summary_stats))
-
         return self._summary_stats
 
 
@@ -213,21 +210,6 @@ class Campsite(anywidget.AnyWidget):
             json={"hyp": hyp, "nl_hyp": nl}
         )
         return response.text
-
-    def analyze(self, q):
-        """
-        Run analysis on a question.
-
-        Args:
-            q: Question or research hypothesis to analyze
-        """
-        import requests
-
-        response = requests.post(
-            url=f"http://localhost:{self._server.port}/analyze",
-            json={"sessionId": self._session_id, "question": q},
-        )
-        self.response = response.text
 
     def direct_analyze(self, question: str, hypothesis_only: bool = False) -> dict:
         """

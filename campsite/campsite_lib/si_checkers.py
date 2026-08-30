@@ -1,245 +1,204 @@
-"""Semantic Invariant Checkers for hypothesis validation.
+"""Semantic Invariant Checkers for the 11-field SI field set.
 
-Organized around 7 canonical fields that must be preserved across
-three representations: NL (Natural Language), IR (Intermediate Representation),
-and Artifact (vega-lite visualization specification).
+Each CanonicalFieldChecker extracts one SI field from IR and/or artifact,
+then compares across representation pairs (NL→IR, IR→VIS, NL→VIS).
 
-Each field checker extracts its canonical field from IR and Artifact,
-receives pre-extracted NL values via a dict, validates existence,
-and performs pairwise checks between all representation pairs
-(NL→IR, IR→Artifact, NL→Artifact).
-
-Execution is ordered: quantity/comparator/referent checks run first,
-then EventFormChecker derives its result from their violations.
+The 11 SI fields:
+  comparator, ref.type, ref.value, qty.type, qty.root,
+  qty.uncertainty.type, qty.uncertainty.form, qty.uncertainty.propagation,
+  qty.model, event.partition, conditions
 """
 
-import json
 import math
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Optional
 
-from .utils import llm, log
 from .ir_ast import VALID_COMPARATORS
-from . import vega_utils
+from .contracts import (
+    BOW_COSINE_THRESHOLD,
+    REF_TYPES, QTY_TYPES,
+    UNCERTAINTY_TYPES, UNCERTAINTY_FORMS, UNCERTAINTY_PROPAGATIONS,
+    PARTITION_STRUCTURES,
+    COLLAPSING_AGGREGATES, UNCERTAINTY_FUNCS, ASSOCIATION_FUNCS,
+)
 
-
-# ---------------------------------------------------------------------------
-# Enums
-# ---------------------------------------------------------------------------
+# ── Enums ─────────────────────────────────────────────────────────────────────
 
 class ViolationType(str, Enum):
-    """Types of semantic violations."""
-
-    MISSING_IN_NL = "missing_in_nl"
-    MISSING_IN_IR = "missing_in_ir"
+    MISSING_IN_NL       = "missing_in_nl"
+    MISSING_IN_IR       = "missing_in_ir"
     MISSING_IN_ARTIFACT = "missing_in_artifact"
-    NL_IR_MISMATCH = "nl_ir_mismatch"
+    NL_IR_MISMATCH      = "nl_ir_mismatch"
     IR_ARTIFACT_MISMATCH = "ir_artifact_mismatch"
     NL_ARTIFACT_MISMATCH = "nl_artifact_mismatch"
-    MALFORMED = "malformed"
+    MALFORMED           = "malformed"
 
 
 class Criticality(str, Enum):
-    """Criticality levels for violations."""
-
     WARN = "warn"
     FAIL = "fail"
 
 
-# ---------------------------------------------------------------------------
-# Semantic invariant sub-field enums
-# ---------------------------------------------------------------------------
+# ── Comparator decomposition ──────────────────────────────────────────────────
 
 class ComparatorDirection(str, Enum):
     GREATER = "greater"
-    LESS = "less"
-    NONE = "none"
-
+    LESS    = "less"
+    NONE    = "none"
 
 class ComparatorStrictness(str, Enum):
-    STRICT = "strict"
+    STRICT    = "strict"
     INCLUSIVE = "inclusive"
-    NA = "na"
-
+    NA        = "na"
 
 class ComparatorPolarity(str, Enum):
-    EQUAL = "equal"
+    EQUAL   = "equal"
     UNEQUAL = "unequal"
-    NA = "na"
-
+    NA      = "na"
 
 class ComparatorForm(str, Enum):
-    BINARY = "binary"
-    RANGE = "range"
-    SET = "set"
+    BINARY      = "binary"
+    RANGE       = "range"
+    SET         = "set"
     UNSPECIFIED = "unspecified"
 
-
-class ReferentType(str, Enum):
-    ABSENT = "absent"
-    CONSTANT = "constant"
-    COMPUTED = "computed"
-
-
-class QuantitySignature(str, Enum):
-    LEVEL = "level"
-    CONTRAST = "contrast"
-    ASSOCIATION = "association"
-    DISTRIBUTION = "distribution"
-
-
-class QuantityShape(str, Enum):
-    VALUE = "value"
-    DIFFERENCE = "difference"
-    RATIO = "ratio"
-    RANK = "rank"
-
-
-class QuantityUncertainty(str, Enum):
-    MISSING = "missing"
-    ATTACHED = "attached"
-
-
-class ConditionRole(str, Enum):
-    FILTER = "filter"
-    CONTRAST_ARM = "contrast-arm"
-    PARTITION_KEY = "partition-key"
-    STRATIFICATION_KEY = "stratification-key"
-
-
-class ScopeValue(str, Enum):
-    NONE = "none"
-    GROUPED = "grouped"
-
-
-class PartitionStructure(str, Enum):
-    SINGLE = "single"
-    CROSSED = "crossed"
-    NESTED = "nested"
-
-
-class FrameValue(str, Enum):
-    NONE = "none"
-    STRATIFIED = "stratified"
-
-
-# Representation mapping constants
-NLIR = "NL->IR"
-IRARTIFACT = "IR->Artifact"
-NLARTIFACT = "NL->Artifact"
-
-
-# ---------------------------------------------------------------------------
-# Data classes
-# ---------------------------------------------------------------------------
-
-@dataclass
-class Violation:
-    """Represents a semantic invariant violation."""
-
-    invariantID: str
-    violationType: ViolationType
-    message: str
-    criticality: Criticality
-    expected: Optional[Any] = None
-    observed: Any = None
-
-    def to_dict(self) -> dict:
-        """Convert to dictionary for JSON serialization."""
-        return {
-            "invariantID": self.invariantID,
-            "violationType": self.violationType.value,
-            "message": self.message,
-            "criticality": self.criticality.value,
-            "expected": self.expected,
-            "observed": self.observed,
-        }
-
-
-@dataclass
-class ExtractedValue:
-    """Result of extracting a canonical field from a representation."""
-
-    value: Any = None
-    exists: bool = False
-    confidence: float = 1.0
-    metadata: dict = field(default_factory=dict)
-
-
-@dataclass
-class ConditionRecord:
-    """A single structured condition record."""
-
-    attr: str = ""
-    role: str = ""       # One of ConditionRole values
-    values: str = ""     # "each", "{a, b}", "= x", etc.
-    ordered: bool = False
-
-
-# ---------------------------------------------------------------------------
-# Comparator decomposition
-# ---------------------------------------------------------------------------
 
 _COMPARATOR_DECOMPOSITION: dict[str, dict[str, str]] = {
     ">":       {"direction": "greater", "strictness": "strict",    "polarity": "na",      "form": "binary"},
     "<":       {"direction": "less",    "strictness": "strict",    "polarity": "na",      "form": "binary"},
     ">=":      {"direction": "greater", "strictness": "inclusive", "polarity": "na",      "form": "binary"},
     "<=":      {"direction": "less",    "strictness": "inclusive", "polarity": "na",      "form": "binary"},
-    "=":       {"direction": "none",    "strictness": "na",       "polarity": "equal",   "form": "binary"},
-    "!=":      {"direction": "none",    "strictness": "na",       "polarity": "unequal", "form": "binary"},
-    "BETWEEN": {"direction": "none",    "strictness": "na",       "polarity": "na",      "form": "range"},
-    "IN":      {"direction": "none",    "strictness": "na",       "polarity": "na",      "form": "set"},
+    "=":       {"direction": "none",    "strictness": "na",        "polarity": "equal",   "form": "binary"},
+    "!=":      {"direction": "none",    "strictness": "na",        "polarity": "unequal", "form": "binary"},
+    "BETWEEN": {"direction": "none",    "strictness": "na",        "polarity": "na",      "form": "range"},
+    "IN":      {"direction": "none",    "strictness": "na",        "polarity": "na",      "form": "set"},
 }
 
 
 def decompose_comparator(operator: Optional[str]) -> dict[str, str]:
-    """Decompose a comparator operator into its 4 sub-fields.
-
-    Returns dict with keys: direction, strictness, polarity, form.
-    Returns all-unspecified for unknown/missing operators.
-    """
     if operator and operator in _COMPARATOR_DECOMPOSITION:
         return dict(_COMPARATOR_DECOMPOSITION[operator])
     return {"direction": "none", "strictness": "na", "polarity": "na", "form": "unspecified"}
 
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
+# ── Data classes ──────────────────────────────────────────────────────────────
+
+@dataclass
+class Violation:
+    invariantID:  str
+    violationType: ViolationType
+    message:      str
+    criticality:  Criticality
+    expected:     Optional[Any] = None
+    observed:     Any = None
+
+    def to_dict(self) -> dict:
+        return {
+            "invariantID":   self.invariantID,
+            "violationType": self.violationType.value,
+            "message":       self.message,
+            "criticality":   self.criticality.value,
+            "expected":      self.expected,
+            "observed":      self.observed,
+        }
+
+
+@dataclass
+class ExtractedValue:
+    value:      Any = None
+    exists:     bool = False
+    confidence: float = 1.0
+    metadata:   dict = field(default_factory=dict)
+
+
+@dataclass
+class ConditionRecord:
+    attr:    str = ""
+    role:    str = ""
+    values:  str = ""
+    ordered: bool = False
+
+
+# ── Representation labels ─────────────────────────────────────────────────────
 
 _VIOLATION_TYPE_MAP = {
-    "NL": ViolationType.MISSING_IN_NL,
-    "IR": ViolationType.MISSING_IN_IR,
+    "NL":  ViolationType.MISSING_IN_NL,
+    "IR":  ViolationType.MISSING_IN_IR,
     "ART": ViolationType.MISSING_IN_ARTIFACT,
 }
 
 _PAIRWISE_VIOLATION_TYPE_MAP = {
-    "PW-NLIR": ViolationType.NL_IR_MISMATCH,
+    "PW-NLIR":  ViolationType.NL_IR_MISMATCH,
     "PW-IRART": ViolationType.IR_ARTIFACT_MISMATCH,
     "PW-NLART": ViolationType.NL_ARTIFACT_MISMATCH,
 }
 
 
-def _dataclass_to_dict(obj) -> dict:
-    """Convert dataclass to dictionary recursively."""
+# ── BoW cosine similarity ─────────────────────────────────────────────────────
+
+def _bow_cosine(text_a: str, text_b: str) -> float:
+    """Bag-of-Words cosine similarity. Falls back to exact-match on import error."""
+    if not text_a or not text_b:
+        return 1.0 if text_a == text_b else 0.0
+    try:
+        from sklearn.feature_extraction.text import CountVectorizer
+        from sklearn.metrics.pairwise import cosine_similarity
+        vec = CountVectorizer()
+        mat = vec.fit_transform([text_a, text_b])
+        return float(cosine_similarity(mat[0:1], mat[1:2])[0][0])
+    except Exception:
+        return 1.0 if text_a == text_b else 0.0
+
+
+def _greedy_match_lists(
+    source_texts: list[str],
+    target_texts: list[str],
+    threshold: float = BOW_COSINE_THRESHOLD,
+) -> list[tuple[int, int, float]]:
+    """All-to-all BoW cosine + greedy best-match assignment.
+
+    Returns list of (source_idx, target_idx, similarity) for pairs
+    above threshold. Unmatched items are absent from the result.
+    """
+    if not source_texts or not target_texts:
+        return []
+    matrix = [
+        [_bow_cosine(s, t) for t in target_texts]
+        for s in source_texts
+    ]
+    matched, s_used, t_used = [], set(), set()
+    while True:
+        best_sim, best_si, best_ti = -1.0, -1, -1
+        for si, row in enumerate(matrix):
+            if si in s_used:
+                continue
+            for ti, sim in enumerate(row):
+                if ti in t_used or sim <= best_sim:
+                    continue
+                best_sim, best_si, best_ti = sim, si, ti
+        if best_si < 0 or best_sim < threshold:
+            break
+        matched.append((best_si, best_ti, best_sim))
+        s_used.add(best_si)
+        t_used.add(best_ti)
+    return matched
+
+
+# ── IR walking helpers ────────────────────────────────────────────────────────
+
+def _dataclass_to_dict(obj: Any) -> Any:
     if hasattr(obj, "__dataclass_fields__"):
-        result = {}
-        for field_name in obj.__dataclass_fields__:
-            value = getattr(obj, field_name)
-            result[field_name] = _dataclass_to_dict(value)
-        return result
-    elif isinstance(obj, list):
-        return [_dataclass_to_dict(item) for item in obj]
-    elif isinstance(obj, tuple):
+        return {f: _dataclass_to_dict(getattr(obj, f)) for f in obj.__dataclass_fields__}
+    if isinstance(obj, list):
+        return [_dataclass_to_dict(i) for i in obj]
+    if isinstance(obj, tuple):
         return list(obj)
-    else:
-        return obj
+    return obj
 
 
 def _ensure_dict(ir: Any) -> dict:
-    """Ensure IR is a plain dict (convert from dataclass if needed)."""
     if ir is None:
         return {}
     if hasattr(ir, "to_dict"):
@@ -249,70 +208,11 @@ def _ensure_dict(ir: Any) -> dict:
     return ir
 
 
-def _collect_predicates(node: dict) -> list[dict]:
-    """Walk an event/quantity subtree and collect all predicates as flat dicts."""
-    predicates = []
-    if not isinstance(node, dict):
-        return predicates
-
-    # Direct predicate on this node (conditioned_expr, etc.)
-    pred = node.get("predicate")
-    if pred and isinstance(pred, dict):
-        predicates.extend(_flatten_predicate(pred))
-
-    # Recurse into the quantity
-    quantity = node.get("quantity")
-    if isinstance(quantity, dict):
-        predicates.extend(_collect_predicates(quantity))
-
-    # Recurse into the referent
-    referent = node.get("referent")
-    if isinstance(referent, dict):
-        predicates.extend(_collect_predicates(referent))
-
-    # Recurse into estimand (for rv nodes)
-    estimand = node.get("estimand")
-    if isinstance(estimand, dict):
-        predicates.extend(_collect_predicates(estimand))
-
-    # Recurse into expr (for expectation and conditioned_expr nodes)
-    expr_node = node.get("expr")
-    if isinstance(expr_node, dict):
-        predicates.extend(_collect_predicates(expr_node))
-
-    # Recurse into lhs/rhs (for contrast and binary nodes)
-    for side in ("lhs", "rhs"):
-        child = node.get(side)
-        if isinstance(child, dict):
-            predicates.extend(_collect_predicates(child))
-
-    return predicates
-
-
-def _flatten_predicate(pred: dict) -> list[dict]:
-    """Flatten a possibly-conjunctive predicate into a list of simple predicates."""
-    if pred.get("kind") in ("conjunction", "disjunction"):
-        parts = []
-        if pred.get("lhs"):
-            parts.extend(_flatten_predicate(pred["lhs"]))
-        if pred.get("rhs"):
-            parts.extend(_flatten_predicate(pred["rhs"]))
-        return parts
-    return [{"attr": pred.get("attr"), "comparator": pred.get("comparator"), "value": pred.get("value")}]
-
-
-def _has_conditioning(quantity: dict) -> bool:
-    """Check if a quantity subtree has any predicates."""
-    return len(_collect_predicates(quantity)) > 0
-
-
 def _is_error_node(node: Any) -> bool:
-    """Check if a node is an ErrorNode (dict with type='error')."""
     return isinstance(node, dict) and node.get("type") == "error"
 
 
 def _malformed_extracted(node: dict) -> ExtractedValue:
-    """Create an ExtractedValue marking a malformed subtree."""
     return ExtractedValue(
         value=None, exists=False,
         metadata={
@@ -323,54 +223,229 @@ def _malformed_extracted(node: dict) -> ExtractedValue:
     )
 
 
+def _collect_predicates(node: dict) -> list[dict]:
+    """Walk event/quantity subtree and collect all simple predicates."""
+    if not isinstance(node, dict):
+        return []
+    predicates = []
+    pred = node.get("predicate")
+    if isinstance(pred, dict):
+        predicates.extend(_flatten_predicate(pred))
+    for key in ("quantity", "referent", "estimand", "expr", "lhs", "rhs"):
+        child = node.get(key)
+        if isinstance(child, dict):
+            predicates.extend(_collect_predicates(child))
+    return predicates
+
+
+def _flatten_predicate(pred: dict) -> list[dict]:
+    if pred.get("kind") in ("conjunction", "disjunction"):
+        parts = []
+        if pred.get("lhs"):
+            parts.extend(_flatten_predicate(pred["lhs"]))
+        if pred.get("rhs"):
+            parts.extend(_flatten_predicate(pred["rhs"]))
+        return parts
+    return [{"attr": pred.get("attr"), "comparator": pred.get("comparator"), "value": pred.get("value")}]
+
+
 def _extract_partition_attrs(partition: dict) -> list[str]:
-    """Extract attribute names from a partition or cross-partition dict."""
     if not isinstance(partition, dict):
         return []
-    if partition.get("type") == "partition":
+    t = partition.get("type")
+    if t == "partition":
         attr = partition.get("attr", "")
         return [attr] if attr else []
-    if partition.get("type") == "cross_partition":
-        lhs = _extract_partition_attrs(partition.get("lhs", {}))
-        rhs = _extract_partition_attrs(partition.get("rhs", {}))
-        return lhs + rhs
+    if t == "each_partition":
+        gk = partition.get("grouping_key", {})
+        attr = gk.get("attr", "") if isinstance(gk, dict) else ""
+        return [attr] if attr else []
+    if t == "pairs_partition":
+        gk = partition.get("grouping_key", {})
+        attr = gk.get("attr", "") if isinstance(gk, dict) else ""
+        return [attr] if attr else []
+    if t == "cross_partition":
+        return (
+            _extract_partition_attrs(partition.get("lhs", {}))
+            + _extract_partition_attrs(partition.get("rhs", {}))
+        )
     return []
 
 
-# ---------------------------------------------------------------------------
-# Base class
-# ---------------------------------------------------------------------------
+def _walk_quantity(node: dict, depth: int = 0, inside_predicate: bool = False) -> list[dict]:
+    """Walk quantity/expr subtree, yielding all non-predicate AST nodes."""
+    if not isinstance(node, dict) or depth > 20:
+        return []
+    result = []
+    if not inside_predicate:
+        result.append(node)
+    for key in ("expr", "lhs", "rhs", "func_call"):
+        child = node.get(key)
+        if isinstance(child, dict):
+            result.extend(_walk_quantity(child, depth + 1, inside_predicate))
+    for child in node.get("args", []):
+        if isinstance(child, dict):
+            result.extend(_walk_quantity(child, depth + 1, inside_predicate))
+    pred = node.get("predicate")
+    if isinstance(pred, dict):
+        result.extend(_walk_quantity(pred, depth + 1, inside_predicate=True))
+    for child in node.get("grouping", []):
+        if isinstance(child, dict):
+            result.extend(_walk_quantity(child, depth + 1, inside_predicate))
+    return result
+
+
+def _classify_contrast(node: dict) -> Optional[str]:
+    """Return the contrast type of a binary expression node, or None."""
+    if not isinstance(node, dict) or node.get("type") != "binary":
+        return None
+    op = node.get("op")
+    if op not in ("-", "/"):
+        return None
+    lhs = node.get("lhs", {})
+    rhs = node.get("rhs", {})
+    lhs_op = lhs.get("op") if isinstance(lhs, dict) and lhs.get("type") == "binary" else None
+    rhs_op = rhs.get("op") if isinstance(rhs, dict) and rhs.get("type") == "binary" else None
+    inner_op = lhs_op or rhs_op
+    if op == "-":
+        if inner_op == "-":
+            return "diff-in-diff-contrast"
+        if inner_op == "/":
+            return "diff-in-ratio-contrast"
+        return "diff-contrast"
+    # op == "/"
+    if inner_op == "-":
+        return "ratio-of-diff-contrast"
+    if inner_op == "/":
+        return "ratio-of-ratio-contrast"
+    return "ratio-contrast"
+
+
+def _qty_root_str(node: dict) -> str:
+    """Extract a root expression string from a quantity node for BoW comparison."""
+    if not isinstance(node, dict):
+        return ""
+    t = node.get("type")
+    if t == "attr":
+        return node.get("name", "")
+    if t == "func":
+        name = node.get("name", "")
+        args = node.get("args", [])
+        arg_strs = [_qty_root_str(a) for a in args if isinstance(a, dict)]
+        return f"{name}({', '.join(s for s in arg_strs if s)})"
+    if t == "binary":
+        return _qty_root_str(node.get("lhs", {}))
+    if t == "distribution":
+        return _qty_root_str(node.get("expr", {}))
+    if t == "extract":
+        extract_type = node.get("extract_type", "")
+        model_ident = node.get("model", {}).get("ident", "") if isinstance(node.get("model"), dict) else ""
+        return f"{extract_type}({model_ident})"
+    if t == "unit_series":
+        return _qty_root_str(node.get("func_call", {}))
+    if t in ("conditioned_expr", "plain_expr"):
+        return _qty_root_str(node.get("expr", {}))
+    if t in ("subject_chain_node", "expr_chain"):
+        lhs = node.get("lhs", {})
+        return _qty_root_str(lhs) if isinstance(lhs, dict) else ""
+    return ""
+
+
+def _collect_extract_nodes(node: dict, visited: Optional[set] = None) -> list[dict]:
+    """Collect all Extract nodes from a quantity subtree."""
+    if visited is None:
+        visited = set()
+    if not isinstance(node, dict):
+        return []
+    node_id = id(node)
+    if node_id in visited:
+        return []
+    visited.add(node_id)
+    results = []
+    if node.get("type") == "extract":
+        results.append(node)
+    for key in ("expr", "lhs", "rhs", "func_call", "model"):
+        child = node.get(key)
+        if isinstance(child, dict):
+            results.extend(_collect_extract_nodes(child, visited))
+    for child in (node.get("args") or []):
+        if isinstance(child, dict):
+            results.extend(_collect_extract_nodes(child, visited))
+    return results
+
+
+def _has_func_in_subtree(node: dict, func_names: frozenset[str], inside_pred: bool = False) -> bool:
+    """Check if any FuncCall in the subtree matches func_names (ignoring predicates)."""
+    if not isinstance(node, dict):
+        return False
+    t = node.get("type")
+    if not inside_pred and t == "func" and node.get("name", "").upper() in func_names:
+        return True
+    pred = node.get("predicate")
+    for key in ("expr", "lhs", "rhs", "func_call"):
+        child = node.get(key)
+        if isinstance(child, dict) and _has_func_in_subtree(child, func_names, inside_pred):
+            return True
+    for child in (node.get("args") or []):
+        if isinstance(child, dict) and _has_func_in_subtree(child, func_names, inside_pred):
+            return True
+    return False
+
+
+def _has_bare_attr(node: dict) -> bool:
+    """True if the quantity is (or contains) an AttrVar not wrapped by any function."""
+    if not isinstance(node, dict):
+        return False
+    t = node.get("type")
+    if t == "attr":
+        return True
+    if t == "func":
+        return False
+    for key in ("expr", "lhs", "rhs"):
+        child = node.get(key)
+        if isinstance(child, dict) and _has_bare_attr(child):
+            return True
+    return False
+
+
+def _uncertainty_source_is_collapsed(quantity: dict) -> bool:
+    """True when an uncertainty-producing function is nested inside a collapsing aggregate."""
+    if not isinstance(quantity, dict):
+        return False
+    t = quantity.get("type")
+    if t == "func":
+        name = quantity.get("name", "").upper()
+        if name in COLLAPSING_AGGREGATES:
+            # Check if any arg contains an uncertainty source
+            for arg in (quantity.get("args") or []):
+                if isinstance(arg, dict) and (
+                    _has_func_in_subtree(arg, UNCERTAINTY_FUNCS)
+                    or _has_func_in_subtree(arg, frozenset(["EXTRACT"]))
+                ):
+                    return True
+    for key in ("lhs", "rhs", "expr"):
+        child = quantity.get(key)
+        if isinstance(child, dict) and _uncertainty_source_is_collapsed(child):
+            return True
+    return False
+
+
+# ── Base checker ──────────────────────────────────────────────────────────────
 
 class CanonicalFieldChecker(ABC):
-    """Base class for canonical field semantic invariant checkers.
+    """Base class for a single SI field checker."""
 
-    Each subclass checks one canonical field across NL, IR, and Artifact
-    representations. NL values are provided externally as pre-extracted
-    ExtractedValue objects via the nl_values dict.
-    """
-
-    field_id: str = ""
-    required_in: tuple[str, ...] = ()  # Which representations MUST contain this field
-    confidence_threshold: float = 0.5  # Below this, pairwise violations downgrade to WARN
-
-    # -- Extractors --
+    field_id:             str = ""
+    required_in:          tuple[str, ...] = ()
+    confidence_threshold: float = 0.5
 
     @abstractmethod
-    def extract_from_ir(self, ir: dict) -> ExtractedValue:
-        """Extract this canonical field from the IR dict. Must be implemented."""
-        ...
+    def extract_from_ir(self, ir: dict) -> ExtractedValue: ...
 
     def extract_from_artifact(self, artifact: dict) -> ExtractedValue:
-        """Extract this canonical field from a vega-lite artifact spec.
-
-        Stub — returns not-found. Override when artifact extraction is implemented.
-        """
         return ExtractedValue(value=None, exists=False)
 
-    # -- Checks --
-
     def check_existence(self, representation: str, extracted: ExtractedValue) -> Optional[Violation]:
-        """Check whether the canonical field exists in the given representation."""
         if representation not in self.required_in:
             return None
         if extracted.metadata.get("malformed"):
@@ -379,9 +454,8 @@ class CanonicalFieldChecker(ABC):
             return Violation(
                 invariantID=f"{self.field_id}-MALFORMED-{representation}",
                 violationType=ViolationType.MALFORMED,
-                message=f"Canonical field '{self.field_id}' could not be checked: "
-                        f"malformed {boundary} in {representation}"
-                        + (f" ({msg})" if msg else ""),
+                message=f"'{self.field_id}' malformed in {representation}"
+                        + (f": {boundary} — {msg}" if boundary else ""),
                 criticality=Criticality.FAIL,
                 expected="well-formed subtree",
                 observed=f"ErrorNode(boundary={boundary})",
@@ -390,7 +464,7 @@ class CanonicalFieldChecker(ABC):
             return Violation(
                 invariantID=f"{self.field_id}-EX-{representation}",
                 violationType=_VIOLATION_TYPE_MAP.get(representation, ViolationType.MALFORMED),
-                message=f"Canonical field '{self.field_id}' not found in {representation}",
+                message=f"'{self.field_id}' not found in {representation}",
                 criticality=Criticality.WARN,
                 expected="present",
                 observed=extracted.value,
@@ -398,119 +472,115 @@ class CanonicalFieldChecker(ABC):
         return None
 
     def check_pairwise(
-        self,
-        source: ExtractedValue,
-        target: ExtractedValue,
-        pair_label: str,
+        self, source: ExtractedValue, target: ExtractedValue, pair_label: str,
     ) -> Optional[Violation]:
-        """Compare the canonical field between two representations.
-
-        Default implementation does equality comparison.
-        Subclasses can override for fuzzy / semantic matching.
-        """
         if not source.exists or not target.exists:
-            return None  # Can't compare if one side is missing
-
+            return None
         if not self._values_match(source.value, target.value):
-            low_confidence = (
+            low_conf = (
                 source.confidence < self.confidence_threshold
                 or target.confidence < self.confidence_threshold
             )
             return Violation(
                 invariantID=f"{self.field_id}-{pair_label}",
-                violationType=_PAIRWISE_VIOLATION_TYPE_MAP.get(
-                    pair_label, ViolationType.NL_IR_MISMATCH
-                ),
-                message=f"Canonical field '{self.field_id}' differs between representations",
-                criticality=Criticality.WARN if low_confidence else Criticality.FAIL,
+                violationType=_PAIRWISE_VIOLATION_TYPE_MAP.get(pair_label, ViolationType.NL_IR_MISMATCH),
+                message=f"'{self.field_id}' differs between representations",
+                criticality=Criticality.WARN if low_conf else Criticality.FAIL,
                 expected=source.value,
                 observed=target.value,
             )
         return None
 
     def _values_match(self, source_value: Any, target_value: Any) -> bool:
-        """Compare two extracted values. Override for custom matching logic."""
         return source_value == target_value
-
-    # -- Orchestrator --
 
     def check(
         self,
         ir: Any = None,
-        nl_values: Optional[dict[str, "ExtractedValue"]] = None,
+        nl_values: Optional[dict[str, ExtractedValue]] = None,
         artifact: Optional[dict] = None,
     ) -> list[Violation]:
-        """Run all checks for this canonical field.
-
-        1. Extract from each available representation
-        2. Run existence checks
-        3. Run pairwise checks between all representation pairs
-        """
         violations = []
         ir_dict = _ensure_dict(ir)
-
-        # Get NL value from pre-extracted dict
-        nl_val = (nl_values or {}).get(self.field_id, ExtractedValue())
-
-        # Extract from IR and artifact
-        ir_val = self.extract_from_ir(ir_dict) if ir_dict else ExtractedValue()
+        nl_val  = (nl_values or {}).get(self.field_id, ExtractedValue())
+        ir_val  = self.extract_from_ir(ir_dict) if ir_dict else ExtractedValue()
         art_val = self.extract_from_artifact(artifact) if artifact else ExtractedValue()
+        has_nl  = nl_val.exists or (nl_values is not None and self.field_id in nl_values)
 
-        # Existence checks
-        has_nl = nl_val.exists or (nl_values is not None and self.field_id in nl_values)
-        if has_nl:
-            v = self.check_existence("NL", nl_val)
+        for rep, ev in [("NL", nl_val), ("IR", ir_val), ("ART", art_val)]:
+            if rep == "NL" and not has_nl:
+                continue
+            if rep == "IR" and not ir_dict:
+                continue
+            if rep == "ART" and not artifact:
+                continue
+            v = self.check_existence(rep, ev)
             if v:
                 violations.append(v)
 
-        if ir_dict:
-            v = self.check_existence("IR", ir_val)
-            if v:
-                violations.append(v)
-
-        if artifact:
-            v = self.check_existence("ART", art_val)
-            if v:
-                violations.append(v)
-
-        # Pairwise checks: NL→IR, IR→ART, NL→ART
-        if has_nl and ir_dict:
-            v = self.check_pairwise(nl_val, ir_val, "PW-NLIR")
-            if v:
-                violations.append(v)
-
-        if ir_dict and artifact:
-            v = self.check_pairwise(ir_val, art_val, "PW-IRART")
-            if v:
-                violations.append(v)
-
-        if has_nl and artifact:
-            v = self.check_pairwise(nl_val, art_val, "PW-NLART")
-            if v:
-                violations.append(v)
-
+        for src, tgt, label in [
+            (nl_val, ir_val,  "PW-NLIR"),
+            (ir_val, art_val, "PW-IRART"),
+            (nl_val, art_val, "PW-NLART"),
+        ]:
+            if label == "PW-NLIR"  and not (has_nl and ir_dict):     continue
+            if label == "PW-IRART" and not (ir_dict and artifact):   continue
+            if label == "PW-NLART" and not (has_nl and artifact):    continue
+            result = self.check_pairwise(src, tgt, label)
+            if isinstance(result, list):
+                violations.extend(result)
+            elif result is not None:
+                violations.append(result)
         return violations
 
 
-# ---------------------------------------------------------------------------
-# Concrete field checkers
-# ---------------------------------------------------------------------------
+# Helper for checkers that use list-style check_pairwise returns
+class _ListPairwiseChecker(CanonicalFieldChecker, ABC):
+    """Mixin: check() properly flattens list-returning check_pairwise."""
 
-# Sub-field keys for decomposed checkers
-_COMPARATOR_SUBFIELDS = ("direction", "strictness", "polarity", "form")
-_REFERENT_SUBFIELDS = ("type", "value")
-_PARTITION_SUBFIELDS = ("structure", "ordered")
+    def check(
+        self,
+        ir: Any = None,
+        nl_values: Optional[dict[str, ExtractedValue]] = None,
+        artifact: Optional[dict] = None,
+    ) -> list[Violation]:
+        violations = []
+        ir_dict = _ensure_dict(ir)
+        nl_val  = (nl_values or {}).get(self.field_id, ExtractedValue())
+        ir_val  = self.extract_from_ir(ir_dict) if ir_dict else ExtractedValue()
+        art_val = self.extract_from_artifact(artifact) if artifact else ExtractedValue()
+        has_nl  = nl_val.exists or (nl_values is not None and self.field_id in nl_values)
+
+        for rep, ev in [("NL", nl_val), ("IR", ir_val), ("ART", art_val)]:
+            if rep == "NL" and not has_nl: continue
+            if rep == "IR" and not ir_dict: continue
+            if rep == "ART" and not artifact: continue
+            v = self.check_existence(rep, ev)
+            if v:
+                violations.append(v)
+
+        for src, tgt, label in [
+            (nl_val, ir_val,  "PW-NLIR"),
+            (ir_val, art_val, "PW-IRART"),
+            (nl_val, art_val, "PW-NLART"),
+        ]:
+            if label == "PW-NLIR"  and not (has_nl and ir_dict):     continue
+            if label == "PW-IRART" and not (ir_dict and artifact):   continue
+            if label == "PW-NLART" and not (has_nl and artifact):    continue
+            result = self.check_pairwise(src, tgt, label)
+            if isinstance(result, list):
+                violations.extend(result)
+            elif result is not None:
+                violations.append(result)
+        return violations
 
 
-class ComparatorChecker(CanonicalFieldChecker):
-    """comparator — Decomposed directional relation.
+# ── Comparator ────────────────────────────────────────────────────────────────
 
-    Sub-invariants: direction, strictness, polarity, form.
-    Extracted as operator from IR, then decomposed programmatically.
-    Produces individual violations per sub-field mismatch.
-    """
+class ComparatorChecker(_ListPairwiseChecker):
+    """comparator — decomposed into direction / strictness / polarity / form."""
 
-    field_id = "comparator"
+    field_id    = "comparator"
     required_in = ("IR",)
 
     def extract_from_ir(self, ir: dict) -> ExtractedValue:
@@ -519,110 +589,42 @@ class ComparatorChecker(CanonicalFieldChecker):
             return _malformed_extracted(event)
         comparator = event.get("comparator")
         decomposed = decompose_comparator(comparator)
-        exists = comparator is not None and (
-            comparator in VALID_COMPARATORS or comparator == "\u16A6"
-        )
-        return ExtractedValue(
-            value=decomposed, exists=exists,
-            metadata={"raw_operator": comparator},
-        )
-
-    def extract_from_artifact(self, artifact: dict) -> ExtractedValue:
-        """Vega-lite specs do not encode directional comparators."""
-        return ExtractedValue(
-            value=decompose_comparator(None), exists=True,
-        )
+        exists = comparator is not None and comparator in VALID_COMPARATORS | {"ᚦ"}
+        return ExtractedValue(value=decomposed, exists=exists, metadata={"raw_operator": comparator})
 
     def check_pairwise(
         self, source: ExtractedValue, target: ExtractedValue, pair_label: str,
     ) -> Optional[list[Violation]]:
-        """Compare each sub-field independently. Skip artifact pairs."""
-        if "ART" in pair_label:
-            return None
-        if not source.exists or not target.exists:
+        if "ART" in pair_label or not source.exists or not target.exists:
             return None
         if not isinstance(source.value, dict) or not isinstance(target.value, dict):
-            return super().check_pairwise(source, target, pair_label)
-
+            return None
         violations = []
-        for key in _COMPARATOR_SUBFIELDS:
+        low_conf = (
+            source.confidence < self.confidence_threshold
+            or target.confidence < self.confidence_threshold
+        )
+        for key in ("direction", "strictness", "polarity", "form"):
             s_val = source.value.get(key)
             t_val = target.value.get(key)
             if s_val != t_val:
-                low_confidence = (
-                    source.confidence < self.confidence_threshold
-                    or target.confidence < self.confidence_threshold
-                )
                 violations.append(Violation(
                     invariantID=f"comparator.{key}-{pair_label}",
-                    violationType=_PAIRWISE_VIOLATION_TYPE_MAP.get(
-                        pair_label, ViolationType.NL_IR_MISMATCH
-                    ),
-                    message=f"Comparator sub-field '{key}' differs between representations",
-                    criticality=Criticality.WARN if low_confidence else Criticality.FAIL,
+                    violationType=_PAIRWISE_VIOLATION_TYPE_MAP.get(pair_label, ViolationType.NL_IR_MISMATCH),
+                    message=f"Comparator sub-field '{key}' differs",
+                    criticality=Criticality.WARN if low_conf else Criticality.FAIL,
                     expected=s_val,
                     observed=t_val,
                 ))
-        return violations if violations else None
-
-    def check(
-        self,
-        ir: Any = None,
-        nl_values: Optional[dict[str, "ExtractedValue"]] = None,
-        artifact: Optional[dict] = None,
-    ) -> list[Violation]:
-        """Run checks, flattening per-sub-field pairwise results."""
-        violations = []
-        ir_dict = _ensure_dict(ir)
-
-        nl_val = (nl_values or {}).get(self.field_id, ExtractedValue())
-        ir_val = self.extract_from_ir(ir_dict) if ir_dict else ExtractedValue()
-        art_val = self.extract_from_artifact(artifact) if artifact else ExtractedValue()
-
-        # Existence checks
-        has_nl = nl_val.exists or (nl_values is not None and self.field_id in nl_values)
-        if has_nl:
-            v = self.check_existence("NL", nl_val)
-            if v:
-                violations.append(v)
-        if ir_dict:
-            v = self.check_existence("IR", ir_val)
-            if v:
-                violations.append(v)
-        if artifact:
-            v = self.check_existence("ART", art_val)
-            if v:
-                violations.append(v)
-
-        # Pairwise checks (returns list or None)
-        for src, tgt, label in [
-            (nl_val, ir_val, "PW-NLIR"),
-            (ir_val, art_val, "PW-IRART"),
-            (nl_val, art_val, "PW-NLART"),
-        ]:
-            if label == "PW-NLIR" and not (has_nl and ir_dict):
-                continue
-            if label == "PW-IRART" and not (ir_dict and artifact):
-                continue
-            if label == "PW-NLART" and not (has_nl and artifact):
-                continue
-            result = self.check_pairwise(src, tgt, label)
-            if isinstance(result, list):
-                violations.extend(result)
-            elif result is not None:
-                violations.append(result)
-
-        return violations
+        return violations or None
 
 
-class ReferentChecker(CanonicalFieldChecker):
-    """referent — Reference value defining the event boundary.
+# ── ref.type ──────────────────────────────────────────────────────────────────
 
-    Sub-invariants: type (absent|constant|computed), value (literal or ᚦ).
-    Produces individual violations per sub-field mismatch.
-    """
+class RefTypeChecker(CanonicalFieldChecker):
+    """ref.type — absent | threshold | computed."""
 
-    field_id = "referent"
+    field_id    = "ref.type"
     required_in = ("IR",)
 
     def extract_from_ir(self, ir: dict) -> ExtractedValue:
@@ -631,138 +633,70 @@ class ReferentChecker(CanonicalFieldChecker):
             return _malformed_extracted(event)
         referent = event.get("referent")
         if referent is None:
-            return ExtractedValue(value={"type": "absent", "value": "\u16A6"}, exists=True)
+            return ExtractedValue(value="absent", exists=True)
+        if not isinstance(referent, dict):
+            return ExtractedValue(value="threshold", exists=True)
+        t = referent.get("type")
+        if t in ("unspecified", None):
+            return ExtractedValue(value="absent", exists=True)
+        if t == "const":
+            return ExtractedValue(value="threshold", exists=True)
+        if t in ("func", "binary", "set_referent"):
+            return ExtractedValue(value="computed", exists=True)
         if _is_error_node(referent):
             return _malformed_extracted(referent)
-        if isinstance(referent, dict):
-            if referent.get("type") == "unspecified":
-                return ExtractedValue(
-                    value={"type": "absent", "value": "\u16A6"},
-                    exists=True, metadata={"unspecified": True},
-                )
-            if referent.get("type") == "const":
-                return ExtractedValue(
-                    value={"type": "constant", "value": referent.get("value")},
-                    exists=True,
-                )
-            if referent.get("type") == "func":
-                return ExtractedValue(
-                    value={"type": "computed", "value": referent.get("name", "\u16A6")},
-                    exists=True,
-                )
-            # Any other type — treat as computed for forward compatibility
-            return ExtractedValue(
-                value={"type": "computed", "value": "\u16A6"},
-                exists=True, metadata={"referent_data": referent},
-            )
-        return ExtractedValue(value={"type": "constant", "value": referent}, exists=True)
-
-    def extract_from_artifact(self, artifact: dict) -> ExtractedValue:
-        """Detect referent type from vega-lite spec structural patterns."""
-        pattern = vega_utils.detect_referent_pattern(artifact)
-        type_map = {"threshold": "constant", "quantity": "computed", "missing": "absent"}
-        ref_type = type_map.get(pattern, "absent")
-        return ExtractedValue(
-            value={"type": ref_type, "value": "\u16A6"},
-            exists=True,
-            metadata={"detection_method": "structural_pattern"},
-        )
-
-    def check_pairwise(
-        self, source: ExtractedValue, target: ExtractedValue, pair_label: str,
-    ) -> Optional[list[Violation]]:
-        """Compare type and value sub-fields independently."""
-        if not source.exists or not target.exists:
-            return None
-        if not isinstance(source.value, dict) or not isinstance(target.value, dict):
-            return super().check_pairwise(source, target, pair_label)
-
-        violations = []
-        for key in _REFERENT_SUBFIELDS:
-            s_val = source.value.get(key)
-            t_val = target.value.get(key)
-            if s_val != t_val:
-                low_confidence = (
-                    source.confidence < self.confidence_threshold
-                    or target.confidence < self.confidence_threshold
-                )
-                violations.append(Violation(
-                    invariantID=f"referent.{key}-{pair_label}",
-                    violationType=_PAIRWISE_VIOLATION_TYPE_MAP.get(
-                        pair_label, ViolationType.NL_IR_MISMATCH
-                    ),
-                    message=f"Referent sub-field '{key}' differs between representations",
-                    criticality=Criticality.WARN if low_confidence else Criticality.FAIL,
-                    expected=s_val,
-                    observed=t_val,
-                ))
-        return violations if violations else None
-
-    def check(
-        self,
-        ir: Any = None,
-        nl_values: Optional[dict[str, "ExtractedValue"]] = None,
-        artifact: Optional[dict] = None,
-    ) -> list[Violation]:
-        """Run checks, flattening per-sub-field pairwise results."""
-        violations = []
-        ir_dict = _ensure_dict(ir)
-
-        nl_val = (nl_values or {}).get(self.field_id, ExtractedValue())
-        ir_val = self.extract_from_ir(ir_dict) if ir_dict else ExtractedValue()
-        art_val = self.extract_from_artifact(artifact) if artifact else ExtractedValue()
-
-        has_nl = nl_val.exists or (nl_values is not None and self.field_id in nl_values)
-        if has_nl:
-            v = self.check_existence("NL", nl_val)
-            if v:
-                violations.append(v)
-        if ir_dict:
-            v = self.check_existence("IR", ir_val)
-            if v:
-                violations.append(v)
-        if artifact:
-            v = self.check_existence("ART", art_val)
-            if v:
-                violations.append(v)
-
-        for src, tgt, label in [
-            (nl_val, ir_val, "PW-NLIR"),
-            (ir_val, art_val, "PW-IRART"),
-            (nl_val, art_val, "PW-NLART"),
-        ]:
-            if label == "PW-NLIR" and not (has_nl and ir_dict):
-                continue
-            if label == "PW-IRART" and not (ir_dict and artifact):
-                continue
-            if label == "PW-NLART" and not (has_nl and artifact):
-                continue
-            result = self.check_pairwise(src, tgt, label)
-            if isinstance(result, list):
-                violations.extend(result)
-            elif result is not None:
-                violations.append(result)
-
-        return violations
+        return ExtractedValue(value="absent", exists=True)
 
 
-class QuantitySignatureChecker(CanonicalFieldChecker):
-    """quantity.signature — What kind of quantity is being evaluated.
+# ── ref.value ─────────────────────────────────────────────────────────────────
 
-    Values: level | contrast | association | distribution.
-    Trend has been removed; temporal trends are now a composition of
-    level + grouped scope + ordered partition + directional comparator.
-    """
+class RefValueChecker(CanonicalFieldChecker):
+    """ref.value — literal number/string or expression text from referent."""
 
-    field_id = "quantity.signature"
+    field_id    = "ref.value"
+    required_in = ()
+
+    def extract_from_ir(self, ir: dict) -> ExtractedValue:
+        event = ir.get("event", {})
+        if _is_error_node(event):
+            return _malformed_extracted(event)
+        referent = event.get("referent")
+        if referent is None:
+            return ExtractedValue(value=None, exists=False)
+        if not isinstance(referent, dict):
+            return ExtractedValue(value=str(referent), exists=True)
+        t = referent.get("type")
+        if t in ("unspecified", None):
+            return ExtractedValue(value=None, exists=False)
+        if t == "const":
+            return ExtractedValue(value=str(referent.get("value", "")), exists=True)
+        if t == "func":
+            name = referent.get("name", "")
+            args = referent.get("args", [])
+            arg_strs = [str(a.get("name", a)) if isinstance(a, dict) else str(a) for a in args]
+            return ExtractedValue(value=f"{name}({', '.join(arg_strs)})", exists=True)
+        if t == "set_referent":
+            items = referent.get("items", [])
+            return ExtractedValue(value=str([i.get("value", i) for i in items if isinstance(i, dict)]), exists=True)
+        return ExtractedValue(value=None, exists=False)
+
+    def _values_match(self, source_value: Any, target_value: Any) -> bool:
+        if source_value == target_value:
+            return True
+        a = str(source_value or "").strip().lower()
+        b = str(target_value or "").strip().lower()
+        if a == b:
+            return True
+        return _bow_cosine(a, b) >= BOW_COSINE_THRESHOLD
+
+
+# ── qty.type ──────────────────────────────────────────────────────────────────
+
+class QtyTypeChecker(CanonicalFieldChecker):
+    """qty.type — 9-value taxonomy; detected from quantity subtree structure."""
+
+    field_id    = "qty.type"
     required_in = ("IR",)
-
-    _SIGNATURE_MAP = {
-        "expectation": "level",
-        "contrast": "contrast",
-        "rv": "distribution",
-        "extract": "level",
-    }
 
     def extract_from_ir(self, ir: dict) -> ExtractedValue:
         event = ir.get("event", {})
@@ -771,95 +705,274 @@ class QuantitySignatureChecker(CanonicalFieldChecker):
         quantity = event.get("quantity", {}) or {}
         if _is_error_node(quantity):
             return _malformed_extracted(quantity)
-        qtype = quantity.get("type")
 
-        # Special case: func node with CORR → association
-        if qtype == "func" and quantity.get("name") == "CORR":
+        # 1. Contrast — top-level binary with - or /
+        contrast = _classify_contrast(quantity)
+        if contrast:
+            return ExtractedValue(value=contrast, exists=True)
+
+        # Also scan for binary at expr-chain level
+        nodes = _walk_quantity(quantity)
+        for node in nodes:
+            contrast = _classify_contrast(node)
+            if contrast:
+                return ExtractedValue(value=contrast, exists=True)
+
+        # 2. Association — CORR or association functions
+        if _has_func_in_subtree(quantity, ASSOCIATION_FUNCS):
             return ExtractedValue(value="association", exists=True)
 
-        sig = self._SIGNATURE_MAP.get(qtype, "unknown")
-        return ExtractedValue(value=sig, exists=(sig != "unknown"))
+        # 3. Distribution — DistributionQuantity wrapper or bare attr (no collapsing aggregate)
+        if quantity.get("type") == "distribution":
+            return ExtractedValue(value="distribution", exists=True)
+        if not _has_func_in_subtree(quantity, COLLAPSING_AGGREGATES) and _has_bare_attr(quantity):
+            return ExtractedValue(value="distribution", exists=True)
 
-    def extract_from_artifact(self, artifact: dict) -> ExtractedValue:
-        """Classify quantity signature from vega-lite spec.
-
-        Priority: area+quant→distribution,
-        point scatter→association, point strip→distribution,
-        line/area+temporal→level (was trend, now composition),
-        grouping→contrast, default→level.
-        """
-        units = vega_utils.walk_units(artifact)
-        if not units:
-            return ExtractedValue(value=None, exists=False)
-
-        marks = vega_utils.extract_all_marks(artifact)
-
-        # Line mark → level (trend is now a composition, not a signature)
-        if "line" in marks:
-            return ExtractedValue(value="level", exists=True)
-
-        # Area marks
-        if "area" in marks:
-            for unit in units:
-                if vega_utils.get_mark_type(unit) == "area":
-                    enc = vega_utils.get_encodings(unit)
-                    x_type = vega_utils.get_encoding_type(enc.get("x", {}))
-                    if x_type == "temporal":
-                        return ExtractedValue(value="level", exists=True)
-                    if x_type == "quantitative":
-                        return ExtractedValue(value="distribution", exists=True)
-
-        # Point marks
-        if "point" in marks:
-            for unit in units:
-                if vega_utils.get_mark_type(unit) == "point":
-                    enc = vega_utils.get_encodings(unit)
-                    x_def = enc.get("x", {})
-                    y_def = enc.get("y", {})
-                    x_type = vega_utils.get_encoding_type(x_def)
-                    y_type = vega_utils.get_encoding_type(y_def)
-                    x_agg = vega_utils.get_encoding_aggregate(x_def)
-                    y_agg = vega_utils.get_encoding_aggregate(y_def)
-
-                    # Both axes quantitative, no aggregation → association
-                    if (x_type == "quantitative" and y_type == "quantitative"
-                            and not x_agg and not y_agg):
-                        return ExtractedValue(value="association", exists=True)
-
-                    # Nominal/ordinal x, quantitative y, no y aggregation → distribution
-                    if (x_type in ("nominal", "ordinal")
-                            and y_type == "quantitative" and not y_agg):
-                        return ExtractedValue(value="distribution", exists=True)
-
-        # Grouping or multiple primary units → contrast
-        primary_units = [
-            u for u in units
-            if vega_utils.get_mark_type(u) not in ("rule", "text", None)
-        ]
-        if vega_utils.has_grouping(artifact) or len(primary_units) > 1:
-            return ExtractedValue(value="contrast", exists=True)
-
-        # Default: single aggregated view → level
+        # 4. Level — default for aggregated scalars
         return ExtractedValue(value="level", exists=True)
 
 
-class ConditionsChecker(CanonicalFieldChecker):
-    """conditions — Structured condition records with roles.
+# ── qty.root ──────────────────────────────────────────────────────────────────
 
-    Each condition is {attr, role, values, ordered}.
-    IR signals:
-    - Predicates on ConditionedExpr → filter or contrast-arm
-    - Canonical binding rule: identical predicate on all exprs in contrast = filter
-    - ACROSS partition → partition-key
-    - WITHIN partition → stratification-key
-    Produces per-condition, per-sub-field violations.
-    """
+class QtyRootChecker(CanonicalFieldChecker):
+    """qty.root — primary attribute(s) + direct summary function; BoW cosine comparison."""
 
-    field_id = "conditions"
-    required_in = ()  # Conditions are optional
+    field_id    = "qty.root"
+    required_in = ()
 
     def extract_from_ir(self, ir: dict) -> ExtractedValue:
-        """Extract conditions from IR with role assignment."""
+        event = ir.get("event", {})
+        if _is_error_node(event):
+            return _malformed_extracted(event)
+        quantity = event.get("quantity", {}) or {}
+        if _is_error_node(quantity):
+            return _malformed_extracted(quantity)
+        root_str = _qty_root_str(quantity)
+        return ExtractedValue(value=root_str, exists=bool(root_str))
+
+    def _values_match(self, source_value: Any, target_value: Any) -> bool:
+        if source_value == target_value:
+            return True
+        a = str(source_value or "").strip().upper()
+        b = str(target_value or "").strip().upper()
+        return _bow_cosine(a, b) >= BOW_COSINE_THRESHOLD
+
+
+# ── qty.uncertainty.type ──────────────────────────────────────────────────────
+
+class UncertaintyTypeChecker(CanonicalFieldChecker):
+    """qty.uncertainty.type — none | underspecified | derived | modeled."""
+
+    field_id    = "qty.uncertainty.type"
+    required_in = ("IR",)
+
+    def extract_from_ir(self, ir: dict) -> ExtractedValue:
+        event = ir.get("event", {})
+        if _is_error_node(event):
+            return _malformed_extracted(event)
+        quantity = event.get("quantity", {}) or {}
+        if _is_error_node(quantity):
+            return _malformed_extracted(quantity)
+
+        nodes = _walk_quantity(quantity)
+
+        # modeled → any Extract node
+        if any(n.get("type") == "extract" for n in nodes):
+            return ExtractedValue(value="modeled", exists=True)
+
+        # derived → STDDEV/VARIANCE in non-predicate subtree
+        if _has_func_in_subtree(quantity, UNCERTAINTY_FUNCS):
+            return ExtractedValue(value="derived", exists=True)
+
+        # underspecified → bare AttrVar with no aggregate
+        if _has_bare_attr(quantity) and not _has_func_in_subtree(quantity, COLLAPSING_AGGREGATES):
+            return ExtractedValue(value="underspecified", exists=True)
+
+        # none → everything else (aggregated scalar)
+        return ExtractedValue(value="none", exists=True)
+
+    def extract_from_artifact(self, artifact: dict) -> ExtractedValue:
+        return ExtractedValue(value=None, exists=False)
+
+
+# ── qty.uncertainty.form ──────────────────────────────────────────────────────
+
+class UncertaintyFormChecker(CanonicalFieldChecker):
+    """qty.uncertainty.form — form of uncertainty representation in the IR."""
+
+    field_id    = "qty.uncertainty.form"
+    required_in = ()
+
+    _CHAR_IC = frozenset(["BIC", "WAIC", "AIC", "LOO"])
+
+    def extract_from_ir(self, ir: dict) -> ExtractedValue:
+        event = ir.get("event", {})
+        if _is_error_node(event):
+            return _malformed_extracted(event)
+        quantity = event.get("quantity", {}) or {}
+        if _is_error_node(quantity):
+            return _malformed_extracted(quantity)
+
+        # information-criterion / p-value — Extract with matching extract_type
+        _IC_KEYWORDS = frozenset(["bic", "waic", "aic", "loo"])
+        for ext_node in _collect_extract_nodes(quantity):
+            et = ext_node.get("extract_type", "").lower()
+            if et in _IC_KEYWORDS:
+                return ExtractedValue(value="information-criterion", exists=True)
+            if et in ("p_value", "pvalue", "p-value"):
+                return ExtractedValue(value="p-value", exists=True)
+
+        # distribution
+        if quantity.get("type") == "distribution":
+            return ExtractedValue(value="distribution", exists=True)
+
+        # interval — CI function
+        if _has_func_in_subtree(quantity, frozenset(["CI"])):
+            return ExtractedValue(value="interval", exists=True)
+
+        # variance — STDDEV / VARIANCE
+        if _has_func_in_subtree(quantity, frozenset(["STDDEV", "VARIANCE"])):
+            return ExtractedValue(value="variance", exists=True)
+
+        return ExtractedValue(value="NA", exists=True)
+
+
+# ── qty.uncertainty.propagation ───────────────────────────────────────────────
+
+class UncertaintyPropagationChecker(CanonicalFieldChecker):
+    """qty.uncertainty.propagation — captured | collapsed | NA."""
+
+    field_id    = "qty.uncertainty.propagation"
+    required_in = ()
+
+    def extract_from_ir(self, ir: dict) -> ExtractedValue:
+        event = ir.get("event", {})
+        if _is_error_node(event):
+            return _malformed_extracted(event)
+        quantity = event.get("quantity", {}) or {}
+        if _is_error_node(quantity):
+            return _malformed_extracted(quantity)
+
+        has_uncertainty = (
+            _has_func_in_subtree(quantity, UNCERTAINTY_FUNCS)
+            or quantity.get("type") == "distribution"
+            or any(n.get("type") == "extract" for n in _walk_quantity(quantity))
+        )
+        if not has_uncertainty:
+            return ExtractedValue(value="NA", exists=True)
+
+        if _uncertainty_source_is_collapsed(quantity):
+            return ExtractedValue(value="collapsed", exists=True)
+        return ExtractedValue(value="captured", exists=True)
+
+
+# ── qty.model ─────────────────────────────────────────────────────────────────
+
+class QtyModelChecker(_ListPairwiseChecker):
+    """qty.model — list of {model_name, characteristic} from Extract nodes; BoW matching."""
+
+    field_id    = "qty.model"
+    required_in = ()
+
+    def extract_from_ir(self, ir: dict) -> ExtractedValue:
+        event = ir.get("event", {})
+        if _is_error_node(event):
+            return _malformed_extracted(event)
+        quantity = event.get("quantity", {}) or {}
+        if _is_error_node(quantity):
+            return _malformed_extracted(quantity)
+
+        models = []
+        for ext in _collect_extract_nodes(quantity):
+            model_dict = ext.get("model", {})
+            model_name = model_dict.get("ident", "") if isinstance(model_dict, dict) else ""
+            char_name = ext.get("extract_type", "")
+            models.append({"model_name": model_name, "characteristic": char_name})
+        return ExtractedValue(value=models, exists=bool(models))
+
+    @staticmethod
+    def _model_text(m: dict) -> str:
+        return f"{m.get('model_name', '')} {m.get('characteristic', '')}".strip()
+
+    def check_pairwise(
+        self, source: ExtractedValue, target: ExtractedValue, pair_label: str,
+    ) -> Optional[list[Violation]]:
+        if not source.exists or not target.exists:
+            return None
+        s_list = source.value if isinstance(source.value, list) else []
+        t_list = target.value if isinstance(target.value, list) else []
+        if not s_list and not t_list:
+            return None
+
+        s_texts = [self._model_text(m) for m in s_list]
+        t_texts = [self._model_text(m) for m in t_list]
+        matched = _greedy_match_lists(s_texts, t_texts)
+        matched_si = {m[0] for m in matched}
+        matched_ti = {m[1] for m in matched}
+
+        violations = []
+        vtype = _PAIRWISE_VIOLATION_TYPE_MAP.get(pair_label, ViolationType.NL_IR_MISMATCH)
+        low_conf = (
+            source.confidence < self.confidence_threshold
+            or target.confidence < self.confidence_threshold
+        )
+        crit = Criticality.WARN if low_conf else Criticality.FAIL
+
+        for si, m in enumerate(s_list):
+            if si not in matched_si:
+                violations.append(Violation(
+                    invariantID=f"qty.model[{m.get('model_name', si)}]-UNMATCHED-{pair_label}",
+                    violationType=vtype,
+                    message=f"Model '{m.get('model_name')}' in source has no match in target",
+                    criticality=crit,
+                    expected=m, observed=None,
+                ))
+        for ti, m in enumerate(t_list):
+            if ti not in matched_ti:
+                violations.append(Violation(
+                    invariantID=f"qty.model[{m.get('model_name', ti)}]-MISSING-{pair_label}",
+                    violationType=vtype,
+                    message=f"Model '{m.get('model_name')}' in target has no counterpart in source",
+                    criticality=crit,
+                    expected=None, observed=m,
+                ))
+        return violations or None
+
+
+# ── event.partition ───────────────────────────────────────────────────────────
+
+class EventPartitionChecker(CanonicalFieldChecker):
+    """event.partition — single | omnibus | pairwise | stratified."""
+
+    field_id    = "event.partition"
+    required_in = ("IR",)
+
+    def extract_from_ir(self, ir: dict) -> ExtractedValue:
+        within = ir.get("within_partition")
+        across = ir.get("across_partition")
+
+        if within is not None:
+            return ExtractedValue(value="stratified", exists=True)
+        if isinstance(across, dict):
+            t = across.get("type")
+            if t == "pairs_partition":
+                return ExtractedValue(value="pairwise", exists=True)
+            if t in ("each_partition", "partition", "cross_partition"):
+                return ExtractedValue(value="omnibus", exists=True)
+        if across is None:
+            return ExtractedValue(value="single", exists=True)
+        return ExtractedValue(value="single", exists=True)
+
+
+# ── conditions ────────────────────────────────────────────────────────────────
+
+class ConditionsChecker(_ListPairwiseChecker):
+    """conditions — unordered list of {attr, role, values, ordered}; BoW cosine matching."""
+
+    field_id    = "conditions"
+    required_in = ()
+
+    def extract_from_ir(self, ir: dict) -> ExtractedValue:
         conditions: list[dict] = []
         event = ir.get("event", {})
         if _is_error_node(event):
@@ -868,515 +981,140 @@ class ConditionsChecker(CanonicalFieldChecker):
         quantity = event.get("quantity", {}) or {}
         predicates = _collect_predicates(event)
 
-        # Determine roles for predicates
-        is_contrast = isinstance(quantity, dict) and quantity.get("type") == "contrast"
+        is_contrast = isinstance(quantity, dict) and quantity.get("type") == "binary"
         if is_contrast:
-            lhs_preds = _collect_predicates(quantity.get("lhs", {}))
-            rhs_preds = _collect_predicates(quantity.get("rhs", {}))
-            lhs_attrs = {p.get("attr") for p in lhs_preds}
-            rhs_attrs = {p.get("attr") for p in rhs_preds}
+            lhs_attrs = {p.get("attr") for p in _collect_predicates(quantity.get("lhs", {}))}
+            rhs_attrs = {p.get("attr") for p in _collect_predicates(quantity.get("rhs", {}))}
             shared_attrs = lhs_attrs & rhs_attrs
-
             for pred in predicates:
                 attr = pred.get("attr", "")
                 role = "filter" if attr in shared_attrs else "contrast-arm"
-                conditions.append({
-                    "attr": attr,
-                    "role": role,
-                    "values": str(pred.get("value", "")),
-                    "ordered": False,
-                })
+                conditions.append({"attr": attr, "role": role,
+                                   "values": str(pred.get("value", "")), "ordered": False})
         else:
             for pred in predicates:
-                conditions.append({
-                    "attr": pred.get("attr", ""),
-                    "role": "filter",
-                    "values": str(pred.get("value", "")),
-                    "ordered": False,
-                })
+                conditions.append({"attr": pred.get("attr", ""), "role": "filter",
+                                   "values": str(pred.get("value", "")), "ordered": False})
 
-        # Extract partition-key from across_partition
+        # unit-change role from UnitSeries grouping keys
+        quantity_nodes = _walk_quantity(quantity)
+        for node in quantity_nodes:
+            if node.get("type") == "unit_series":
+                for gk in (node.get("grouping") or []):
+                    if isinstance(gk, dict):
+                        attr = gk.get("attr", "")
+                        if attr:
+                            conditions.append({"attr": attr, "role": "unit-change",
+                                               "values": "each", "ordered": False})
+
         across = ir.get("across_partition")
         if isinstance(across, dict):
-            for part_attr in _extract_partition_attrs(across):
-                conditions.append({
-                    "attr": part_attr,
-                    "role": "partition-key",
-                    "values": "each",
-                    "ordered": False,
-                })
+            t = across.get("type")
+            if t in ("each_partition", "partition"):
+                for attr in _extract_partition_attrs(across):
+                    conditions.append({"attr": attr, "role": "partition-key",
+                                       "values": "each", "ordered": False})
+            elif t == "pairs_partition":
+                gk = across.get("grouping_key", {})
+                attr = gk.get("attr", "") if isinstance(gk, dict) else ""
+                if attr:
+                    conditions.append({"attr": attr, "role": "contrast-arm",
+                                       "values": "pairs", "ordered": False})
+            elif t == "cross_partition":
+                for attr in _extract_partition_attrs(across):
+                    conditions.append({"attr": attr, "role": "partition-key",
+                                       "values": "each", "ordered": False})
 
-        # Extract stratification-key from within_partition
         within = ir.get("within_partition")
         if isinstance(within, dict):
-            for part_attr in _extract_partition_attrs(within):
-                conditions.append({
-                    "attr": part_attr,
-                    "role": "stratification-key",
-                    "values": "each",
-                    "ordered": False,
-                })
+            for attr in _extract_partition_attrs(within):
+                conditions.append({"attr": attr, "role": "stratification-key",
+                                   "values": "each", "ordered": False})
 
         return ExtractedValue(value=conditions, exists=len(conditions) > 0)
 
-    def extract_from_artifact(self, artifact: dict) -> ExtractedValue:
-        """Extract conditions from vega-lite spec with role assignment."""
-        conditions: list[dict] = []
-        seen_fields: set[str] = set()
-
-        # Filter transforms → filter role
-        for ft in vega_utils.get_filter_transforms(artifact):
-            filter_val = ft.get("filter")
-            if isinstance(filter_val, dict):
-                field_name = filter_val.get("field", "?")
-                if field_name not in seen_fields:
-                    conditions.append({
-                        "attr": field_name,
-                        "role": "filter",
-                        "values": str(filter_val.get("equal", filter_val.get("gte", ""))),
-                        "ordered": False,
-                    })
-                    seen_fields.add(field_name)
-            elif isinstance(filter_val, str) and filter_val not in seen_fields:
-                conditions.append({
-                    "attr": filter_val,
-                    "role": "filter",
-                    "values": "",
-                    "ordered": False,
-                })
-                seen_fields.add(filter_val)
-
-        # Color grouping fields → partition-key
-        for field_name in vega_utils.get_color_grouping_fields(artifact):
-            if field_name not in seen_fields:
-                conditions.append({
-                    "attr": field_name,
-                    "role": "partition-key",
-                    "values": "each",
-                    "ordered": False,
-                })
-                seen_fields.add(field_name)
-
-        # Facet fields → stratification-key
-        for field_name in vega_utils.get_facet_fields(artifact):
-            if field_name not in seen_fields:
-                conditions.append({
-                    "attr": field_name,
-                    "role": "stratification-key",
-                    "values": "each",
-                    "ordered": False,
-                })
-                seen_fields.add(field_name)
-
-        return ExtractedValue(
-            value=conditions,
-            exists=len(conditions) > 0,
-            metadata={"source": "artifact_structural"},
-        )
+    @staticmethod
+    def _cond_text(c: dict) -> str:
+        return f"{c.get('attr', '')} {c.get('values', '')}".strip()
 
     def check_pairwise(
         self, source: ExtractedValue, target: ExtractedValue, pair_label: str,
     ) -> Optional[list[Violation]]:
-        """Match conditions by attr, then compare sub-fields independently."""
         if not source.exists or not target.exists:
             return None
-        if not isinstance(source.value, list) or not isinstance(target.value, list):
-            return super().check_pairwise(source, target, pair_label)
+        s_list = source.value if isinstance(source.value, list) else []
+        t_list = target.value if isinstance(target.value, list) else []
+        if not s_list and not t_list:
+            return None
+
+        s_texts = [self._cond_text(c) for c in s_list]
+        t_texts = [self._cond_text(c) for c in t_list]
+        matched = _greedy_match_lists(s_texts, t_texts)
+        matched_si = {m[0]: m[1] for m in matched}
+        matched_ti = {m[1] for m in matched}
 
         violations = []
-        low_confidence = (
+        vtype = _PAIRWISE_VIOLATION_TYPE_MAP.get(pair_label, ViolationType.NL_IR_MISMATCH)
+        low_conf = (
             source.confidence < self.confidence_threshold
             or target.confidence < self.confidence_threshold
         )
-        crit = Criticality.WARN if low_confidence else Criticality.FAIL
-        vtype = _PAIRWISE_VIOLATION_TYPE_MAP.get(pair_label, ViolationType.NL_IR_MISMATCH)
+        crit = Criticality.WARN if low_conf else Criticality.FAIL
 
-        # Index conditions by attr
-        s_by_attr = {c.get("attr", ""): c for c in source.value if isinstance(c, dict)}
-        t_by_attr = {c.get("attr", ""): c for c in target.value if isinstance(c, dict)}
-
-        all_attrs = set(s_by_attr.keys()) | set(t_by_attr.keys())
-        for attr in sorted(all_attrs):
-            s_cond = s_by_attr.get(attr)
-            t_cond = t_by_attr.get(attr)
-
-            if s_cond and not t_cond:
-                # Present in source but missing in target
-                target_rep = pair_label.split("-")[-1]  # e.g., "NLIR" → last part
+        for si, s_cond in enumerate(s_list):
+            if si not in matched_si:
                 violations.append(Violation(
-                    invariantID=f"conditions[{attr}]-MISSING-{target_rep}",
+                    invariantID=f"conditions[{s_cond.get('attr', si)}]-UNMATCHED-{pair_label}",
                     violationType=vtype,
-                    message=f"Condition on '{attr}' present in source but missing in target",
+                    message=f"Condition on '{s_cond.get('attr')}' in source has no target match",
                     criticality=crit,
-                    expected=s_cond,
-                    observed=None,
+                    expected=s_cond, observed=None,
                 ))
                 continue
-            if t_cond and not s_cond:
-                source_rep = pair_label.split("-")[-1][:2] if len(pair_label.split("-")) > 1 else ""
-                violations.append(Violation(
-                    invariantID=f"conditions[{attr}]-MISSING-{source_rep}",
-                    violationType=vtype,
-                    message=f"Condition on '{attr}' present in target but missing in source",
-                    criticality=crit,
-                    expected=None,
-                    observed=t_cond,
-                ))
-                continue
-
-            # Both present — compare sub-fields
-            for key in ("role", "values", "ordered"):
+            t_cond = t_list[matched_si[si]]
+            for key in ("role", "ordered"):
                 s_val = s_cond.get(key)
                 t_val = t_cond.get(key)
                 if s_val != t_val:
                     violations.append(Violation(
-                        invariantID=f"conditions[{attr}].{key}-{pair_label}",
+                        invariantID=f"conditions[{s_cond.get('attr')}].{key}-{pair_label}",
                         violationType=vtype,
-                        message=f"Condition '{attr}' sub-field '{key}' differs",
+                        message=f"Condition '{s_cond.get('attr')}' field '{key}' differs",
                         criticality=crit,
-                        expected=s_val,
-                        observed=t_val,
+                        expected=s_val, observed=t_val,
                     ))
 
-        return violations if violations else None
-
-    def check(
-        self,
-        ir: Any = None,
-        nl_values: Optional[dict[str, "ExtractedValue"]] = None,
-        artifact: Optional[dict] = None,
-    ) -> list[Violation]:
-        """Run checks, flattening per-condition pairwise results."""
-        violations = []
-        ir_dict = _ensure_dict(ir)
-
-        nl_val = (nl_values or {}).get(self.field_id, ExtractedValue())
-        ir_val = self.extract_from_ir(ir_dict) if ir_dict else ExtractedValue()
-        art_val = self.extract_from_artifact(artifact) if artifact else ExtractedValue()
-
-        has_nl = nl_val.exists or (nl_values is not None and self.field_id in nl_values)
-
-        for src, tgt, label in [
-            (nl_val, ir_val, "PW-NLIR"),
-            (ir_val, art_val, "PW-IRART"),
-            (nl_val, art_val, "PW-NLART"),
-        ]:
-            if label == "PW-NLIR" and not (has_nl and ir_dict):
-                continue
-            if label == "PW-IRART" and not (ir_dict and artifact):
-                continue
-            if label == "PW-NLART" and not (has_nl and artifact):
-                continue
-            result = self.check_pairwise(src, tgt, label)
-            if isinstance(result, list):
-                violations.extend(result)
-            elif result is not None:
-                violations.append(result)
-
-        return violations
-
-
-class ShapeChecker(CanonicalFieldChecker):
-    """quantity.shape — Algebraic structure of the quantity.
-
-    Categories: value, difference, ratio, rank.
-    """
-
-    field_id = "quantity.shape"
-    required_in = ("IR",)
-
-    _OP_SHAPE_MAP = {
-        "-": "difference",
-        "\u2212": "difference",  # −
-        "/": "ratio",
-        "+": "value",
-        "*": "value",
-    }
-
-    def extract_from_ir(self, ir: dict) -> ExtractedValue:
-        event = ir.get("event", {})
-        if _is_error_node(event):
-            return _malformed_extracted(event)
-        quantity = event.get("quantity", {}) or {}
-        if _is_error_node(quantity):
-            return _malformed_extracted(quantity)
-        qtype = quantity.get("type")
-
-        if qtype == "expectation":
-            return ExtractedValue(value="value", exists=True)
-
-        if qtype == "contrast":
-            op = quantity.get("op", "-")
-            shape = self._OP_SHAPE_MAP.get(op, "difference")
-            return ExtractedValue(value=shape, exists=True)
-
-        if qtype == "rv":
-            estimand = quantity.get("estimand", {}) or {}
-            if _is_error_node(estimand):
-                return _malformed_extracted(estimand)
-            if estimand.get("type") == "contrast":
-                op = estimand.get("op", "-")
-                # Flatten nested shapes: nested_difference → difference, nested_ratio → ratio
-                return ExtractedValue(value=self._OP_SHAPE_MAP.get(op, "difference"), exists=True)
-            return ExtractedValue(value="value", exists=True)
-
-        if qtype == "func":
-            return ExtractedValue(value="value", exists=True)
-
-        if qtype == "extract":
-            return ExtractedValue(value="value", exists=True)
-
-        return ExtractedValue(value="unknown", exists=False)
-
-    def extract_from_artifact(self, artifact: dict) -> ExtractedValue:
-        """Detect quantity shape from vega-lite spec.
-
-        Calculate transform with division → ratio.
-        Composition (concat/multi-layer) → difference.
-        Default → value.
-        """
-        if vega_utils.has_division_calculate(artifact):
-            return ExtractedValue(value="ratio", exists=True)
-
-        has_concat = bool(
-            artifact.get("hconcat") or artifact.get("vconcat")
-            or artifact.get("concat")
-        )
-        if has_concat:
-            return ExtractedValue(value="difference", exists=True)
-
-        units = vega_utils.walk_units(artifact)
-        if len(units) > 1:
-            primary_marks = [
-                vega_utils.get_mark_type(u) for u in units
-                if vega_utils.get_mark_type(u) not in ("rule", "text", None)
-            ]
-            if len(primary_marks) >= 2:
-                return ExtractedValue(value="difference", exists=True)
-
-        return ExtractedValue(value="value", exists=True)
-
-
-class UncertaintyChecker(CanonicalFieldChecker):
-    """quantity.uncertainty — How uncertainty relates to the quantity.
-
-    Categories: missing (no uncertainty), attached (RV wrapping quantity).
-    """
-
-    field_id = "quantity.uncertainty"
-    required_in = ("IR",)
-
-    def extract_from_ir(self, ir: dict) -> ExtractedValue:
-        event = ir.get("event", {})
-        if _is_error_node(event):
-            return _malformed_extracted(event)
-        quantity = event.get("quantity", {}) or {}
-        if _is_error_node(quantity):
-            return _malformed_extracted(quantity)
-        is_rv = quantity.get("type") == "rv"
-        return ExtractedValue(
-            value="attached" if is_rv else "missing", exists=True
-        )
-
-    def extract_from_artifact(self, artifact: dict) -> ExtractedValue:
-        """Detect uncertainty encoding in vega-lite spec.
-
-        Area/rule marks with y+y2 → attached. Otherwise → missing.
-        """
-        if vega_utils.has_uncertainty_encoding(artifact):
-            return ExtractedValue(value="attached", exists=True)
-        return ExtractedValue(value="missing", exists=True)
-
-
-class ScopeChecker(CanonicalFieldChecker):
-    """scope — Whether the quantity is distributed across partition levels.
-
-    Values: none | grouped.
-    """
-
-    field_id = "scope"
-    required_in = ()
-
-    def extract_from_ir(self, ir: dict) -> ExtractedValue:
-        """Scope is 'grouped' when across_partition is present."""
-        across = ir.get("across_partition")
-        scope = "grouped" if across is not None else "none"
-        return ExtractedValue(value=scope, exists=True)
-
-    def extract_from_artifact(self, artifact: dict) -> ExtractedValue:
-        """Detect scope from vega-lite spec."""
-        if vega_utils.has_grouping(artifact):
-            return ExtractedValue(value="grouped", exists=True)
-        if len(vega_utils.get_facet_fields(artifact)) > 0:
-            return ExtractedValue(value="grouped", exists=True)
-        return ExtractedValue(value="none", exists=True)
-
-
-class PartitionChecker(CanonicalFieldChecker):
-    """partition — Structure and ordering of the partition (when scope=grouped).
-
-    Sub-invariants:
-    - partition.structure: single | crossed | nested
-    - partition.ordered: true | false
-    Produces individual violations per sub-field mismatch.
-    """
-
-    field_id = "partition"
-    required_in = ()
-
-    def extract_from_ir(self, ir: dict) -> ExtractedValue:
-        """Extract partition structure from IR."""
-        across = ir.get("across_partition")
-        if across is None:
-            return ExtractedValue(value=None, exists=False)
-        if isinstance(across, dict):
-            if across.get("type") == "cross_partition":
-                structure = "crossed"
-            else:
-                structure = "single"
-        else:
-            structure = "single"
-        return ExtractedValue(
-            value={"structure": structure, "ordered": False},
-            exists=True,
-        )
-
-    def extract_from_artifact(self, artifact: dict) -> ExtractedValue:
-        """Extract partition structure from vega-lite spec.
-
-        Uses color grouping fields and aggregate groupby fields to
-        determine how many grouping dimensions exist.
-        """
-        dimensions: set[str] = set()
-        for f in vega_utils.get_color_grouping_fields(artifact):
-            dimensions.add(f)
-        for f in vega_utils.get_aggregate_groupby_fields(artifact):
-            dimensions.add(f)
-
-        if not dimensions:
-            return ExtractedValue(value=None, exists=False)
-
-        structure = "single" if len(dimensions) == 1 else "crossed"
-        ordered = vega_utils.detect_partition_ordering(artifact)
-        return ExtractedValue(
-            value={"structure": structure, "ordered": ordered},
-            exists=True,
-        )
-
-    def check_pairwise(
-        self, source: ExtractedValue, target: ExtractedValue, pair_label: str,
-    ) -> Optional[list[Violation]]:
-        """Compare partition sub-fields independently."""
-        if not source.exists or not target.exists:
-            return None
-        if not isinstance(source.value, dict) or not isinstance(target.value, dict):
-            return super().check_pairwise(source, target, pair_label)
-
-        violations = []
-        for key in _PARTITION_SUBFIELDS:
-            s_val = source.value.get(key)
-            t_val = target.value.get(key)
-            if s_val != t_val:
-                low_confidence = (
-                    source.confidence < self.confidence_threshold
-                    or target.confidence < self.confidence_threshold
-                )
+        for ti, t_cond in enumerate(t_list):
+            if ti not in matched_ti:
                 violations.append(Violation(
-                    invariantID=f"partition.{key}-{pair_label}",
-                    violationType=_PAIRWISE_VIOLATION_TYPE_MAP.get(
-                        pair_label, ViolationType.NL_IR_MISMATCH
-                    ),
-                    message=f"Partition sub-field '{key}' differs between representations",
-                    criticality=Criticality.WARN if low_confidence else Criticality.FAIL,
-                    expected=s_val,
-                    observed=t_val,
+                    invariantID=f"conditions[{t_cond.get('attr', ti)}]-MISSING-{pair_label}",
+                    violationType=vtype,
+                    message=f"Condition on '{t_cond.get('attr')}' in target has no source match",
+                    criticality=crit,
+                    expected=None, observed=t_cond,
                 ))
-        return violations if violations else None
 
-    def check(
-        self,
-        ir: Any = None,
-        nl_values: Optional[dict[str, "ExtractedValue"]] = None,
-        artifact: Optional[dict] = None,
-    ) -> list[Violation]:
-        """Run checks, flattening per-sub-field pairwise results."""
-        violations = []
-        ir_dict = _ensure_dict(ir)
-
-        nl_val = (nl_values or {}).get(self.field_id, ExtractedValue())
-        ir_val = self.extract_from_ir(ir_dict) if ir_dict else ExtractedValue()
-        art_val = self.extract_from_artifact(artifact) if artifact else ExtractedValue()
-
-        has_nl = nl_val.exists or (nl_values is not None and self.field_id in nl_values)
-
-        for src, tgt, label in [
-            (nl_val, ir_val, "PW-NLIR"),
-            (ir_val, art_val, "PW-IRART"),
-            (nl_val, art_val, "PW-NLART"),
-        ]:
-            if label == "PW-NLIR" and not (has_nl and ir_dict):
-                continue
-            if label == "PW-IRART" and not (ir_dict and artifact):
-                continue
-            if label == "PW-NLART" and not (has_nl and artifact):
-                continue
-            result = self.check_pairwise(src, tgt, label)
-            if isinstance(result, list):
-                violations.extend(result)
-            elif result is not None:
-                violations.append(result)
-
-        return violations
+        return violations or None
 
 
-class FrameChecker(CanonicalFieldChecker):
-    """frame — Whether stratification is applied.
-
-    Values: none | stratified.
-    Observable when within_partition is present.
-    """
-
-    field_id = "frame"
-    required_in = ()
-
-    def extract_from_ir(self, ir: dict) -> ExtractedValue:
-        """Frame is 'stratified' when within_partition is present."""
-        within = ir.get("within_partition")
-        frame = "stratified" if within is not None else "none"
-        return ExtractedValue(value=frame, exists=True)
-
-    def extract_from_artifact(self, artifact: dict) -> ExtractedValue:
-        """Detect frame from vega-lite spec.
-
-        Faceted layouts indicate stratification.
-        """
-        facets = vega_utils.get_facet_fields(artifact)
-        if len(facets) > 0:
-            return ExtractedValue(value="stratified", exists=True)
-        return ExtractedValue(value="none", exists=True)
-
-
-# ---------------------------------------------------------------------------
-# Runner / Orchestrator
-# ---------------------------------------------------------------------------
+# ── Runner ────────────────────────────────────────────────────────────────────
 
 class SICheckRunner:
-    """Orchestrates all semantic invariant checks.
-
-    No phased execution — all checkers are independent and run in a flat loop.
-    """
+    """Orchestrates all 11 SI field checkers."""
 
     def __init__(self):
         self._all_checkers: list[CanonicalFieldChecker] = [
             ComparatorChecker(),
-            ReferentChecker(),
-            QuantitySignatureChecker(),
-            ShapeChecker(),
-            UncertaintyChecker(),
+            RefTypeChecker(),
+            RefValueChecker(),
+            QtyTypeChecker(),
+            QtyRootChecker(),
+            UncertaintyTypeChecker(),
+            UncertaintyFormChecker(),
+            UncertaintyPropagationChecker(),
+            QtyModelChecker(),
+            EventPartitionChecker(),
             ConditionsChecker(),
-            ScopeChecker(),
-            PartitionChecker(),
-            FrameChecker(),
         ]
 
     def run_all(
@@ -1385,17 +1123,13 @@ class SICheckRunner:
         nl_values: Optional[dict[str, ExtractedValue]] = None,
         artifact: Optional[dict] = None,
     ) -> list[Violation]:
-        """Run all semantic invariant checks."""
         ir_dict = _ensure_dict(ir)
         violations: list[Violation] = []
         for checker in self._all_checkers:
-            violations.extend(
-                checker.check(ir=ir_dict, nl_values=nl_values, artifact=artifact)
-            )
+            violations.extend(checker.check(ir=ir_dict, nl_values=nl_values, artifact=artifact))
         return violations
 
     def run_ir_only(self, ir: Any) -> list[Violation]:
-        """Run checks using only the IR representation."""
         return self.run_all(ir=ir)
 
     def run_field(
@@ -1405,14 +1139,12 @@ class SICheckRunner:
         nl_values: Optional[dict[str, ExtractedValue]] = None,
         artifact: Optional[dict] = None,
     ) -> list[Violation]:
-        """Run checks for a specific canonical field."""
         for checker in self._all_checkers:
             if checker.field_id == field_id:
                 return checker.check(ir=ir, nl_values=nl_values, artifact=artifact)
         return []
 
     def get_checker(self, field_id: str) -> Optional[CanonicalFieldChecker]:
-        """Get a specific checker by field ID."""
         for checker in self._all_checkers:
             if checker.field_id == field_id:
                 return checker

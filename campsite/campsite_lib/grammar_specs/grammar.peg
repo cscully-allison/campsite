@@ -1,0 +1,328 @@
+// Maximal Grammar
+//
+// A production ending in ". . ." denotes the complete,
+// intentionally unspecified finite inventory for that category.
+
+// The ᚦ character is used to denote when an hypothesis element 
+// is underspecified or ambigious.
+
+
+// --------------------
+// Core hypothesis
+// --------------------
+
+hypothesis          :- hypothesis-body
+                     | bound-hypothesis
+
+hypothesis-body     :- event
+                       hypothesis-scope?
+
+hypothesis-scope    :- WITHIN partition
+                     | ACROSS partition
+                     | ACROSS partition WITHIN partition
+
+
+
+// --------------------
+// Event
+// --------------------
+event               :- quantity scalar-comparator scalar-referent
+                     | quantity BETWEEN range-referent
+                     | quantity IN set-referent
+                     | quantity ᚦ referent
+                     | quantity scalar-comparator ᚦ
+                     | quantity BETWEEN ᚦ
+                     | quantity IN ᚦ
+                     | quantity ᚦ ᚦ
+
+
+referent            :- scalar-referent
+                     | range-referent
+                     | set-referent
+
+scalar-referent     :- const
+                     | referent-call
+
+range-referent      :- "("
+                       scalar-referent
+                       ","
+                       scalar-referent
+                       ")"
+
+set-referent        :- "{"
+                       scalar-referent
+                       ("," scalar-referent)*
+                       "}"
+
+referent-call       :- func
+                       "(" referent-argument-list? ")"
+
+referent-argument-list
+                    :- referent-argument
+                       ("," referent-argument)*
+
+referent-argument   :- var
+                     | const
+
+scalar-comparator   :- ">"
+                     | "<"
+                     | "="
+                     | ">="
+                     | "<="
+                     | "!="
+
+
+// --------------------
+// Quantity
+// --------------------
+
+quantity            :- Distribution "(" expr ")"
+                     | expr
+
+// Distribution: a probability distribution family.
+Distribution        :- NORMAL
+                     | BETA
+                     | POISSON
+                     | BINOMIAL
+                     | DIRICHLET
+                     | GAMMA
+                     | EXPONENTIAL
+                     | LAPLACE
+                     | UNIFORM
+                     | . . .
+
+
+// --------------------
+// Expressions
+// --------------------
+
+expr                :- expr-base
+                       ("WHERE" predicate)?
+
+expr-base           :- subject
+                     | expr-ref
+
+subject             :- var
+                     | const
+                     | subject-ref
+                     | function-call
+                     | unit-series
+                     | extract "(" model ")"
+                     | "(" expr ")"
+                     | "(" expr fop expr ")"
+
+function-call       :- func
+                       "(" function-argument-list? ")"
+
+function-argument-list
+                    :- function-argument
+                       ("," function-argument)*
+
+function-argument   :- var
+                     | const
+                     | function-call
+                     | expr-ref
+                     | subject-ref
+                     | "*"
+
+
+// --------------------
+// Functions - 
+// Note: summary-func is the finite but large set of all summary functions possible. We do not enumerate the full set here
+// --------------------
+
+func                :- summary-func
+                     | ᚦ
+
+summary-func        :- AVG
+                     | MAX
+                     | MIN
+                     | SUM
+                     | COUNT
+                     | MEDIAN
+                     | VARIANCE
+                     | STDDEV
+                     | CORR
+                     | PERCENTILE
+                     | QUANTILE
+                     | CI
+                     | . . .
+
+
+// --------------------
+// Numeric operations
+// --------------------
+
+fop                 :- "+"
+                     | "-"
+                     | "*"
+                     | "/"
+                     | <wildcard>
+
+
+// --------------------
+// Unit-aggregated series
+// --------------------
+
+unit-series         :- function-call
+                       BY unit-grouping
+
+unit-grouping       :- unit-grouping-factor
+                       ("X" unit-grouping-factor)*
+
+unit-grouping-factor
+                    :- EACH "(" grouping-key ")"
+
+
+// --------------------
+// Grouping keys
+// --------------------
+
+grouping-key        :- attr
+                     | grouping-func
+                       "(" attr ("," const)* ")"
+
+grouping-func       :- WEEK
+                     | MONTH
+                     | DAY_OF_WEEK
+                     | QUARTILE
+                     | DECILE
+                     | BIN
+                     | . . .
+
+
+// --------------------
+// Predicate logic
+// --------------------
+
+predicate           :- disjunction
+
+disjunction         :- conjunction
+                       (or-op conjunction)*
+
+conjunction         :- negation
+                       (and-op negation)*
+
+negation            :- NOT negation
+                     | predicate-atom
+
+predicate-atom      :- predicate-ref
+                     | expr-ref
+                     | predicate-comparison
+                     | "(" predicate ")"
+
+predicate-comparison
+                    :- expr scalar-comparator expr
+                     | expr BETWEEN range-referent
+                     | expr IN set-referent
+
+and-op              :- AND
+                     | "^"
+
+or-op               :- OR
+                     | "v"
+
+
+// --------------------
+// Partitions
+// --------------------
+
+partition           :- partition-factor
+                       ("X" partition-factor)*
+
+partition-factor    :- each-partition
+                     | pairs-partition
+                     | "(" partition ")"
+
+each-partition      :- EACH "(" grouping-key ")"
+                       (AS partition-var)?
+                       ("WHERE" predicate)?
+
+pairs-partition     :- PAIRS "(" grouping-key ")"
+                       AS
+                       "(" partition-var "," partition-var ")"
+                       ("WHERE" predicate)?
+
+partition-var       :- "$" identifier
+
+
+// --------------------
+// Values and literals
+// --------------------
+
+var                 :- attr
+                     | partition-var
+
+attr                :- ATTRIBUTE_NAME
+
+const               :- number
+                     | string-literal
+                     | boolean
+
+
+// --------------------
+// Uncertainty and modeling
+// --------------------
+
+model :- model-ident "(" "[" predictors-list "]", "[" outcomes-list "]" ")"
+
+predictors-list :- predictor? ("," predictor)*
+
+outcomes-list :- outcome? ("," outcome)*
+
+outcome :- func "(" var ")" |
+         | var
+         | ᚦ
+
+predictor :- func "(" var ")" |
+            | var
+            | ᚦ
+
+model-ident :- predictive_model |
+         testing_procedure
+
+predictive_model :- linear_regression | logistic_regression | …
+
+testing_procedure :- t_test | kruscal_wallis | ANOVA | …
+
+extract :- p_value | confidence_interval | expectation | prediction | sample | …
+
+
+// --------------------
+// Named bindings
+// --------------------
+
+// Provides a set of production rules for defining aliases 
+// for parts of a hypothesis like variables. Can help with
+// decomposing complex or rendundant hypotheses
+
+bound-hypothesis    :- LET binding-list IN hypothesis-body
+
+binding-list        :- binding
+                       (";" binding)*
+
+binding             :- subject-binding
+                     | expr-binding
+                     | predicate-binding
+
+subject-binding     :- SUBJECT subject-name ":=" subject
+
+expr-binding        :- EXPR expr-name ":=" expr
+
+predicate-binding   :- PREDICATE predicate-name ":=" predicate
+
+subject-ref         :- subject-name
+
+expr-ref            :- expr-name
+
+predicate-ref       :- predicate-name
+
+subject-name        :- "@s." identifier
+
+expr-name           :- "@e." identifier
+
+predicate-name      :- "@p." identifier
+
+identifier          :- IDENTIFIER
+
+

@@ -1,0 +1,160 @@
+// Maximal Grammar — Lark EBNF
+// Corresponds to grammar.peg (design document).
+// Loaded by ir_parser.py; edit this file to change the grammar.
+// NOTE: each alternative's -> alias MUST be on the same line as the production.
+
+?start: hypothesis
+
+// Top-level
+hypothesis: bound_hypothesis | hypothesis_body
+
+hypothesis_body: event "ACROSS" partition "WITHIN" partition -> hyp_across_within
+               | event "ACROSS" partition -> hyp_across
+               | event "WITHIN" partition -> hyp_within
+               | event -> hyp_plain
+
+// LET ... IN named bindings
+bound_hypothesis: "LET" binding_list "IN" hypothesis_body -> bound_hypothesis_node
+binding_list: binding (";" binding)* -> binding_list_node
+binding: "SUBJECT"   SUBJECT_NAME ":=" subject_atom -> subject_binding_node
+       | "EXPR"      EXPR_NAME    ":=" expr          -> expr_binding_node
+       | "PREDICATE" PRED_NAME    ":=" predicate      -> predicate_binding_node
+
+// Partitions (PEG: partition-factor = each-partition | pairs-partition | "(" partition ")")
+partition: partition_factor ("X" partition_factor)* -> partition_chain
+?partition_factor: each_partition | pairs_partition | "(" partition ")" -> paren_partition
+
+each_partition: "EACH" "(" grouping_key ")" ("AS" partition_var)? ("WHERE" predicate)? -> each_partition_node
+pairs_partition: "PAIRS" "(" grouping_key ")" "AS" "(" partition_var "," partition_var ")" ("WHERE" predicate)? -> pairs_partition_node
+partition_var: PARTITION_VAR -> partition_var_node
+
+// Grouping key: bare attr or func(attr, ...) — transformer checks func name
+grouping_key: IDENTIFIER "(" IDENTIFIER ("," const_value)* ")" -> grouping_key_func
+            | IDENTIFIER -> grouping_key_attr
+
+// Event
+event: quantity comparator_or_error referent -> event_node
+     | quantity THORN referent -> event_unspecified_comparator
+     | quantity comparator_or_error THORN -> event_unspecified_referent
+     | quantity THORN THORN -> event_fully_unspecified
+
+// Referents
+referent: "{" scalar_ref ("," scalar_ref)* "}" -> set_referent_node
+        | "(" scalar_ref "," scalar_ref ")" -> range_referent_node
+        | scalar_ref -> plain_referent
+
+scalar_ref: FUNC_NAME "(" func_arg_list? ")" "BY" unit_grouping -> unit_series_node
+           | FUNC_NAME "(" func_arg_list? ")" -> referent_func
+           | IDENTIFIER "(" func_arg_list? ")" -> referent_func
+           | THORN "(" func_arg_list? ")" -> referent_func
+           | const_val -> referent_const
+
+var_list: _vl_item ("," _vl_item)* -> var_list_node
+_vl_item: partition_var | var
+
+// Quantity — Distribution wrapper, unit series (func BY EACH), or plain expression
+?quantity: DIST_NAME "(" expr ")" -> distribution_quantity
+         | FUNC_NAME "(" func_arg_list? ")" "BY" unit_grouping -> unit_series_node
+         | IDENTIFIER "(" func_arg_list? ")" "BY" unit_grouping -> unit_series_node
+         | expr
+
+unit_grouping: unit_grouping_factor ("X" unit_grouping_factor)* -> unit_grouping_node
+unit_grouping_factor: "EACH" "(" grouping_key ")" -> ugf_node
+
+// Model extraction: extract_type(model_ident([predictors], [outcomes]))
+// e.g. p_value(linear_regression([X, Y], [Z])), expectation(OLS([], []))
+extract_expr.2: IDENTIFIER "(" model ")" -> extract_node
+model: IDENTIFIER "(" model_predictor_list "," model_outcome_list ")" -> model_node
+model_predictor_list: "[" model_item ("," model_item)* "]" -> model_var_list_node
+                    | "[" "]"                               -> empty_list_node
+model_outcome_list:  "[" model_item ("," model_item)* "]" -> model_var_list_node
+                   | "[" "]"                               -> empty_list_node
+model_item: FUNC_NAME  "(" IDENTIFIER ")" -> model_item_func
+          | IDENTIFIER "(" IDENTIFIER ")" -> model_item_func
+          | THORN      "(" IDENTIFIER ")" -> model_item_thorn_func
+          | IDENTIFIER                    -> model_item_var
+          | THORN                         -> model_item_thorn
+
+// Predicates — proper AND/OR/NOT precedence hierarchy (PEG: disjunction > conjunction > negation)
+// ?predicate collapses the extra tree node; disjunction/conjunction handle single-child pass-through.
+?predicate: disjunction
+disjunction: conjunction (OR_OP conjunction)* -> disjunction_node
+conjunction: negation (AND_OP negation)* -> conjunction_node
+?negation: "NOT" negation -> negation_node | predicate_atom
+?predicate_atom: predicate_comparison | "(" predicate ")" -> paren_predicate | PRED_NAME -> predicate_ref_node
+
+?predicate_comparison: pred_expr comparator_or_error "{" scalar_ref ("," scalar_ref)* "}" -> predicate_set_comparison
+                     | pred_expr "BETWEEN" "(" scalar_ref "," scalar_ref ")" -> predicate_between
+                     | pred_expr comparator_or_error pred_ref -> predicate_comparison_node
+
+OR_OP: "OR" | "v"
+AND_OP: "AND" | "^"
+
+?pred_ref: pred_expr
+pred_expr: pred_atom (fop pred_atom)* -> pred_expr_chain
+pred_atom: extract_expr
+         | FUNC_NAME "(" func_arg_list? ")" -> pred_func_node
+         | IDENTIFIER "(" func_arg_list? ")" -> pred_func_node
+         | const_value
+         | partition_var
+         | EXPR_NAME    -> expr_ref_node
+         | IDENTIFIER -> pred_attr_var
+
+// Expressions
+expr: expr_atom (fop expr_atom)* -> expr_chain
+expr_atom: subject_chain "WHERE" predicate -> conditioned_expr | subject_chain -> plain_expr
+subject_chain: subject_atom (fop subject_atom)* -> subject_chain_node
+
+?subject_atom: "(" expr ")" -> paren_group
+             | extract_expr
+             | FUNC_NAME "(" func_arg_list? ")" "BY" unit_grouping -> unit_series_node
+             | IDENTIFIER "(" func_arg_list? ")" "BY" unit_grouping -> unit_series_node
+             | FUNC_NAME "(" func_arg_list? ")" -> func_node
+             | IDENTIFIER "(" func_arg_list? ")" -> func_node
+             | THORN "(" func_arg_list? ")" "BY" unit_grouping -> unit_series_node
+             | THORN "(" func_arg_list? ")" -> func_node
+             | partition_var
+             | SUBJECT_NAME -> subject_ref_node
+             | EXPR_NAME    -> expr_ref_node
+             | var
+
+// Restricted argument list for function calls
+// Mirrors grammar.peg: function-argument :- var | const | function-call | expr-ref | subject-ref | "*"
+func_arg_list: func_arg ("," func_arg)* -> expr_list_node
+?func_arg: FUNC_NAME "(" func_arg_list? ")" -> func_node
+         | IDENTIFIER "(" func_arg_list? ")" -> func_node
+         | THORN "(" func_arg_list? ")" -> func_node
+         | partition_var
+         | EXPR_NAME    -> expr_ref_node
+         | SUBJECT_NAME -> subject_ref_node
+         | var
+         | "*" -> star_arg
+
+var: IDENTIFIER -> attr_var | const_value -> const_var
+const_val: const_value -> const_node
+const_value: BOOLEAN -> boolean | NUMBER -> number | STRING -> string | "(" NUMBER "," NUMBER ")" -> tuple_val
+
+BOOLEAN: "true" | "false"
+comparator_or_error: COMPARATOR -> comparator
+COMPARATOR: ">=" | "<=" | "!=" | ">" | "<" | "=" | "BETWEEN" | "IN"
+THORN: "ᚦ"
+fop: FOP
+FOP: "+" | "-" | "*" | "/"
+
+FUNC_NAME.2: "AVG" | "MAX" | "MIN" | "SUM" | "COUNT" | "MEDIAN" | "VARIANCE" | "STDDEV" | "CORR" | "PERCENTILE" | "QUANTILE" | "CI"
+DIST_NAME.3: "NORMAL" | "BETA" | "POISSON" | "BINOMIAL" | "DIRICHLET" | "GAMMA" | "EXPONENTIAL" | "LAPLACE" | "UNIFORM" | "Distribution"
+
+// $name — partition variable (includes $ sigil; stripped in transformer)
+PARTITION_VAR: /\$[a-zA-Z_][a-zA-Z0-9_]*/
+
+// @s.name / @e.name / @p.name — typed binding reference names (priority 2 > IDENTIFIER)
+SUBJECT_NAME.2: /\@s\.[a-zA-Z_][a-zA-Z0-9_]*/
+EXPR_NAME.2:    /\@e\.[a-zA-Z_][a-zA-Z0-9_]*/
+PRED_NAME.2:    /\@p\.[a-zA-Z_][a-zA-Z0-9_]*/
+
+IDENTIFIER: /[a-zA-Z_][a-zA-Z0-9_]*/
+NUMBER: /-?[0-9]+(\.[0-9]+)?/
+STRING: /"[^"]*"/
+
+%import common.WS
+%ignore WS

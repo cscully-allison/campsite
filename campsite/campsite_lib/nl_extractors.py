@@ -1,8 +1,8 @@
-"""Natural Language extractors for semantic invariant checking.
+"""Natural Language extractors for the 11 semantic invariant fields.
 
-Each extractor is responsible for extracting a single canonical field
-from a natural language hypothesis string using an LLM. The NLExtractor
-orchestrator runs all field extractors and returns a dict[str, ExtractedValue].
+Each extractor targets a single SI field and calls the LLM once.
+The NLExtractor orchestrator runs all extractors and returns
+dict[str, ExtractedValue].
 """
 
 import json
@@ -10,40 +10,21 @@ import re
 from abc import ABC, abstractmethod
 from typing import Any, Optional
 
-from .utils import llm, log
+from .utils import llm, log, extract_text_content, content_to_str, prompt_logger
 from .si_checkers import ExtractedValue
+from .contracts import (
+    VALID_COMPARATORS, REF_TYPES, QTY_TYPES,
+    UNCERTAINTY_TYPES, UNCERTAINTY_FORMS, UNCERTAINTY_PROPAGATIONS,
+    PARTITION_STRUCTURES,
+)
 
 
 _FENCE_RE = re.compile(r"```(?:json)?\s*\n?(.*?)\n?```", re.DOTALL)
 
 
-def _llm_content_to_str(content: Any) -> str:
-    """Coerce a langchain response.content to a string.
-
-    Anthropic responses may arrive as a list of content blocks
-    (e.g. [{"type": "text", "text": "..."}]) when extra modalities
-    are in play; join the text blocks.
-    """
-    if isinstance(content, str):
-        return content
-    if isinstance(content, list):
-        parts = []
-        for block in content:
-            if isinstance(block, dict) and block.get("type") == "text":
-                parts.append(block.get("text", ""))
-            elif isinstance(block, str):
-                parts.append(block)
-        return "".join(parts)
-    return str(content) if content is not None else ""
-
-
 def parse_llm_json(content: Any) -> dict:
-    """Parse JSON from an LLM response, tolerating common wrappers.
-
-    Handles bare JSON, JSON inside ```json``` fences, and JSON preceded
-    or followed by prose. Raises json.JSONDecodeError if nothing parses.
-    """
-    text = _llm_content_to_str(content).strip()
+    """Parse JSON from an LLM response, tolerating common wrappers."""
+    text = content_to_str(content)
     if not text:
         raise json.JSONDecodeError("empty LLM response", text or "", 0)
 
@@ -71,12 +52,10 @@ def parse_llm_json(content: Any) -> dict:
     raise json.JSONDecodeError("no parsable JSON in LLM response", text, 0)
 
 
-# ---------------------------------------------------------------------------
-# Base class
-# ---------------------------------------------------------------------------
+# ── Base class ────────────────────────────────────────────────────────────────
 
 class NLFieldExtractor(ABC):
-    """Base class for extracting a single canonical field from NL text."""
+    """Base class for extracting a single SI field from NL text via LLM."""
 
     field_id: str = ""
     prompt_template: str = ""
@@ -93,17 +72,23 @@ class NLFieldExtractor(ABC):
         """Normalize a raw LLM-extracted value to canonical form."""
         ...
 
-    def extract(self, nl: str) -> ExtractedValue:
-        """Extract this field from natural language text using the LLM."""
-        if not nl:
-            return ExtractedValue(value=None, exists=False)
-        if not self.prompt_template:
+    def extract(self, nl: str, usage_records: Optional[list] = None) -> ExtractedValue:
+        """Extract this SI field from NL text using the LLM."""
+        if not nl or not self.prompt_template:
             return ExtractedValue(value=None, exists=False)
 
         prompt = self._format_prompt(nl)
+        prompt_logger.log_prompt(f"NL extractor: {self.field_id}", prompt)
         response = None
         try:
             response = llm.invoke(prompt)
+            if usage_records is not None:
+                meta = getattr(response, "usage_metadata", None) or {}
+                usage_records.append({
+                    "stage": f"nl_extract_{self.field_id}",
+                    "input_tokens": meta.get("input_tokens", 0),
+                    "output_tokens": meta.get("output_tokens", 0),
+                })
             resp = parse_llm_json(response.content)
             raw_value = resp.get("value")
             normalized = self.normalize(raw_value)
@@ -116,7 +101,7 @@ class NLFieldExtractor(ABC):
                 kwargs["metadata"] = resp
             return ExtractedValue(**kwargs)
         except Exception as e:
-            raw = _llm_content_to_str(response.content) if response is not None else ""
+            raw = extract_text_content(response) if response is not None else ""
             log(f"NL extraction failed for {self.field_id}: {e}\nraw: {raw!r}\n")
             return ExtractedValue(
                 value=None, exists=False,
@@ -124,188 +109,383 @@ class NLFieldExtractor(ABC):
             )
 
 
-# ---------------------------------------------------------------------------
-# Concrete extractors
-# ---------------------------------------------------------------------------
+# ── Comparator ────────────────────────────────────────────────────────────────
 
 class ComparatorNLExtractor(NLFieldExtractor):
-    """Extract comparator from NL hypothesis as a raw operator symbol."""
+    """Extract the event comparator as a canonical operator symbol."""
 
     field_id = "comparator"
     prompt_template = (
-        "You will be provided with a natural language hypothesis.\n"
-        "Extract the comparator that describes the relationship between "
-        "a quantity of interest and a reference value.\n"
+        "You are given a natural language hypothesis.\n"
+        "Extract the comparator that relates the main quantity to a reference value.\n"
         "Natural Language Hypothesis: {nl}\n\n"
         "Return a JSON object:\n"
-        '{{"value": "<comparator symbol: >, <, =, >=, <=, !=, BETWEEN, or null>", '
+        '{{"value": "<one of: >, <, =, >=, <=, !=, BETWEEN, IN, or null if absent>", '
         '"confidence": <0.0-1.0>{rationale}}}'
     )
 
-    _NL_ALIASES = {
-        "greater than": ">", "more than": ">", "exceeds": ">", "above": ">",
-        "higher than": ">",
-        "less than": "<", "fewer than": "<", "below": "<", "under": "<",
-        "lower than": "<",
+    _NL_ALIASES: dict[str, str] = {
+        "greater than": ">", "more than": ">", "exceeds": ">",
+        "above": ">", "higher than": ">",
+        "less than": "<", "fewer than": "<", "below": "<",
+        "under": "<", "lower than": "<",
         "no more than": "<=", "no less than": ">=",
         "equal to": "=", "equals": "=", "equal": "=",
         "at least": ">=", "greater than or equal to": ">=",
         "at most": "<=", "less than or equal to": "<=",
         "not equal": "!=", "not equal to": "!=", "differs from": "!=",
-        "between": "BETWEEN",
+        "between": "BETWEEN", "in": "IN",
     }
 
     def normalize(self, raw_value: Any) -> Any:
         if isinstance(raw_value, str):
-            return self._NL_ALIASES.get(raw_value.lower().strip(), raw_value)
+            mapped = self._NL_ALIASES.get(raw_value.lower().strip(), raw_value.upper().strip())
+            return mapped if mapped in VALID_COMPARATORS else raw_value
         return None
 
 
-class ReferentNLExtractor(NLFieldExtractor):
-    """Extract referent from NL hypothesis.
+# ── ref.type ──────────────────────────────────────────────────────────────────
 
-    Returns a dict with:
-    - "type": absent | constant | computed
-    - "value": the literal threshold value or ᚦ when unclear
-    """
+class RefTypeNLExtractor(NLFieldExtractor):
+    """Extract referent type: absent | threshold | computed."""
 
-    field_id = "referent"
+    field_id = "ref.type"
     prompt_template = (
-        "You will be provided with a natural language hypothesis.\n"
-        "Identify what the main quantity is being compared against (the referent).\n\n"
-        "Classify the referent type as one of:\n"
-        '- "absent" — no referent is stated or it is implicit\n'
-        '- "constant" — a fixed literal value '
-        '(e.g., "5", "100 dollars", "zero")\n'
-        '- "computed" — a derived/computed value like a statistical summary '
-        '(e.g., "the median", "the population average", "the baseline rate")\n\n'
-        "Also extract the referent value: the literal number, string, or description "
-        "(e.g., 50000, \"median\", \"national average\"). "
-        "Use the thorn character '\u16A6' if the value is unclear or absent.\n\n"
+        "You are given a natural language hypothesis.\n"
+        "Classify what the main quantity is being compared against:\n"
+        '- "absent" — no referent stated (e.g., "X increases over time")\n'
+        '- "threshold" — a fixed literal constant (e.g., "greater than 5", "equals zero")\n'
+        '- "computed" — a derived or computed value such as a summary statistic '
+        '(e.g., "above the median", "relative to the baseline mean")\n'
         "Natural Language Hypothesis: {nl}\n\n"
         "Return a JSON object:\n"
-        '{{"type": "absent"|"constant"|"computed", '
-        '"value": <the referent value or "\u16A6">, '
-        '"confidence": <0.0-1.0>{rationale}}}'
+        '{{"value": "absent"|"threshold"|"computed", "confidence": <0.0-1.0>{rationale}}}'
     )
 
-    _TYPE_ALIASES = {
-        "threshold": "constant", "number": "constant", "numeric": "constant",
-        "fixed": "constant", "literal": "constant",
+    _NL_ALIASES: dict[str, str] = {
+        "constant": "threshold", "fixed": "threshold", "literal": "threshold",
+        "number": "threshold", "numeric": "threshold",
         "derived": "computed", "calculated": "computed", "summary": "computed",
-        "statistic": "computed", "measure": "computed", "quantity": "computed",
+        "statistic": "computed", "measure": "computed",
         "none": "absent", "implicit": "absent", "unspecified": "absent",
         "missing": "absent", "null": "absent",
     }
 
     def normalize(self, raw_value: Any) -> Any:
-        # normalize is not used directly; extract() is overridden
-        return raw_value
-
-    def extract(self, nl: str) -> ExtractedValue:
-        """Override to extract both type and value from LLM response."""
-        if not nl:
-            return ExtractedValue(value=None, exists=False)
-
-        prompt = self._format_prompt(nl)
-        response = None
-        try:
-            response = llm.invoke(prompt)
-            resp = parse_llm_json(response.content)
-            raw_type = resp.get("type", "absent")
-            if isinstance(raw_type, str):
-                ref_type = self._TYPE_ALIASES.get(raw_type.lower().strip(), raw_type.lower().strip())
-            else:
-                ref_type = "absent"
-            ref_value = resp.get("value", "\u16A6")
-            kwargs: dict[str, Any] = dict(
-                value={"type": ref_type, "value": ref_value},
-                exists=ref_type is not None,
-                confidence=resp.get("confidence", 0.8),
-            )
-            if self.include_rationale:
-                kwargs["metadata"] = resp
-            return ExtractedValue(**kwargs)
-        except Exception as e:
-            raw = _llm_content_to_str(response.content) if response is not None else ""
-            log(f"NL extraction failed for {self.field_id}: {e}\nraw: {raw!r}\n")
-            return ExtractedValue(
-                value=None, exists=False,
-                metadata={"extraction_failed": True, "error": str(e), "raw": raw},
-            )
+        if isinstance(raw_value, str):
+            mapped = self._NL_ALIASES.get(raw_value.lower().strip(), raw_value.lower().strip())
+            return mapped if mapped in REF_TYPES else None
+        return None
 
 
-class SignatureNLExtractor(NLFieldExtractor):
-    """Extract quantity signature from NL hypothesis."""
+# ── ref.value ─────────────────────────────────────────────────────────────────
 
-    field_id = "quantity.signature"
+class RefValueNLExtractor(NLFieldExtractor):
+    """Extract the referent value as a literal or descriptive expression."""
+
+    field_id = "ref.value"
     prompt_template = (
-        "You will be provided with a natural language hypothesis.\n"
-        "Classify what kind of quantity is being evaluated:\n"
-        '- "level" — a single scalar value describing a data attribute '
-        '(e.g., "the average salary", "an increasing trend over time")\n'
-        '- "contrast" — a comparison represented as a difference '
-        '(e.g., "difference in salary between groups")\n'
-        '- "distribution" — a random variable representing uncertainty '
-        'about a value (e.g., "CI for the mean")\n'
-        '- "association" — a symmetric relationship between values '
-        '(e.g., "correlation between ice cream sales and murders")\n'
+        "You are given a natural language hypothesis.\n"
+        "Extract the referent value: the specific value, constant, or expression "
+        "the main quantity is compared against.\n"
+        "If the referent is a literal number or threshold, return that number as a string.\n"
+        "If it is a derived quantity (e.g., 'the median', 'the national average'), "
+        "return a short descriptive phrase.\n"
+        "If no referent is stated, return null.\n"
         "Natural Language Hypothesis: {nl}\n\n"
         "Return a JSON object:\n"
-        '{{"value": "level"|"contrast"|"distribution"|"association", '
-        '"confidence": <0.0-1.0>{rationale}}}'
+        '{{"value": "<referent value string, or null>", "confidence": <0.0-1.0>{rationale}}}'
     )
 
-    _NL_ALIASES = {
-        "mean": "level", "average": "level", "aggregate": "level",
-        "trend": "level", "slope": "level", "change": "level",
-        "difference": "contrast", "comparison": "contrast", "gap": "contrast",
+    def normalize(self, raw_value: Any) -> Any:
+        if raw_value is None:
+            return None
+        return str(raw_value).strip() if str(raw_value).strip() else None
+
+
+# ── qty.type ──────────────────────────────────────────────────────────────────
+
+class QtyTypeNLExtractor(NLFieldExtractor):
+    """Extract quantity type from the 9-value taxonomy."""
+
+    field_id = "qty.type"
+    prompt_template = (
+        "You are given a natural language hypothesis.\n"
+        "Classify the quantity type. Use the FIRST category that fits:\n"
+        '1. "diff-contrast" — a simple difference between two groups (A - B)\n'
+        '2. "ratio-contrast" — a ratio between two groups (A / B)\n'
+        '3. "diff-in-diff-contrast" — difference of differences: (A-B)-(C-D)\n'
+        '4. "ratio-of-diff-contrast" — ratio of differences: (A-B)/(C-D)\n'
+        '5. "diff-in-ratio-contrast" — difference of ratios: (A/B)-(C/D)\n'
+        '6. "ratio-of-ratio-contrast" — ratio of ratios: (A/B)/(C/D)\n'
+        '7. "association" — correlation or directional relationship between two attributes\n'
+        '8. "distribution" — an uncertainty distribution (CI, bootstrap, posterior)\n'
+        '9. "level" — a scalar aggregate of a single attribute (mean, median, count)\n'
+        "Natural Language Hypothesis: {nl}\n\n"
+        "Return a JSON object:\n"
+        '{{"value": "<one of the 9 categories>", "confidence": <0.0-1.0>{rationale}}}'
+    )
+
+    _NL_ALIASES: dict[str, str] = {
+        "level value": "level", "scalar": "level", "aggregate": "level",
+        "mean": "level", "average": "level",
+        "difference": "diff-contrast", "subtraction": "diff-contrast",
+        "ratio": "ratio-contrast", "proportion": "ratio-contrast",
         "correlation": "association", "relationship": "association",
         "uncertainty": "distribution", "ci": "distribution",
-        "confidence interval": "distribution",
+        "confidence interval": "distribution", "bootstrap": "distribution",
     }
 
     def normalize(self, raw_value: Any) -> Any:
         if isinstance(raw_value, str):
-            return self._NL_ALIASES.get(raw_value.lower().strip(), raw_value)
-        return raw_value
+            mapped = self._NL_ALIASES.get(raw_value.lower().strip(), raw_value.lower().strip())
+            return mapped if mapped in QTY_TYPES else raw_value.lower().strip()
+        return None
 
+
+# ── qty.root ──────────────────────────────────────────────────────────────────
+
+class QtyRootNLExtractor(NLFieldExtractor):
+    """Extract the core data attribute(s) and direct summary function.
+
+    Returns a short phrase like 'MEDIAN(QUEUED_WAIT_SECONDS)' or
+    'correlation between NODES_REQUESTED and RUNTIME'.
+    """
+
+    field_id = "qty.root"
+    prompt_template = (
+        "You are given a natural language hypothesis.\n"
+        "Extract the core quantity root: the primary data attribute(s) and the "
+        "direct summary function applied, if any.\n"
+        "Examples:\n"
+        '- "The median queue wait time" → "MEDIAN(queue_wait_time)"\n'
+        '- "Number of jobs" → "COUNT(jobs)"\n'
+        '- "Correlation between nodes and runtime" → "CORR(nodes, runtime)"\n'
+        "Use attribute names from the text, capitalize function names.\n"
+        "If no specific attribute or function is mentioned, return a short "
+        "noun phrase describing the quantity.\n"
+        "Natural Language Hypothesis: {nl}\n\n"
+        "Return a JSON object:\n"
+        '{{"value": "<quantity root expression>", "confidence": <0.0-1.0>{rationale}}}'
+    )
+
+    def normalize(self, raw_value: Any) -> Any:
+        if raw_value is None:
+            return None
+        return str(raw_value).strip() if str(raw_value).strip() else None
+
+
+# ── qty.uncertainty.type ──────────────────────────────────────────────────────
+
+class UncertaintyTypeNLExtractor(NLFieldExtractor):
+    """Extract uncertainty type: none | underspecified | derived | modeled."""
+
+    field_id = "qty.uncertainty.type"
+    prompt_template = (
+        "You are given a natural language hypothesis.\n"
+        "Classify how uncertainty about the quantity is handled:\n"
+        '- "none" — no uncertainty mentioned; quantity is a point estimate\n'
+        '- "underspecified" — uncertainty implied but not quantified '
+        '(e.g., "approximately", "tends to", no explicit method)\n'
+        '- "derived" — uncertainty is computed from the data '
+        '(e.g., standard deviation, bootstrap CI, empirical interval)\n'
+        '- "modeled" — uncertainty comes from a statistical model '
+        '(e.g., regression SE, Bayesian posterior, model-based CI)\n'
+        "Natural Language Hypothesis: {nl}\n\n"
+        "Return a JSON object:\n"
+        '{{"value": "none"|"underspecified"|"derived"|"modeled", '
+        '"confidence": <0.0-1.0>{rationale}}}'
+    )
+
+    def normalize(self, raw_value: Any) -> Any:
+        if isinstance(raw_value, str):
+            v = raw_value.lower().strip()
+            return v if v in UNCERTAINTY_TYPES else None
+        return None
+
+
+# ── qty.uncertainty.form ──────────────────────────────────────────────────────
+
+class UncertaintyFormNLExtractor(NLFieldExtractor):
+    """Extract uncertainty form (representation type)."""
+
+    field_id = "qty.uncertainty.form"
+    prompt_template = (
+        "You are given a natural language hypothesis.\n"
+        "Classify the FORM of uncertainty representation:\n"
+        '- "NA" — no uncertainty present\n'
+        '- "variance" — standard deviation or variance (e.g., "SD of ...", "±")\n'
+        '- "interval" — confidence or credible interval (e.g., "95% CI", "error bars")\n'
+        '- "probability" — probability statement (e.g., "P(...) > 0.95")\n'
+        '- "distribution" — full predictive/posterior distribution '
+        '(e.g., "the distribution of ...", "bootstrap draws")\n'
+        '- "p-value" — hypothesis test p-value (e.g., "p < 0.05")\n'
+        '- "information-criterion" — model selection criterion (e.g., BIC, AIC, WAIC)\n'
+        "Natural Language Hypothesis: {nl}\n\n"
+        "Return a JSON object:\n"
+        '{{"value": "NA"|"variance"|"interval"|"probability"|"distribution"|"p-value"|"information-criterion", '
+        '"confidence": <0.0-1.0>{rationale}}}'
+    )
+
+    _NL_ALIASES: dict[str, str] = {
+        "none": "NA", "no uncertainty": "NA", "point": "NA",
+        "standard deviation": "variance", "sd": "variance", "std": "variance",
+        "confidence interval": "interval", "ci": "interval", "credible interval": "interval",
+        "error bar": "interval", "error bars": "interval",
+        "posterior": "distribution", "bootstrap": "distribution",
+        "p value": "p-value", "p-val": "p-value", "pvalue": "p-value",
+        "bic": "information-criterion", "aic": "information-criterion",
+        "waic": "information-criterion", "loo": "information-criterion",
+    }
+
+    def normalize(self, raw_value: Any) -> Any:
+        if isinstance(raw_value, str):
+            mapped = self._NL_ALIASES.get(raw_value.lower().strip(), raw_value.lower().strip())
+            return mapped if mapped in UNCERTAINTY_FORMS else None
+        return None
+
+
+# ── qty.uncertainty.propagation ───────────────────────────────────────────────
+
+class UncertaintyPropagationNLExtractor(NLFieldExtractor):
+    """Extract uncertainty propagation: captured | collapsed | NA."""
+
+    field_id = "qty.uncertainty.propagation"
+    prompt_template = (
+        "You are given a natural language hypothesis.\n"
+        "Determine how the uncertainty in the quantity is propagated:\n"
+        '- "NA" — no uncertainty in the hypothesis\n'
+        '- "captured" — uncertainty is preserved and reported '
+        '(e.g., "the 95% CI for the mean", "show the bootstrap distribution")\n'
+        '- "collapsed" — uncertainty is reduced to a point before further '
+        'aggregation (e.g., "the average of the CI widths", '
+        '"mean of the bootstrap standard deviations")\n'
+        "Natural Language Hypothesis: {nl}\n\n"
+        "Return a JSON object:\n"
+        '{{"value": "NA"|"captured"|"collapsed", "confidence": <0.0-1.0>{rationale}}}'
+    )
+
+    def normalize(self, raw_value: Any) -> Any:
+        if isinstance(raw_value, str):
+            v = raw_value.lower().strip()
+            # Map common synonyms
+            if v in ("none", "no uncertainty", "absent"):
+                return "NA"
+            if v in ("preserved", "reported", "propagated", "retained"):
+                return "captured"
+            if v in ("reduced", "aggregated", "summarized", "averaged"):
+                return "collapsed"
+            return v if v in UNCERTAINTY_PROPAGATIONS else None
+        return None
+
+
+# ── qty.model ─────────────────────────────────────────────────────────────────
+
+class QtyModelNLExtractor(NLFieldExtractor):
+    """Extract model specifications: list of {outcome, predictors, assumptions}."""
+
+    field_id = "qty.model"
+    prompt_template = (
+        "You are given a natural language hypothesis.\n"
+        "Identify any statistical models implied or stated.\n"
+        "For each model, extract:\n"
+        '- "outcome": the dependent variable or estimand\n'
+        '- "predictors": list of independent variables or covariates (may be [])\n'
+        '- "assumptions": list of model assumptions mentioned '
+        '(e.g., "linearity", "independence", "normality")\n'
+        "If no model is implied, return an empty list.\n"
+        "Natural Language Hypothesis: {nl}\n\n"
+        "Return a JSON object:\n"
+        '{{"value": [{{"outcome": "...", "predictors": [...], "assumptions": [...]}}], '
+        '"confidence": <0.0-1.0>{rationale}}}'
+    )
+
+    def normalize(self, raw_value: Any) -> Any:
+        if isinstance(raw_value, list):
+            return [
+                {
+                    "outcome": m.get("outcome", ""),
+                    "predictors": list(m.get("predictors", [])),
+                    "assumptions": list(m.get("assumptions", [])),
+                }
+                for m in raw_value
+                if isinstance(m, dict)
+            ]
+        return []
+
+
+# ── event.partition ───────────────────────────────────────────────────────────
+
+class EventPartitionNLExtractor(NLFieldExtractor):
+    """Extract event partition structure: single | omnibus | pairwise | stratified."""
+
+    field_id = "event.partition"
+    prompt_template = (
+        "You are given a natural language hypothesis.\n"
+        "Classify the partition structure of the analysis:\n"
+        '- "single" — no grouping; one overall quantity\n'
+        '- "omnibus" — one quantity per group across all groups '
+        '(signals: "for each X", "by X", "across X")\n'
+        '- "pairwise" — direct pairwise comparison between specific groups '
+        '(signals: "A vs B", "comparing A to B", "the difference between A and B")\n'
+        '- "stratified" — analysis repeated independently within strata '
+        '(signals: "within each X", "separately for each X", "stratified by X")\n'
+        "Natural Language Hypothesis: {nl}\n\n"
+        "Return a JSON object:\n"
+        '{{"value": "single"|"omnibus"|"pairwise"|"stratified", '
+        '"confidence": <0.0-1.0>{rationale}}}'
+    )
+
+    _NL_ALIASES: dict[str, str] = {
+        "none": "single", "overall": "single", "no partition": "single",
+        "grouped": "omnibus", "across groups": "omnibus",
+        "comparison": "pairwise", "contrast": "pairwise",
+        "repeated": "stratified", "nested": "stratified",
+    }
+
+    def normalize(self, raw_value: Any) -> Any:
+        if isinstance(raw_value, str):
+            mapped = self._NL_ALIASES.get(raw_value.lower().strip(), raw_value.lower().strip())
+            return mapped if mapped in PARTITION_STRUCTURES else None
+        return None
+
+
+# ── conditions ────────────────────────────────────────────────────────────────
 
 class ConditionsNLExtractor(NLFieldExtractor):
     """Extract structured condition records from NL hypothesis.
 
-    Each condition is a record with:
-    - attr: the data attribute
-    - role: filter | contrast-arm | partition-key | stratification-key
-    - values: value specification ("each", "{a, b}", "= x")
-    - ordered: whether levels have intrinsic order
+    Each condition: {attr, role, values, ordered}
     """
 
     field_id = "conditions"
     prompt_template = (
-        "You will be provided with a natural language hypothesis.\n"
+        "You are given a natural language hypothesis.\n"
         "Extract all conditions — data attributes that restrict, partition, "
         "or stratify the analysis.\n\n"
         "For each condition, determine:\n"
-        '1. "attr": the data attribute name (e.g., "department", "age_group")\n'
-        '2. "role": one of:\n'
-        '   - "filter": restricts to a subset '
-        '(signals: "among X", "where X = y", "for X only", "restricted to")\n'
-        '   - "contrast-arm": defines groups being compared '
-        '(signals: "X vs Y", "differs from", "between A and B")\n'
-        '   - "partition-key": splits data into groups for omnibus analysis '
-        '(signals: "by X", "across X", "for each X", "grouped by")\n'
-        '   - "stratification-key": repeats analysis independently within strata '
+        '1. "attr": data attribute name (e.g., "QUEUE_NAME")\n'
+        '2. "role": exactly one of:\n'
+        '   - "filter" — restricts to a subset '
+        '(signals: "among X", "where X = y", "only for", "restricted to")\n'
+        '   - "partition-key" — groups data for omnibus analysis '
+        '(signals: "by X", "across each X", "for each X", "grouped by")\n'
+        '   - "stratification-key" — repeats analysis within strata '
         '(signals: "within each X", "separately for each X", "stratified by")\n'
+        '   - "contrast-arm" — one side of a simple A vs B comparison\n'
+        '   - "contrast-arm-inner" — inner factor in a nested contrast '
+        '(e.g., within-group comparison in a diff-in-diff)\n'
+        '   - "contrast-arm-outer" — outer factor in a nested contrast\n'
+        '   - "unit-change" — defines the unit of repeated measurement '
+        '(signals: "per X", "for each time point", "by day/week/month")\n'
         '3. "values": value specification — '
-        '"each" for all levels, specific values like "{{a, b}}", '
-        'or "= x" for filters\n'
+        '"each" for all levels, "{a, b}" for specific levels, '
+        '"= x" for exact filters\n'
         '4. "ordered": true if levels have intrinsic order '
         "(time, dose, rank), false otherwise\n\n"
         "Natural Language Hypothesis: {nl}\n\n"
         "Return a JSON object:\n"
-        '{{"value": [{{' '"attr": "...", "role": "...", "values": "...", "ordered": true|false'
-        "}}], "
+        '{{"value": [{{"attr": "...", "role": "...", "values": "...", "ordered": true|false}}], '
         '"confidence": <0.0-1.0>{rationale}}}'
     )
 
@@ -321,235 +501,62 @@ class ConditionsNLExtractor(NLFieldExtractor):
                 for c in raw_value
                 if isinstance(c, dict)
             ]
-        return raw_value
+        return []
 
 
-class ShapeNLExtractor(NLFieldExtractor):
-    """Extract quantity shape from NL hypothesis."""
+# ── Orchestrator ──────────────────────────────────────────────────────────────
 
-    field_id = "quantity.shape"
-    prompt_template = (
-        "You will be provided with a natural language hypothesis.\n"
-        "Classify the algebraic structure of the quantity:\n"
-        '- "value" — a plain aggregate (e.g., "the average of X")\n'
-        '- "difference" — a subtraction between groups (e.g., "A minus B")\n'
-        '- "ratio" — a ratio between groups (e.g., "ratio of A to B")\n'
-        '- "rank" — a rank ordering (e.g., "ranked by X", "percentile position")\n'
-        "Natural Language Hypothesis: {nl}\n\n"
-        "Return a JSON object:\n"
-        '{{"value": "value"|"difference"|"ratio"|"rank", '
-        '"confidence": <0.0-1.0>{rationale}}}'
-    )
+_ALL_EXTRACTORS: list[type[NLFieldExtractor]] = [
+    ComparatorNLExtractor,
+    RefTypeNLExtractor,
+    RefValueNLExtractor,
+    QtyTypeNLExtractor,
+    QtyRootNLExtractor,
+    UncertaintyTypeNLExtractor,
+    UncertaintyFormNLExtractor,
+    UncertaintyPropagationNLExtractor,
+    QtyModelNLExtractor,
+    EventPartitionNLExtractor,
+    ConditionsNLExtractor,
+]
 
-    _NL_ALIASES = {
-        "simple": "value",
-        "subtraction": "difference", "division": "ratio",
-        "addition": "value", "multiplication": "value",
-        "ranking": "rank", "percentile": "rank", "ordinal": "rank",
-    }
-
-    def normalize(self, raw_value: Any) -> Any:
-        if isinstance(raw_value, str):
-            return self._NL_ALIASES.get(raw_value.lower().strip(), raw_value)
-        return raw_value
-
-
-class UncertaintyNLExtractor(NLFieldExtractor):
-    """Extract uncertainty category from NL hypothesis."""
-
-    field_id = "quantity.uncertainty"
-    prompt_template = (
-        "You will be provided with a natural language hypothesis.\n"
-        "Determine how uncertainty relates to the quantity:\n"
-        '- "missing" — no uncertainty is mentioned\n'
-        '- "attached" — uncertainty is directly attached to the quantity '
-        '(e.g., "CI for the mean", "bootstrap distribution", '
-        '"margin of error")\n'
-        "Natural Language Hypothesis: {nl}\n\n"
-        "Return a JSON object:\n"
-        '{{"value": "missing"|"attached", '
-        '"confidence": <0.0-1.0>{rationale}}}'
-    )
-
-    _NL_ALIASES = {
-        "none": "missing", "no": "missing", "point": "missing",
-        "detached": "missing",
-        "yes": "attached", "distribution": "attached",
-        "confidence interval": "attached", "ci": "attached",
-        "bootstrap": "attached", "interval": "attached",
-    }
-
-    def normalize(self, raw_value: Any) -> Any:
-        if isinstance(raw_value, str):
-            return self._NL_ALIASES.get(raw_value.lower().strip(), raw_value)
-        return raw_value
-
-
-class ScopeNLExtractor(NLFieldExtractor):
-    """Extract scope from NL hypothesis.
-
-    Values: none | grouped.
-    """
-
-    field_id = "scope"
-    prompt_template = (
-        "You will be provided with a natural language hypothesis.\n"
-        "Determine whether the quantity is evaluated across groups "
-        "or as a single aggregate:\n"
-        '- "none" — the hypothesis describes a single overall quantity\n'
-        '- "grouped" — the quantity is distributed across partition levels '
-        '(signals: "across groups", "by category", "for each level", '
-        '"grouped by")\n'
-        "Natural Language Hypothesis: {nl}\n\n"
-        "Return a JSON object:\n"
-        '{{"value": "none"|"grouped", '
-        '"confidence": <0.0-1.0>{rationale}}}'
-    )
-
-    _NL_ALIASES = {
-        "single": "none", "overall": "none", "aggregate": "none",
-        "partitioned": "grouped", "split": "grouped", "stratified": "grouped",
-    }
-
-    def normalize(self, raw_value: Any) -> Any:
-        if isinstance(raw_value, str):
-            return self._NL_ALIASES.get(raw_value.lower().strip(), raw_value)
-        return raw_value
-
-
-class PartitionNLExtractor(NLFieldExtractor):
-    """Extract partition structure from NL hypothesis.
-
-    Returns dict with:
-    - "structure": single | crossed | nested
-    - "ordered": true | false
-    """
-
-    field_id = "partition"
-    prompt_template = (
-        "You will be provided with a natural language hypothesis.\n"
-        "If the hypothesis involves grouping or partitioning, classify:\n\n"
-        "1. Structure:\n"
-        '- "single" — one grouping dimension (e.g., "by department")\n'
-        '- "crossed" — Cartesian product of two dimensions '
-        '(e.g., "by gender and age group")\n'
-        '- "nested" — hierarchical grouping '
-        '(e.g., "by classroom within school")\n'
-        "If no partitioning is present, return null.\n\n"
-        "2. Ordered: true if the partition levels have intrinsic order "
-        "(temporal, dose, rank), false otherwise.\n\n"
-        "Natural Language Hypothesis: {nl}\n\n"
-        "Return a JSON object:\n"
-        '{{"structure": "single"|"crossed"|"nested"|null, '
-        '"ordered": true|false, '
-        '"confidence": <0.0-1.0>{rationale}}}'
-    )
-
-    def normalize(self, raw_value: Any) -> Any:
-        return raw_value
-
-    def extract(self, nl: str) -> ExtractedValue:
-        """Override to extract both structure and ordered from LLM response."""
-        if not nl:
-            return ExtractedValue(value=None, exists=False)
-
-        prompt = self._format_prompt(nl)
-        response = None
-        try:
-            response = llm.invoke(prompt)
-            resp = parse_llm_json(response.content)
-            structure = resp.get("structure")
-            if structure is None:
-                if self.include_rationale:
-                    return ExtractedValue(value=None, exists=False, metadata=resp)
-                return ExtractedValue(value=None, exists=False)
-            ordered = bool(resp.get("ordered", False))
-            kwargs: dict[str, Any] = dict(
-                value={"structure": structure, "ordered": ordered},
-                exists=True,
-                confidence=resp.get("confidence", 0.8),
-            )
-            if self.include_rationale:
-                kwargs["metadata"] = resp
-            return ExtractedValue(**kwargs)
-        except Exception as e:
-            raw = _llm_content_to_str(response.content) if response is not None else ""
-            log(f"NL extraction failed for {self.field_id}: {e}\nraw: {raw!r}\n")
-            return ExtractedValue(
-                value=None, exists=False,
-                metadata={"extraction_failed": True, "error": str(e), "raw": raw},
-            )
-
-
-class FrameNLExtractor(NLFieldExtractor):
-    """Extract frame from NL hypothesis.
-
-    Values: none | stratified.
-    """
-
-    field_id = "frame"
-    prompt_template = (
-        "You will be provided with a natural language hypothesis.\n"
-        "Determine whether the hypothesis is repeated independently "
-        "within strata:\n"
-        '- "none" — no stratification\n'
-        '- "stratified" — the analysis is repeated within strata '
-        '(signals: "within each X", "separately for each X", '
-        '"stratified by X")\n'
-        "Natural Language Hypothesis: {nl}\n\n"
-        "Return a JSON object:\n"
-        '{{"value": "none"|"stratified", '
-        '"confidence": <0.0-1.0>{rationale}}}'
-    )
-
-    _NL_ALIASES = {
-        "unstratified": "none", "overall": "none",
-        "repeated": "stratified", "faceted": "stratified",
-    }
-
-    def normalize(self, raw_value: Any) -> Any:
-        if isinstance(raw_value, str):
-            return self._NL_ALIASES.get(raw_value.lower().strip(), raw_value)
-        return raw_value
-
-
-# ---------------------------------------------------------------------------
-# Orchestrator
-# ---------------------------------------------------------------------------
 
 class NLExtractor:
-    """Orchestrates all NL field extractors.
+    """Orchestrates all 11 SI field extractors.
 
-    Runs each field extractor and returns a dict mapping field IDs
-    to ExtractedValue results.
+    Runs each extractor and returns dict[field_id → ExtractedValue].
+    Pass extractors=["comparator", "conditions"] to run a subset.
     """
 
-    def __init__(self, include_rationale: bool = True):
+    def __init__(
+        self,
+        extractors: Optional[list[str]] = None,
+        include_rationale: bool = True,
+    ):
         self.include_rationale = include_rationale
-        self.extractors: list[NLFieldExtractor] = [
-            ComparatorNLExtractor(include_rationale=include_rationale),
-            ReferentNLExtractor(include_rationale=include_rationale),
-            SignatureNLExtractor(include_rationale=include_rationale),
-            ShapeNLExtractor(include_rationale=include_rationale),
-            UncertaintyNLExtractor(include_rationale=include_rationale),
-            ConditionsNLExtractor(include_rationale=include_rationale),
-            # ScopeNLExtractor(include_rationale=include_rationale),
-            # PartitionNLExtractor(include_rationale=include_rationale),
-            # FrameNLExtractor(include_rationale=include_rationale),
-        ]
+        if extractors is None:
+            self.extractors: list[NLFieldExtractor] = [
+                cls(include_rationale=include_rationale) for cls in _ALL_EXTRACTORS
+            ]
+        else:
+            requested = set(extractors)
+            self.extractors = [
+                cls(include_rationale=include_rationale)
+                for cls in _ALL_EXTRACTORS
+                if cls.field_id in requested
+            ]
 
-    def extract_all(self, nl: str) -> dict[str, ExtractedValue]:
-        """Extract all canonical fields from an NL hypothesis.
-
-        Returns a dict mapping field_id to ExtractedValue.
-        """
+    def extract_all(
+        self, nl: str, usage_records: Optional[list] = None
+    ) -> dict[str, ExtractedValue]:
+        """Extract all configured SI fields from an NL hypothesis string."""
         results = {}
         for extractor in self.extractors:
-            results[extractor.field_id] = extractor.extract(nl)
+            results[extractor.field_id] = extractor.extract(nl, usage_records=usage_records)
         return results
 
     def get_extractor(self, field_id: str) -> Optional[NLFieldExtractor]:
-        """Get a specific extractor by field ID."""
+        """Return the extractor for a given field_id, or None."""
         for extractor in self.extractors:
             if extractor.field_id == field_id:
                 return extractor
