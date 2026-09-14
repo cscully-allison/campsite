@@ -23,6 +23,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import traceback
 from pathlib import Path
 
 # ── Dependency bootstrap ───────────────────────────────────────────────────────
@@ -301,6 +302,12 @@ def render_visualization(run_id: str, hyp_id: str, condition: int):
 
     run_dir = RESULTS_DIR / run_id
     cond_dir = "ir" if condition == 1 else "no_ir"
+
+    # Serve pre-baked spec if available — avoids dataset download on Heroku
+    baked_path = run_dir / cond_dir / hyp_id / "vega_lite_baked.json"
+    if baked_path.exists():
+        return jsonify({"spec": _read_json(baked_path)})
+
     code_path = run_dir / cond_dir / hyp_id / "visualization.py"
     if not code_path.exists():
         return jsonify({"error": f"visualization.py not found in {cond_dir}/"}), 404
@@ -314,8 +321,9 @@ def render_visualization(run_id: str, hyp_id: str, condition: int):
 
     try:
         df = _load_dataset(dataset_name)
-    except (ValueError, FileNotFoundError) as exc:
-        return jsonify({"error": str(exc)}), 422
+    except Exception as exc:
+        traceback.print_exc()
+        return jsonify({"error": f"dataset load failed ({type(exc).__name__}): {exc}"}), 422
 
     exec_globals: dict = {"df": df, "alt": alt, "pd": pd, "np": np, "__builtins__": __builtins__}
     for _attempt in range(2):
@@ -329,9 +337,11 @@ def render_visualization(run_id: str, hyp_id: str, condition: int):
                     [sys.executable, "-m", "pip", "install", "--quiet", exc.name]
                 )
             else:
-                return jsonify({"error": f"exec failed: {exc}"}), 500
+                traceback.print_exc()
+                return jsonify({"error": f"exec failed (ModuleNotFoundError): {exc}"}), 500
         except Exception as exc:
-            return jsonify({"error": f"exec failed: {exc}"}), 500
+            traceback.print_exc()
+            return jsonify({"error": f"exec failed ({type(exc).__name__}): {exc}"}), 500
 
     chart = exec_globals.get("chart")
     if chart is None:
@@ -341,7 +351,8 @@ def render_visualization(run_id: str, hyp_id: str, condition: int):
         alt.data_transformers.disable_max_rows()
         spec = json.loads(chart.to_json())
     except Exception as exc:
-        return jsonify({"error": f"chart serialization failed: {exc}"}), 500
+        traceback.print_exc()
+        return jsonify({"error": f"chart serialization failed ({type(exc).__name__}): {exc}"}), 500
 
     return jsonify({"spec": spec})
 
