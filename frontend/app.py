@@ -339,9 +339,9 @@ def render_visualization(run_id: str, hyp_id: str, condition: int):
 
     try:
         alt.data_transformers.disable_max_rows()
-        spec = chart.to_dict()
+        spec = json.loads(chart.to_json())
     except Exception as exc:
-        return jsonify({"error": f"chart.to_dict() failed: {exc}"}), 500
+        return jsonify({"error": f"chart serialization failed: {exc}"}), 500
 
     return jsonify({"spec": spec})
 
