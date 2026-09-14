@@ -231,6 +231,14 @@ def _save_corrections(run_id: str, hyp_id: str, data: dict) -> None:
 
 # ── Routes ─────────────────────────────────────────────────────────────────────
 
+@app.route("/vis-png/<run_id>/<cond_dir>/<hyp_id>")
+def serve_vis_png(run_id: str, cond_dir: str, hyp_id: str):
+    path = RESULTS_DIR / run_id / cond_dir / hyp_id / "vega_lite_baked.png"
+    if not path.exists():
+        return jsonify({"error": "PNG not found"}), 404
+    return send_file(path, mimetype="image/png")
+
+
 @app.route("/api/config")
 def get_config():
     return jsonify({"read_only": READ_ONLY})
@@ -306,7 +314,13 @@ def render_visualization(run_id: str, hyp_id: str, condition: int):
     # Serve pre-baked spec if available — avoids dataset download on Heroku
     baked_path = run_dir / cond_dir / hyp_id / "vega_lite_baked.json"
     if baked_path.exists():
-        return jsonify({"spec": _read_json(baked_path)})
+        return jsonify({"spec": _read_json(baked_path), "baked": True})
+
+    # PNG fallback for visualizations that couldn't be sampled successfully
+    png_path = run_dir / cond_dir / hyp_id / "vega_lite_baked.png"
+    if png_path.exists():
+        png_url = f"/vis-png/{run_id}/{cond_dir}/{hyp_id}"
+        return jsonify({"png_url": png_url, "baked": True})
 
     code_path = run_dir / cond_dir / hyp_id / "visualization.py"
     if not code_path.exists():

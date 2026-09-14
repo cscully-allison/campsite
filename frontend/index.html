@@ -496,6 +496,7 @@ body {
 }
 #vis-toolbar button:hover:not(:disabled) { background: #45475a; }
 #vis-toolbar button:disabled { opacity: 0.35; cursor: default; }
+#baked-note { font-size: 11px; color: #9399b2; font-style: italic; margin-right: auto; display: none; }
 
 /* ── Vis Fullscreen Modal ── */
 #vis-modal {
@@ -615,6 +616,7 @@ body {
       <button class="tab-btn" data-cond="2">No IR</button>
     </div>
     <div id="vis-toolbar">
+      <span id="baked-note"></span>
       <button id="dl-svg-btn" disabled title="Download as SVG">SVG ↓</button>
       <button id="dl-png-btn" disabled title="Download as PNG">PNG ↓</button>
       <button id="fs-btn" disabled title="View fullscreen">⛶</button>
@@ -704,6 +706,7 @@ const S = {
   vegaView: null,       // current vega View instance (for export)
   visGeneration: 0,     // incremented on each renderVis call; stale renders bail out
   visAbort: null,       // AbortController for the in-flight render fetch
+  visPngUrl: null,      // set when the current vis is a static PNG rather than a Vega view
 }
 
 let READ_ONLY = false
@@ -727,6 +730,12 @@ const codeBlock = $('code-block')
 const statusEl = $('status')
 
 // ── Startup ────────────────────────────────────────────────────────────────
+
+function showBakedNote(text) {
+  const el = $('baked-note')
+  el.textContent = text
+  el.style.display = text ? '' : 'none'
+}
 
 function applyReadOnly() {
   $('save-btn').style.display = 'none'
@@ -1053,18 +1062,20 @@ async function renderVis(cond) {
   const cacheKey = `${S.runId}/${hypId}/${cond}`
 
   S.vegaView = null
+  S.visPngUrl = null
   setVisButtons(false)
+  showBakedNote('')
   visPH.style.display = 'none'
   visSpin.style.display = 'block'
   // Clear previous embed
   const prev = visWrap.querySelector('.vega-embed')
   if (prev) prev.remove()
-  // Also remove old container divs
   visWrap.querySelectorAll('div[id^="vg-"]').forEach(d => d.remove())
+  visWrap.querySelectorAll('img.baked-png').forEach(d => d.remove())
 
-  let spec
+  let spec, pngUrl, baked = false
   if (S.visSpecCache[cacheKey]) {
-    spec = S.visSpecCache[cacheKey]
+    ;({ spec, pngUrl, baked } = S.visSpecCache[cacheKey])
   } else {
     try {
       const resp = await fetch(
@@ -1075,7 +1086,9 @@ async function renderVis(cond) {
       const result = await resp.json()
       if (result.error) throw new Error(result.error)
       spec = result.spec
-      S.visSpecCache[cacheKey] = spec
+      pngUrl = result.png_url
+      baked = result.baked ?? false
+      S.visSpecCache[cacheKey] = { spec, pngUrl, baked }
     } catch (err) {
       if (err.name === 'AbortError' || gen !== S.visGeneration) return
       visSpin.style.display = 'none'
@@ -1086,8 +1099,25 @@ async function renderVis(cond) {
   }
 
   if (gen !== S.visGeneration) return
-
   visSpin.style.display = 'none'
+
+  if (baked) {
+    showBakedNote(pngUrl
+      ? 'Full-dataset render · static image'
+      : 'Pre-baked · 50,000-row sample')
+  }
+
+  if (pngUrl) {
+    const img = document.createElement('img')
+    img.src = pngUrl
+    img.className = 'baked-png'
+    img.style.cssText = 'max-width:100%;height:auto;display:block'
+    visWrap.appendChild(img)
+    S.visPngUrl = pngUrl
+    $('dl-png-btn').disabled = false
+    return
+  }
+
   if (!spec || Object.keys(spec).length === 0) {
     visPH.style.display = 'block'
     visPH.textContent = '(empty spec)'
@@ -1122,13 +1152,23 @@ function setVisButtons(enabled) {
 
 async function openVisModal() {
   const cacheKey = `${S.runId}/${S.hypData?.hyp_id}/${S.condition}`
-  const spec = S.visSpecCache[cacheKey]
-  if (!spec) return
+  const cached = S.visSpecCache[cacheKey]
+  if (!cached) return
+  const { spec, pngUrl } = cached
   const condLabel = S.condition === 1 ? 'IR' : 'No IR'
   $('vis-modal-title').textContent = `${S.hypData?.hyp_id || ''} — ${condLabel}`
   const body = $('vis-modal-body')
-  body.innerHTML = '<span style="color:#aaa;font-style:italic">Rendering…</span>'
   $('vis-modal').style.display = 'flex'
+  if (pngUrl) {
+    body.innerHTML = ''
+    const img = document.createElement('img')
+    img.src = pngUrl
+    img.style.cssText = 'max-width:100%;height:auto'
+    body.appendChild(img)
+    return
+  }
+  if (!spec) return
+  body.innerHTML = '<span style="color:#aaa;font-style:italic">Rendering…</span>'
   const container = document.createElement('div')
   try {
     body.innerHTML = ''
@@ -1145,6 +1185,10 @@ function closeVisModal() {
 }
 
 async function downloadPNG() {
+  if (S.visPngUrl) {
+    triggerDownload(S.visPngUrl, `${S.hypData?.hyp_id || 'vis'}_c${S.condition}.png`)
+    return
+  }
   if (!S.vegaView) return
   try {
     const url = await S.vegaView.toImageURL('png', 2)
@@ -1192,21 +1236,28 @@ async function downloadAllVisualizations() {
           { method: 'POST' }
         )
         if (!resp.ok) { done++; continue }
-        const { spec } = await resp.json()
+        const result = await resp.json()
 
-        const container = document.createElement('div')
-        container.style.cssText = 'position:fixed;left:-9999px;top:0;width:800px;height:600px;visibility:hidden'
-        document.body.appendChild(container)
-        let embedResult = null
-        try {
-          embedResult = await vegaEmbed(container, spec, { renderer: 'canvas', actions: false })
-          const dataUrl = await embedResult.view.toImageURL('png', 2)
-          const base64 = dataUrl.split(',')[1]
-          zip.file(`${hyp.hypothesis_id}_${condLabel}.png`, base64, { base64: true })
+        if (result.png_url) {
+          const pngResp = await fetch(result.png_url)
+          const arrayBuffer = await pngResp.arrayBuffer()
+          zip.file(`${hyp.hypothesis_id}_${condLabel}.png`, arrayBuffer)
           exported++
-        } finally {
-          if (embedResult) embedResult.finalize()
-          document.body.removeChild(container)
+        } else if (result.spec) {
+          const container = document.createElement('div')
+          container.style.cssText = 'position:fixed;left:-9999px;top:0;width:800px;height:600px;visibility:hidden'
+          document.body.appendChild(container)
+          let embedResult = null
+          try {
+            embedResult = await vegaEmbed(container, result.spec, { renderer: 'canvas', actions: false })
+            const dataUrl = await embedResult.view.toImageURL('png', 2)
+            const base64 = dataUrl.split(',')[1]
+            zip.file(`${hyp.hypothesis_id}_${condLabel}.png`, base64, { base64: true })
+            exported++
+          } finally {
+            if (embedResult) embedResult.finalize()
+            document.body.removeChild(container)
+          }
         }
       } catch (err) {
         console.warn(`Export skipped ${hyp.hypothesis_id} c${cond}:`, err)
