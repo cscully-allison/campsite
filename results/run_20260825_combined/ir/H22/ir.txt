@@ -1,0 +1,1 @@
+LET EXPR @e.rho := CORR(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG); PREDICATE @p.sig := p_value(spearman_test([GPU_UTILIZATION_AVG], [GPU_POWER_USAGE_AVG])) < 0.01 IN @e.rho WHERE @p.sig > 0

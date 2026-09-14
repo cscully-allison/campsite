@@ -1,0 +1,116 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.gpu_multi",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "attr",
+            "name": "cpu_eff"
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "gpus_requested",
+            "comparator": ">",
+            "value": 1.0,
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.gpu_single",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "attr",
+            "name": "cpu_eff"
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "gpus_requested",
+            "comparator": "=",
+            "value": 1.0,
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "binary",
+          "lhs": {
+            "type": "func",
+            "name": "MEDIAN",
+            "args": [
+              {
+                "type": "expr_ref",
+                "name": "@e.gpu_multi"
+              }
+            ]
+          },
+          "op": "-",
+          "rhs": {
+            "type": "func",
+            "name": "MEDIAN",
+            "args": [
+              {
+                "type": "expr_ref",
+                "name": "@e.gpu_single"
+              }
+            ]
+          }
+        },
+        "comparator": "<",
+        "referent": {
+          "type": "const",
+          "value": 0.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": {
+        "type": "each_partition",
+        "grouping_key": {
+          "type": "grouping_key",
+          "attr": "partition",
+          "func": null,
+          "args": []
+        },
+        "var": null,
+        "pred": {
+          "type": "predicate",
+          "kind": "comparison",
+          "attr": {
+            "type": "func",
+            "name": "CONTAINS",
+            "args": [
+              {
+                "type": "attr",
+                "name": "partition"
+              },
+              {
+                "type": "const",
+                "value": "gpu"
+              }
+            ]
+          },
+          "comparator": "=",
+          "value": true,
+          "lhs": null,
+          "rhs": null
+        }
+      }
+    }
+  },
+  "errors": []
+}

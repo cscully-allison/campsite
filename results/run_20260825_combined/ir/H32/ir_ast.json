@@ -1,0 +1,83 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.hmm2",
+        "expr": {
+          "type": "extract",
+          "extract_type": "waic",
+          "model": {
+            "type": "model",
+            "ident": "hidden_markov_model_two_regime",
+            "predictors": [],
+            "outcomes": [
+              {
+                "type": "func",
+                "name": "MEDIAN",
+                "args": [
+                  {
+                    "type": "attr",
+                    "name": "queue_wait"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.hmm1",
+        "expr": {
+          "type": "extract",
+          "extract_type": "waic",
+          "model": {
+            "type": "model",
+            "ident": "hidden_markov_model_one_regime",
+            "predictors": [],
+            "outcomes": [
+              {
+                "type": "func",
+                "name": "MEDIAN",
+                "args": [
+                  {
+                    "type": "attr",
+                    "name": "queue_wait"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "binary",
+          "lhs": {
+            "type": "expr_ref",
+            "name": "@e.hmm2"
+          },
+          "op": "-",
+          "rhs": {
+            "type": "expr_ref",
+            "name": "@e.hmm1"
+          }
+        },
+        "comparator": "<=",
+        "referent": {
+          "type": "const",
+          "value": -10.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

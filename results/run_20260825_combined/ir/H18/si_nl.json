@@ -1,0 +1,41 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "diff-contrast",
+    "qty.root": "queue_wait",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": [
+      {
+        "outcome": "queue_wait",
+        "predictors": [
+          "cpu_eff \u2264 0.030006 vs cpu_eff \u2265 0.922936"
+        ],
+        "assumptions": [
+          "Mann-Whitney U test"
+        ]
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "state_simple",
+        "role": "filter",
+        "values": "= COMPLETED",
+        "ordered": false
+      },
+      {
+        "attr": "cpu_eff",
+        "role": "contrast-arm",
+        "values": "{<= 0.030006, >= 0.922936}",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

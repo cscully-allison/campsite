@@ -1,0 +1,36 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":\"HOST\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{top_decile_by_observation_count, all_other_hosts}\"}]",
+    "qty.root": "COUNT(*) WHERE GPU_TEMPERATURE_AVG >= 54.25"
+  },
+  "nl": {
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "comparator": "NA",
+    "conditions": "[{\"attr\":\"HOST\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{top_decile_by_observation_count, all_other_hosts}\"}]",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"z-test\",\"two-proportion\"],\"outcome\":\"GPU_TEMPERATURE_AVG\",\"predictors\":[\"HOST\"]}]",
+    "qty.root": "COUNT(*) WHERE GPU_TEMPERATURE_AVG >= 54.25",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "distribution, p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived, modeled",
+    "ref.type": "NA",
+    "ref.value": "NA"
+  },
+  "vis_c2": {
+    "comparator": "NA",
+    "conditions": "[{\"attr\":\"HOST\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{top_decile_by_observation_count, all_other_hosts}\"}]",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"statistical test\"],\"outcome\":\"\",\"predictors\":[]}]",
+    "qty.root": "COUNT(*) WHERE GPU_TEMPERATURE_AVG >= 54.25",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "p-value, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived, modeled",
+    "ref.type": "NA",
+    "ref.value": "NA"
+  },
+  "_annotation": "Interesting contrast between these two visualizations. They are both very similar however the IR is again showing evidence of \"doing too much\" and adding in more than was asked for. This is one of those deceptively complex hypotheses wrapped up in a small set of natural language utterances and its possible that the verbosity of the IR is influencing the visualization to be equally \"verbose\", \"visual-bose\". There s a lot of interesting information suggested by the direct encoding of hosts plotted by their hot share. Could foster easier selection and discovery of outliers.\n\nLogin nodes cool as cucumbers at the bottom there too. Helps to validate that the visualization is accurate.\n\nA summary of the uncertainty is stated to be in the no-ir but it's not clearly plotted. May be broken. I see some black dots which may be CIs at the top of each bar"
+}

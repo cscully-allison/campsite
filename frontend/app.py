@@ -67,6 +67,11 @@ RESULTS_DIR = BASE_DIR / "results"
 FRONTEND_DIR = Path(__file__).resolve().parent
 
 S3_BUCKET = os.environ.get("S3_BUCKET")
+# For Cloudflare R2 or other S3-compatible stores, set this to the provider's
+# endpoint URL (e.g. https://<account-id>.r2.cloudflarestorage.com).
+# Leave unset to use AWS S3.
+S3_ENDPOINT_URL = os.environ.get("S3_ENDPOINT_URL")
+READ_ONLY = os.environ.get("READ_ONLY", "false").lower() == "true"
 
 DATASET_MAP: dict[str, Path] = {
     "Aurora": BASE_DIR / "data" / "aurora_hpc.csv",
@@ -86,7 +91,8 @@ app = Flask(__name__)
 # ── S3 helpers ─────────────────────────────────────────────────────────────────
 
 def _s3_client():
-    return boto3.client("s3")
+    kwargs = {"endpoint_url": S3_ENDPOINT_URL} if S3_ENDPOINT_URL else {}
+    return boto3.client("s3", **kwargs)
 
 
 def _s3_download_to_temp(key: str, original_filename: str) -> Path:
@@ -219,6 +225,11 @@ def _save_corrections(run_id: str, hyp_id: str, data: dict) -> None:
 
 # ── Routes ─────────────────────────────────────────────────────────────────────
 
+@app.route("/api/config")
+def get_config():
+    return jsonify({"read_only": READ_ONLY})
+
+
 @app.route("/")
 def index():
     return send_file(FRONTEND_DIR / "index.html")
@@ -337,6 +348,8 @@ def get_corrections(run_id: str, hyp_id: str):
 
 @app.route("/api/runs/<run_id>/hypotheses/<hyp_id>/corrections", methods=["POST"])
 def save_corrections(run_id: str, hyp_id: str):
+    if READ_ONLY:
+        return jsonify({"error": "read-only mode"}), 403
     data = request.get_json(force=True)
     _save_corrections(run_id, hyp_id, data)
     return jsonify({"ok": True})

@@ -1,0 +1,253 @@
+[
+  {
+    "field_id": "comparator",
+    "nl_value": "missing",
+    "ir_value": ">",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "comparator",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "missing",
+        "observed": ">",
+        "message": "NL\u2192IR mismatch: 'missing' vs '>'"
+      }
+    ]
+  },
+  {
+    "field_id": "conditions",
+    "nl_value": [
+      {
+        "attr": "partition",
+        "role": "filter",
+        "values": "top_5_by_record_count",
+        "ordered": true
+      },
+      {
+        "attr": "partition",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": true
+      }
+    ],
+    "ir_value": [],
+    "vis_value": [
+      {
+        "attr": "group_label",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": []
+  },
+  {
+    "field_id": "event.partition",
+    "nl_value": "omnibus",
+    "ir_value": "single",
+    "vis_value": "omnibus",
+    "nl_ir_pass": false,
+    "ir_vis_pass": false,
+    "nl_vis_pass": true,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 1.0,
+    "violations": [
+      {
+        "field_id": "event.partition",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "omnibus",
+        "observed": "single",
+        "message": "NL\u2192IR mismatch: 'omnibus' vs 'single'"
+      },
+      {
+        "field_id": "event.partition",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "single",
+        "observed": "omnibus",
+        "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.model",
+    "nl_value": "NA",
+    "ir_value": [],
+    "vis_value": [],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.root",
+    "nl_value": "COUNT(state_simple = NODE_FAIL) / n()",
+    "ir_value": "STDDEV(ExprRef(type='expr_ref', name='@e.node_fail_rate'))",
+    "vis_value": "lo plot_df['node_fail_rate'] * 100.0",
+    "nl_ir_pass": false,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": 0.20412414523193154,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.root",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "COUNT(state_simple = NODE_FAIL) / n()",
+        "observed": "STDDEV(ExprRef(type='expr_ref', name='@e.node_fail_rate'))",
+        "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+      },
+      {
+        "field_id": "qty.root",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "STDDEV(ExprRef(type='expr_ref', name='@e.node_fail_rate'))",
+        "observed": "lo plot_df['node_fail_rate'] * 100.0",
+        "message": "IR\u2192VIS BoW similarity 0.20 below threshold 0.9"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.type",
+    "nl_value": "level",
+    "ir_value": "distribution",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "level",
+        "observed": "distribution",
+        "message": "NL\u2192IR mismatch: 'level' vs 'distribution'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.form",
+    "nl_value": "NA",
+    "ir_value": "variance",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.form",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "NA",
+        "observed": "variance",
+        "message": "NL\u2192IR mismatch: 'NA' vs 'variance'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.propagation",
+    "nl_value": "NA",
+    "ir_value": "captured",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.propagation",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "NA",
+        "observed": "captured",
+        "message": "NL\u2192IR mismatch: 'NA' vs 'captured'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.type",
+    "nl_value": "underspecified",
+    "ir_value": "derived",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "underspecified",
+        "observed": "derived",
+        "message": "NL\u2192IR mismatch: 'underspecified' vs 'derived'"
+      }
+    ]
+  },
+  {
+    "field_id": "ref.type",
+    "nl_value": "absent",
+    "ir_value": "threshold",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "ref.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "absent",
+        "observed": "threshold",
+        "message": "NL\u2192IR mismatch: 'absent' vs 'threshold'"
+      }
+    ]
+  },
+  {
+    "field_id": "ref.value",
+    "nl_value": "\u00de",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  }
+]

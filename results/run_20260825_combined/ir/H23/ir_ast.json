@@ -1,0 +1,149 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.high",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "unit_series",
+            "func_call": {
+              "type": "func",
+              "name": "MEDIAN",
+              "args": [
+                {
+                  "type": "attr",
+                  "name": "GPU_POWER_USAGE_AVG"
+                }
+              ]
+            },
+            "grouping": [
+              {
+                "type": "grouping_key",
+                "attr": "HOST",
+                "func": null,
+                "args": []
+              },
+              {
+                "type": "grouping_key",
+                "attr": "TIMESTAMP",
+                "func": "HOUR",
+                "args": []
+              }
+            ]
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": {
+              "type": "func",
+              "name": "MEDIAN",
+              "args": [
+                {
+                  "type": "attr",
+                  "name": "GPU_MEMORY_UTILIZATION_AVG"
+                }
+              ]
+            },
+            "comparator": ">=",
+            "value": 24.0,
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.low",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "unit_series",
+            "func_call": {
+              "type": "func",
+              "name": "MEDIAN",
+              "args": [
+                {
+                  "type": "attr",
+                  "name": "GPU_POWER_USAGE_AVG"
+                }
+              ]
+            },
+            "grouping": [
+              {
+                "type": "grouping_key",
+                "attr": "HOST",
+                "func": null,
+                "args": []
+              },
+              {
+                "type": "grouping_key",
+                "attr": "TIMESTAMP",
+                "func": "HOUR",
+                "args": []
+              }
+            ]
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": {
+              "type": "func",
+              "name": "MEDIAN",
+              "args": [
+                {
+                  "type": "attr",
+                  "name": "GPU_MEMORY_UTILIZATION_AVG"
+                }
+              ]
+            },
+            "comparator": "<",
+            "value": 24.0,
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "binary",
+          "lhs": {
+            "type": "func",
+            "name": "MEDIAN",
+            "args": [
+              {
+                "type": "expr_ref",
+                "name": "@e.high"
+              }
+            ]
+          },
+          "op": "-",
+          "rhs": {
+            "type": "func",
+            "name": "MEDIAN",
+            "args": [
+              {
+                "type": "expr_ref",
+                "name": "@e.low"
+              }
+            ]
+          }
+        },
+        "comparator": ">",
+        "referent": {
+          "type": "const",
+          "value": 0.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,40 @@
+{
+  "ir": {
+    "qty.model": "[{\"assumptions\":[\"segmented regression\"],\"outcome\":\"log1p(RUNTIME_SECONDS)\",\"predictors\":[\"log1p(NODES_REQUESTED)\"]}]",
+    "qty.root": "segmented_regression([log1p(NODES_REQUESTED)], [log1p(RUNTIME_SECONDS)])",
+    "qty.type": "diff-of-diff-contrast",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled"
+  },
+  "nl": {
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "comparator": "<",
+    "conditions": "[{\"attr\":\"log1p(NODES_REQUESTED)\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{< ~6, >= ~6}\"}]",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"segmented regression\"],\"outcome\":\"log1p(RUNTIME_SECONDS)\",\"predictors\":[\"log1p(NODES_REQUESTED)\"]}]",
+    "qty.root": "association of log1p(RUNTIME_SECONDS) with log1p(NODES_REQUESTED)",
+    "qty.type": "diff-of-diff-contrast",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "threshold",
+    "ref.value": "0"
+  },
+  "vis_c2": {
+    "comparator": "<",
+    "conditions": "[{\"attr\":\"log1p(NODES_REQUESTED)\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{< ~6, >= ~6}\"}]",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"segmented regression\"],\"outcome\":\"log1p(RUNTIME_SECONDS)\",\"predictors\":[\"log1p(NODES_REQUESTED)\"]}]",
+    "qty.root": "association of log1p(RUNTIME_SECONDS) with log1p(NODES_REQUESTED)",
+    "qty.type": "diff-of-diff-contrast",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "threshold",
+    "ref.value": "0"
+  },
+  "_annotation": "Another example of visualization alignment between representations.\n\nThe no-ir condition conformed to the natural language hypothesis very well.\n\nBoth representations provided two visualizations. One showing the model results and one showing the direct answer to the hypothesis. This is the best approach to answering this hypothesis IMO as it answers the hypothesis directly and provides contextual information for how that answer relates to the source data. In the IR case there is a little bit of en expressiveness violation by plotting the result of a difference and the terms that make up that difference all on one axis. They are really two different types of values and their comparision on one plot is relatively meaningless. The IR condition encodes the difference more directly.\n\nThe encoding of slopes with the IR is much better as well."
+}

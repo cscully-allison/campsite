@@ -1,0 +1,18 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": 0,
+    "qty.type": "diff-contrast",
+    "qty.root": "MEDIAN(GPU_POWER_USAGE_AVG)",
+    "qty.uncertainty.type": "underspecified",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": "NA",
+    "event.partition": "single",
+    "conditions": "[cross:[{\"attr\": \"HOST\", \"role\": \"unit-change\", \"values\": \"each\", \"ordered\": false}, {\"attr\": \"TIMESTAMP\", \"role\": \"unit-change\", \"values\": \"hour\", \"ordered\": true}], {\"attr\": \"GPU_MEMORY_UTILIZATION_AVG\", \"role\": \"contrast-arm\", \"values\": \"{>= 24, < 24}\", \"ordered\": true}]"
+  },
+  "source_locations": {},
+  "warnings": []
+}

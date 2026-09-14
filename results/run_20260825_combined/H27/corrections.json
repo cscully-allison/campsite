@@ -1,0 +1,34 @@
+{
+  "ir": {
+    "qty.root": "COUNT(Jobs)",
+    "conditions": "[{\"attr\":\"QUEUED_DATE_ID\",\"ordered\":true,\"role\":\"unit-change\",\"values\":\"each\"}]"
+  },
+  "nl": {
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "conditions": "[{\"attr\":\"QUEUED_DATE_ID\",\"ordered\":true,\"role\":\"unit-change\",\"values\":\"each\"}]",
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "5.0",
+    "qty.type": "ratio-contrast",
+    "qty.root": "COUNT(Jobs)",
+    "qty.uncertainty.type": "dervied",
+    "qty.uncertainty.form": "variance, interval, distribution",
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c2": {
+    "conditions": "[{\"attr\":\"QUEUED_DATE_ID\",\"ordered\":true,\"role\":\"unit-change\",\"values\":\"each\"}]",
+    "qty.model": "[{\"assumptions\":[\"Overdispersion Test\",\"GLM\"],\"outcome\":[],\"predictors\":[\"DAILY(jobs)\"]},{\"assumptions\":[\"OLS Regression\"],\"outcome\":[],\"predictors\":[]}]",
+    "comparator": ">",
+    "ref.type": "computed",
+    "ref.value": "5 * MEAN(COUNT(Jobs))",
+    "qty.root": "COUNT(Jobs)",
+    "qty.type": "ratio-contrast",
+    "qty.uncertainty.type": "derived, modeled",
+    "qty.uncertainty.form": "variance, interval, distribution",
+    "qty.uncertainty.propagation": "captured"
+  },
+  "_annotation": "Good example again of the context + focused visualizations.\n\nThe No-IR doing too much in the modeling department compared to the IR condition. Also the IR condition did an interesting bit of algebra to make an equivalent claim to the hypothesis, but one that places all the computational operations on the LHS of the Q C R hypothesis structure. The hypothesis becomes a ratio contrast with that, bit it still expressed the claim accurately. There is some loss of information in the context view however because the 5*mean threshold is lost but the targeted vis still captures the specific test. The no-IR condition does the same thing and also plots the ratio of the variance to mean."
+}

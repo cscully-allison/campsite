@@ -1,0 +1,40 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":\"EXIT_CODE\",\"ordered\":false,\"role\":\"contrast-arm-inner\",\"values\":\"{0, all}\"}]",
+    "qty.model": "[{\"assumptions\":[\"Baysean binomial\"],\"outcome\":\"EXIT_CODE\",\"predictors\":[\"ALLOCATION_AWARD_CATEGORY\"]}]",
+    "qty.root": "P(EXIT_CODE_RATE)",
+    "qty.uncertainty.form": "probability",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled"
+  },
+  "nl": {
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "comparator": ">",
+    "conditions": "[{\"attr\":\"EXIT_CODE\",\"ordered\":false,\"role\":\"contrast-arm-inner\",\"values\":\"{0, all}\"},{\"attr\":\"ALLOCATION_AWARD_CATEGORY\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each as $a\"}]",
+    "event.partition": "omnibus",
+    "qty.model": "[{\"assumptions\":[\"Baysean binomial\"],\"outcome\":\"EXIT_CODE\",\"predictors\":[\"ALLOCATION_AWARD_CATEGORY\"]}]",
+    "qty.root": "P(EXIT_CODE_RATE)",
+    "qty.type": "diff-of-ratio-contrast",
+    "qty.uncertainty.form": "probability, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.type": "threshold",
+    "ref.value": "0.8"
+  },
+  "vis_c2": {
+    "comparator": "NOT BETWEEN",
+    "conditions": "[{\"attr\":\"EXIT_CODE\",\"ordered\":false,\"role\":\"contrast-arm-inner\",\"values\":\"{0, all}\"},{\"attr\":\"ALLOCATION_AWARD_CATEGORY\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each as $a\"},{\"attr\":\"ALLOCATION_AWARD_CATEGORY\",\"ordered\":false,\"role\":\"contrast-arm-outer\",\"values\":\"{Discretionary ,$a}\"}]",
+    "event.partition": "omnibus",
+    "qty.model": "[{\"assumptions\":[\"Baysean binomial\"],\"outcome\":\"EXIT_CODE\",\"predictors\":[\"ALLOCATION_AWARD_CATEGORY\"]}]",
+    "qty.root": "P(EXIT_CODE != 0)",
+    "qty.type": "diff-of-ratio-contrast",
+    "qty.uncertainty.form": "probability, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.type": "threshold",
+    "ref.value": "2, -2"
+  },
+  "_annotation": "***NOTE: Conditions on this one for the IR is super weird!***\n\nIR VIS: Such a weird representation, but this seems to come from translation issues which propagated from the use of the thorne character in the e.gap expression. Its easy to see why this may have propagated issues in generating a meaningful visualization. However it seems that the semantics were mostly captured but in a very different phrasing. There is also no explicit partitioning in the IR, but it is also kind of implied in the IR. \n\nThe second visualization for the IR VIS is as close to a \"just give me the results of the test\" as you can get while still outputting a visualization.\n\nNo IR: A much better visualization for answering this hypothesis, and capturing the magnitude of differences between different categories. \n\nIdea: We made the IR sufficently expressive to code the NL but the IR is losing information anyways. Getting the expressiveness right seems to have been necessary to give a fair evaluation but was not able to manage faithful translation. \n"
+}

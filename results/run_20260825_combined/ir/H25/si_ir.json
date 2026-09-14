@@ -1,0 +1,26 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "10000.0",
+    "qty.type": "ratio-contrast",
+    "qty.root": "(MAX(REQUESTED_CORE_HOURS) / PERCENTILE(REQUESTED_CORE_HOURS, 75.0))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 67,
+        "end": 68,
+        "text": ">"
+      }
+    ]
+  },
+  "warnings": []
+}

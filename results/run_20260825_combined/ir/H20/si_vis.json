@@ -1,0 +1,50 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "cpu used processors req estimate",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "series",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "supports hypothesis",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [
+      {
+        "model_class": "RLM",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": []
+      }
+    ],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.model": [
+      18,
+      19,
+      24,
+      25,
+      28,
+      30,
+      33,
+      34,
+      35
+    ]
+  },
+  "warnings": []
+}

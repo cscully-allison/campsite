@@ -1,0 +1,42 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": "0.5",
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "100 * hist['count'] / totals pd.cut(d['frac_clipped'], bins=bins, right=False, labels=bins[:-1]).astype(float) ci_low",
+    "event.partition": null,
+    "conditions": [
+      {
+        "attr": "Group",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.uncertainty.type": [
+      20,
+      30
+    ],
+    "qty.uncertainty.form": [
+      20,
+      30
+    ],
+    "qty.uncertainty.propagation": [
+      20,
+      30
+    ],
+    "ref.value": [
+      32,
+      71
+    ]
+  },
+  "warnings": []
+}

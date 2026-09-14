@@ -1,0 +1,61 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "log1p runtime seconds log1p nodes requested n jobs estimate",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "Segment",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "Supported",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [
+      {
+        "model_class": "OLS",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity",
+          "independence",
+          "homoscedasticity",
+          "normality"
+        ]
+      }
+    ],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.model": [
+      22,
+      23,
+      24,
+      35,
+      39,
+      40
+    ],
+    "qty.uncertainty.type": [
+      30
+    ],
+    "qty.uncertainty.form": [
+      30
+    ],
+    "qty.uncertainty.propagation": [
+      30
+    ]
+  },
+  "warnings": []
+}

@@ -1,0 +1,18 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<=",
+    "ref.type": "threshold",
+    "ref.value": 10,
+    "qty.type": "diff-contrast",
+    "qty.root": "log1p(RUNTIME SECONDS)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "information criterion",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": "[{\"outcoumes\": log1p(RUNTIME_SECONDS)\",\"predictors\":[\u00de]\n,\"assumptions\": [\"two-component mixture\"]},{\"outcoumes\":log1p(RUNTIME_SECONDS),\"predictors\":[\u00de]\n,\"assumptions\": [\"one component logramithic\"}]]",
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {},
+  "warnings": []
+}

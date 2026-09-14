@@ -1,0 +1,36 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "NOT BETEEN",
+    "ref.type": "threshold",
+    "ref.value": 0,
+    "qty.type": "diff-contrast",
+    "qty.root": "logistic regression coefficient (difference on log odds scale)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": [
+      {
+        "outcome": "state_simple = TIMEOUT",
+        "predictors": [
+          "partition",
+          "hour"
+        ],
+        "assumptions": [
+          "logistic regression"
+        ]
+      }
+    ],
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "partition",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

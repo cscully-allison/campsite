@@ -1,0 +1,25 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": -10,
+    "qty.type": "diff-contrast",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "information criterion",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": "[{\"outcomes\": \"median queue_wait\",\"predictors\": \u00de\n,\"assumptions\": [\"two-regime Hidden Markov model\"]},{\"outcomes\": \"median queue_wait\",\"predictors\": \u00de\n,\"assumptions\": [\"one-regime Hidden Markov model\"]}]",
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "date",
+        "role": "unit-change",
+        "values": "daily",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

@@ -1,0 +1,1 @@
+LET SUBJECT @s.bic2 := BIC(gaussian_mixture_2([GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, GPU_TEMPERATURE_AVG], [])) ; SUBJECT @s.bic1 := BIC(gaussian_mixture_1([GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, GPU_TEMPERATURE_AVG], [])) IN (@s.bic1 - @s.bic2) >= 10

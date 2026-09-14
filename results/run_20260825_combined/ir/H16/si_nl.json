@@ -1,0 +1,35 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0,
+    "qty.type": "diff-of-diff-contrast",
+    "qty.root": "association of log1p(RUNTIME_SECONDS) with log1p(NODES_REQUESTED)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "push-forward",
+    "qty.model": [
+      {
+        "outcome": "log1p(RUNTIME_SECONDS)",
+        "predictors": [
+          "log1p(NODES_REQUESTED)"
+        ],
+        "assumptions": [
+          "segmented regression"
+        ]
+      }
+    ],
+    "event.partition": "none",
+    "conditions": [
+      {
+        "attr": "log1p(NODES_REQUESTED)",
+        "role": "contrast-arm",
+        "values": "{< \u00de, >= \u00de}",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

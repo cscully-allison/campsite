@@ -1,0 +1,1 @@
+LET SUBJECT @s.ci := confidence_interval(robust_regression([ᚦ(processors_req)], [ᚦ(cpu_used)])) ; EXPR @e.ci_upper := MAX(@s.ci) WHERE state_simple = "COMPLETED" ; EXPR @e.slope := expectation(robust_regression([ᚦ(processors_req)], [ᚦ(cpu_used)])) WHERE state_simple = "COMPLETED" IN (@e.slope WHERE (@e.ci_upper < 1)) < 1

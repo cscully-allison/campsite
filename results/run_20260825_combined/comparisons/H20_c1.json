@@ -1,0 +1,228 @@
+[
+  {
+    "field_id": "comparator",
+    "nl_value": "<",
+    "ir_value": "<",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "conditions",
+    "nl_value": [
+      {
+        "attr": "state_simple",
+        "role": "filter",
+        "values": "= COMPLETED",
+        "ordered": false
+      }
+    ],
+    "ir_value": [
+      {
+        "attr": "state_simple",
+        "role": "filter",
+        "values": "= COMPLETED",
+        "ordered": false
+      }
+    ],
+    "vis_value": [],
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0000000000000002,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "event.partition",
+    "nl_value": "single",
+    "ir_value": "single",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.model",
+    "nl_value": "[{\"outcome\": \"log1p(cpu_used)\", \"predictors\": [\"log1p(processors_req)\"\"], \"assumptions\":[\"robust regression\"] }]",
+    "ir_value": [],
+    "vis_value": [
+      {
+        "model_class": "RLM",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": []
+      }
+    ],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": []
+  },
+  {
+    "field_id": "qty.root",
+    "nl_value": "slope of log1p(cpu_used) over log1p(processors_req)",
+    "ir_value": "MAX(SubjectRef(type='subject_ref', name='@s.ci'))",
+    "vis_value": "estimate",
+    "nl_ir_pass": false,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.root",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "slope of log1p(cpu_used) over log1p(processors_req)",
+        "observed": "MAX(SubjectRef(type='subject_ref', name='@s.ci'))",
+        "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+      },
+      {
+        "field_id": "qty.root",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "MAX(SubjectRef(type='subject_ref', name='@s.ci'))",
+        "observed": "estimate",
+        "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.type",
+    "nl_value": "association",
+    "ir_value": "level",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "association",
+        "observed": "level",
+        "message": "NL\u2192IR mismatch: 'association' vs 'level'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.form",
+    "nl_value": "interval",
+    "ir_value": "NA",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.form",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "interval",
+        "observed": "NA",
+        "message": "NL\u2192IR mismatch: 'interval' vs 'NA'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.propagation",
+    "nl_value": "direct",
+    "ir_value": "NA",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.propagation",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "direct",
+        "observed": "NA",
+        "message": "NL\u2192IR mismatch: 'direct' vs 'NA'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.type",
+    "nl_value": "modeled",
+    "ir_value": "none",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "modeled",
+        "observed": "none",
+        "message": "NL\u2192IR mismatch: 'modeled' vs 'none'"
+      }
+    ]
+  },
+  {
+    "field_id": "ref.type",
+    "nl_value": "threshold",
+    "ir_value": "threshold",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.value",
+    "nl_value": 1,
+    "ir_value": "1.0",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "ref.value",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "1",
+        "observed": "1.0",
+        "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  }
+]

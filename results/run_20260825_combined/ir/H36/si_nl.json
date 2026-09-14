@@ -1,0 +1,18 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<=",
+    "ref.type": "threshold",
+    "ref.value": -10,
+    "qty.type": "diff-contrast",
+    "qty.root": "standardized GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, and GPU_TEMPERATURE_AVG",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "information criterion",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": "[{\"outcomes\": [\"standardized GPU_UTILIZATION_AVG\", \"GPU_POWER_USAGE_AVG\", \"GPU_TEMPERATURE_AVG\"],\"predictors\": \u00de\n,\"assumptions\": [\"two-component Gaussian mixture\"]}, {\"outcomes\": [\"standardized GPU_UTILIZATION_AVG\", \"GPU_POWER_USAGE_AVG\", \"GPU_TEMPERATURE_AVG\"],\"predictors\": \u00de\n,\"assumptions\": [\"one-component Gaussian mixture\"]}]",
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {},
+  "warnings": []
+}

@@ -1,0 +1,56 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "100.0 * hist_df['count'] / hist_df['count'].sum() bin_start",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "region",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "what",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.uncertainty.type": [
+      14,
+      15,
+      19,
+      27,
+      28,
+      29
+    ],
+    "qty.uncertainty.form": [
+      14,
+      15,
+      19,
+      27,
+      28,
+      29
+    ],
+    "qty.uncertainty.propagation": [
+      14,
+      15,
+      19,
+      27,
+      28,
+      29
+    ]
+  },
+  "warnings": []
+}

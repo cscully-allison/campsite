@@ -1,0 +1,34 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":\"partition\",\"ordered\":false,\"role\":\"stratification-key\",\"values\":\"each\"},{\"attr\":\"CONTAINS(partition, gpu)\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= True\"},{\"attr\":\"gpus_requested\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{> 1, = 1}\"}]",
+    "qty.root": "MEDIAN(cpu_eff)"
+  },
+  "nl": {
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "comparator": "<",
+    "conditions": "[{\"attr\":\"partition\",\"ordered\":false,\"role\":\"stratification-key\",\"values\":\"each\"},{\"attr\":\"CONTAINS(partition, gpu)\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= True\"},{\"attr\":\"gpus_requested\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{> 1, = 1}\"}]",
+    "event.partition": "stratified",
+    "qty.root": "MEDIAN(cpu_eff)",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "dervied",
+    "ref.type": "threshold",
+    "ref.value": "0.0"
+  },
+  "vis_c2": {
+    "comparator": "NA",
+    "conditions": "[{\"attr\":\"partition\",\"ordered\":false,\"role\":\"filter\",\"values\":\"contains \\\"gpu\\\"\"},{\"attr\":\"gpus_requested\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{> 1, = 1}\"}]",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"rank-based test\"],\"outcome\":\"underspecified\",\"predictors\":\"underspecified\"}]",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.type": "NA",
+    "ref.value": "NA"
+  },
+  "_annotation": "OOOH interesting ambiguity here. Does the within mean stratified within EACH GPU partition or does this mean we are defining a group that is the union of all partitions whose name contains \"GPU\". I really like the stratified interpretation as it gives me as it gives me much more information and answers the same question, but maybe more subtly. \n\nThe trend between IR good at hypotheses about the data vs bad at hypotheses about statistical methods continues."
+}

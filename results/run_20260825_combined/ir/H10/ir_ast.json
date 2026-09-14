@@ -1,0 +1,47 @@
+{
+  "hypothesis": {
+    "type": "hypothesis",
+    "event": {
+      "type": "comparison",
+      "quantity": {
+        "type": "conditioned_expr",
+        "expr": {
+          "type": "extract",
+          "extract_type": "p_value",
+          "model": {
+            "type": "model",
+            "ident": "wilcoxon_signed_rank",
+            "predictors": [
+              {
+                "type": "unspecified"
+              }
+            ],
+            "outcomes": [
+              {
+                "type": "attr",
+                "name": "GPU_TEMPERATURE_AVG"
+              }
+            ]
+          }
+        },
+        "predicate": {
+          "type": "predicate",
+          "kind": "comparison",
+          "attr": "HOST",
+          "comparator": "=",
+          "value": "x3001c0s1b0n0",
+          "lhs": null,
+          "rhs": null
+        }
+      },
+      "comparator": "<",
+      "referent": {
+        "type": "const",
+        "value": 0.01
+      }
+    },
+    "across_partition": null,
+    "within_partition": null
+  },
+  "errors": []
+}

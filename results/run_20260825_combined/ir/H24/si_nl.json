@@ -1,0 +1,18 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "ratio-contrast",
+    "qty.root": "GPU_POWER_USAGE_AVG as a function of GPU_UTILIZATION_AVG ",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "push-forward",
+    "qty.model": "[{\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"generalized additive model\"]}, {\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"linear model\"]}, {\"outcome\": \"likelihood ratio\", predictors: [], assumptions: [\"likelihood ratio test\"]}]",
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {},
+  "warnings": []
+}

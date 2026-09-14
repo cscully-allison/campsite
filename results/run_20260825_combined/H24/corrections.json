@@ -1,0 +1,37 @@
+{
+  "ir": {
+    "qty.model": "[{\"outcome\":\"GPU_POWER_USAGE\",\"predictors\":[\"GPU_UTILIZATION_AVG\"],\"assumptions\":[\"generalized additive model\"]}]",
+    "qty.root": "GPU_POWER_USAGE_AVG as a function of GPU_UTILIZATION_AVG ",
+    "qty.uncertainty.form": "p-value"
+  },
+  "nl": {
+    "qty.model": "[{\"outcome\":\"GPU_POWER_USAGE\",\"predictors\":[\"GPU_UTILIZATION_AVG\"],\"assumptions\":[\"generalized additive model\"]},{\"outcome\":\"GPU_POWER_USAGE\",\"predictors\":[\"GPU_UTILIZATION_AVG\"],\"assumptions\":[\"linear model\"]},{\"outcome\":\"likelihood ratio\",\"predictors\":[],\"assumptions\":[\"likelihood ratio test\"]}]",
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "event.partition": "single",
+    "qty.model": "[{\"outcome\":\"GPU_POWER_USAGE\",\"predictors\":[\"GPU_UTILIZATION_AVG\"],\"assumptions\":[\"generalized additive model\"]},{\"outcome\":\"GPU_POWER_USAGE\",\"predictors\":[\"GPU_UTILIZATION_AVG\"],\"assumptions\":[\"linear model\"]},{\"outcome\":\"\",\"predictors\":[],\"assumptions\":[\"joint F-test\"]}]",
+    "qty.root": "GPU_POWER_USAGE_AVG as a function of GPU_UTILIZATION_AVG ",
+    "qty.type": "level",
+    "qty.uncertainty.form": "p-value, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "threshold",
+    "ref.value": "0.01",
+    "comparator": "absent"
+  },
+  "vis_c2": {
+    "conditions": "[]",
+    "event.partition": "single",
+    "qty.model": "[{\"outcome\":\"GPU_POWER_USAGE\",\"predictors\":[\"GPU_UTILIZATION_AVG\"],\"assumptions\":[\"generalized additive model\"]},{\"outcome\":\"GPU_POWER_USAGE\",\"predictors\":[\"GPU_UTILIZATION_AVG\"],\"assumptions\":[\"linear model\"]},{\"outcome\":\"\",\"predictors\":[],\"assumptions\":[\"CHI squared test\"]}]",
+    "qty.root": "GPU_POWER_USAGE_AVG as a function of GPU_UTILIZATION_AVG ",
+    "qty.type": "ratio-contrast",
+    "qty.uncertainty.form": "p-value, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "NA",
+    "comparator": "=",
+    "ref.value": "NA"
+  },
+  "_annotation": "I have no way to asses the accuracy and applicability of these charts. And they are very different. The no-IR chart seems more intuitive for me to understand but maybe the IR chart conforms to some convention I am unaware of.\n\nBoth clearly reject the hypothesis in text. We do not see an example here of a context + focused visualization like other hypotheses.\n\nThe chi2 test in the no IR condition seems to have broken and produced a nan p-value. Maybe a poor choice of test or a code issue. I'm unsure."
+}

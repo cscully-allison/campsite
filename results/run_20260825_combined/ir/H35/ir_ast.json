@@ -1,0 +1,112 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.hh",
+        "expr": {
+          "type": "unit_series",
+          "func_call": {
+            "type": "func",
+            "name": "MEDIAN",
+            "args": [
+              {
+                "type": "attr",
+                "name": "GPU_UTILIZATION_AVG"
+              }
+            ]
+          },
+          "grouping": [
+            {
+              "type": "grouping_key",
+              "attr": "HOST",
+              "func": null,
+              "args": []
+            },
+            {
+              "type": "grouping_key",
+              "attr": "TIMESTAMP",
+              "func": "HOUR",
+              "args": []
+            }
+          ]
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.edge",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "expr_ref",
+            "name": "@e.hh"
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "disjunction",
+            "attr": "",
+            "comparator": "=",
+            "value": 0,
+            "lhs": {
+              "type": "predicate",
+              "kind": "comparison",
+              "attr": "@e.hh",
+              "comparator": "<=",
+              "value": 5.0,
+              "lhs": null,
+              "rhs": null
+            },
+            "rhs": {
+              "type": "predicate",
+              "kind": "comparison",
+              "attr": "@e.hh",
+              "comparator": ">=",
+              "value": 95.0,
+              "lhs": null,
+              "rhs": null
+            }
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "binary",
+          "lhs": {
+            "type": "func",
+            "name": "COUNT",
+            "args": [
+              {
+                "type": "expr_ref",
+                "name": "@e.edge"
+              }
+            ]
+          },
+          "op": "/",
+          "rhs": {
+            "type": "func",
+            "name": "COUNT",
+            "args": [
+              {
+                "type": "expr_ref",
+                "name": "@e.hh"
+              }
+            ]
+          }
+        },
+        "comparator": ">=",
+        "referent": {
+          "type": "const",
+          "value": 0.4
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

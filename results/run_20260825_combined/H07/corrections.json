@@ -1,0 +1,75 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":\"partition\",\"ordered\":true,\"role\":\"partition-key\",\"values\":\"each\"},{\"attr\":\"partition\",\"ordered\":true,\"role\":\"filter\",\"values\":\"COUNT(*) < 5\"}]",
+    "event.partition": "omnibus",
+    "qty.root": "(COUNT(id) where state_simple = NODE_FAIL) / COUNT(id)",
+    "ref.value": "0"
+  },
+  "nl": {
+    "qty.model": "[]",
+    "qty.root": "COUNT(*) WHERE state_simple = NODE_FAIL / COUNT(*)"
+  },
+  "vis_c1": {
+    "qty.root": "COUNT(id) WHERE state_simple = NODE_FAIL) / COUNT(id)",
+    "qty.type": "level",
+    "qty.uncertainty.form": "variance, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.value": "mean(rate)",
+    "comparator": "!=",
+    "ref.type": "computed"
+  },
+  "vis_c2": {
+    "comparator": "missing",
+    "conditions": "[{\"attr\":\"partition\",\"ordered\":true,\"role\":\"filter\",\"values\":\"top_5_by_record_count\"},{\"attr\":\"partition\",\"ordered\":true,\"role\":\"partition-key\",\"values\":\"each\"}]",
+    "event.partition": "omnibus",
+    "qty.model": "[{\"assumptions\":[\"chi squared test\"],\"predictors\":[\"partition\"],\"outcomes\":[\"queue_wait\"]}]",
+    "qty.root": "COUNT(*) WHERE state_simple=NODE_FAIL / COUNT(*)",
+    "qty.type": "level",
+    "qty.uncertainty.form": "interval, p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived, modeled",
+    "ref.type": "absent",
+    "ref.value": "\u00de"
+  },
+  "_code_lines": {
+    "vis_c1": {
+      "conditions": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "qty.root": [
+        11,
+        13,
+        14,
+        15,
+        16,
+        18
+      ],
+      "qty.uncertainty.propagation": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        60
+      ]
+    },
+    "vis_c2": {
+      "qty.root": [
+        20,
+        22
+      ]
+    }
+  },
+  "_annotation": "IR: This is a really clear example of how the thorn may be a double edged sword when removed from the context of the original natural language representation of a hypothesis. The LLM struggled to convey most_frequent by job count in the semantics of the grammar, which should be possible but there may be constraints on what can be expressed on the right hand side of a predicate expression. It used the \u16a6 semi-correctly in our design, as an escape hatch however the filter was fairly ambigious. It may just not have known how to summarize \"most frequent partitions\" in as  function of job counts. However this was too vague for the code generator and it read the IR as suggesting it filter for a semantically opposite set (partition with small job counts (<= 5) which is a NULL set on this dataset). More scaffolding is required to allow for encoding natural language semantics in the function name instead of a \u16a6. This hurts the formal boundedness of the grammar however and highlights a tension between making a usable grammar and sound grammar in the formal sense.\n\nThe comment did preserve the ambiguity implied by the thorne and code generation recovered thanks to this catch by assuming we want to exclude small samples from our test. Something to say about intentional ambiguity leaving room for error recovery here despite being the source of the error. Also, the final visualization is usable to test the hypothesis.\n\nAlso I don't know where Standard Deviation came from either. The LLM really messed up on this one.\n\nThere will be a lot of drift with this one.\n\nNo IR: Basically the same visualization as the IR but with the correct filter over the dataset (which is of course a critical component). This one does add confidence intervals however and which leads us to identify that the difference between standard standby and shared may not be significant provoking a more focused deeper analysis on these two. A pairwise hypothesis may have been more meaningful here and also in all \"differ by\" examples."
+}

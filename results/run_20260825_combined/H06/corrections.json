@@ -1,0 +1,84 @@
+{
+  "ir": {
+    "qty.model": "[{\"assumptions\":[\"kruskal-wallis test\"],\"outcome\":\"queue_wait\",\"predictors\":[\"partition\"]}]",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.type": "association",
+    "qty.uncertainty.form": "p-value"
+  },
+  "nl": {
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "comparator": "NA",
+    "conditions": "[{\"attr\":\"partition\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"},{\"attr\":\"partition\",\"ordered\":false,\"role\":\"filter\",\"values\":\"{standard, short, shared, gpu-h100}\"}]",
+    "qty.model": "[{\"assumptions\":[\"kruskal-wallis test\"],\"outcome\":\"queue_wait\",\"predictors\":[\"partition\"]}]",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.type": "association",
+    "qty.uncertainty.form": "p-value, distribution, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.type": "NA",
+    "ref.value": "NA"
+  },
+  "vis_c2": {
+    "comparator": "NA",
+    "conditions": "[{\"attr\":\"partition\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"},{\"attr\":\"partition\",\"ordered\":false,\"role\":\"filter\",\"values\":\"{standard, short, shared, gpu-h100}\"}]",
+    "event.partition": "omnibus",
+    "qty.model": "[{\"assumptions\":[\"kruskal-wallis test\"],\"outcome\":\"queue_wait\",\"predictors\":[\"partition\"]}]",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.type": "association",
+    "qty.uncertainty.form": "p-value, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.type": "NA",
+    "ref.value": "NA"
+  },
+  "_code_lines": {
+    "vis_c1": {
+      "conditions": [
+        9,
+        14,
+        18
+      ],
+      "qty.model": [
+        18,
+        22,
+        25
+      ],
+      "qty.root": [
+        21,
+        22,
+        25
+      ],
+      "qty.type": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        22
+      ]
+    },
+    "vis_c2": {
+      "conditions": [
+        9,
+        14,
+        20
+      ],
+      "qty.model": [
+        17,
+        18,
+        20,
+        21
+      ],
+      "qty.root": [
+        17,
+        18,
+        20,
+        21
+      ]
+    }
+  },
+  "_annotation": "IR: Visualization broken in several places. But again there are so many visualizations it appears as though it hoped one would work. Visualization B seems to \"B\" :p the one that worked out for it. Just barely. Looks like this is a case where the LLM put a space in the name of a field in a dataframe \"observed p_value\". It was trying to build up some PDFs which is interesting although they did not materialize.\n\n08.26.26: Attempts to rectify this issue did not seem to fix it. So I am uncertain what caused this problem. It is likely tied to color encoding choices.\n\nNo IR: (Almost) rainbow color map! With a gradient legend even though the domain of encoded mean ranks is 4 numbers. This visualization is really compounding the \"bad\" visualization design choices. The black rules look like annotation lines too. On top of this, the distributions are only captured with CIs making the bar encodings interesting choices. The mean rank is not that important to me to just visually test this hypothesis; but also, a visualization may not be needed either. It does convey more of the implied omnibus element though by showing me HOW they are different. A summary statistic will not tell me much about how these four categories differ. \n\nThe no-ir did not use statmodels and implemented the model itself.\n\nTogether these are the two worst visualizations I have seen thus far.\n"
+}

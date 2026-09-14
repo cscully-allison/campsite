@@ -1,0 +1,45 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">=",
+    "ref.type": "threshold",
+    "ref.value": "0.1",
+    "qty.type": "diff-contrast",
+    "qty.root": "(ExprRef(type='expr_ref', name='@e.max_host_prob') - ExprRef(type='expr_ref', name='@e.fleet_prob'))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 132,
+        "end": 134,
+        "text": ">="
+      },
+      {
+        "start": 347,
+        "end": 349,
+        "text": ">="
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 350,
+        "end": 353,
+        "text": "0.1"
+      }
+    ],
+    "event.partition": [
+      {
+        "start": 187,
+        "end": 191,
+        "text": "EACH"
+      }
+    ]
+  },
+  "warnings": []
+}

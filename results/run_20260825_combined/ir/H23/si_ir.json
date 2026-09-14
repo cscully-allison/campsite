@@ -1,0 +1,53 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "0.0",
+    "qty.type": "diff-contrast",
+    "qty.root": "(MEDIAN(ExprRef(type='expr_ref', name='@e.high')) - MEDIAN(ExprRef(type='expr_ref', name='@e.low')))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 127,
+        "end": 128,
+        "text": ">"
+      },
+      {
+        "start": 299,
+        "end": 300,
+        "text": ">"
+      }
+    ],
+    "event.partition": [
+      {
+        "start": 51,
+        "end": 55,
+        "text": "EACH"
+      },
+      {
+        "start": 64,
+        "end": 68,
+        "text": "EACH"
+      },
+      {
+        "start": 180,
+        "end": 184,
+        "text": "EACH"
+      },
+      {
+        "start": 193,
+        "end": 197,
+        "text": "EACH"
+      }
+    ]
+  },
+  "warnings": []
+}

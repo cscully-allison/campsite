@@ -1,0 +1,37 @@
+{
+  "vis_c1": {
+    "comparator": ">",
+    "conditions": "[]",
+    "event.partition": "single",
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.form": "interval, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "ref.type": "threshold",
+    "ref.value": "90",
+    "qty.root": "GPU_UTILIZATION_AVG",
+    "qty.type": "level"
+  },
+  "ir": {
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.root": "GPU_UTILIZATION_AVG",
+    "qty.type": "level"
+  },
+  "nl": {
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": "[]"
+  },
+  "vis_c2": {
+    "event.partition": "single",
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "90",
+    "qty.type": "level",
+    "qty.root": "GPU_UTILIZATION_AVG",
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.form": "interval, distribution",
+    "qty.uncertainty.propagation": "captured"
+  },
+  "_annotation": "At a glace, the visualizations are mostly the same design but the IR vis seems to be a little bit prettier and evidence less rendering errors. The IR conditon is not encoding an easy to understand summary of the hypothesis and encoding the requested computation directly. It encodes the entire IR in the title, which could be confusing if the IR is used as a true intermediate rpresenation intended to be hidden from view. \n\nThe no ir condition has no legend and also has some over plotting errors.\n\nThe structure of the IR seems to be correlated with a more structured visual output. It seems like it guides the LLM in generation by listing out the relevant elements of the hypothesis or perhaps allows for greater structured hallucination. IDK.\n\nThis hypothesis feels like it is missing a clause. The IQR is 90 percentage points of what? Presumably 90% gpu_utilization_avg but why would the phrasing not be 90% is within the IQR. Although this was caused by out partial vagueness criteria this is the type of underspecification I would expect to be caught in a human in the loop specification process.\n\nBoth visualization agree that this is not supported.\n\n"
+}

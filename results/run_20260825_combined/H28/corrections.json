@@ -1,0 +1,41 @@
+{
+  "ir": {
+    "qty.root": "log1p(RUNTIME SECONDS)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "information criterion",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": "[{\"outcomes\":\"log1p(RUNTIME_SECONDS)\",\"predictors\":[\"\u00de\"],\"assumptions\":[\"two-component mixture\"]},{\"outcomes\":\"log1p(RUNTIME_SECONDS)\",\"predictors\":[\"\u00de\"],\"assumptions\":[\"one component logramithic\"]}]"
+  },
+  "nl": {
+    "qty.model": "[{\"outcomes\":\"log1p(RUNTIME_SECONDS)\",\"predictors\":[\"\u00de\"],\"assumptions\":[\"two-component mixture\"]},{\"outcomes\":\"log1p(RUNTIME_SECONDS)\",\"predictors\":[\"\u00de\"],\"assumptions\":[\"one component logramithic\"]}]",
+    "comparator": ">=",
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "qty.model": "[{\"outcomes\":\"log1p(RUNTIME_SECONDS)\",\"predictors\":[\"\u00de\"],\"assumptions\":[\"two-component mixture\"]},{\"outcomes\":\"log1p(RUNTIME_SECONDS)\",\"predictors\":[\"\u00de\"],\"assumptions\":[\"one component logramithic\"]}]",
+    "comparator": ">=",
+    "ref.type": "threshold",
+    "ref.value": "10",
+    "qty.type": "diff-contrast",
+    "qty.root": "log1p(RUNTIME SECONDS)",
+    "qty.uncertainty.type": "modeled, derived",
+    "qty.uncertainty.form": "information criterion, distribution ",
+    "qty.uncertainty.propagation": "captured",
+    "event.partition": "single",
+    "conditions": "[]"
+  },
+  "vis_c2": {
+    "event.partition": "single",
+    "conditions": "[]",
+    "comparator": ">=",
+    "ref.type": "threshold",
+    "ref.value": "10",
+    "qty.type": "diff-contrast",
+    "qty.root": "log1p(RUNTIME SECONDS)",
+    "qty.uncertainty.type": "modeled, derived",
+    "qty.uncertainty.form": "information criterion, distribution ",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": "[{\"outcomes\":\"log1p(RUNTIME_SECONDS)\",\"predictors\":[\"\u00de\"],\"assumptions\":[\"two-component mixture\"]},{\"outcomes\":\"log1p(RUNTIME_SECONDS)\",\"predictors\":[\"\u00de\"],\"assumptions\":[\"one component logramithic\"]}]"
+  },
+  "_annotation": "Comparisions of BIC. The IR generation recovered nicely from our observed grammar deficiencies to encode the log1p information in the name of the variable. It is good at recovering  from some semantic drift caused by errors in grammar specification.\n\nVisualizations between both are mostly the same. The IR includes the mixture components and frames everything as a high level question: \"Is job runtime bimodal?\" An interesting example of how the LLM unpacks the ir to extract semantic information.\n\n I like the look of the no IR a bit better but it does not encode the specific test in a visualization. it just places it on the vis in text, which is actually a better encoding because the IR conditions supplemental vis makes no sense and is hard to read. "
+}

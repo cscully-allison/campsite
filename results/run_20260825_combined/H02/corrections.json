@@ -1,0 +1,90 @@
+{
+  "ir": {
+    "qty.model": "[{\"assumptions\":[\"kruskal-wallis test\"],\"outcomes\":[\"QUEUED_WAIT_SECONDS\"],\"predictors\":[\"QUEUE_NAME\"]}]",
+    "qty.root": "MEDIAN(QUEUED_WAIT_SECONDS)",
+    "qty.uncertainty.form": "p-value"
+  },
+  "nl": {
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "conditions": "[{\"attr\":\"QUEUE_NAME\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"},{\"attr\":\"QUEUE_NAME\",\"ordered\":false,\"role\":\"filter\",\"values\":\"{tiny, nre-priority, diag, debug, lustre_scaling}\"}]",
+    "qty.model": "[{\"assumptions\":[\"kruskal-wallis test\"],\"outcomes\":[\"QUEUED_WAIT_SECONDS\"],\"predictors\":[\"QUEUE_NAME\"]}]",
+    "qty.root": "MEDIAN(QUEUED_WAIT_SECONDS)",
+    "qty.type": "association",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "threshold",
+    "ref.value": "0.01",
+    "comparator": "<"
+  },
+  "vis_c2": {
+    "comparator": "NA",
+    "qty.model": "[{\"assumptions\":[\"rank-based ANOVA\"],\"outcomes\":[\"QUEUED_WAIT_SECONDS\"],\"predictors\":[\"QUEUE_NAME\"]}]",
+    "qty.type": "association",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "threshold",
+    "ref.value": "315786"
+  },
+  "_code_lines": {
+    "vis_c1": {
+      "conditions": [
+        9,
+        12,
+        22
+      ],
+      "qty.model": [
+        115
+      ],
+      "qty.root": [
+        28,
+        46,
+        91
+      ],
+      "qty.type": [
+        115
+      ],
+      "ref.type": [
+        111,
+        112
+      ],
+      "ref.value": [
+        111
+      ]
+    },
+    "vis_c2": {
+      "conditions": [
+        6,
+        8,
+        16
+      ],
+      "qty.root": [
+        8,
+        9,
+        14,
+        16,
+        22,
+        80
+      ],
+      "qty.type": [
+        12,
+        14,
+        16,
+        17,
+        19,
+        22
+      ],
+      "qty.uncertainty.form": [
+        75,
+        76
+      ],
+      "qty.uncertainty.propagation": [
+        92
+      ]
+    }
+  },
+  "_annotation": "IR: Throwing abundant information at the viewer again. We have the queued wait distribution by queue to get the intuition of how similar our queue waits are and then a chart explicitly labeled \"the KW comparison\". Mean ranks vs overall mean rank. \n\nIn the code we see that the LLM was trying to do an rank-based ANOVA which is roughly equivalent to a KW test. The drift in semantics here appears more biased twards this construction of a KW test and this seems to have been problematic as it eschewed using a library for this.\n\nIR doing the context + direct answer model again."
+}

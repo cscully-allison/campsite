@@ -1,0 +1,25 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": 221.9125,
+    "qty.type": "level",
+    "qty.root": "MEDIAN(GPU_POWER_USAGE_AVG)",
+    "qty.uncertainty.type": "underspecified",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": "NA",
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "GPU_UTILIZATION_AVG",
+        "role": "filter",
+        "values": ">= 98.5",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

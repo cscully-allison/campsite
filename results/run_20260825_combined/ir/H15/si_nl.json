@@ -1,0 +1,25 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.5,
+    "qty.type": "level",
+    "qty.root": "MEDIAN(RUNTIME_SECONDS/WALLTIME_SECONDS)",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": "NA",
+    "event.partition": "none",
+    "conditions": [
+      {
+        "attr": "WALLTIME_SECONDS",
+        "role": "filter",
+        "values": ">= 5400",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

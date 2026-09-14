@@ -1,0 +1,59 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": "0.01",
+    "qty.type": "level",
+    "qty.root": "p_value(generalized_additive_model([GPU_UTILIZATION_AVG], [GPU_POWER_USAGE_AVG]))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "model": "generalized_additive_model",
+        "characteristic": "p_value",
+        "predictors": [
+          "GPU_UTILIZATION_AVG"
+        ],
+        "outcomes": [
+          "GPU_POWER_USAGE_AVG"
+        ],
+        "assumptions": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 82,
+        "end": 83,
+        "text": "<"
+      }
+    ],
+    "qty.root": [
+      {
+        "start": 0,
+        "end": 81,
+        "text": "p_value(generalized_additive_model([GPU_UTILIZATION_AVG], [GPU_POWER_USAGE_AVG]))"
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 84,
+        "end": 88,
+        "text": "0.01"
+      }
+    ],
+    "qty.model": [
+      {
+        "start": 8,
+        "end": 34,
+        "text": "generalized_additive_model"
+      }
+    ]
+  },
+  "warnings": []
+}

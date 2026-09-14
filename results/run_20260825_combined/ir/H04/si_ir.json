@@ -1,0 +1,57 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "0.8",
+    "qty.type": "level",
+    "qty.root": "SubjectRef(type='subject_ref', name='@s.post')",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "@e.gap",
+        "role": "filter",
+        "values": ">= 0.02",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 247,
+        "end": 248,
+        "text": ">"
+      },
+      {
+        "start": 255,
+        "end": 256,
+        "text": ">"
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 257,
+        "end": 260,
+        "text": "0.8"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 70,
+        "end": 76,
+        "text": "@e.gap"
+      },
+      {
+        "start": 240,
+        "end": 246,
+        "text": "@e.gap"
+      }
+    ]
+  },
+  "warnings": []
+}

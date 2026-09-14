@@ -1,0 +1,31 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": 0.25,
+    "qty.type": "ratio-contrast",
+    "qty.root": "SUM(cpu_energy_tdp_estimated_max_watt_hours)",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": "NA",
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "state_simple",
+        "role": "filter",
+        "values": "= COMPLETED",
+        "ordered": false
+      },
+      {
+        "attr": "cpu_eff",
+        "role": "contrast-arm",
+        "values": "{<= 0.030006, any}",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

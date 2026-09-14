@@ -1,0 +1,186 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.host_count",
+        "expr": {
+          "type": "unit_series",
+          "func_call": {
+            "type": "func",
+            "name": "COUNT",
+            "args": [
+              {
+                "type": "const",
+                "value": "*"
+              }
+            ]
+          },
+          "grouping": [
+            {
+              "type": "grouping_key",
+              "attr": "HOST",
+              "func": null,
+              "args": []
+            }
+          ]
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.top_cut",
+        "expr": {
+          "type": "func",
+          "name": "PERCENTILE",
+          "args": [
+            {
+              "type": "expr_ref",
+              "name": "@e.host_count"
+            },
+            {
+              "type": "const",
+              "value": 90.0
+            }
+          ]
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.hot_share_top",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "binary",
+            "lhs": {
+              "type": "conditioned_expr",
+              "expr": {
+                "type": "func",
+                "name": "COUNT",
+                "args": [
+                  {
+                    "type": "const",
+                    "value": "*"
+                  }
+                ]
+              },
+              "predicate": {
+                "type": "predicate",
+                "kind": "comparison",
+                "attr": "GPU_TEMPERATURE_AVG",
+                "comparator": ">=",
+                "value": 54.25,
+                "lhs": null,
+                "rhs": null
+              }
+            },
+            "op": "/",
+            "rhs": {
+              "type": "func",
+              "name": "COUNT",
+              "args": [
+                {
+                  "type": "const",
+                  "value": "*"
+                }
+              ]
+            }
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "@e.host_count",
+            "comparator": ">=",
+            "value": {
+              "type": "expr_ref",
+              "name": "@e.top_cut"
+            },
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.hot_share_rest",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "binary",
+            "lhs": {
+              "type": "conditioned_expr",
+              "expr": {
+                "type": "func",
+                "name": "COUNT",
+                "args": [
+                  {
+                    "type": "const",
+                    "value": "*"
+                  }
+                ]
+              },
+              "predicate": {
+                "type": "predicate",
+                "kind": "comparison",
+                "attr": "GPU_TEMPERATURE_AVG",
+                "comparator": ">=",
+                "value": 54.25,
+                "lhs": null,
+                "rhs": null
+              }
+            },
+            "op": "/",
+            "rhs": {
+              "type": "func",
+              "name": "COUNT",
+              "args": [
+                {
+                  "type": "const",
+                  "value": "*"
+                }
+              ]
+            }
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "@e.host_count",
+            "comparator": "<",
+            "value": {
+              "type": "expr_ref",
+              "name": "@e.top_cut"
+            },
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "binary",
+          "lhs": {
+            "type": "expr_ref",
+            "name": "@e.hot_share_top"
+          },
+          "op": "-",
+          "rhs": {
+            "type": "expr_ref",
+            "name": "@e.hot_share_rest"
+          }
+        },
+        "comparator": ">",
+        "referent": {
+          "type": "const",
+          "value": 0.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

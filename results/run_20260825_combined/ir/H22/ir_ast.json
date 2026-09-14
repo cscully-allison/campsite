@@ -1,0 +1,82 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.rho",
+        "expr": {
+          "type": "func",
+          "name": "CORR",
+          "args": [
+            {
+              "type": "attr",
+              "name": "GPU_UTILIZATION_AVG"
+            },
+            {
+              "type": "attr",
+              "name": "GPU_POWER_USAGE_AVG"
+            }
+          ]
+        }
+      },
+      {
+        "type": "predicate_binding",
+        "name": "@p.sig",
+        "predicate": {
+          "type": "predicate",
+          "kind": "comparison",
+          "attr": {
+            "type": "extract",
+            "extract_type": "p_value",
+            "model": {
+              "type": "model",
+              "ident": "spearman_test",
+              "predictors": [
+                {
+                  "type": "attr",
+                  "name": "GPU_UTILIZATION_AVG"
+                }
+              ],
+              "outcomes": [
+                {
+                  "type": "attr",
+                  "name": "GPU_POWER_USAGE_AVG"
+                }
+              ]
+            }
+          },
+          "comparator": "<",
+          "value": 0.01,
+          "lhs": null,
+          "rhs": null
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "expr_ref",
+            "name": "@e.rho"
+          },
+          "predicate": {
+            "type": "predicate_ref",
+            "name": "@p.sig"
+          }
+        },
+        "comparator": ">",
+        "referent": {
+          "type": "const",
+          "value": 0.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,25 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "computed",
+    "ref.value": "5 * MEAN(COUNT(Jobs))",
+    "qty.type": "level",
+    "qty.root": "COUNT(Jobs)",
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.form": "variance",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": "NA",
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "QUEUED_DATE_ID",
+        "role": "unit-change",
+        "values": "each",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

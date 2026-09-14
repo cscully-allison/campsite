@@ -1,0 +1,35 @@
+{
+  "ir": {
+    "qty.root": "SUM(cpu_energy_tdp_estimated_max_watt_hours)",
+    "event.partition": "single",
+    "conditions": "[{\"attr\":\"state_simple\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= COMPLETED\"},{\"attr\":\"cpu_eff\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{<= 0.030006, any}\"}]"
+  },
+  "nl": {
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "event.partition": "single",
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "0.25",
+    "qty.type": "ratio-contrast",
+    "qty.root": "SUM(estimated max cpu energy)",
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "conditions": "[{\"attr\":\"state_simple\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= COMPLETED\"},{\"attr\":\"cpu_eff\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{<= 0.030006, > 0.030006}\"}]"
+  },
+  "vis_c2": {
+    "event.partition": "single",
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "conditions": "[{\"attr\":\"state_simple\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= COMPLETED\"},{\"attr\":\"cpu_eff\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{<= 0.030006, > 0.030006}\"}]",
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "0.25",
+    "qty.type": "ratio-contrast",
+    "qty.root": "SUM(cpu_energy_tdp_estimated_max_watt_hours)"
+  },
+  "_annotation": "Frequentistism is a curse on CPUs everywhere :p. But seriously more inclusion of bootstrapped CI, just because the llm can.\n\nRatio in the IR condition shown with a very nice encoding choice of a stacked bar chart making it immediately clear that the two pieces sum to the whole of our data! Although the no-IR condition conveys this with the y-axis encoding percentages, the stacked bar chart is more compelling in my opinion.\n\nAgain the IR condition seems to be working wellin the non-modeling, non-statistics cases although these color choices are not my favorite. Collectively this is pointing to an idea that our grammar is deficient for expressing modeling and needs revision. Worth talking about for future work/discussion in the paper.\n\nBoth visualizations interpret the ratio contrast as < 0.03 and > 0.03, instead of 0.03 vs all. Is this semantically equivalent? I will need to ask Alex."
+}

@@ -1,0 +1,48 @@
+{
+  "hypothesis": {
+    "type": "hypothesis",
+    "event": {
+      "type": "comparison",
+      "quantity": {
+        "type": "binary",
+        "lhs": {
+          "type": "func",
+          "name": "PERCENTILE",
+          "args": [
+            {
+              "type": "attr",
+              "name": "GPU_UTILIZATION_AVG"
+            },
+            {
+              "type": "const",
+              "value": 0.75
+            }
+          ]
+        },
+        "op": "-",
+        "rhs": {
+          "type": "func",
+          "name": "PERCENTILE",
+          "args": [
+            {
+              "type": "attr",
+              "name": "GPU_UTILIZATION_AVG"
+            },
+            {
+              "type": "const",
+              "value": 0.25
+            }
+          ]
+        }
+      },
+      "comparator": ">=",
+      "referent": {
+        "type": "const",
+        "value": 90.0
+      }
+    },
+    "across_partition": null,
+    "within_partition": null
+  },
+  "errors": []
+}

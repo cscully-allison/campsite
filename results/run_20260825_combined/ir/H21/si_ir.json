@@ -1,0 +1,59 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "221.9125",
+    "qty.type": "level",
+    "qty.root": "MEDIAN(GPU_POWER_USAGE_AVG)",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "GPU_UTILIZATION_AVG",
+        "role": "filter",
+        "values": ">= 98.5",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 54,
+        "end": 55,
+        "text": ">"
+      },
+      {
+        "start": 62,
+        "end": 63,
+        "text": ">"
+      }
+    ],
+    "qty.root": [
+      {
+        "start": 0,
+        "end": 27,
+        "text": "MEDIAN(GPU_POWER_USAGE_AVG)"
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 64,
+        "end": 72,
+        "text": "221.9125"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 34,
+        "end": 53,
+        "text": "GPU_UTILIZATION_AVG"
+      }
+    ]
+  },
+  "warnings": []
+}

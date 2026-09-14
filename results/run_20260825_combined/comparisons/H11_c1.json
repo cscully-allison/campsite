@@ -1,0 +1,203 @@
+[
+  {
+    "field_id": "comparator",
+    "nl_value": ">",
+    "ir_value": ">",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "conditions",
+    "nl_value": [
+      {
+        "attr": "HOST",
+        "role": "contrast-arm",
+        "values": "{top_decile_by_observation_count, all_other_hosts}",
+        "ordered": true
+      }
+    ],
+    "ir_value": [],
+    "vis_value": [
+      {
+        "attr": "Group",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": []
+  },
+  {
+    "field_id": "event.partition",
+    "nl_value": "single",
+    "ir_value": "single",
+    "vis_value": "omnibus",
+    "nl_ir_pass": true,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "event.partition",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "single",
+        "observed": "omnibus",
+        "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.model",
+    "nl_value": "NA",
+    "ir_value": [],
+    "vis_value": [],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.root",
+    "nl_value": "COUNT(GPU_TEMPERATURE_AVG \u2265 54.25)",
+    "ir_value": "(ExprRef(type='expr_ref', name='@e.hot_share_top') - ExprRef(type='expr_ref', name='@e.hot_share_rest'))",
+    "vis_value": "grp['hot_count'] / grp['n_rows']",
+    "nl_ir_pass": false,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.root",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "COUNT(GPU_TEMPERATURE_AVG \u2265 54.25)",
+        "observed": "(ExprRef(type='expr_ref', name='@e.hot_share_top') - ExprRef(type='expr_ref', name='@e.hot_share_rest'))",
+        "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+      },
+      {
+        "field_id": "qty.root",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "(ExprRef(type='expr_ref', name='@e.hot_share_top') - ExprRef(type='expr_ref', name='@e.hot_share_rest'))",
+        "observed": "grp['hot_count'] / grp['n_rows']",
+        "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.type",
+    "nl_value": "diff-contrast",
+    "ir_value": "diff-contrast",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.form",
+    "nl_value": "NA",
+    "ir_value": "NA",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.propagation",
+    "nl_value": "NA",
+    "ir_value": "NA",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.type",
+    "nl_value": "underspecified",
+    "ir_value": "none",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "underspecified",
+        "observed": "none",
+        "message": "NL\u2192IR mismatch: 'underspecified' vs 'none'"
+      }
+    ]
+  },
+  {
+    "field_id": "ref.type",
+    "nl_value": "threshold",
+    "ir_value": "threshold",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.value",
+    "nl_value": 0,
+    "ir_value": "0.0",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "ref.value",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "0",
+        "observed": "0.0",
+        "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  }
+]

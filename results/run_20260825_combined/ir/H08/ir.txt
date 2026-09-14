@@ -1,0 +1,1 @@
+LET SUBJECT @s.ci := confidence_interval(logistic_regression([partition, hour], [state_simple])); PREDICATE @p.excludes_zero := (MIN(@s.ci) > 0) v (MAX(@s.ci) < 0) IN (COUNT(@s.ci) WHERE @p.excludes_zero) >= 1

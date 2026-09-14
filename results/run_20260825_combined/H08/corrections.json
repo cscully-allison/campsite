@@ -1,0 +1,41 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":\"confidence interval\",\"ordered\":false,\"role\":\"filter\",\"values\":\"MIN > 0 v MAX < 0 \"}]",
+    "qty.model": "[{\"assumptions\":[\"logistic regression\"],\"outcome\":\"state_simple\",\"predictors\":[\"partition\",\"hour\"]}]",
+    "qty.root": "COUNT(logistic regression coefficient)",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled"
+  },
+  "nl": {
+    "comparator": "NOT BETWEEN",
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "comparator": "NOT BETWEEN",
+    "conditions": "[{\"attr\":\"predictor-term\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"}]",
+    "event.partition": "omnibus",
+    "qty.model": "[{\"assumptions\":[\"logistic regression\"],\"outcome\":\"state_simple=COMPLETED\",\"predictors\":[\"partition\",\"hour\"]}]",
+    "qty.root": "logistic regression coefficient (difference on log odds scale)coef",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "threshold",
+    "ref.value": "0"
+  },
+  "vis_c2": {
+    "comparator": "NOT BETWEEN",
+    "conditions": "[{\"attr\":\"partition\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"}]",
+    "event.partition": "omnibus",
+    "qty.model": "[{\"assumptions\":[\"logistic regression\"],\"outcome\":\"state_simple = TIMEOUT\",\"predictors\":[\"partition\",\"hour\"]}]",
+    "qty.root": "logistic regression coefficient (difference on log odds scale)",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "threshold",
+    "ref.value": "0"
+  },
+  "_annotation": "The IR condition did not capture that the target was specifically state-simple=timeout. It had the opportunity to pass this information through with the use of a variable name of function wrapper but did not do so. The design between the two visualizations are both directly encoding answers to the question. For some reason the IR condition evaluated and plotted more partition coefficients than the no-ir condition. Odd.\n\nTheir models behaved differently it seems like as well with debug overlapping 0 in the IR and HBW overlapping 0 in the IR condition."
+}

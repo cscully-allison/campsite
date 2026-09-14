@@ -1,0 +1,225 @@
+[
+  {
+    "field_id": "comparator",
+    "nl_value": "<",
+    "ir_value": "<",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "conditions",
+    "nl_value": [],
+    "ir_value": [],
+    "vis_value": [],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "event.partition",
+    "nl_value": "single",
+    "ir_value": "single",
+    "vis_value": "omnibus",
+    "nl_ir_pass": true,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "event.partition",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "single",
+        "observed": "omnibus",
+        "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.model",
+    "nl_value": [
+      {
+        "outcomes": "GPU_UTILIZATION_AVG",
+        "predictors": [],
+        "assumptions": [
+          "Hartigan's dip test"
+        ]
+      }
+    ],
+    "ir_value": [
+      {
+        "model": "dip_test",
+        "characteristic": "p_value",
+        "predictors": [
+          "GPU_UTILIZATION_AVG"
+        ],
+        "outcomes": [],
+        "assumptions": []
+      }
+    ],
+    "vis_value": [],
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.model",
+        "type": "missing_in_ir",
+        "criticality": "warn",
+        "expected": " Hartigan's dip test",
+        "observed": null,
+        "message": "NL item not matched in IR: \" Hartigan's dip test\""
+      }
+    ]
+  },
+  {
+    "field_id": "qty.root",
+    "nl_value": "GPU_UTILIZATION_AVG",
+    "ir_value": "p_value(dip_test([GPU_UTILIZATION_AVG], []))",
+    "vis_value": "proportion bin_start dip",
+    "nl_ir_pass": false,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 0.5773502691896258,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.root",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "GPU_UTILIZATION_AVG",
+        "observed": "p_value(dip_test([GPU_UTILIZATION_AVG], []))",
+        "message": "NL\u2192IR BoW similarity 0.58 below threshold 0.9"
+      },
+      {
+        "field_id": "qty.root",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "p_value(dip_test([GPU_UTILIZATION_AVG], []))",
+        "observed": "proportion bin_start dip",
+        "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.type",
+    "nl_value": "distribution",
+    "ir_value": "level",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "distribution",
+        "observed": "level",
+        "message": "NL\u2192IR mismatch: 'distribution' vs 'level'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.form",
+    "nl_value": "p-value",
+    "ir_value": "NA",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.form",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "p-value",
+        "observed": "NA",
+        "message": "NL\u2192IR mismatch: 'p-value' vs 'NA'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.propagation",
+    "nl_value": "direct",
+    "ir_value": "captured",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.propagation",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "direct",
+        "observed": "captured",
+        "message": "NL\u2192IR mismatch: 'direct' vs 'captured'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.type",
+    "nl_value": "modeled",
+    "ir_value": "modeled",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.type",
+    "nl_value": "threshold",
+    "ir_value": "threshold",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.value",
+    "nl_value": 0.01,
+    "ir_value": "0.01",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "subject_binding",
+        "name": "@s.frac",
+        "subject": {
+          "type": "binary",
+          "lhs": {
+            "type": "attr",
+            "name": "RUNTIME_SECONDS"
+          },
+          "op": "/",
+          "rhs": {
+            "type": "attr",
+            "name": "WALLTIME_SECONDS"
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.med",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "func",
+            "name": "MEDIAN",
+            "args": [
+              {
+                "type": "subject_ref",
+                "name": "@s.frac"
+              }
+            ]
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "WALLTIME_SECONDS",
+            "comparator": ">=",
+            "value": 5400.0,
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "expr_ref",
+          "name": "@e.med"
+        },
+        "comparator": "<",
+        "referent": {
+          "type": "const",
+          "value": 0.5
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

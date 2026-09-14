@@ -1,0 +1,35 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":[\"HOST\",\"TIMESTAMP\"],\"role\":\"cross-product\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"HOST\",\"role\":\"unit-change\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"TIMESTAMP\",\"role\":\"unit-change\",\"values\":\"hour\",\"ordered\":true},{\"attr\":\"GPU_UTILIZATION_AVG\",\"role\":\"contrast-arm\",\"values\":\"{<= 5 OR >= 95, all}\",\"ordered\":true}]",
+    "qty.root": "COUNT(host-hours)"
+  },
+  "nl": {
+    "conditions": "[{\"attr\":[\"HOST\",\"TIMESTAMP\"],\"role\":\"cross-product\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"HOST\",\"role\":\"unit-change\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"TIMESTAMP\",\"role\":\"unit-change\",\"values\":\"hour\",\"ordered\":true},{\"attr\":\"GPU_UTILIZATION_AVG\",\"role\":\"contrast-arm\",\"values\":\"{<= 5 OR >= 95, all}\",\"ordered\":true}]",
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "comparator": ">=",
+    "conditions": "[{\"attr\":[\"HOST\",\"TIMESTAMP\"],\"role\":\"cross-product\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"HOST\",\"role\":\"unit-change\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"TIMESTAMP\",\"role\":\"unit-change\",\"values\":\"hour\",\"ordered\":true},{\"attr\":\"GPU_UTILIZATION_AVG\",\"role\":\"contrast-arm\",\"values\":\"{<= 5 OR >= 95, all}\",\"ordered\":true}]",
+    "event.partition": "single",
+    "qty.root": "COUNT(host-hours)",
+    "qty.type": "ratio-contrast",
+    "qty.uncertainty.form": "distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "dervied",
+    "ref.type": "threshold",
+    "ref.value": "0.4"
+  },
+  "vis_c2": {
+    "comparator": ">=",
+    "conditions": "[{\"attr\":[\"HOST\",\"TIMESTAMP\"],\"role\":\"cross-product\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"HOST\",\"role\":\"unit-change\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"TIMESTAMP\",\"role\":\"unit-change\",\"values\":\"hour\",\"ordered\":true},{\"attr\":\"GPU_UTILIZATION_AVG\",\"role\":\"contrast-arm\",\"values\":\"{<= 5 OR >= 95, all}\",\"ordered\":true}]",
+    "event.partition": "single",
+    "qty.root": "COUNT(host-hours)",
+    "qty.type": "ratio-contrast",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "0.4"
+  },
+  "_annotation": "IR encoding a meaningful summary in the titles of the charts. The NO-IR is a little more technical, slightly more difficult to parse as non-expert. IR providing context with the focus and NO-IR answering the very focused question.\n\nThis is an interesting summary of the extreme utilization regimes the GPUs evidence. I'm sure that the admin would not like this distribution."
+}

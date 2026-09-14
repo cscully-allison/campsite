@@ -1,0 +1,1 @@
+LET SUBJECT @s.weekly_jobs := COUNT(COBALT_JOBID) BY EACH(WEEK(QUEUED_TIMESTAMP)); PREDICATE @p.busy := COUNT(COBALT_JOBID) > PERCENTILE(@s.weekly_jobs, 75); EXPR @e.failrate := ((COUNT(COBALT_JOBID) WHERE EXIT_CODE != 0) / COUNT(COBALT_JOBID)) IN ((@e.failrate WHERE @p.busy) - (@e.failrate WHERE NOT @p.busy)) > 0

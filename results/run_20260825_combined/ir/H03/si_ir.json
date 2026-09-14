@@ -1,0 +1,38 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "0.0",
+    "qty.type": "diff-contrast",
+    "qty.root": "(ExprRef(type='expr_ref', name='@e.failrate') - ExprRef(type='expr_ref', name='@e.failrate'))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 124,
+        "end": 125,
+        "text": ">"
+      },
+      {
+        "start": 312,
+        "end": 313,
+        "text": ">"
+      }
+    ],
+    "event.partition": [
+      {
+        "start": 53,
+        "end": 57,
+        "text": "EACH"
+      }
+    ]
+  },
+  "warnings": []
+}

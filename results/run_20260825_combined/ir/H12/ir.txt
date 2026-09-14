@@ -1,0 +1,1 @@
+LET SUBJECT @s.hot_model := prediction(logistic_regression([HOST], [GPU_TEMPERATURE_AVG])); PREDICATE @p.hot := GPU_TEMPERATURE_AVG >= 54.25; EXPR @e.host_prob := MEDIAN(@s.hot_model) BY EACH(HOST) WHERE @p.hot; EXPR @e.max_host_prob := MAX(@e.host_prob); EXPR @e.fleet_prob := AVG(@s.hot_model) WHERE @p.hot IN (@e.max_host_prob - @e.fleet_prob) >= 0.10

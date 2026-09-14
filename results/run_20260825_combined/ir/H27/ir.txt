@@ -1,0 +1,1 @@
+LET EXPR @e.daily_job_counts := COUNT(*) BY EACH(QUEUED_DATE_ID) IN (VARIANCE(@e.daily_job_counts) / AVG(@e.daily_job_counts)) > 5

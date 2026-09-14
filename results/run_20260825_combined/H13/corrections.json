@@ -1,0 +1,32 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":\"NODES_REQUESTED\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{>= 16, = 1}\"}]",
+    "qty.root": "MEDIAN(RUNTIME_SECONDS/NODES_REQUESTED)"
+  },
+  "nl": {},
+  "vis_c1": {
+    "conditions": "[{\"attr\":\"NODES_REQUESTED\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{>= 16, = 1}\"}]",
+    "event.partition": "single",
+    "qty.root": "MEDIAN(log10(RUNTIME_SECONDS/NODES_REQUESTED))",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "interval, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "0",
+    "comparator": "<"
+  },
+  "vis_c2": {
+    "conditions": "[{\"attr\":\"NODES_REQUESTED\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{>= 16, = 1}\"}]",
+    "event.partition": "single",
+    "qty.root": "MEDIAN(RUNTIME_SECONDS/NODES_REQUESTED)",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "interval, probability",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "0",
+    "comparator": ">="
+  },
+  "_annotation": "IR Condition: Another, \"not-really-a-visualization but the direct answer to my question\" visualization. But it is also supplemented with distributions showing the uncertainty in the dataset from which these medians are derived. And, the inclusion of the contrasting distributions tells and interesting story about the differences in the distributive shapes of high versus low node jobs.\n\nThe inclusion of the log scale on the IR representation is a very domain sensitive hallucination that is desirable when reading HPC data."
+}

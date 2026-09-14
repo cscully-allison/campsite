@@ -1,0 +1,47 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "BIC bic1 - bic2 GPU_POWER_USAGE_AVG GPU_UTILIZATION_AVG GPU_TEMPERATURE_AVG",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "Model",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "Component",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.uncertainty.type": [
+      19,
+      29,
+      52
+    ],
+    "qty.uncertainty.form": [
+      19,
+      29,
+      52
+    ],
+    "qty.uncertainty.propagation": [
+      19,
+      29,
+      52
+    ]
+  },
+  "warnings": []
+}

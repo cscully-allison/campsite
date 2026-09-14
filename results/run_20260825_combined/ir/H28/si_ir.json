@@ -1,0 +1,26 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">=",
+    "ref.type": "threshold",
+    "ref.value": "10.0",
+    "qty.type": "diff-contrast",
+    "qty.root": "(ExprRef(type='expr_ref', name='@e.bic_lognormal') - ExprRef(type='expr_ref', name='@e.bic_mixture'))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 201,
+        "end": 203,
+        "text": ">="
+      }
+    ]
+  },
+  "warnings": []
+}

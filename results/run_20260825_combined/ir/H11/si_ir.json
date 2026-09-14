@@ -1,0 +1,48 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "0.0",
+    "qty.type": "diff-contrast",
+    "qty.root": "(ExprRef(type='expr_ref', name='@e.hot_share_top') - ExprRef(type='expr_ref', name='@e.hot_share_rest'))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 164,
+        "end": 165,
+        "text": ">"
+      },
+      {
+        "start": 206,
+        "end": 207,
+        "text": ">"
+      },
+      {
+        "start": 285,
+        "end": 286,
+        "text": ">"
+      },
+      {
+        "start": 382,
+        "end": 383,
+        "text": ">"
+      }
+    ],
+    "event.partition": [
+      {
+        "start": 38,
+        "end": 42,
+        "text": "EACH"
+      }
+    ]
+  },
+  "warnings": []
+}

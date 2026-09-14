@@ -1,0 +1,34 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":\"WALLTIME_SECONDS\",\"ordered\":true,\"role\":\"filter\",\"values\":\">= 5400\"}]",
+    "qty.root": "MEDIAN(RUNTIME_SECONDS/WALLTIME_SECONDS)",
+    "event.partition": "none"
+  },
+  "nl": {
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "comparator": "<",
+    "conditions": "[{\"attr\":\"WALLTIME_SECONDS\",\"ordered\":true,\"role\":\"filter\",\"values\":\">= 5400\"}]",
+    "event.partition": "none",
+    "qty.root": "MEDIAN(RUNTIME_SECONDS/WALLTIME_SECONDS)",
+    "qty.type": "level",
+    "qty.uncertainty.form": "distribution, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "0.5"
+  },
+  "vis_c2": {
+    "comparator": "<",
+    "conditions": "[{\"attr\":\"WALLTIME_SECONDS\",\"ordered\":true,\"role\":\"filter\",\"values\":\">= 5400\"},{\"attr\":\"WALLTIME_SECONDS\",\"ordered\":true,\"role\":\"filter\",\"values\":\"< 5400\"}]",
+    "event.partition": "single",
+    "qty.root": "MEDIAN(RUNTIME_SECONDS/WALLTIME_SECONDS)",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "distribution, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold"
+  },
+  "_annotation": "The IR condition captured the intent of the hypothesis much better than the no-IR which propagated double-plotting errors as it attempted to draw charts for both the >= and < condition. It created a contrast. This may be one of the only instances thus far I have seen where the qty type has shifted. Interesting for that reason alone. \n\nThis may be a good example of our original intent with this gambit, but may also just be a coincidence."
+}

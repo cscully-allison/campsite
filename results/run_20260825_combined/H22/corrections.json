@@ -1,0 +1,39 @@
+{
+  "ir": {
+    "qty.model": "[{\"assumptions\":[\"Spearman Rank Test\"],\"outcome\":\"\",\"predictors\":[\"GPU_UTILIZATION_AVG\",\"GPU_POWER_USAGE_AVG\"]}]",
+    "qty.root": "CORR(GPU_UTLILIZATION_AVG, GPU_POWER_USAGE_AVG)",
+    "qty.type": "association",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled"
+  },
+  "nl": {
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "conditions": "[]",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"Spearman Rank Test\"],\"outcome\":\"\",\"predictors\":[\"GPU_UTILIZATION_AVG\",\"GPU_POWER_USAGE_AVG\"]}]",
+    "qty.root": "correlation between GPU_UTILIZATION_AVG and GPU_POWER_USAGE_AVG",
+    "qty.type": "association",
+    "qty.uncertainty.form": "p-value, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, dervied",
+    "ref.type": "threshold",
+    "ref.value": "0.01",
+    "comparator": "<"
+  },
+  "vis_c2": {
+    "comparator": "<",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"Spearman Rank Test\"],\"outcome\":\"\",\"predictors\":[\"GPU_UTILIZATION_AVG\",\"GPU_POWER_USAGE_AVG\"]}]",
+    "qty.root": "correlation between PERCENTILE_RANK(GPU_UTILIZATION_AVG) and PERCENTILE_RANK(GPU_POWER_USAGE_AVG)",
+    "qty.type": "association",
+    "qty.uncertainty.form": "p-value, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.type": "threhsold",
+    "ref.value": "0.01"
+  },
+  "_annotation": "Finally an example of the IR making an accurate translation in a statistical method type hypothesis thanks to no errors with log1p or similar in the model specification. The tabular summary of the results is a nice addition, again matching the pattern (contex vis + focused task-based vis). I like that the LLM finally said \"your task is too focused and all you want is a summary, here it is.\"\n\nI don't know enough about this specific test to understand if the correlation aspect is needed or if the test itself tests correlation. \n\nI don't know which visualization is more accurate. They take different approaches to plotting the x-axis. Why is percentile rank relevant here?\n\nDomain focused comments: This is a beautiful little visualization showing how GPU_POWER_USAGE scales with utilization. There is a clear step function here that I would not have expected to see. Between 50 and 52-56 and then it levels off again. Interesting trend, may be worth following up on as to why this is the case. Perhaps a systems researcher can help contextualize this further. "
+}

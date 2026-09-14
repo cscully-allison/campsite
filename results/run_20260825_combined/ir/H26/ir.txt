@@ -1,0 +1,1 @@
+LET EXPR @e.hill_index := ᚦ(REQUESTED_CORE_HOURS) WHERE REQUESTED_CORE_HOURS > 0 AND REQUESTED_CORE_HOURS > 327.11104; EXPR @e.ci_upper := MAX(CI(@e.hill_index, 0.95)); EXPR @e.hill_index_checked := @e.hill_index WHERE @e.ci_upper < 2 IN @e.hill_index_checked < 2

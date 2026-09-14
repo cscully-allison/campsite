@@ -1,0 +1,221 @@
+[
+  {
+    "field_id": "comparator",
+    "nl_value": ">",
+    "ir_value": ">",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "conditions",
+    "nl_value": [
+      {
+        "attr": "QUEUED_DATE_ID",
+        "role": "unit-change",
+        "values": "each",
+        "ordered": true
+      }
+    ],
+    "ir_value": [],
+    "vis_value": [
+      {
+        "attr": "Verdict",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": true
+      }
+    ],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": []
+  },
+  {
+    "field_id": "event.partition",
+    "nl_value": "single",
+    "ir_value": "single",
+    "vis_value": "omnibus",
+    "nl_ir_pass": true,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "event.partition",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "single",
+        "observed": "omnibus",
+        "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.model",
+    "nl_value": "NA",
+    "ir_value": [],
+    "vis_value": [],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.root",
+    "nl_value": "COUNT(Jobs)",
+    "ir_value": "(VARIANCE(ExprRef(type='expr_ref', name='@e.daily_job_counts')) / AVG(ExprRef(type='expr_ref', name='@e.daily_job_counts')))",
+    "vis_value": "daily['job_count'] Value",
+    "nl_ir_pass": false,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.root",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "COUNT(Jobs)",
+        "observed": "(VARIANCE(ExprRef(type='expr_ref', name='@e.daily_job_counts')) / AVG(ExprRef(type='expr_ref', name='@e.daily_job_counts')))",
+        "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+      },
+      {
+        "field_id": "qty.root",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "(VARIANCE(ExprRef(type='expr_ref', name='@e.daily_job_counts')) / AVG(ExprRef(type='expr_ref', name='@e.daily_job_counts')))",
+        "observed": "daily['job_count'] Value",
+        "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.type",
+    "nl_value": "level",
+    "ir_value": "ratio-contrast",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "level",
+        "observed": "ratio-contrast",
+        "message": "NL\u2192IR mismatch: 'level' vs 'ratio-contrast'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.form",
+    "nl_value": "variance",
+    "ir_value": "variance",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.propagation",
+    "nl_value": "direct",
+    "ir_value": "collapsed",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.propagation",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "direct",
+        "observed": "collapsed",
+        "message": "NL\u2192IR mismatch: 'direct' vs 'collapsed'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.type",
+    "nl_value": "derived",
+    "ir_value": "derived",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.type",
+    "nl_value": "computed",
+    "ir_value": "threshold",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "ref.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "computed",
+        "observed": "threshold",
+        "message": "NL\u2192IR mismatch: 'computed' vs 'threshold'"
+      }
+    ]
+  },
+  {
+    "field_id": "ref.value",
+    "nl_value": "5 * MEAN(COUNT(Jobs))",
+    "ir_value": "5.0",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "ref.value",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "5 * MEAN(COUNT(Jobs))",
+        "observed": "5.0",
+        "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  }
+]

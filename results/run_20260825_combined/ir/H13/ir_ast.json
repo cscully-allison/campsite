@@ -1,0 +1,101 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "subject_binding",
+        "name": "@s.rate",
+        "subject": {
+          "type": "binary",
+          "lhs": {
+            "type": "attr",
+            "name": "RUNTIME_SECONDS"
+          },
+          "op": "/",
+          "rhs": {
+            "type": "attr",
+            "name": "NODES_REQUESTED"
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.high",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "func",
+            "name": "MEDIAN",
+            "args": [
+              {
+                "type": "subject_ref",
+                "name": "@s.rate"
+              }
+            ]
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "NODES_REQUESTED",
+            "comparator": ">=",
+            "value": 16.0,
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.low",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "func",
+            "name": "MEDIAN",
+            "args": [
+              {
+                "type": "subject_ref",
+                "name": "@s.rate"
+              }
+            ]
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "NODES_REQUESTED",
+            "comparator": "=",
+            "value": 1.0,
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "binary",
+          "lhs": {
+            "type": "expr_ref",
+            "name": "@e.high"
+          },
+          "op": "-",
+          "rhs": {
+            "type": "expr_ref",
+            "name": "@e.low"
+          }
+        },
+        "comparator": "<",
+        "referent": {
+          "type": "const",
+          "value": 0.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

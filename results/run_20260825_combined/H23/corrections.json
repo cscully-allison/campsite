@@ -1,0 +1,35 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":[\"HOST\",\"TIMESTAMP\"],\"role\":\"cross-product\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"HOST\",\"role\":\"unit-change\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"TIMESTAMP\",\"role\":\"unit-change\",\"values\":\"hour\",\"ordered\":true},{\"attr\":\"GPU_MEMORY_UTILIZATION_AVG\",\"role\":\"contrast-arm\",\"values\":\"{>= 24, < 24}\",\"ordered\":true}]",
+    "qty.root": "MEDIAN(GPU_POWER_USAGE_AVG)"
+  },
+  "nl": {
+    "conditions": "[{\"attr\":[\"HOST\",\"TIMESTAMP\"],\"role\":\"cross-product\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"HOST\",\"role\":\"unit-change\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"TIMESTAMP\",\"role\":\"unit-change\",\"values\":\"hour\",\"ordered\":true},{\"attr\":\"GPU_MEMORY_UTILIZATION_AVG\",\"role\":\"contrast-arm\",\"values\":\"{>= 24, < 24}\",\"ordered\":true}]",
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "conditions": "[{\"attr\":[\"HOST\",\"TIMESTAMP\"],\"role\":\"cross-product\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"HOST\",\"role\":\"unit-change\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"TIMESTAMP\",\"role\":\"unit-change\",\"values\":\"hour\",\"ordered\":true},{\"attr\":\"GPU_MEMORY_UTILIZATION_AVG\",\"role\":\"contrast-arm\",\"values\":\"{>= 24, < 24}\",\"ordered\":true}]",
+    "event.partition": "single",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "0",
+    "comparator": ">"
+  },
+  "vis_c2": {
+    "conditions": "[{\"attr\":[\"HOST\",\"TIMESTAMP\"],\"role\":\"cross-product\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"HOST\",\"role\":\"unit-change\",\"values\":\"each\",\"ordered\":false},{\"attr\":\"TIMESTAMP\",\"role\":\"unit-change\",\"values\":\"hour\",\"ordered\":true},{\"attr\":\"GPU_MEMORY_UTILIZATION_AVG\",\"role\":\"contrast-arm\",\"values\":\"{>= 24, < 24}\",\"ordered\":true}]",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"rank-regression\"],\"outcome\":[],\"predictors\":[]}]",
+    "qty.root": "MEDIAN(GPU_POWER_USAGE_AVG)",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "distribution, p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived, modeled",
+    "ref.type": "threshold",
+    "ref.value": "0.001",
+    "comparator": "<"
+  },
+  "_annotation": "Contrast of distributions. Really pretty and simple vis that encapsulates a lot of information. This is exactly the type of hypothesis which I would expect the IR to manage better than the no IR. No IR seems to have done fine though and smoothed out the histogram-like distribution into a pdf. Interesting choice to arrive at the same thing. Arguably the encoding of density on the y-axis with the no-ir condition is a more meaningful abstraction than \"host-hour\" cells which are more of a intermediate abstraction required to group the data into workable chunks. However, the hypothesis is about host-hours explicitly so this is a loss of information and could cause confusion if we forget what density refers to. \n\nI should look through the labeling conventions. In this case, and I think some others the IR representation seems to produce more natural language labeling that eschews directly encoding the variable name."
+}

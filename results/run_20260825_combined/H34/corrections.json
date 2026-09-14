@@ -1,0 +1,44 @@
+{
+  "ir": {
+    "qty.model": "[{\"assumptions\":[\"dip test\"],\"outcomes\":\"GPU_UTILIZATION_AVG\",\"predictors\":[]}]",
+    "qty.root": "GPU_UTILIZATION_AVG",
+    "qty.type": "distribution",
+    "qty.uncertainty.form": "p-value"
+  },
+  "nl": {
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "comparator": "<",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"Hartigan's dip test\"],\"outcomes\":\"GPU_UTILIZATION_AVG\",\"predictors\":[]}]",
+    "qty.root": "GPU_UTILIZATION_AVG, Dip Statistic",
+    "qty.type": "distribution",
+    "qty.uncertainty.form": "p-value, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.type": "threshold",
+    "ref.value": "0.01"
+  },
+  "vis_c2": {
+    "comparator": "<",
+    "conditions": "[]",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"Hartigan's dip test\"],\"outcomes\":\"GPU_UTILIZATION_AVG\",\"predictors\":[]}]",
+    "qty.root": "Dip Statistic",
+    "qty.type": "distribution",
+    "qty.uncertainty.form": "p-value, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.type": "threshold",
+    "ref.value": "0.01"
+  },
+  "_code_lines": {
+    "vis_c1": {
+      "qty.root": [
+        9
+      ]
+    }
+  },
+  "_annotation": "Both of these visualizations are very uninteresting. Another example of the IR having the context + focused views. The no-IR just directly answers the question, no context. I like the choice made by no-ir to add the distribution so that I can make an intuitive assessment of it its unimodality. It looks bimodal with the bumps at the beginning and end of utilization spectrum. Although the title for the IR is a direct encoding of the IR it does also provide a natural language description below it. The no-ir has less information. \n\nThis hypothesis feels like a test one wouldn't even perform on this data as a hypothesis and more like a due-diligence check before using some other model. Overall feels silly to visualize."
+}

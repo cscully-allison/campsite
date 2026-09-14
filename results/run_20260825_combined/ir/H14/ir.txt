@@ -1,0 +1,1 @@
+LET EXPR @e.rho := expectation(spearman_test([LOG1P(NODES_REQUESTED)], [LOG1P(RUNTIME_SECONDS)])) IN (p_value(spearman_test([LOG1P(NODES_REQUESTED)], [LOG1P(RUNTIME_SECONDS)])) WHERE (NODES_REQUESTED > 0 AND @e.rho > 0)) < 0.01

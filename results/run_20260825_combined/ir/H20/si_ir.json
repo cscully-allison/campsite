@@ -1,0 +1,50 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": "1.0",
+    "qty.type": "level",
+    "qty.root": "ExprRef(type='expr_ref', name='@e.slope')",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "@e.ci_upper",
+        "role": "filter",
+        "values": "< 1.0",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 313,
+        "end": 314,
+        "text": "<"
+      },
+      {
+        "start": 319,
+        "end": 320,
+        "text": "<"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 103,
+        "end": 114,
+        "text": "@e.ci_upper"
+      },
+      {
+        "start": 301,
+        "end": 312,
+        "text": "@e.ci_upper"
+      }
+    ]
+  },
+  "warnings": []
+}

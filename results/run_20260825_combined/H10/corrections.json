@@ -1,0 +1,121 @@
+{
+  "ir": {
+    "qty.model": "[{\"assumptions\":[\"wilcoxon_signed_rank\"],\"outcomes\":[\"GPU_TEMPERATURE_AVG\"],\"predictors\":[\"\u16a6\"]}]",
+    "qty.root": "MEDIAN(GPU_TEMPERATURE_AVG)",
+    "qty.uncertainty.form": "p-value"
+  },
+  "nl": {},
+  "vis_c1": {
+    "comparator": "<",
+    "conditions": "[{\"attr\":\"HOST\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= x3001c0s1b0n0\"}]",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"one-sample Wilcoxon signed-rank test\"],\"outcome\":\"GPU_TEMPERATURE_AVG\",\"predictors\":[]}]",
+    "qty.root": "GPU_TEMPERATURE_AVERAGE",
+    "qty.type": "distribution",
+    "qty.uncertainty.form": "p-value, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.type": "threshold",
+    "ref.value": "0.01"
+  },
+  "vis_c2": {
+    "comparator": "<",
+    "conditions": "[{\"attr\":\"HOST\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= x3001c0s1b0n0\"}]",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"one-sample Wilcoxon signed-rank test\"],\"outcome\":\"GPU_TEMPERATURE_AVG\",\"predictors\":[]}]",
+    "qty.root": "MEDIAN(GPU_TEMPERATURE_AVG)",
+    "qty.type": "distribution",
+    "qty.uncertainty.form": "p-value, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.type": "threshold",
+    "ref.value": "0"
+  },
+  "_code_lines": {
+    "vis_c1": {
+      "comparator": [
+        96,
+        98,
+        99,
+        100
+      ],
+      "conditions": [
+        7,
+        8
+      ],
+      "qty.model": [
+        21
+      ],
+      "qty.root": [
+        14,
+        17,
+        18,
+        19,
+        22,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        35
+      ],
+      "qty.uncertainty.form": [
+        47
+      ],
+      "qty.uncertainty.propagation": [
+        76,
+        79,
+        83
+      ],
+      "ref.type": [
+        96
+      ],
+      "ref.value": [
+        62,
+        63,
+        64,
+        96
+      ]
+    },
+    "vis_c2": {
+      "conditions": [
+        10,
+        13
+      ],
+      "qty.model": [
+        16
+      ],
+      "qty.root": [
+        13,
+        14,
+        17,
+        19,
+        20
+      ],
+      "qty.uncertainty.type": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26,
+        28,
+        29,
+        30,
+        31,
+        38,
+        39,
+        40,
+        42
+      ]
+    }
+  },
+  "_annotation": "IR: Visualization cannot be rendered. A JSON Parse error is some where in the codebase. Really cool use of the thorne in the predictors for the signed rank test though. (Tweak, removing two superfluous calls to nonexistent libraries enabled the rendering of this visualization.\n\n\nNo IR: Very clean and easy to understand version of this. Outputs a distribution in addition to the results of the test.\n\nThis highlights problems with the propagation of uncertainty into all produced visualizations generally."
+}

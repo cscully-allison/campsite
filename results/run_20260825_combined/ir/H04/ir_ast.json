@@ -1,0 +1,125 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.rate",
+        "expr": {
+          "type": "binary",
+          "lhs": {
+            "type": "conditioned_expr",
+            "expr": {
+              "type": "func",
+              "name": "COUNT",
+              "args": [
+                {
+                  "type": "const",
+                  "value": "*"
+                }
+              ]
+            },
+            "predicate": {
+              "type": "predicate",
+              "kind": "comparison",
+              "attr": "EXIT_CODE",
+              "comparator": "!=",
+              "value": 0.0,
+              "lhs": null,
+              "rhs": null
+            }
+          },
+          "op": "/",
+          "rhs": {
+            "type": "func",
+            "name": "COUNT",
+            "args": [
+              {
+                "type": "const",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.gap",
+        "expr": {
+          "type": "func",
+          "name": "MAX",
+          "args": [
+            {
+              "type": "func",
+              "name": "\u16a6",
+              "args": [
+                {
+                  "type": "expr_ref",
+                  "name": "@e.rate"
+                },
+                {
+                  "type": "const",
+                  "value": "Discretionary"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "subject_binding",
+        "name": "@s.post",
+        "subject": {
+          "type": "extract",
+          "extract_type": "posterior_probability",
+          "model": {
+            "type": "model",
+            "ident": "bayesian_binomial_model",
+            "predictors": [
+              {
+                "type": "attr",
+                "name": "ALLOCATION_AWARD_CATEGORY"
+              }
+            ],
+            "outcomes": [
+              {
+                "type": "attr",
+                "name": "EXIT_CODE"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "subject_ref",
+            "name": "@s.post"
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "@e.gap",
+            "comparator": ">=",
+            "value": 0.02,
+            "lhs": null,
+            "rhs": null
+          }
+        },
+        "comparator": ">",
+        "referent": {
+          "type": "const",
+          "value": 0.8
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

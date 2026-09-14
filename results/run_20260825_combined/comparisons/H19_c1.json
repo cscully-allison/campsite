@@ -1,0 +1,255 @@
+[
+  {
+    "field_id": "comparator",
+    "nl_value": "<",
+    "ir_value": "<",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "conditions",
+    "nl_value": [
+      {
+        "attr": "partition",
+        "role": "filter",
+        "values": "contains \"gpu\"",
+        "ordered": false
+      },
+      {
+        "attr": "gpus_requested",
+        "role": "contrast-arm",
+        "values": "{> 1, = 1}",
+        "ordered": true
+      }
+    ],
+    "ir_value": [
+      {
+        "attr": "partition",
+        "role": "stratification-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "CONTAINS(partition, gpu)",
+        "role": "filter",
+        "values": "= True",
+        "ordered": false
+      }
+    ],
+    "vis_value": [
+      {
+        "attr": "supports_hypothesis",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "nl_ir_pass": false,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "conditions",
+        "type": "missing_in_ir",
+        "criticality": "warn",
+        "expected": "partition filter contains \"gpu\"",
+        "observed": null,
+        "message": "NL item not matched in IR: 'partition filter contains \"gpu\"'"
+      },
+      {
+        "field_id": "conditions",
+        "type": "missing_in_ir",
+        "criticality": "warn",
+        "expected": "gpus_requested contrast-arm {> 1, = 1}",
+        "observed": null,
+        "message": "NL item not matched in IR: 'gpus_requested contrast-arm {> 1, = 1}'"
+      },
+      {
+        "field_id": "conditions",
+        "type": "missing_in_vis",
+        "criticality": "warn",
+        "expected": "partition stratification-key each",
+        "observed": null,
+        "message": "IR item not matched in VIS: 'partition stratification-key each'"
+      },
+      {
+        "field_id": "conditions",
+        "type": "missing_in_vis",
+        "criticality": "warn",
+        "expected": "CONTAINS(partition, gpu) filter = True",
+        "observed": null,
+        "message": "IR item not matched in VIS: 'CONTAINS(partition, gpu) filter = True'"
+      }
+    ]
+  },
+  {
+    "field_id": "event.partition",
+    "nl_value": "single",
+    "ir_value": "stratified",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "event.partition",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "single",
+        "observed": "stratified",
+        "message": "NL\u2192IR mismatch: 'single' vs 'stratified'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.model",
+    "nl_value": null,
+    "ir_value": [],
+    "vis_value": [],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.root",
+    "nl_value": "MEDIAN(cpu_eff)",
+    "ir_value": "(MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_multi')) - MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_single')))",
+    "vis_value": "median_diff",
+    "nl_ir_pass": false,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 0.3015113445777636,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.root",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "MEDIAN(cpu_eff)",
+        "observed": "(MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_multi')) - MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_single')))",
+        "message": "NL\u2192IR BoW similarity 0.30 below threshold 0.9"
+      },
+      {
+        "field_id": "qty.root",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "(MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_multi')) - MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_single')))",
+        "observed": "median_diff",
+        "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.type",
+    "nl_value": "diff-contrast",
+    "ir_value": "diff-contrast",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.form",
+    "nl_value": "NA",
+    "ir_value": "NA",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.propagation",
+    "nl_value": "NA",
+    "ir_value": "NA",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.type",
+    "nl_value": "underspecified",
+    "ir_value": "none",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "underspecified",
+        "observed": "none",
+        "message": "NL\u2192IR mismatch: 'underspecified' vs 'none'"
+      }
+    ]
+  },
+  {
+    "field_id": "ref.type",
+    "nl_value": "threshold",
+    "ir_value": "threshold",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.value",
+    "nl_value": 0,
+    "ir_value": "0.0",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "ref.value",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "0",
+        "observed": "0.0",
+        "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  }
+]

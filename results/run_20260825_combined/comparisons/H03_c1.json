@@ -1,0 +1,196 @@
+[
+  {
+    "field_id": "comparator",
+    "nl_value": ">",
+    "ir_value": ">",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "conditions",
+    "nl_value": "[{\"attr\":\"COUNT(jobs)\", \"role\": \"contrast-arm\", \"values\": \"{above_75th_percentile, below_75th_percentile}\", \"ordered\": true}, {\"attr\":week(timestamp), \"role\": \"unit-change\", \"values\":\"each week\", \"ordered\":true}]",
+    "ir_value": [],
+    "vis_value": [
+      {
+        "attr": "Load regime",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": []
+  },
+  {
+    "field_id": "event.partition",
+    "nl_value": "single",
+    "ir_value": "single",
+    "vis_value": "omnibus",
+    "nl_ir_pass": true,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "event.partition",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "single",
+        "observed": "omnibus",
+        "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.model",
+    "nl_value": "NA",
+    "ir_value": [],
+    "vis_value": [],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.root",
+    "nl_value": "SUM(EXIT_CODE != 0) / n()",
+    "ir_value": "(ExprRef(type='expr_ref', name='@e.failrate') - ExprRef(type='expr_ref', name='@e.failrate'))",
+    "vis_value": "ci_low weekly['n_failed'] / weekly['n_jobs'] SIZE(failed)",
+    "nl_ir_pass": false,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.root",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "SUM(EXIT_CODE != 0) / n()",
+        "observed": "(ExprRef(type='expr_ref', name='@e.failrate') - ExprRef(type='expr_ref', name='@e.failrate'))",
+        "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+      },
+      {
+        "field_id": "qty.root",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "(ExprRef(type='expr_ref', name='@e.failrate') - ExprRef(type='expr_ref', name='@e.failrate'))",
+        "observed": "ci_low weekly['n_failed'] / weekly['n_jobs'] SIZE(failed)",
+        "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.type",
+    "nl_value": "diff-of-ratio-contrast",
+    "ir_value": "diff-contrast",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "diff-of-ratio-contrast",
+        "observed": "diff-contrast",
+        "message": "NL\u2192IR mismatch: 'diff-of-ratio-contrast' vs 'diff-contrast'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.form",
+    "nl_value": "NA",
+    "ir_value": "NA",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.propagation",
+    "nl_value": "NA",
+    "ir_value": "NA",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.type",
+    "nl_value": "none",
+    "ir_value": "none",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.type",
+    "nl_value": "threshold",
+    "ir_value": "threshold",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.value",
+    "nl_value": 0,
+    "ir_value": "0.0",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "ref.value",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "0",
+        "observed": "0.0",
+        "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  }
+]

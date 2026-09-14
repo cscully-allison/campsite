@@ -1,0 +1,59 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "np.log10(np.maximum(plot_d['queue_wait'], 1.0) / 3600.0 + 1e-06) summary['median_wait'] / 3600.0 summary['mean_rank'] / n_total value",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "partition",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "which",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "conditions": [
+      13
+    ],
+    "qty.uncertainty.type": [
+      9,
+      33,
+      34,
+      48,
+      59,
+      60
+    ],
+    "qty.uncertainty.form": [
+      9,
+      33,
+      34,
+      48,
+      59,
+      60
+    ],
+    "qty.uncertainty.propagation": [
+      9,
+      33,
+      34,
+      48,
+      59,
+      60
+    ]
+  },
+  "warnings": []
+}

@@ -1,0 +1,52 @@
+{
+  "hypothesis": {
+    "type": "hypothesis",
+    "event": {
+      "type": "comparison",
+      "quantity": {
+        "type": "binary",
+        "lhs": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "func",
+            "name": "COUNT",
+            "args": [
+              {
+                "type": "const",
+                "value": "*"
+              }
+            ]
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "user_hash",
+            "comparator": "=",
+            "value": "24b498e",
+            "lhs": null,
+            "rhs": null
+          }
+        },
+        "op": "/",
+        "rhs": {
+          "type": "func",
+          "name": "COUNT",
+          "args": [
+            {
+              "type": "const",
+              "value": "*"
+            }
+          ]
+        }
+      },
+      "comparator": ">",
+      "referent": {
+        "type": "const",
+        "value": 0.15
+      }
+    },
+    "across_partition": null,
+    "within_partition": null
+  },
+  "errors": []
+}

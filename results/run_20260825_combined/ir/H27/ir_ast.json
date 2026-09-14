@@ -1,0 +1,70 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.daily_job_counts",
+        "expr": {
+          "type": "unit_series",
+          "func_call": {
+            "type": "func",
+            "name": "COUNT",
+            "args": [
+              {
+                "type": "const",
+                "value": "*"
+              }
+            ]
+          },
+          "grouping": [
+            {
+              "type": "grouping_key",
+              "attr": "QUEUED_DATE_ID",
+              "func": null,
+              "args": []
+            }
+          ]
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "binary",
+          "lhs": {
+            "type": "func",
+            "name": "VARIANCE",
+            "args": [
+              {
+                "type": "expr_ref",
+                "name": "@e.daily_job_counts"
+              }
+            ]
+          },
+          "op": "/",
+          "rhs": {
+            "type": "func",
+            "name": "AVG",
+            "args": [
+              {
+                "type": "expr_ref",
+                "name": "@e.daily_job_counts"
+              }
+            ]
+          }
+        },
+        "comparator": ">",
+        "referent": {
+          "type": "const",
+          "value": 5.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

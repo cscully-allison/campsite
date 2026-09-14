@@ -1,0 +1,1 @@
+LET EXPR @e.gpu_multi := cpu_eff WHERE gpus_requested > 1; EXPR @e.gpu_single := cpu_eff WHERE gpus_requested = 1 IN (MEDIAN(@e.gpu_multi) - MEDIAN(@e.gpu_single)) < 0 WITHIN EACH(partition) WHERE CONTAINS(partition, "gpu") = true

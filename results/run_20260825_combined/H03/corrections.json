@@ -1,0 +1,71 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":\"COUNT(*)\",\"role\":\"contrast-arm\",\"values\":\"{above_75th_percentile, below_75th_percentile}\",\"ordered\":true},{\"attr\":\"week(timestamp)\",\"role\":\"unit-change\",\"values\":\"each week\",\"ordered\":true}]",
+    "qty.root": "COUNT(COBALT_JOBID) WHERE EXIT_CODE != 0 / COUNT(COBALT_JOBID)",
+    "qty.type": "diff-of-ratio-contrast"
+  },
+  "nl": {
+    "conditions": "[{\"attr\":\"COUNT(*)\",\"role\":\"contrast-arm\",\"values\":\"{above_75th_percentile, below_75th_percentile}\",\"ordered\":true},{\"attr\":\"week(timestamp)\",\"role\":\"unit-change\",\"values\":\"each week\",\"ordered\":true}]",
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "comparator": "NA",
+    "conditions": "[{\"attr\":\"COUNT(*)\",\"role\":\"contrast-arm\",\"values\":\"{above_75th_percentile, below_75th_percentile}\",\"ordered\":true},{\"attr\":\"week(timestamp)\",\"role\":\"unit-change\",\"values\":\"each week\",\"ordered\":true}]",
+    "event.partition": "single",
+    "qty.root": "COUNT(*) WHERE EXIT_CODE != 0 / COUNT(*)",
+    "qty.type": "diff-of-ratio-contrast",
+    "qty.uncertainty.form": "interval, p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "computed",
+    "ref.value": "PERCENTILE(WEEKLY_JOB_COUNT, 75)"
+  },
+  "vis_c2": {
+    "comparator": "NA",
+    "conditions": "[{\"attr\":\"COUNT(*)\",\"role\":\"contrast-arm\",\"values\":\"{above_75th_percentile, below_75th_percentile}\",\"ordered\":true},{\"attr\":\"week(timestamp)\",\"role\":\"unit-change\",\"values\":\"each week\",\"ordered\":true}]",
+    "qty.model": "[{\"assumptions\":[\"linearity in log-odds\",\"independence\",\"no multicollinearity\",\"logistic regression\"],\"outcome\":[\"EXIT_CODE != 0\"],\"predictors\":[\"weekly job counts\"]}]",
+    "qty.root": "COUNT(*) WHERE EXIT_CODE != 0 / COUNT(*)",
+    "qty.type": "diff-of-ratio-contrast",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived, modeled",
+    "ref.type": "computed",
+    "ref.value": "PERCENTILE(WEEKLY_JOB_COUNT, 75)",
+    "event.partition": "single"
+  },
+  "_code_lines": {
+    "vis_c1": {
+      "qty.root": [
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "qty.type": [
+        23,
+        56,
+        87,
+        89,
+        92
+      ]
+    },
+    "vis_c2": {
+      "qty.root": [
+        14,
+        16
+      ],
+      "qty.type": [
+        17,
+        56,
+        58,
+        59,
+        60
+      ]
+    }
+  },
+  "_annotation": "Extremely similar charts between the two representations. First time that has happened yet. \n\nI'm not entirely sure this is the best way to show this hypothesis. With the error bands it does look like there is no significant difference between the two although the mean of the busy group is noticeably lower.\n\nThe IR seems to introduce more uncertainty with the inclusion of error bands (if that's what they are). CI, IQR? Who knows, they are unlabeled outside of the coloring distinction. (It's on hover: line is mean and bars are CI_low and CI_high (0.05, 0.95) presumably). Significant introduction of uncertainty. Its not clear that there is anything in the IR that would cause this propagation of uncertainty from what I can tell. Maybe just the formalism.\n\nNo IR: Logistic regression expressed but not plotted. Bands were attempted but not plotted (Visualization Error)."
+}

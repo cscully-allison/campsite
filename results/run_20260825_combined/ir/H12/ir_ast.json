@@ -1,0 +1,137 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "subject_binding",
+        "name": "@s.hot_model",
+        "subject": {
+          "type": "extract",
+          "extract_type": "prediction",
+          "model": {
+            "type": "model",
+            "ident": "logistic_regression",
+            "predictors": [
+              {
+                "type": "attr",
+                "name": "HOST"
+              }
+            ],
+            "outcomes": [
+              {
+                "type": "attr",
+                "name": "GPU_TEMPERATURE_AVG"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "predicate_binding",
+        "name": "@p.hot",
+        "predicate": {
+          "type": "predicate",
+          "kind": "comparison",
+          "attr": "GPU_TEMPERATURE_AVG",
+          "comparator": ">=",
+          "value": 54.25,
+          "lhs": null,
+          "rhs": null
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.host_prob",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "unit_series",
+            "func_call": {
+              "type": "func",
+              "name": "MEDIAN",
+              "args": [
+                {
+                  "type": "subject_ref",
+                  "name": "@s.hot_model"
+                }
+              ]
+            },
+            "grouping": [
+              {
+                "type": "grouping_key",
+                "attr": "HOST",
+                "func": null,
+                "args": []
+              }
+            ]
+          },
+          "predicate": {
+            "type": "predicate_ref",
+            "name": "@p.hot"
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.max_host_prob",
+        "expr": {
+          "type": "func",
+          "name": "MAX",
+          "args": [
+            {
+              "type": "expr_ref",
+              "name": "@e.host_prob"
+            }
+          ]
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.fleet_prob",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "func",
+            "name": "AVG",
+            "args": [
+              {
+                "type": "subject_ref",
+                "name": "@s.hot_model"
+              }
+            ]
+          },
+          "predicate": {
+            "type": "predicate_ref",
+            "name": "@p.hot"
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "binary",
+          "lhs": {
+            "type": "expr_ref",
+            "name": "@e.max_host_prob"
+          },
+          "op": "-",
+          "rhs": {
+            "type": "expr_ref",
+            "name": "@e.fleet_prob"
+          }
+        },
+        "comparator": ">=",
+        "referent": {
+          "type": "const",
+          "value": 0.1
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

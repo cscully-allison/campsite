@@ -1,0 +1,41 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "association",
+    "qty.root": "MEDIAN(QUEUED_WAIT_SECONDS)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": [
+      {
+        "outcome": "QUEUED_WAIT_SECONDS",
+        "predictors": [
+          "QUEUE_NAME"
+        ],
+        "assumptions": [
+          "kruskal-wallis test"
+        ]
+      }
+    ],
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "QUEUE_NAME",
+        "role": "filter",
+        "values": "{tiny, nre-priority, diag, debug, lustre_scaling}",
+        "ordered": false
+      },
+      {
+        "attr": "QUEUE_NAME",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

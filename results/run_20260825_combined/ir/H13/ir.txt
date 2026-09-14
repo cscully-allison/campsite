@@ -1,0 +1,1 @@
+LET SUBJECT @s.rate := (RUNTIME_SECONDS / NODES_REQUESTED); EXPR @e.high := MEDIAN(@s.rate) WHERE NODES_REQUESTED >= 16; EXPR @e.low := MEDIAN(@s.rate) WHERE NODES_REQUESTED = 1 IN (@e.high - @e.low) < 0

@@ -1,0 +1,1 @@
+LET EXPR @e.slope_diff_ci := confidence_interval(segmented_regression([LOG1P(NODES_REQUESTED)], [LOG1P(RUNTIME_SECONDS)])) IN MAX(@e.slope_diff_ci) < 0

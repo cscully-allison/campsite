@@ -1,0 +1,35 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":\"partition\",\"ordered\":false,\"role\":\"pairwise-key\",\"values\":\"{$a,$b}\"},{\"attr\":\"partition\",\"ordered\":false,\"role\":\"contrast-arm\",\"values\":\"pairs\"},{\"attr\":\"partition\",\"ordered\":false,\"role\":\"filter\",\"values\":\"{standard, short, shared, gpu-h100}\"}]",
+    "qty.root": "MEDIAN(queue_wait)"
+  },
+  "nl": {
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "conditions": "[{\"attr\":\"partition\",\"ordered\":false,\"role\":\"pairwise-key\",\"values\":\"{$a,$b}\"},{\"attr\":\"partition\",\"ordered\":false,\"role\":\"contrast-arm\",\"values\":\"pairs\"},{\"attr\":\"partition\",\"ordered\":false,\"role\":\"filter\",\"values\":\"{standard, short, shared, gpu-h100}\"}]",
+    "event.partition": "pairwise",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "0.0",
+    "comparator": "!="
+  },
+  "vis_c2": {
+    "conditions": "[{\"attr\":\"partition\",\"ordered\":false,\"role\":\"filter\",\"values\":\"{standard, short, shared, gpu-h100}\"},{\"attr\":\"partition\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"}]",
+    "event.partition": "omnibus",
+    "qty.model": "[{\"assumptions\":[\"chi squared test\"],\"predictors\":[\"partition\"],\"outcomes\":[\"queue_wait\"]}]",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "interval, p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived, modeled",
+    "ref.type": "absent",
+    "comparator": "!=",
+    "ref.value": "\u00de"
+  },
+  "_annotation": "IR Condition: This is a great example of an omnibus test being interpreted as a pairwise test which would be better for the more narrow interpretation of this task but does not support the exploratory task implied by a \"differs by\" clause. Much less uncertainty and modeling propagated in this case.\n\nNo IR: This is the more straightforward omnibus interpretation There is no pooled median or other target indicator of similarity that may imply a statistical test. The llm did do a chi squared test though and did not encode the results outside of text up top."
+}

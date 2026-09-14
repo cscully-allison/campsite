@@ -1,0 +1,117 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.rho",
+        "expr": {
+          "type": "extract",
+          "extract_type": "expectation",
+          "model": {
+            "type": "model",
+            "ident": "spearman_test",
+            "predictors": [
+              {
+                "type": "func",
+                "name": "LOG1P",
+                "args": [
+                  {
+                    "type": "attr",
+                    "name": "NODES_REQUESTED"
+                  }
+                ]
+              }
+            ],
+            "outcomes": [
+              {
+                "type": "func",
+                "name": "LOG1P",
+                "args": [
+                  {
+                    "type": "attr",
+                    "name": "RUNTIME_SECONDS"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "extract",
+            "extract_type": "p_value",
+            "model": {
+              "type": "model",
+              "ident": "spearman_test",
+              "predictors": [
+                {
+                  "type": "func",
+                  "name": "LOG1P",
+                  "args": [
+                    {
+                      "type": "attr",
+                      "name": "NODES_REQUESTED"
+                    }
+                  ]
+                }
+              ],
+              "outcomes": [
+                {
+                  "type": "func",
+                  "name": "LOG1P",
+                  "args": [
+                    {
+                      "type": "attr",
+                      "name": "RUNTIME_SECONDS"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "conjunction",
+            "attr": "",
+            "comparator": "=",
+            "value": 0,
+            "lhs": {
+              "type": "predicate",
+              "kind": "comparison",
+              "attr": "NODES_REQUESTED",
+              "comparator": ">",
+              "value": 0.0,
+              "lhs": null,
+              "rhs": null
+            },
+            "rhs": {
+              "type": "predicate",
+              "kind": "comparison",
+              "attr": "@e.rho",
+              "comparator": ">",
+              "value": 0.0,
+              "lhs": null,
+              "rhs": null
+            }
+          }
+        },
+        "comparator": "<",
+        "referent": {
+          "type": "const",
+          "value": 0.01
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

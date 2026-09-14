@@ -1,0 +1,33 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "MEDIAN(QUEUED_WAIT_SECONDS)",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "QUEUE_NAME",
+        "role": "filter",
+        "values": "{debug, diag, lustre_scaling, nre-priority, tiny}",
+        "ordered": false
+      }
+    ],
+    "qty.model": [],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "conditions": [
+      8,
+      16,
+      80,
+      81,
+      85
+    ]
+  },
+  "warnings": []
+}

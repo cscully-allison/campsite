@@ -1,0 +1,37 @@
+{
+  "ir": {
+    "qty.root": "REQUESTED_CORE_HOURS",
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "conditions": "[{\"attr\":\"REQUESTED_CORE_HOURS\",\"ordered\":true,\"role\":\"filter\",\"values\":\"> 327.11104 AND > 0\"},{\"attr\":\"CI_UPPER(hill index)\",\"ordered\":true,\"role\":\"filter\",\"values\":\"< 2\"}]"
+  },
+  "nl": {
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": "2",
+    "qty.type": "level",
+    "qty.root": "REQUESTED_CORE_HOURS",
+    "qty.uncertainty.type": "modeled, derived",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": "[{\"assumptions\":[\"Hill-tail estimator\"],\"outcome\":\"REQUESTED_CORE_HOURS\",\"predictors\":[]}]",
+    "event.partition": "single",
+    "conditions": "[{\"attr\":\"REQUESTED_CORE_HOURS\",\"ordered\":true,\"role\":\"filter\",\"values\":\"> 327.11104\"}]"
+  },
+  "vis_c2": {
+    "qty.root": "REQUESTED_CORE_HOURS",
+    "comparator": "<",
+    "ref.type": "thredhold",
+    "ref.value": "2",
+    "qty.type": "level",
+    "qty.uncertainty.type": "modeled, derived",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": "[{\"assumptions\":[\"Hill-tail estimator\"],\"outcome\":\"REQUESTED_CORE_HOURS\",\"predictors\":[]}]"
+  },
+  "_annotation": "The plots encode similar data but seem to be flipped, with the majority of the first one below the hill index and the majority of the second above the index. I'm not sure how to assess which one is more correct. A hill index is a statistical test and doesn't appear to be stochastic so I am uncertain how the results can be so different. \n\nThe test in the first vis appears to be one per K while the second assess only the final K. \n\nMost other uncertainty encoding choices and other choices are basically the same between the two. This is also a case of the vis generation recovering from deficiencies in the IR generation, because the IR just encoded semantics in the variable names and chose not to use modeling syntax."
+}

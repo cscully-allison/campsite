@@ -1,0 +1,32 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":\"queue_wait\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{max, Q3}\"}]",
+    "qty.root": "queue_wait"
+  },
+  "nl": {
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "comparator": ">",
+    "conditions": "[{\"attr\":\"queue_wait\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{max, Q3}\"}]",
+    "qty.root": "queue_wait",
+    "qty.type": "ratio-contrast",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "100",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.form": "variance, distribution"
+  },
+  "vis_c2": {
+    "comparator": ">",
+    "qty.root": "queue_wait",
+    "qty.type": "ratio-contrast",
+    "ref.type": "threshold",
+    "ref.value": "100",
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.form": "variance, probability",
+    "qty.uncertainty.propagation": "captured",
+    "conditions": "[{\"attr\":\"queue_wait\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{max, Q3}\"},{\"attr\":\"queue_wait\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"quantile\"}]"
+  },
+  "_annotation": "Very different visual encodings between the two visualizations. The IR stripped away a lot of honestly useless info. The direct encoding of the max and Q3 values and the caveat non-missing. I think it is assumed that a statistical test will strip out missing values as a regular step of regular data analysis.\n\nAgain the IR encodes more semantic data in the title compared to the no-IR. This is another example of a context + focused answer split with the IR showing this structure and the no-IR opting for one visualizaiton that answers everything. I think that the no-IR is probably a more standard visualization for assessing a heavy tail in a survival analysis. The design choices here could work very differently for different groups of users I think. I suspect the Systems Researcher would be more amenable to the no IR while a systems admin would like the IR more."
+}

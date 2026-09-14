@@ -1,0 +1,31 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0,
+    "qty.type": "diff-contrast",
+    "qty.root": "MEDIAN(cpu_eff)",
+    "qty.uncertainty.type": "underspecified",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": null,
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "partition",
+        "role": "filter",
+        "values": "contains \"gpu\"",
+        "ordered": false
+      },
+      {
+        "attr": "gpus_requested",
+        "role": "contrast-arm",
+        "values": "{> 1, = 1}",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

@@ -1,0 +1,58 @@
+{
+  "ir": {
+    "ref.value": "\u00de"
+  },
+  "nl": {
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "comparator": "!=",
+    "conditions": "[{\"attr\":\"QUEUE_NAME\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"},{\"attr\":\"QUEUE_NAME\",\"ordered\":false,\"role\":\"filter\",\"values\":\"{tiny, nre-priority, diag, debug, lustre_scaling}\"}]",
+    "event.partition": "omnibus",
+    "qty.root": "MEDIAN(QUEUED_WAIT_SECONDS)",
+    "qty.type": "level",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "computed",
+    "ref.value": "MEDIAN(*)"
+  },
+  "vis_c2": {
+    "comparator": "NA",
+    "conditions": "[{\"attr\":\"QUEUE_NAME\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"},{\"attr\":\"QUEUE_NAME\",\"ordered\":false,\"role\":\"filter\",\"values\":\"{tiny, nre-priority, diag, debug, lustre_scaling}\"}]",
+    "event.partition": "omnibus",
+    "qty.root": "MEDIAN(QUEUED_WAIT_SECONDS)",
+    "qty.type": "association",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "absent",
+    "ref.value": "\u00de"
+  },
+  "_code_lines": {
+    "vis_c1": {
+      "qty.root": [
+        6,
+        8,
+        21,
+        22,
+        27
+      ],
+      "ref.type": [
+        15
+      ],
+      "ref.value": [
+        15
+      ],
+      "ref.value.0": 15
+    },
+    "vis_c2": {
+      "qty.root": [
+        13,
+        28,
+        31
+      ]
+    }
+  },
+  "_annotation": "IR: Clear introduction of uncertainty into the final visualization with bootstrap CIs when there was no to undefined uncertainty in the IR. Inequality encoded directly as a relative to a pooled median target shown with red dotted line. The uncertainty helps to make this claim slightly more interesting rather than stating no median is EXACTLY the same as the pooled reference. \n\nPlotting error where labels intersect with the CIs and legend\n\nNo IR: The NO IR intuits a kruskal wallis as a test for the semantics of the natural language hypothesis, drifting in uncertainty and modeling where there was none or where it was underspecified. There may be something to say about how this LLM is throwing everything that could be helpful at the viewer. This is a better test of what this hypothesis is getting at, but does evidence (positive) semantic drift."
+}

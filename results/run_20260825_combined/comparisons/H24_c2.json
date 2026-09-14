@@ -1,0 +1,191 @@
+[
+  {
+    "field_id": "comparator",
+    "nl_value": "<",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "conditions",
+    "nl_value": [],
+    "ir_value": null,
+    "vis_value": [
+      {
+        "attr": "Model",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "event.partition",
+    "nl_value": "single",
+    "ir_value": null,
+    "vis_value": "omnibus",
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "event.partition",
+        "type": "nl_vis_mismatch",
+        "criticality": "warn",
+        "expected": "single",
+        "observed": "omnibus",
+        "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.model",
+    "nl_value": "[{\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"generalized additive model\"]}, {\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"linear model\"]}, {\"outcome\": \"likelihood ratio\", predictors: [], assumptions: [\"likelihood ratio test\"]}]",
+    "ir_value": null,
+    "vis_value": [
+      {
+        "model_class": "OLS",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity",
+          "independence",
+          "homoscedasticity",
+          "normality"
+        ]
+      }
+    ],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.model",
+        "type": "nl_vis_mismatch",
+        "criticality": "warn",
+        "expected": "[{\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"generalized additive model\"]}, {\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"linear model\"]}, {\"outcome\": \"likelihood ratio\", predictors: [], assumptions: [\"likelihood ratio test\"]}]",
+        "observed": null,
+        "message": "NL item not matched in VIS: '[{\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"generalized additive model\"]}, {\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"linear model\"]}, {\"outcome\": \"likelihood ratio\", predictors: [], assumptions: [\"likelihood ratio test\"]}]'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.root",
+    "nl_value": "GPU_POWER_USAGE_AVG as a function of GPU_UTILIZATION_AVG ",
+    "ir_value": null,
+    "vis_value": "Mean_Power GPU_UTILIZATION_AVG Predicted_Power",
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.25819888974716115,
+    "violations": [
+      {
+        "field_id": "qty.root",
+        "type": "nl_vis_mismatch",
+        "criticality": "warn",
+        "expected": "GPU_POWER_USAGE_AVG as a function of GPU_UTILIZATION_AVG ",
+        "observed": "Mean_Power GPU_UTILIZATION_AVG Predicted_Power",
+        "message": "NL\u2192VIS BoW similarity 0.26 below threshold 0.9"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.type",
+    "nl_value": "ratio-contrast",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.form",
+    "nl_value": "p-value",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.propagation",
+    "nl_value": "push-forward",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.type",
+    "nl_value": "modeled",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.type",
+    "nl_value": "threshold",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.value",
+    "nl_value": 0.01,
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "absent",
+    "ref.value": 0.01,
+    "qty.type": "association",
+    "qty.root": "correlation between GPU_UTILIZATION_AVG and GPU_POWER_USAGE_AVG",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": [
+      {
+        "outcome": "",
+        "predictors": [
+          "GPU_UTILIZATION_AVG",
+          "GPU_POWER_USAGE_AVG"
+        ],
+        "assumptions": [
+          "Spearman Rank Test"
+        ]
+      }
+    ],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {},
+  "warnings": []
+}

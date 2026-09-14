@@ -1,0 +1,41 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "count bin_start value",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "statistic",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "kind",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.uncertainty.type": [
+      14
+    ],
+    "qty.uncertainty.form": [
+      14
+    ],
+    "qty.uncertainty.propagation": [
+      14
+    ]
+  },
+  "warnings": []
+}

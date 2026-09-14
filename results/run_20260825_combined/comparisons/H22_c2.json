@@ -1,0 +1,195 @@
+[
+  {
+    "field_id": "comparator",
+    "nl_value": "<",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "conditions",
+    "nl_value": [],
+    "ir_value": null,
+    "vis_value": [],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "event.partition",
+    "nl_value": "single",
+    "ir_value": null,
+    "vis_value": "omnibus",
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "event.partition",
+        "type": "nl_vis_mismatch",
+        "criticality": "warn",
+        "expected": "single",
+        "observed": "omnibus",
+        "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.model",
+    "nl_value": [
+      {
+        "outcome": "",
+        "predictors": [
+          "GPU_UTILIZATION_AVG",
+          "GPU_POWER_USAGE_AVG"
+        ],
+        "assumptions": [
+          "Spearman Rank Test"
+        ]
+      }
+    ],
+    "ir_value": null,
+    "vis_value": [
+      {
+        "model_class": "OLS",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity",
+          "independence",
+          "homoscedasticity",
+          "normality"
+        ]
+      }
+    ],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.model",
+        "type": "nl_vis_mismatch",
+        "criticality": "warn",
+        "expected": " GPU_UTILIZATION_AVG GPU_POWER_USAGE_AVG Spearman Rank Test",
+        "observed": null,
+        "message": "NL item not matched in VIS: ' GPU_UTILIZATION_AVG GPU_POWER_USAGE_AVG Spearman Rank Test'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.root",
+    "nl_value": "correlation between GPU_UTILIZATION_AVG and GPU_POWER_USAGE_AVG",
+    "ir_value": null,
+    "vis_value": "np.clip(plot_df['power_rank_pct'] // (100 / nb) * (100 / nb), 0, 100 - 100 / nb) np.clip(plot_df['util_rank_pct'] // (100 / nb) * (100 / nb), 0, 100 - 100 / nb) np.log10(heat['count']) (ry - ry.mean()) / ry.std(ddof=1) x median_power_rank_pct trend['ubin'] + 50 / nb",
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.root",
+        "type": "nl_vis_mismatch",
+        "criticality": "warn",
+        "expected": "correlation between GPU_UTILIZATION_AVG and GPU_POWER_USAGE_AVG",
+        "observed": "np.clip(plot_df['power_rank_pct'] // (100 / nb) * (100 / nb), 0, 100 - 100 / nb) np.clip(plot_df['util_rank_pct'] // (100 / nb) * (100 / nb), 0, 100 - 100 / nb) np.log10(heat['count']) (ry - ry.mean()) / ry.std(ddof=1) x median_power_rank_pct trend['ubin'] + 50 / nb",
+        "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.type",
+    "nl_value": "association",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.form",
+    "nl_value": "p-value",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.propagation",
+    "nl_value": "direct",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.type",
+    "nl_value": "modeled",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.type",
+    "nl_value": "absent",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.value",
+    "nl_value": 0.01,
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  }
+]

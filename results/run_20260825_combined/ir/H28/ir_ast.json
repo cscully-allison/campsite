@@ -1,0 +1,71 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.bic_mixture",
+        "expr": {
+          "type": "extract",
+          "extract_type": "BIC",
+          "model": {
+            "type": "model",
+            "ident": "two_component_mixture_log1p",
+            "predictors": [],
+            "outcomes": [
+              {
+                "type": "attr",
+                "name": "RUNTIME_SECONDS"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.bic_lognormal",
+        "expr": {
+          "type": "extract",
+          "extract_type": "BIC",
+          "model": {
+            "type": "model",
+            "ident": "one_component_lognormal",
+            "predictors": [],
+            "outcomes": [
+              {
+                "type": "attr",
+                "name": "RUNTIME_SECONDS"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "binary",
+          "lhs": {
+            "type": "expr_ref",
+            "name": "@e.bic_lognormal"
+          },
+          "op": "-",
+          "rhs": {
+            "type": "expr_ref",
+            "name": "@e.bic_mixture"
+          }
+        },
+        "comparator": ">=",
+        "referent": {
+          "type": "const",
+          "value": 10.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

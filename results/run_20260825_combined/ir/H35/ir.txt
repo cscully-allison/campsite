@@ -1,0 +1,1 @@
+LET EXPR @e.hh := MEDIAN(GPU_UTILIZATION_AVG) BY EACH(HOST) X EACH(HOUR(TIMESTAMP)); EXPR @e.edge := @e.hh WHERE @e.hh <= 5 v @e.hh >= 95 IN (COUNT(@e.edge) / COUNT(@e.hh)) >= 0.4

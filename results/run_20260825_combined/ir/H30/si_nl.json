@@ -1,0 +1,36 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "association",
+    "qty.root": "monthly state_simple proportions",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": [
+      {
+        "outcome": "state_simple",
+        "predictors": [
+          "month"
+        ],
+        "assumptions": [
+          "chi-square goodness-of-fit test",
+          "stationary state distribution"
+        ]
+      }
+    ],
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "month",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

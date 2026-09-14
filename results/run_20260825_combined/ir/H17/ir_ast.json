@@ -1,0 +1,91 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.low",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "func",
+            "name": "SUM",
+            "args": [
+              {
+                "type": "attr",
+                "name": "cpu_energy_tdp_estimated_max_watt_hours"
+              }
+            ]
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "cpu_eff",
+            "comparator": "<=",
+            "value": 0.030006,
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.total",
+        "expr": {
+          "type": "func",
+          "name": "SUM",
+          "args": [
+            {
+              "type": "attr",
+              "name": "cpu_energy_tdp_estimated_max_watt_hours"
+            }
+          ]
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "binary",
+          "lhs": {
+            "type": "expr_ref",
+            "name": "@e.low"
+          },
+          "op": "/",
+          "rhs": {
+            "type": "expr_ref",
+            "name": "@e.total"
+          }
+        },
+        "comparator": ">",
+        "referent": {
+          "type": "const",
+          "value": 0.25
+        }
+      },
+      "across_partition": null,
+      "within_partition": {
+        "type": "each_partition",
+        "grouping_key": {
+          "type": "grouping_key",
+          "attr": "state_simple",
+          "func": null,
+          "args": []
+        },
+        "var": null,
+        "pred": {
+          "type": "predicate",
+          "kind": "comparison",
+          "attr": "state_simple",
+          "comparator": "=",
+          "value": "COMPLETED",
+          "lhs": null,
+          "rhs": null
+        }
+      }
+    }
+  },
+  "errors": []
+}

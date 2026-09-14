@@ -1,0 +1,25 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "computed",
+    "ref.value": "fleet median reference (38.5)",
+    "qty.type": "level",
+    "qty.root": "MEDIAN(GPU_TEMPERATURE_AVG)",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": "NA",
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "HOST",
+        "role": "filter",
+        "values": "= x3001c0s1b0n0",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

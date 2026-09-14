@@ -1,0 +1,58 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": "0.0",
+    "qty.type": "diff-contrast",
+    "qty.root": "(MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_multi')) - MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_single')))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "stratified",
+    "conditions": [
+      {
+        "attr": "partition",
+        "role": "stratification-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "CONTAINS(partition, gpu)",
+        "role": "filter",
+        "values": "= True",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 164,
+        "end": 165,
+        "text": "<"
+      }
+    ],
+    "event.partition": [
+      {
+        "start": 175,
+        "end": 179,
+        "text": "EACH"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 180,
+        "end": 189,
+        "text": "partition"
+      },
+      {
+        "start": 206,
+        "end": 215,
+        "text": "partition"
+      }
+    ]
+  },
+  "warnings": []
+}

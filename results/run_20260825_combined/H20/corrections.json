@@ -1,0 +1,41 @@
+{
+  "ir": {
+    "qty.model": "[{\"outcome\":\"cpu_used\",\"predictors\":[\"processors_req\"],\"assumptions\":[\"robust regression\"]}]",
+    "qty.root": "slope of cpu_used over processors_req",
+    "qty.type": "association",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled"
+  },
+  "nl": {
+    "qty.model": "[{\"outcome\":\"log1p(cpu_used)\",\"predictors\":[\"log1p(processors_req)\"],\"assumptions\":[\"robust regression\"]}]",
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "comparator": "<",
+    "conditions": "[{\"attr\":\"state_simple\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= COMPLETED\"}]",
+    "event.partition": "single",
+    "qty.model": "[{\"outcome\":\"cpu_used\",\"predictors\":[\"processors_req\"],\"assumptions\":[\"robust regression\",\"Huber RLM\"]}]",
+    "qty.root": "slope of cpu_used over processors_req",
+    "qty.type": "association",
+    "qty.uncertainty.form": "interval, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, dervied",
+    "ref.type": "threshold",
+    "ref.value": "1"
+  },
+  "vis_c2": {
+    "comparator": "<",
+    "conditions": "[{\"attr\":\"state_simple\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= COMPLETED\"}]",
+    "event.partition": "single",
+    "qty.model": "[{\"outcome\":\"log1p(cpu_used)\",\"predictors\":[\"log1p(processors_req)\"],\"assumptions\":[\"robust regression\",\"Huber RLM\"]}]",
+    "qty.root": "slope of log1p(cpu_used) over log1p(processors_req)",
+    "qty.type": "association",
+    "qty.uncertainty.form": "none",
+    "qty.uncertainty.propagation": "collapsed",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "threshold",
+    "ref.value": "1"
+  },
+  "_annotation": "Ir condition gives context + focused answer. The answers are different because the IR condition did not carry forward the log1p. For some reason took log1p to be a thorne instead of a normal function. This suggests problems with the thorne as a lazyness escape hatch for the llm.\n\nI think we need more hypotheses about failed jobs in our corpus, for the future possibly.\n\nConversely, the no-IR condition encoded this in a way that I might expect this to be displayed but did not display a p-value or give me some explicit indicator that the hypothesis was confirmed or rejected. I can see that the slop is less than one thanks to this threshold provided though! I really like the no-ir encoding choices."
+}

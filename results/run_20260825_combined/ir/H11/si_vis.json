@@ -1,0 +1,35 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "grp['hot_count'] / grp['n_rows']",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "Group",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.uncertainty.type": [
+      22
+    ],
+    "qty.uncertainty.form": [
+      22
+    ],
+    "qty.uncertainty.propagation": [
+      22
+    ]
+  },
+  "warnings": []
+}

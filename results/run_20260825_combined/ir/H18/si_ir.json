@@ -1,0 +1,105 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": "0.01",
+    "qty.type": "level",
+    "qty.root": "p_value(mann_whitney_u([cpu_eff], [queue_wait]))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "model": "mann_whitney_u",
+        "characteristic": "p_value",
+        "predictors": [
+          "cpu_eff"
+        ],
+        "outcomes": [
+          "queue_wait"
+        ],
+        "assumptions": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "state_simple",
+        "role": "filter",
+        "values": "= COMPLETED",
+        "ordered": false
+      },
+      {
+        "attr": "cpu_eff",
+        "role": "filter",
+        "values": "<= 0.030006",
+        "ordered": false
+      },
+      {
+        "attr": "cpu_eff",
+        "role": "filter",
+        "values": ">= 0.922936",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 96,
+        "end": 97,
+        "text": "<"
+      },
+      {
+        "start": 132,
+        "end": 133,
+        "text": "<"
+      }
+    ],
+    "qty.root": [
+      {
+        "start": 1,
+        "end": 49,
+        "text": "p_value(mann_whitney_u([cpu_eff], [queue_wait]))"
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 134,
+        "end": 138,
+        "text": "0.01"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 56,
+        "end": 68,
+        "text": "state_simple"
+      },
+      {
+        "start": 25,
+        "end": 32,
+        "text": "cpu_eff"
+      },
+      {
+        "start": 88,
+        "end": 95,
+        "text": "cpu_eff"
+      },
+      {
+        "start": 110,
+        "end": 117,
+        "text": "cpu_eff"
+      }
+    ],
+    "qty.model": [
+      {
+        "start": 9,
+        "end": 23,
+        "text": "mann_whitney_u"
+      }
+    ]
+  },
+  "warnings": []
+}

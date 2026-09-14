@@ -1,0 +1,31 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "missing",
+    "ref.type": "absent",
+    "ref.value": "\u00de",
+    "qty.type": "level",
+    "qty.root": "COUNT(state_simple = NODE_FAIL) / n()",
+    "qty.uncertainty.type": "underspecified",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": "NA",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "partition",
+        "role": "filter",
+        "values": "top_5_by_record_count",
+        "ordered": true
+      },
+      {
+        "attr": "partition",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

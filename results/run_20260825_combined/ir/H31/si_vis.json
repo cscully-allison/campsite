@@ -1,0 +1,50 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "n_jobs wait_low max_qw / p75_qw if p75_qw > 0 else np.nan",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "statistic",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "supports_hypothesis",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.uncertainty.type": [
+      14,
+      19,
+      28,
+      31
+    ],
+    "qty.uncertainty.form": [
+      14,
+      19,
+      28,
+      31
+    ],
+    "qty.uncertainty.propagation": [
+      14,
+      19,
+      28,
+      31
+    ]
+  },
+  "warnings": []
+}

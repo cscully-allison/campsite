@@ -1,0 +1,31 @@
+{
+  "ir": {},
+  "nl": {
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "comparator": ">",
+    "conditions": "[{\"attr\":\"HOST\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= x3001c0s1b0n0\"}]",
+    "event.partition": "single",
+    "qty.root": "MEDIAN(GPU_TEMPERATURE_AVG)",
+    "qty.type": "distribution",
+    "qty.uncertainty.form": "distribution, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "38.5"
+  },
+  "vis_c2": {
+    "event.partition": "single",
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "38.5",
+    "qty.type": "distribution",
+    "qty.root": "MEDIAN(GPU_TEMPERATURE_AVG)",
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.form": "distribution, interval",
+    "qty.uncertainty.propagation": "captured",
+    "conditions": "[{\"attr\":\"HOST\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= x3001c0s1b0n0\"}]"
+  },
+  "_annotation": "Very similar representations between both visualizations although I would say that the IR version is a little bit more clear and mostly free of the occlusion errors that plagues the No IR version. I also like the double encoding demarcating the above and below median fleet temperature with color and a rule. Both of these visualizations hallucinate distributions and uncertainty which is not even really latent in the hypothesis. Again I think this is a result of \"hypothesis\" == uncertainty vis in the corpus of examples Claude was trained on."
+}

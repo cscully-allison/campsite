@@ -1,0 +1,36 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "association",
+    "qty.root": "positive association between log1p(NODES_REQUESTED) and log1p(RUNTIME_SECONDS)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": [
+      {
+        "outcome": "",
+        "predictors": [
+          "log1p(NODES_REQUESTED)",
+          "log1p(RUNTIME_SECONDS)"
+        ],
+        "assumptions": [
+          "Spearman Rank Test"
+        ]
+      }
+    ],
+    "event.partition": "none",
+    "conditions": [
+      {
+        "attr": "NODES_REQUESTED",
+        "role": "filter",
+        "values": "> 0",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

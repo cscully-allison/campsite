@@ -1,0 +1,251 @@
+[
+  {
+    "field_id": "comparator",
+    "nl_value": "<",
+    "ir_value": "<",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "conditions",
+    "nl_value": [
+      {
+        "attr": "month",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": true
+      }
+    ],
+    "ir_value": [
+      {
+        "attr": "month",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "vis_value": [
+      {
+        "attr": "state_simple",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": true
+      }
+    ],
+    "nl_ir_pass": true,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "conditions",
+        "type": "missing_in_vis",
+        "criticality": "warn",
+        "expected": "month partition-key each",
+        "observed": null,
+        "message": "IR item not matched in VIS: 'month partition-key each'"
+      }
+    ]
+  },
+  {
+    "field_id": "event.partition",
+    "nl_value": "omnibus",
+    "ir_value": "omnibus",
+    "vis_value": "omnibus",
+    "nl_ir_pass": true,
+    "ir_vis_pass": true,
+    "nl_vis_pass": true,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": 1.0,
+    "nl_vis_similarity": 1.0,
+    "violations": []
+  },
+  {
+    "field_id": "qty.model",
+    "nl_value": [
+      {
+        "outcome": "state_simple",
+        "predictors": [
+          "month"
+        ],
+        "assumptions": [
+          "chi-square goodness-of-fit test",
+          "stationary state distribution"
+        ]
+      }
+    ],
+    "ir_value": [
+      {
+        "model": "chi_square_test",
+        "characteristic": "p_value",
+        "predictors": [
+          "month"
+        ],
+        "outcomes": [
+          "state_simple"
+        ],
+        "assumptions": []
+      }
+    ],
+    "vis_value": [],
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.model",
+        "type": "missing_in_ir",
+        "criticality": "warn",
+        "expected": "state_simple month chi-square goodness-of-fit test stationary state distribution",
+        "observed": null,
+        "message": "NL item not matched in IR: 'state_simple month chi-square goodness-of-fit test stationary state distribution'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.root",
+    "nl_value": "monthly state_simple proportions",
+    "ir_value": "p_value(chi_square_test([month], [state_simple]))",
+    "vis_value": "std_residual observed_share",
+    "nl_ir_pass": false,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 0.2886751345948129,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.root",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "monthly state_simple proportions",
+        "observed": "p_value(chi_square_test([month], [state_simple]))",
+        "message": "NL\u2192IR BoW similarity 0.29 below threshold 0.9"
+      },
+      {
+        "field_id": "qty.root",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "p_value(chi_square_test([month], [state_simple]))",
+        "observed": "std_residual observed_share",
+        "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.type",
+    "nl_value": "association",
+    "ir_value": "level",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "association",
+        "observed": "level",
+        "message": "NL\u2192IR mismatch: 'association' vs 'level'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.form",
+    "nl_value": "p-value",
+    "ir_value": "NA",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.form",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "p-value",
+        "observed": "NA",
+        "message": "NL\u2192IR mismatch: 'p-value' vs 'NA'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.propagation",
+    "nl_value": "direct",
+    "ir_value": "captured",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.propagation",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "direct",
+        "observed": "captured",
+        "message": "NL\u2192IR mismatch: 'direct' vs 'captured'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.type",
+    "nl_value": "modeled",
+    "ir_value": "modeled",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.type",
+    "nl_value": "threshold",
+    "ir_value": "threshold",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.value",
+    "nl_value": 0.01,
+    "ir_value": "0.01",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "lo_pois daily['n_jobs'].mean() n_jobs var_c / mean_c",
+    "event.partition": "omnibus",
+    "conditions": [],
+    "qty.model": [
+      {
+        "model_class": "GLM",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "exponential family distribution",
+          "independence"
+        ]
+      },
+      {
+        "model_class": "OLS",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity",
+          "independence",
+          "homoscedasticity",
+          "normality"
+        ]
+      }
+    ],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.model": [
+      10,
+      22,
+      23,
+      25,
+      28,
+      29,
+      30,
+      31
+    ],
+    "qty.uncertainty.type": [
+      18,
+      40,
+      44,
+      45
+    ],
+    "qty.uncertainty.form": [
+      18,
+      40,
+      44,
+      45
+    ],
+    "qty.uncertainty.propagation": [
+      18,
+      40,
+      44,
+      45
+    ]
+  },
+  "warnings": []
+}

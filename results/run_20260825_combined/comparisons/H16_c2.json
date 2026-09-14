@@ -1,0 +1,223 @@
+[
+  {
+    "field_id": "comparator",
+    "nl_value": "<",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "conditions",
+    "nl_value": [
+      {
+        "attr": "log1p(NODES_REQUESTED)",
+        "role": "contrast-arm",
+        "values": "{< \u00de, >= \u00de}",
+        "ordered": true
+      }
+    ],
+    "ir_value": null,
+    "vis_value": [
+      {
+        "attr": "segment",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "Supports hypothesis",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "conditions",
+        "type": "nl_vis_mismatch",
+        "criticality": "warn",
+        "expected": "log1p(NODES_REQUESTED) contrast-arm {< \u00de, >= \u00de}",
+        "observed": null,
+        "message": "NL item not matched in VIS: 'log1p(NODES_REQUESTED) contrast-arm {< \u00de, >= \u00de}'"
+      }
+    ]
+  },
+  {
+    "field_id": "event.partition",
+    "nl_value": "none",
+    "ir_value": null,
+    "vis_value": "omnibus",
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "event.partition",
+        "type": "nl_vis_mismatch",
+        "criticality": "warn",
+        "expected": "none",
+        "observed": "omnibus",
+        "message": "NL\u2192VIS mismatch: 'none' vs 'omnibus'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.model",
+    "nl_value": [
+      {
+        "outcome": "log1p(RUNTIME_SECONDS)",
+        "predictors": [
+          "log1p(NODES_REQUESTED)"
+        ],
+        "assumptions": [
+          "segmented regression"
+        ]
+      }
+    ],
+    "ir_value": null,
+    "vis_value": [
+      {
+        "model_class": "OLS",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity",
+          "independence",
+          "homoscedasticity",
+          "normality"
+        ]
+      }
+    ],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.model",
+        "type": "nl_vis_mismatch",
+        "criticality": "warn",
+        "expected": "log1p(RUNTIME_SECONDS) log1p(NODES_REQUESTED) segmented regression",
+        "observed": null,
+        "message": "NL item not matched in VIS: 'log1p(RUNTIME_SECONDS) log1p(NODES_REQUESTED) segmented regression'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.root",
+    "nl_value": "association of log1p(RUNTIME_SECONDS) with log1p(NODES_REQUESTED)",
+    "ir_value": null,
+    "vis_value": "lo MEAN(x) MEAN(y) SIZE(y) pd.DataFrame({'x': xg, 'fit': pred['mean'].values, 'lo': pred['mean_ci_lower'].values, 'hi': pred['mean_ci_upper'].values, 'segment': np.where(xg <= bp, 'Pre-breakpoint', 'Post-breakpoint')}) estimate",
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.root",
+        "type": "nl_vis_mismatch",
+        "criticality": "warn",
+        "expected": "association of log1p(RUNTIME_SECONDS) with log1p(NODES_REQUESTED)",
+        "observed": "lo MEAN(x) MEAN(y) SIZE(y) pd.DataFrame({'x': xg, 'fit': pred['mean'].values, 'lo': pred['mean_ci_lower'].values, 'hi': pred['mean_ci_upper'].values, 'segment': np.where(xg <= bp, 'Pre-breakpoint', 'Post-breakpoint')}) estimate",
+        "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.type",
+    "nl_value": "diff-of-diff-contrast",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.form",
+    "nl_value": "interval",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.propagation",
+    "nl_value": "push-forward",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.uncertainty.type",
+    "nl_value": "modeled",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.type",
+    "nl_value": "threshold",
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.value",
+    "nl_value": 0,
+    "ir_value": null,
+    "vis_value": null,
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  }
+]

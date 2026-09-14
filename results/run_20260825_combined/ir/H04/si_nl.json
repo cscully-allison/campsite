@@ -1,0 +1,47 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": 0.8,
+    "qty.type": "diff-of-ratio-contrast",
+    "qty.root": "P(EXIT_CODE != 0)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "probability",
+    "qty.uncertainty.propagation": "push-forward",
+    "qty.model": [
+      {
+        "outcome": "EXIT_CODE",
+        "predictors": [
+          "ALLOCATION_AWARD_CATEGORY"
+        ],
+        "assumptions": [
+          "Baysean binomial"
+        ]
+      }
+    ],
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "EXIT_CODE",
+        "role": "contrast-arm-inner",
+        "values": "{0, all}",
+        "ordered": false
+      },
+      {
+        "attr": "ALLOCATION_AWARD_CATEGORY",
+        "role": "partition-key",
+        "values": "each as $a",
+        "ordered": false
+      },
+      {
+        "attr": "ALLOCATION_AWARD_CATEGORY",
+        "role": "contrast-arm-outer",
+        "values": "{Discretionary ,$a}",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

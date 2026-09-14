@@ -1,0 +1,37 @@
+{
+  "ir": {
+    "qty.model": "[{\"assumptions\":[\"mann_whitney_u\"],\"outcomes\":[\"queue_wait\"],\"predictors\":[\"cpu_eff\"]}]",
+    "qty.root": "queue_wait",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "p-value"
+  },
+  "nl": {
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "conditions": "[{\"attr\":\"state_simple\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= COMPLETED\"},{\"attr\":\"cpu_eff\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{<= 0.030006, >= 0.922936}\"}]",
+    "event.partition": "single",
+    "qty.model": "[{\"assumptions\":[\"Mann-Whitney U test\"],\"outcome\":\"queue_wait\",\"predictors\":[\"cpu_eff \u2264 0.030006 vs cpu_eff \u2265 0.922936\"]}]",
+    "qty.root": "queue_wait",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "p-value, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "threshold",
+    "ref.value": "0.01",
+    "comparator": "<"
+  },
+  "vis_c2": {
+    "comparator": "NA",
+    "conditions": "[{\"attr\":\"state_simple\",\"ordered\":false,\"role\":\"filter\",\"values\":\"= COMPLETED\"},{\"attr\":\"cpu_eff\",\"ordered\":true,\"role\":\"contrast-arm\",\"values\":\"{<= 0.030006, >= 0.922936}\"}]",
+    "qty.model": "[{\"assumptions\":[\"Mann-Whitney U test\"],\"outcome\":\"queue_wait\",\"predictors\":[\"cpu_eff \u2264 0.030006 vs cpu_eff \u2265 0.922936\"]}]",
+    "qty.root": "queue_wait",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.value": "NA",
+    "ref.type": "NA"
+  },
+  "_annotation": "Basically the same visualizations once again. II think there appears to be less divergence in the design of the visualizations for hypotheses that are about statistical processes vs one's about the data. The IR does not have an explicit y-axis (for shame!)\n\nOur modeling syntax was not so deficient here but the IR is still weird. I have no idea how the LLM intuited from this that we wanted a test between the two groups that are filtered on. The filter itself just defines one group of data conceptually that is the union of the more efficent and less efficent set. There must be a semantic implication in the use of Mann Whitney U test that makes this construction tractable. **It feels like the LLM cuts corners where it can when constructing the IR sometimes.**\n\nOn the domain question: More efficient jobs have a higher queue wait time? That is a crazy finding to me and seems like it drives a legitimate research question! I want to see if this bears out with more data, this only one month of kestrel data. If this is consistent and across a whole year. :O The queue is not aware of the effiency of job in advance, so what characteristics result in these jobs having higher wait times? Are more efficient jobs more likely to be larger? think I will send this to Kevin to follow up on. "
+}

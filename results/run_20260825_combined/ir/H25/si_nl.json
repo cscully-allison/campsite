@@ -1,0 +1,18 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": 10000,
+    "qty.type": "ratio-contrast",
+    "qty.root": "REQUESTED_CORE_HOURS",
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.form": "variance",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": "NA",
+    "event.partition": "single",
+    "conditions": "[{\"attr\": \"REQUESTED_CORE_HOURS\", \"role\":\"contrast-arm\", \"values\":{QUARTILE(REQUESTED_CORE_HOURS, 3), MAX(REQUESTED_CORE_HOURS)}, \"ordered\": true}]"
+  },
+  "source_locations": {},
+  "warnings": []
+}

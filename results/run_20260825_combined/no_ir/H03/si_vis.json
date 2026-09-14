@@ -1,0 +1,57 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "lo wk['n_fail'] / wk['n_jobs'] SIZE(FAIL)",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "Week Type",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [
+      {
+        "model_class": "Logit",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity in log-odds",
+          "independence",
+          "no multicollinearity"
+        ]
+      }
+    ],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.root": [
+      27
+    ],
+    "qty.model": [
+      10,
+      12,
+      16,
+      22,
+      29,
+      30
+    ],
+    "qty.uncertainty.type": [
+      18
+    ],
+    "qty.uncertainty.form": [
+      18
+    ],
+    "qty.uncertainty.propagation": [
+      18
+    ]
+  },
+  "warnings": []
+}

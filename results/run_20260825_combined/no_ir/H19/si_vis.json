@@ -1,0 +1,63 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "median_cpu_eff",
+    "event.partition": null,
+    "conditions": [
+      {
+        "attr": "gpu_group",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [
+      {
+        "model_class": "OLS",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity",
+          "independence",
+          "homoscedasticity",
+          "normality"
+        ]
+      }
+    ],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.model": [
+      8,
+      13,
+      14,
+      15,
+      23,
+      24,
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "qty.uncertainty.type": [
+      20,
+      64
+    ],
+    "qty.uncertainty.form": [
+      20,
+      64
+    ],
+    "qty.uncertainty.propagation": [
+      20,
+      64
+    ]
+  },
+  "warnings": []
+}

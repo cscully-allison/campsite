@@ -1,0 +1,25 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 1,
+    "qty.type": "association",
+    "qty.root": "slope of log1p(cpu_used) over log1p(processors_req)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": "[{\"outcome\": \"log1p(cpu_used)\", \"predictors\": [\"log1p(processors_req)\"\"], \"assumptions\":[\"robust regression\"] }]",
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "state_simple",
+        "role": "filter",
+        "values": "= COMPLETED",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

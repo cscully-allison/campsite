@@ -1,0 +1,32 @@
+{
+  "ir": {},
+  "nl": {
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "comparator": ">",
+    "conditions": "[{\"attr\":\"GPU_UTILIZATION_AVG\",\"ordered\":false,\"role\":\"filter\",\"values\":\">= 98.5\"}]",
+    "event.partition": "single",
+    "qty.root": "MEDIAN(GPU_POWER_USAGE_AVG)",
+    "qty.type": "level",
+    "qty.uncertainty.form": "interval, distirbution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "221.9125"
+  },
+  "vis_c2": {
+    "comparator": ">",
+    "conditions": "[{\"attr\":\"GPU_UTILIZATION_AVG\",\"ordered\":false,\"role\":\"contrast-arm\",\"values\":\"{>= 98.5, < 98.5}\"}]",
+    "event.partition": "single",
+    "qty.model": "[{\"outcome\":\"\",\"predictors\":[\"GPU_UTILIZATION_AVG\"],\"assumptions\":[\"sign_test\"]}]",
+    "qty.root": "MEDIAN(GPU_POWER_USAGE_AVG)",
+    "qty.type": "level",
+    "qty.uncertainty.form": "interval, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "221.9125"
+  },
+  "_annotation": "Very concrete visualization, injected uncertainty in form of a distribution as per usual. But I am now seeing an emerging pattern of an exploratory-style visualization accompanied with a task-focused style visualization. An interesting trend. There seems to be a tension in how the LLM generates vis where the propagation of additional visualizations is not random but instead guided by a desire to inform the implied exploratory task suggested by use of a visualization, at all, along with a desire to very pointedly answer the simple question being asked. This propagation of additional visualizations occurred in both conditions, in this case but I need to look back and see if it is more commonly associated with one condition or the other. \n\nThe visualization generation has been pretty consistent between both representations across the examples seen thus far. \n\nThe no-grammar condition here seems to have subsituted a filter predicate for a contrast style hypothesis. Interesting, the same data is there but now there is a contrast layered on.\n\nNotes: Redundant Computation, Logical Comparisons, Incorrect use of the event structure, the uncertainty form does not seem drift as much as the quantity\n\nEmergent virtues of LLM assisted visualization authoring; show more than is strictly needed so there is room to be suprised, giving uncertainty even if you don't ask for it. Can level up the analysis of the non-specialist \n\nUnderstanding a risks and benefits systematically. "
+}

@@ -1,0 +1,25 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "ecdf plot_df['queue_wait_sec'].clip(lower=1.0)",
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "group",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {},
+  "warnings": []
+}

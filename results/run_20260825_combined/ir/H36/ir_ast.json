@@ -1,0 +1,87 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "subject_binding",
+        "name": "@s.bic2",
+        "subject": {
+          "type": "extract",
+          "extract_type": "BIC",
+          "model": {
+            "type": "model",
+            "ident": "gaussian_mixture_2",
+            "predictors": [
+              {
+                "type": "attr",
+                "name": "GPU_UTILIZATION_AVG"
+              },
+              {
+                "type": "attr",
+                "name": "GPU_POWER_USAGE_AVG"
+              },
+              {
+                "type": "attr",
+                "name": "GPU_TEMPERATURE_AVG"
+              }
+            ],
+            "outcomes": []
+          }
+        }
+      },
+      {
+        "type": "subject_binding",
+        "name": "@s.bic1",
+        "subject": {
+          "type": "extract",
+          "extract_type": "BIC",
+          "model": {
+            "type": "model",
+            "ident": "gaussian_mixture_1",
+            "predictors": [
+              {
+                "type": "attr",
+                "name": "GPU_UTILIZATION_AVG"
+              },
+              {
+                "type": "attr",
+                "name": "GPU_POWER_USAGE_AVG"
+              },
+              {
+                "type": "attr",
+                "name": "GPU_TEMPERATURE_AVG"
+              }
+            ],
+            "outcomes": []
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "binary",
+          "lhs": {
+            "type": "subject_ref",
+            "name": "@s.bic1"
+          },
+          "op": "-",
+          "rhs": {
+            "type": "subject_ref",
+            "name": "@s.bic2"
+          }
+        },
+        "comparator": ">=",
+        "referent": {
+          "type": "const",
+          "value": 10.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

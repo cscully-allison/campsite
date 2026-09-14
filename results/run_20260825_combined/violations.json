@@ -1,0 +1,2882 @@
+[
+  {
+    "hypothesis_id": "H06",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_ir",
+    "criticality": "warn",
+    "expected": "partition partition-key each",
+    "observed": null,
+    "message": "NL item not matched in IR: 'partition partition-key each'"
+  },
+  {
+    "hypothesis_id": "H06",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "partition filter {standard, short, shared, gpu-h100}",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'partition filter {standard, short, shared, gpu-h100}'"
+  },
+  {
+    "hypothesis_id": "H06",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "omnibus",
+    "observed": "single",
+    "message": "NL\u2192IR mismatch: 'omnibus' vs 'single'"
+  },
+  {
+    "hypothesis_id": "H06",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H06",
+    "condition": 1,
+    "field_id": "qty.model",
+    "type": "missing_in_ir",
+    "criticality": "warn",
+    "expected": "queue_wait partition kruskal-wallis test",
+    "observed": null,
+    "message": "NL item not matched in IR: 'queue_wait partition kruskal-wallis test'"
+  },
+  {
+    "hypothesis_id": "H06",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(queue_wait)",
+    "observed": "p_value(kruscal_wallis([partition], [queue_wait]))",
+    "message": "NL\u2192IR BoW similarity 0.35 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H06",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "p_value(kruscal_wallis([partition], [queue_wait]))",
+    "observed": "np.log10(np.maximum(plot_d['queue_wait'], 1.0) / 3600.0 + 1e-06) summary['median_wait'] / 3600.0 summary['mean_rank'] / n_total value",
+    "message": "IR\u2192VIS BoW similarity 0.11 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H06",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "association",
+    "observed": "level",
+    "message": "NL\u2192IR mismatch: 'association' vs 'level'"
+  },
+  {
+    "hypothesis_id": "H06",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "p-value",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'p-value' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H06",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "captured",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'captured'"
+  },
+  {
+    "hypothesis_id": "H06",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(queue_wait)",
+    "observed": "median_wait_hours mean_rank",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H07",
+    "condition": 1,
+    "field_id": "comparator",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "missing",
+    "observed": ">",
+    "message": "NL\u2192IR mismatch: 'missing' vs '>'"
+  },
+  {
+    "hypothesis_id": "H07",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "omnibus",
+    "observed": "single",
+    "message": "NL\u2192IR mismatch: 'omnibus' vs 'single'"
+  },
+  {
+    "hypothesis_id": "H07",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H07",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "COUNT(state_simple = NODE_FAIL) / n()",
+    "observed": "STDDEV(ExprRef(type='expr_ref', name='@e.node_fail_rate'))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H07",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "STDDEV(ExprRef(type='expr_ref', name='@e.node_fail_rate'))",
+    "observed": "lo plot_df['node_fail_rate'] * 100.0",
+    "message": "IR\u2192VIS BoW similarity 0.20 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H07",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "level",
+    "observed": "distribution",
+    "message": "NL\u2192IR mismatch: 'level' vs 'distribution'"
+  },
+  {
+    "hypothesis_id": "H07",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "NA",
+    "observed": "variance",
+    "message": "NL\u2192IR mismatch: 'NA' vs 'variance'"
+  },
+  {
+    "hypothesis_id": "H07",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "NA",
+    "observed": "captured",
+    "message": "NL\u2192IR mismatch: 'NA' vs 'captured'"
+  },
+  {
+    "hypothesis_id": "H07",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "underspecified",
+    "observed": "derived",
+    "message": "NL\u2192IR mismatch: 'underspecified' vs 'derived'"
+  },
+  {
+    "hypothesis_id": "H07",
+    "condition": 1,
+    "field_id": "ref.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "absent",
+    "observed": "threshold",
+    "message": "NL\u2192IR mismatch: 'absent' vs 'threshold'"
+  },
+  {
+    "hypothesis_id": "H07",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "COUNT(state_simple = NODE_FAIL) / n()",
+    "observed": "agg['proportion'] * 100",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H08",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "partition partition-key each",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'partition partition-key each'"
+  },
+  {
+    "hypothesis_id": "H08",
+    "condition": 2,
+    "field_id": "qty.model",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "state_simple = TIMEOUT partition hour logistic regression",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'state_simple = TIMEOUT partition hour logistic regression'"
+  },
+  {
+    "hypothesis_id": "H08",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "logistic regression coefficient (difference on log odds scale)",
+    "observed": "coef",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H09",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "HOST stratification-key each",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'HOST stratification-key each'"
+  },
+  {
+    "hypothesis_id": "H09",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "HOST filter = x3001c0s1b0n0",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'HOST filter = x3001c0s1b0n0'"
+  },
+  {
+    "hypothesis_id": "H09",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "stratified",
+    "message": "NL\u2192IR mismatch: 'single' vs 'stratified'"
+  },
+  {
+    "hypothesis_id": "H09",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "stratified",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'stratified' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H09",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(GPU_TEMPERATURE_AVG)",
+    "observed": "count temp_start",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H09",
+    "condition": 1,
+    "field_id": "ref.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "computed",
+    "observed": "threshold",
+    "message": "NL\u2192IR mismatch: 'computed' vs 'threshold'"
+  },
+  {
+    "hypothesis_id": "H09",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "fleet median reference (38.5)",
+    "observed": "38.5",
+    "message": "NL\u2192IR BoW similarity 0.50 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H09",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H09",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(GPU_TEMPERATURE_AVG)",
+    "observed": "100 * hist['count'] / hist['count'].sum() temp_lo lo",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H10",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H10",
+    "condition": 1,
+    "field_id": "qty.model",
+    "type": "missing_in_ir",
+    "criticality": "warn",
+    "expected": "GPU_TEMPERATURE_AVG  one-sample Wilcoxon signed-rank test",
+    "observed": null,
+    "message": "NL item not matched in IR: 'GPU_TEMPERATURE_AVG  one-sample Wilcoxon signed-rank test'"
+  },
+  {
+    "hypothesis_id": "H10",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(GPU_TEMPERATURE_AVG)",
+    "observed": "p_value(wilcoxon_signed_rank([\u16a6], [GPU_TEMPERATURE_AVG]))",
+    "message": "NL\u2192IR BoW similarity 0.41 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H10",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "p_value(wilcoxon_signed_rank([\u16a6], [GPU_TEMPERATURE_AVG]))",
+    "observed": "MEDIAN(HOST)",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H10",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "p-value",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'p-value' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H10",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "captured",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'captured'"
+  },
+  {
+    "hypothesis_id": "H10",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(GPU_TEMPERATURE_AVG)",
+    "observed": "deviation_C",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H11",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H11",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "COUNT(GPU_TEMPERATURE_AVG \u2265 54.25)",
+    "observed": "(ExprRef(type='expr_ref', name='@e.hot_share_top') - ExprRef(type='expr_ref', name='@e.hot_share_rest'))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H11",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(ExprRef(type='expr_ref', name='@e.hot_share_top') - ExprRef(type='expr_ref', name='@e.hot_share_rest'))",
+    "observed": "grp['hot_count'] / grp['n_rows']",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H11",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "underspecified",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'underspecified' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H11",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "0",
+    "observed": "0.0",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H11",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "HOST contrast-arm {top_decile_by_observation_count, all_other_hosts}",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'HOST contrast-arm {top_decile_by_observation_count, all_other_hosts}'"
+  },
+  {
+    "hypothesis_id": "H11",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "COUNT(GPU_TEMPERATURE_AVG \u2265 54.25)",
+    "observed": "agg['hot_count'] / agg['n']",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H12",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H12",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(P(GPU_TEMPERATURE_AVG \u2265 54.25))",
+    "observed": "(ExprRef(type='expr_ref', name='@e.max_host_prob') - ExprRef(type='expr_ref', name='@e.fleet_prob'))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H12",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(ExprRef(type='expr_ref', name='@e.max_host_prob') - ExprRef(type='expr_ref', name='@e.fleet_prob'))",
+    "observed": "lo host_median_prob np.arange(1, len(host_prob) + 1)",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H12",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "diff-of-ratio-contrast",
+    "observed": "diff-contrast",
+    "message": "NL\u2192IR mismatch: 'diff-of-ratio-contrast' vs 'diff-contrast'"
+  },
+  {
+    "hypothesis_id": "H12",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "probability",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'probability' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H12",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "collapsed",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'collapsed' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H12",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "modeled",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'modeled' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H12",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "10",
+    "observed": "0.1",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H12",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H12",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(P(GPU_TEMPERATURE_AVG \u2265 54.25))",
+    "observed": "MEDIAN(rank) MEDIAN(p_median) MEDIAN(x2) MEDIAN(y2)",
+    "message": "NL\u2192VIS BoW similarity 0.45 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H13",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H13",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(RUNTIME_SECONDS/NODES_REQUESTED)",
+    "observed": "(ExprRef(type='expr_ref', name='@e.high') - ExprRef(type='expr_ref', name='@e.low'))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H13",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(ExprRef(type='expr_ref', name='@e.high') - ExprRef(type='expr_ref', name='@e.low'))",
+    "observed": "np.log10(plot_df['rate'].clip(lower=0.001)) med_high - med_low",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H13",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "underspecified",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'underspecified' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H13",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "0",
+    "observed": "0.0",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H13",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "NODES_REQUESTED contrast-arm {>= 16, = 1}",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'NODES_REQUESTED contrast-arm {>= 16, = 1}'"
+  },
+  {
+    "hypothesis_id": "H13",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(RUNTIME_SECONDS/NODES_REQUESTED)",
+    "observed": "median_runtime_per_node",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H14",
+    "condition": 1,
+    "field_id": "comparator",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "<",
+    "observed": ">",
+    "message": "NL\u2192IR mismatch: '<' vs '>'"
+  },
+  {
+    "hypothesis_id": "H14",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "none",
+    "observed": "single",
+    "message": "NL\u2192IR mismatch: 'none' vs 'single'"
+  },
+  {
+    "hypothesis_id": "H14",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H14",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "positive association between log1p(NODES_REQUESTED) and log1p(RUNTIME_SECONDS)",
+    "observed": "CORR(ExprRef(type='expr_ref', name='@e.log_nodes'), ExprRef(type='expr_ref', name='@e.log_runtime'))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H14",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "CORR(ExprRef(type='expr_ref', name='@e.log_nodes'), ExprRef(type='expr_ref', name='@e.log_runtime'))",
+    "observed": "y_edges[grid['yi'].values] MEDIAN(log_nodes) np.log10(grid['n_jobs']) MEDIAN(log_runtime)",
+    "message": "IR\u2192VIS BoW similarity 0.11 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H14",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "p-value",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'p-value' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H14",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H14",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "modeled",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'modeled' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H14",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "0.01",
+    "observed": "0.0",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H14",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "none",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'none' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H14",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "positive association between log1p(NODES_REQUESTED) and log1p(RUNTIME_SECONDS)",
+    "observed": "runtime_rank_pct nodes_rank_pct 100.0 * heat['n_jobs'] / n y x mean_runtime_rank_pct",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H15",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "none",
+    "observed": "single",
+    "message": "NL\u2192IR mismatch: 'none' vs 'single'"
+  },
+  {
+    "hypothesis_id": "H15",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H15",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(RUNTIME_SECONDS/WALLTIME_SECONDS)",
+    "observed": "ExprRef(type='expr_ref', name='@e.med')",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H15",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "ExprRef(type='expr_ref', name='@e.med')",
+    "observed": "sub['frac'].clip(upper=1.5) ci_low",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H15",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "WALLTIME_SECONDS filter >= 5400",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'WALLTIME_SECONDS filter >= 5400'"
+  },
+  {
+    "hypothesis_id": "H15",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(RUNTIME_SECONDS/WALLTIME_SECONDS)",
+    "observed": "100 * hist['count'] / totals pd.cut(d['frac_clipped'], bins=bins, right=False, labels=bins[:-1]).astype(float) ci_low",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "none",
+    "observed": "single",
+    "message": "NL\u2192IR mismatch: 'none' vs 'single'"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "association of log1p(RUNTIME_SECONDS) with log1p(NODES_REQUESTED)",
+    "observed": "MAX(SubjectRef(type='subject_ref', name='@s.slope_diff_ci'))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MAX(SubjectRef(type='subject_ref', name='@s.slope_diff_ci'))",
+    "observed": "MEAN(RUNTIME_SECONDS) MEAN(log2_nodes) SIZE(RUNTIME_SECONDS) fitted_runtime estimate",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "diff-of-diff-contrast",
+    "observed": "level",
+    "message": "NL\u2192IR mismatch: 'diff-of-diff-contrast' vs 'level'"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "interval",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'interval' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "push-forward",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'push-forward' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "modeled",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'modeled' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "0",
+    "observed": "0.0",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "log1p(NODES_REQUESTED) contrast-arm {< \u00de, >= \u00de}",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'log1p(NODES_REQUESTED) contrast-arm {< \u00de, >= \u00de}'"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "none",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'none' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 2,
+    "field_id": "qty.model",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "log1p(RUNTIME_SECONDS) log1p(NODES_REQUESTED) segmented regression",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'log1p(RUNTIME_SECONDS) log1p(NODES_REQUESTED) segmented regression'"
+  },
+  {
+    "hypothesis_id": "H16",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "association of log1p(RUNTIME_SECONDS) with log1p(NODES_REQUESTED)",
+    "observed": "lo MEAN(x) MEAN(y) SIZE(y) pd.DataFrame({'x': xg, 'fit': pred['mean'].values, 'lo': pred['mean_ci_lower'].values, 'hi': pred['mean_ci_upper'].values, 'segment': np.where(xg <= bp, 'Pre-breakpoint', 'Post-breakpoint')}) estimate",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H17",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_ir",
+    "criticality": "warn",
+    "expected": "cpu_eff contrast-arm {<= 0.030006, any}",
+    "observed": null,
+    "message": "NL item not matched in IR: 'cpu_eff contrast-arm {<= 0.030006, any}'"
+  },
+  {
+    "hypothesis_id": "H17",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "state_simple stratification-key each",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'state_simple stratification-key each'"
+  },
+  {
+    "hypothesis_id": "H17",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "state_simple filter = COMPLETED",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'state_simple filter = COMPLETED'"
+  },
+  {
+    "hypothesis_id": "H17",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "stratified",
+    "message": "NL\u2192IR mismatch: 'single' vs 'stratified'"
+  },
+  {
+    "hypothesis_id": "H17",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "stratified",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'stratified' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H17",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "SUM(cpu_energy_tdp_estimated_max_watt_hours)",
+    "observed": "(ExprRef(type='expr_ref', name='@e.low') / ExprRef(type='expr_ref', name='@e.total'))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H17",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(ExprRef(type='expr_ref', name='@e.low') / ExprRef(type='expr_ref', name='@e.total'))",
+    "observed": "summary['energy_wh'] / total_energy",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H17",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "state_simple filter = COMPLETED",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'state_simple filter = COMPLETED'"
+  },
+  {
+    "hypothesis_id": "H17",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "cpu_eff contrast-arm {<= 0.030006, any}",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'cpu_eff contrast-arm {<= 0.030006, any}'"
+  },
+  {
+    "hypothesis_id": "H17",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "SUM(cpu_energy_tdp_estimated_max_watt_hours)",
+    "observed": "grp['energy_sum'] / total_energy",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_ir",
+    "criticality": "warn",
+    "expected": "cpu_eff contrast-arm {<= 0.030006, >= 0.922936}",
+    "observed": null,
+    "message": "NL item not matched in IR: 'cpu_eff contrast-arm {<= 0.030006, >= 0.922936}'"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "state_simple filter = COMPLETED",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'state_simple filter = COMPLETED'"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "cpu_eff filter <= 0.030006",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'cpu_eff filter <= 0.030006'"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "cpu_eff filter >= 0.922936",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'cpu_eff filter >= 0.922936'"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 1,
+    "field_id": "qty.model",
+    "type": "missing_in_ir",
+    "criticality": "warn",
+    "expected": "queue_wait cpu_eff \u2264 0.030006 vs cpu_eff \u2265 0.922936 Mann-Whitney U test",
+    "observed": null,
+    "message": "NL item not matched in IR: 'queue_wait cpu_eff \u2264 0.030006 vs cpu_eff \u2265 0.922936 Mann-Whitney U test'"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "queue_wait",
+    "observed": "p_value(mann_whitney_u([cpu_eff], [queue_wait]))",
+    "message": "NL\u2192IR BoW similarity 0.50 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "p_value(mann_whitney_u([cpu_eff], [queue_wait]))",
+    "observed": "cumulative_proportion log10_queue_wait",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "diff-contrast",
+    "observed": "level",
+    "message": "NL\u2192IR mismatch: 'diff-contrast' vs 'level'"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "p-value",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'p-value' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "captured",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'captured'"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "state_simple filter = COMPLETED",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'state_simple filter = COMPLETED'"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "cpu_eff contrast-arm {<= 0.030006, >= 0.922936}",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'cpu_eff contrast-arm {<= 0.030006, >= 0.922936}'"
+  },
+  {
+    "hypothesis_id": "H18",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "queue_wait",
+    "observed": "ecdf plot_df['queue_wait_sec'].clip(lower=1.0)",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H19",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "partition filter contains \"gpu\"",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'partition filter contains \"gpu\"'"
+  },
+  {
+    "hypothesis_id": "H19",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "gpus_requested contrast-arm {> 1, = 1}",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'gpus_requested contrast-arm {> 1, = 1}'"
+  },
+  {
+    "hypothesis_id": "H19",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(cpu_eff)",
+    "observed": "median_cpu_eff",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H20",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "slope of log1p(cpu_used) over log1p(processors_req)",
+    "observed": "MAX(SubjectRef(type='subject_ref', name='@s.ci'))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H20",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MAX(SubjectRef(type='subject_ref', name='@s.ci'))",
+    "observed": "estimate",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H20",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "association",
+    "observed": "level",
+    "message": "NL\u2192IR mismatch: 'association' vs 'level'"
+  },
+  {
+    "hypothesis_id": "H20",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "interval",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'interval' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H20",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H20",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "modeled",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'modeled' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H20",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "1",
+    "observed": "1.0",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H20",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H20",
+    "condition": 2,
+    "field_id": "qty.model",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "[{\"outcome\": \"log1p(cpu_used)\", \"predictors\": [\"log1p(processors_req)\"\"], \"assumptions\":[\"robust regression\"] }]",
+    "observed": null,
+    "message": "NL item not matched in VIS: '[{\"outcome\": \"log1p(cpu_used)\", \"predictors\": [\"log1p(processors_req)\"\"], \"assumptions\":[\"robust regression\"] }]'"
+  },
+  {
+    "hypothesis_id": "H20",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "slope of log1p(cpu_used) over log1p(processors_req)",
+    "observed": "lo MEDIAN(log_proc) fit slope_one MEDIAN(log_cpu) SIZE(log_cpu)",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H21",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "GPU_UTILIZATION_AVG filter >= 98.5",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'GPU_UTILIZATION_AVG filter >= 98.5'"
+  },
+  {
+    "hypothesis_id": "H21",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H21",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(GPU_POWER_USAGE_AVG)",
+    "observed": "100.0 * hist['count'] / hist['count'].sum() bin_start median",
+    "message": "IR\u2192VIS BoW similarity 0.20 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H21",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "underspecified",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'underspecified' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H21",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "GPU_UTILIZATION_AVG filter >= 98.5",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'GPU_UTILIZATION_AVG filter >= 98.5'"
+  },
+  {
+    "hypothesis_id": "H21",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H21",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(GPU_POWER_USAGE_AVG)",
+    "observed": "frac bin_start median_power",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 2,
+    "field_id": "qty.model",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": " GPU_UTILIZATION_AVG GPU_POWER_USAGE_AVG Spearman Rank Test",
+    "observed": null,
+    "message": "NL item not matched in VIS: ' GPU_UTILIZATION_AVG GPU_POWER_USAGE_AVG Spearman Rank Test'"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "correlation between GPU_UTILIZATION_AVG and GPU_POWER_USAGE_AVG",
+    "observed": "np.clip(plot_df['power_rank_pct'] // (100 / nb) * (100 / nb), 0, 100 - 100 / nb) np.clip(plot_df['util_rank_pct'] // (100 / nb) * (100 / nb), 0, 100 - 100 / nb) np.log10(heat['count']) (ry - ry.mean()) / ry.std(ddof=1) x median_power_rank_pct trend['ubin'] + 50 / nb",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H23",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H23",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(GPU_POWER_USAGE_AVG)",
+    "observed": "(MEDIAN(ExprRef(type='expr_ref', name='@e.high')) - MEDIAN(ExprRef(type='expr_ref', name='@e.low')))",
+    "message": "NL\u2192IR BoW similarity 0.30 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H23",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(MEDIAN(ExprRef(type='expr_ref', name='@e.high')) - MEDIAN(ExprRef(type='expr_ref', name='@e.low')))",
+    "observed": "MEDIAN(GPU_POWER_USAGE_AVG)",
+    "message": "IR\u2192VIS BoW similarity 0.30 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H23",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "underspecified",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'underspecified' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H23",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "0",
+    "observed": "0.0",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H23",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "[cross:[{\"attr\": \"HOST\", \"role\": \"unit-change\", \"values\": \"each\", \"ordered\": false}, {\"attr\": \"TIMESTAMP\", \"role\": \"unit-change\", \"values\": \"hour\", \"ordered\": true}], {\"attr\": \"GPU_MEMORY_UTILIZATION_AVG\", \"role\": \"contrast-arm\", \"values\": \"{>= 24, < 24}\", \"ordered\": true}]",
+    "observed": null,
+    "message": "NL item not matched in VIS: '[cross:[{\"attr\": \"HOST\", \"role\": \"unit-change\", \"values\": \"each\", \"ordered\": false}, {\"attr\": \"TIMESTAMP\", \"role\": \"unit-change\", \"values\": \"hour\", \"ordered\": true}], {\"attr\": \"GPU_MEMORY_UTILIZATION_AVG\", \"role\": \"contrast-arm\", \"values\": \"{>= 24, < 24}\", \"ordered\": true}]'"
+  },
+  {
+    "hypothesis_id": "H23",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H23",
+    "condition": 2,
+    "field_id": "qty.model",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "NA",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'NA'"
+  },
+  {
+    "hypothesis_id": "H23",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(GPU_POWER_USAGE_AVG)",
+    "observed": "base.transform_density('med_pow', groupby=['Group'], as_=['med_pow', 'density'], extent=[0, 500], steps=200).mark_area(opacity=0.45).encode(x=alt.X('med_pow:Q', title='Host-hour median GPU_POWER_USAGE_AVG (W)'), y=alt.Y('density:Q', title='Density'), color=alt.Color('Group:N', title='Host-hour group', scale=alt.Scale(domain=['median mem util < 24', 'median mem util >= 24'], range=['#4c78a8', '#e45756'])), tooltip=['Group:N']) MEDIAN(GPU_POWER_USAGE_AVG) ci_low",
+    "message": "NL\u2192VIS BoW similarity 0.38 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H24",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H24",
+    "condition": 1,
+    "field_id": "qty.model",
+    "type": "missing_in_ir",
+    "criticality": "warn",
+    "expected": "[{\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"generalized additive model\"]}, {\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"linear model\"]}, {\"outcome\": \"likelihood ratio\", predictors: [], assumptions: [\"likelihood ratio test\"]}]",
+    "observed": null,
+    "message": "NL item not matched in IR: '[{\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"generalized additive model\"]}, {\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"linear model\"]}, {\"outcome\": \"likelihood ratio\", predictors: [], assumptions: [\"likelihood ratio test\"]}]'"
+  },
+  {
+    "hypothesis_id": "H24",
+    "condition": 1,
+    "field_id": "qty.model",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "GPU_UTILIZATION_AVG ",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'GPU_UTILIZATION_AVG '"
+  },
+  {
+    "hypothesis_id": "H24",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "GPU_POWER_USAGE_AVG as a function of GPU_UTILIZATION_AVG ",
+    "observed": "p_value(generalized_additive_model([GPU_UTILIZATION_AVG], [GPU_POWER_USAGE_AVG]))",
+    "message": "NL\u2192IR BoW similarity 0.45 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H24",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "p_value(generalized_additive_model([GPU_UTILIZATION_AVG], [GPU_POWER_USAGE_AVG]))",
+    "observed": "lo GPU_UTILIZATION_AVG fit mean_power n",
+    "message": "IR\u2192VIS BoW similarity 0.25 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H24",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "ratio-contrast",
+    "observed": "level",
+    "message": "NL\u2192IR mismatch: 'ratio-contrast' vs 'level'"
+  },
+  {
+    "hypothesis_id": "H24",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "p-value",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'p-value' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H24",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "push-forward",
+    "observed": "captured",
+    "message": "NL\u2192IR mismatch: 'push-forward' vs 'captured'"
+  },
+  {
+    "hypothesis_id": "H24",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H24",
+    "condition": 2,
+    "field_id": "qty.model",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "[{\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"generalized additive model\"]}, {\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"linear model\"]}, {\"outcome\": \"likelihood ratio\", predictors: [], assumptions: [\"likelihood ratio test\"]}]",
+    "observed": null,
+    "message": "NL item not matched in VIS: '[{\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"generalized additive model\"]}, {\"outcome\": \"GPU_POWER_USAGE\",\"predictors\": [\"GPU_UTILIZATION_AVG\"], \"assumptions\": [\"linear model\"]}, {\"outcome\": \"likelihood ratio\", predictors: [], assumptions: [\"likelihood ratio test\"]}]'"
+  },
+  {
+    "hypothesis_id": "H24",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "GPU_POWER_USAGE_AVG as a function of GPU_UTILIZATION_AVG ",
+    "observed": "Mean_Power GPU_UTILIZATION_AVG Predicted_Power",
+    "message": "NL\u2192VIS BoW similarity 0.26 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H25",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H25",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "REQUESTED_CORE_HOURS",
+    "observed": "(MAX(REQUESTED_CORE_HOURS) / PERCENTILE(REQUESTED_CORE_HOURS, 75.0))",
+    "message": "NL\u2192IR BoW similarity 0.76 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H25",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(MAX(REQUESTED_CORE_HOURS) / PERCENTILE(REQUESTED_CORE_HOURS, 75.0))",
+    "observed": "count bin_start value",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H25",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "variance",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'variance' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H25",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H25",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "derived",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'derived' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H25",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "[{\"attr\": \"REQUESTED_CORE_HOURS\", \"role\":\"contrast-arm\", \"values\":{QUARTILE(REQUESTED_CORE_HOURS, 3), MAX(REQUESTED_CORE_HOURS)}, \"ordered\": true}]",
+    "observed": null,
+    "message": "NL item not matched in VIS: '[{\"attr\": \"REQUESTED_CORE_HOURS\", \"role\":\"contrast-arm\", \"values\":{QUARTILE(REQUESTED_CORE_HOURS, 3), MAX(REQUESTED_CORE_HOURS)}, \"ordered\": true}]'"
+  },
+  {
+    "hypothesis_id": "H25",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H25",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "REQUESTED_CORE_HOURS",
+    "observed": "prob threshold",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H26",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "REQUESTED_CORE_HOURS",
+    "observed": "ExprRef(type='expr_ref', name='@e.hill_index_checked')",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H26",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "ExprRef(type='expr_ref', name='@e.hill_index_checked')",
+    "observed": "ci_lower k_tail_size hill_index",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H26",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "interval",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'interval' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H26",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H26",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "modeled",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'modeled' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H26",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "2",
+    "observed": "2.0",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H26",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H26",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "REQUESTED_CORE_HOURS",
+    "observed": "lo exc.size alpha",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H27",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H27",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "COUNT(Jobs)",
+    "observed": "(VARIANCE(ExprRef(type='expr_ref', name='@e.daily_job_counts')) / AVG(ExprRef(type='expr_ref', name='@e.daily_job_counts')))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H27",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(VARIANCE(ExprRef(type='expr_ref', name='@e.daily_job_counts')) / AVG(ExprRef(type='expr_ref', name='@e.daily_job_counts')))",
+    "observed": "daily['job_count'] Value",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H27",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "level",
+    "observed": "ratio-contrast",
+    "message": "NL\u2192IR mismatch: 'level' vs 'ratio-contrast'"
+  },
+  {
+    "hypothesis_id": "H27",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "collapsed",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'collapsed'"
+  },
+  {
+    "hypothesis_id": "H27",
+    "condition": 1,
+    "field_id": "ref.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "computed",
+    "observed": "threshold",
+    "message": "NL\u2192IR mismatch: 'computed' vs 'threshold'"
+  },
+  {
+    "hypothesis_id": "H27",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "5 * MEAN(COUNT(Jobs))",
+    "observed": "5.0",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H27",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H27",
+    "condition": 2,
+    "field_id": "qty.model",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "NA",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'NA'"
+  },
+  {
+    "hypothesis_id": "H27",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "COUNT(Jobs)",
+    "observed": "lo_pois daily['n_jobs'].mean() n_jobs var_c / mean_c",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H28",
+    "condition": 1,
+    "field_id": "comparator",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "<=",
+    "observed": ">=",
+    "message": "NL\u2192IR mismatch: '<=' vs '>='"
+  },
+  {
+    "hypothesis_id": "H28",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H28",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "log1p(RUNTIME SECONDS)",
+    "observed": "(ExprRef(type='expr_ref', name='@e.bic_lognormal') - ExprRef(type='expr_ref', name='@e.bic_mixture'))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H28",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(ExprRef(type='expr_ref', name='@e.bic_lognormal') - ExprRef(type='expr_ref', name='@e.bic_mixture'))",
+    "observed": "density log1p_runtime_lo log1p_runtime bic_df['BIC'] - bic_df['BIC'].min()",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H28",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "information criterion",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'information criterion' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H28",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H28",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "modeled",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'modeled' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H28",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H28",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "log1p(RUNTIME SECONDS)",
+    "observed": "density log1p_runtime",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H29",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_ir",
+    "criticality": "warn",
+    "expected": "[{\"attr\": \"user_hash\", \"role\": \"contrast-arm\", \"values\": {\"c6b628f\", all}, \"ordered\": false}]",
+    "observed": null,
+    "message": "NL item not matched in IR: '[{\"attr\": \"user_hash\", \"role\": \"contrast-arm\", \"values\": {\"c6b628f\", all}, \"ordered\": false}]'"
+  },
+  {
+    "hypothesis_id": "H29",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "user_hash filter = c6b628f",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'user_hash filter = c6b628f'"
+  },
+  {
+    "hypothesis_id": "H29",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "COUNT(jobs)",
+    "observed": "(COUNT(*) / COUNT(*))",
+    "message": "NL\u2192IR BoW similarity 0.71 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H29",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(COUNT(*) / COUNT(*))",
+    "observed": "share",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H29",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "[{\"attr\": \"user_hash\", \"role\": \"contrast-arm\", \"values\": {\"c6b628f\", all}, \"ordered\": false}]",
+    "observed": null,
+    "message": "NL item not matched in VIS: '[{\"attr\": \"user_hash\", \"role\": \"contrast-arm\", \"values\": {\"c6b628f\", all}, \"ordered\": false}]'"
+  },
+  {
+    "hypothesis_id": "H29",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "COUNT(jobs)",
+    "observed": "top['n_records'] / N",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H30",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "month partition-key each",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'month partition-key each'"
+  },
+  {
+    "hypothesis_id": "H30",
+    "condition": 1,
+    "field_id": "qty.model",
+    "type": "missing_in_ir",
+    "criticality": "warn",
+    "expected": "state_simple month chi-square goodness-of-fit test stationary state distribution",
+    "observed": null,
+    "message": "NL item not matched in IR: 'state_simple month chi-square goodness-of-fit test stationary state distribution'"
+  },
+  {
+    "hypothesis_id": "H30",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "monthly state_simple proportions",
+    "observed": "p_value(chi_square_test([month], [state_simple]))",
+    "message": "NL\u2192IR BoW similarity 0.29 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H30",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "p_value(chi_square_test([month], [state_simple]))",
+    "observed": "std_residual observed_share",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H30",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "association",
+    "observed": "level",
+    "message": "NL\u2192IR mismatch: 'association' vs 'level'"
+  },
+  {
+    "hypothesis_id": "H30",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "p-value",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'p-value' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H30",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "captured",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'captured'"
+  },
+  {
+    "hypothesis_id": "H30",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "monthly state_simple proportions",
+    "observed": "std_residual",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H31",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H31",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "queue_wait",
+    "observed": "(MAX(queue_wait) / PERCENTILE(queue_wait, 0.75))",
+    "message": "NL\u2192IR BoW similarity 0.76 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H31",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(MAX(queue_wait) / PERCENTILE(queue_wait, 0.75))",
+    "observed": "n_jobs wait_low max_qw / p75_qw if p75_qw > 0 else np.nan",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H31",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "queue_wait filter nonmissing",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'queue_wait filter nonmissing'"
+  },
+  {
+    "hypothesis_id": "H31",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "queue_wait contrast-arm {max, Q3}",
+    "observed": null,
+    "message": "NL item not matched in VIS: 'queue_wait contrast-arm {max, Q3}'"
+  },
+  {
+    "hypothesis_id": "H31",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H31",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "queue_wait",
+    "observed": "survival queue wait seconds",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H32",
+    "condition": 1,
+    "field_id": "comparator",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "<",
+    "observed": "<=",
+    "message": "NL\u2192IR mismatch: '<' vs '<='"
+  },
+  {
+    "hypothesis_id": "H32",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H32",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(queue_wait)",
+    "observed": "(SubjectRef(type='subject_ref', name='@s.two_regime') - SubjectRef(type='subject_ref', name='@s.one_regime'))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H32",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(SubjectRef(type='subject_ref', name='@s.two_regime') - SubjectRef(type='subject_ref', name='@s.one_regime'))",
+    "observed": "MEAN(log_wait) pd.to_numeric(work['day'], errors='coerce') prob_regime1 waic",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H32",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "information criterion",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'information criterion' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H32",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H32",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "modeled",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'modeled' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H32",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H32",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(queue_wait)",
+    "observed": "SUM(date) MEDIAN(date)",
+    "message": "NL\u2192VIS BoW similarity 0.29 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H33",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H33",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "GPU_UTILIZATION_AVG",
+    "observed": "(PERCENTILE(GPU_UTILIZATION_AVG, 0.75) - PERCENTILE(GPU_UTILIZATION_AVG, 0.25))",
+    "message": "NL\u2192IR BoW similarity 0.63 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H33",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(PERCENTILE(GPU_UTILIZATION_AVG, 0.75) - PERCENTILE(GPU_UTILIZATION_AVG, 0.25))",
+    "observed": "100.0 * hist_df['count'] / hist_df['count'].sum() bin_start",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H33",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "level",
+    "observed": "diff-contrast",
+    "message": "NL\u2192IR mismatch: 'level' vs 'diff-contrast'"
+  },
+  {
+    "hypothesis_id": "H33",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "interval",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'interval' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H33",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H33",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "derived",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'derived' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H33",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H33",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "GPU_UTILIZATION_AVG",
+    "observed": "100.0 * hist['count'] / len(x) bin_start y q1",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H34",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H34",
+    "condition": 1,
+    "field_id": "qty.model",
+    "type": "missing_in_ir",
+    "criticality": "warn",
+    "expected": " Hartigan's dip test",
+    "observed": null,
+    "message": "NL item not matched in IR: \" Hartigan's dip test\""
+  },
+  {
+    "hypothesis_id": "H34",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "GPU_UTILIZATION_AVG",
+    "observed": "p_value(dip_test([GPU_UTILIZATION_AVG], []))",
+    "message": "NL\u2192IR BoW similarity 0.58 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H34",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "p_value(dip_test([GPU_UTILIZATION_AVG], []))",
+    "observed": "proportion bin_start dip",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H34",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "distribution",
+    "observed": "level",
+    "message": "NL\u2192IR mismatch: 'distribution' vs 'level'"
+  },
+  {
+    "hypothesis_id": "H34",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "p-value",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'p-value' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H34",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "captured",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'captured'"
+  },
+  {
+    "hypothesis_id": "H34",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H34",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "GPU_UTILIZATION_AVG",
+    "observed": "dip",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H35",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H35",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "COUNT(host-hours)",
+    "observed": "(COUNT(ExprRef(type='expr_ref', name='@e.edge')) / COUNT(ExprRef(type='expr_ref', name='@e.hh')))",
+    "message": "NL\u2192IR BoW similarity 0.25 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H35",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(COUNT(ExprRef(type='expr_ref', name='@e.edge')) / COUNT(ExprRef(type='expr_ref', name='@e.hh')))",
+    "observed": "median_util SUM(fraction)",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H35",
+    "condition": 2,
+    "field_id": "conditions",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "[cross:[{\"attr\": \"HOST\", \"role\": \"unit-change\", \"values\": \"each\", \"ordered\": false}, {\"attr\": \"TIMESTAMP\", \"role\": \"unit-change\", \"values\": \"hour\", \"ordered\": true}], {\"attr\": \"GPU_UTILIZATION_AVG\", \"role\": \"contrast-arm\", \"values\": \"{<= 5 OR >= 95, all}\", \"ordered\": true}]",
+    "observed": null,
+    "message": "NL item not matched in VIS: '[cross:[{\"attr\": \"HOST\", \"role\": \"unit-change\", \"values\": \"each\", \"ordered\": false}, {\"attr\": \"TIMESTAMP\", \"role\": \"unit-change\", \"values\": \"hour\", \"ordered\": true}], {\"attr\": \"GPU_UTILIZATION_AVG\", \"role\": \"contrast-arm\", \"values\": \"{<= 5 OR >= 95, all}\", \"ordered\": true}]'"
+  },
+  {
+    "hypothesis_id": "H35",
+    "condition": 2,
+    "field_id": "event.partition",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "NL\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H35",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "COUNT(host-hours)",
+    "observed": "SUM(counts['n_host_hours'] / n)",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H36",
+    "condition": 1,
+    "field_id": "comparator",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "<=",
+    "observed": ">=",
+    "message": "NL\u2192IR mismatch: '<=' vs '>='"
+  },
+  {
+    "hypothesis_id": "H36",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H36",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "standardized GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, and GPU_TEMPERATURE_AVG",
+    "observed": "(SubjectRef(type='subject_ref', name='@s.bic1') - SubjectRef(type='subject_ref', name='@s.bic2'))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H36",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(SubjectRef(type='subject_ref', name='@s.bic1') - SubjectRef(type='subject_ref', name='@s.bic2'))",
+    "observed": "BIC bic1 - bic2 GPU_POWER_USAGE_AVG GPU_UTILIZATION_AVG GPU_TEMPERATURE_AVG",
+    "message": "IR\u2192VIS BoW similarity 0.19 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H36",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "information criterion",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'information criterion' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H36",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H36",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "modeled",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'modeled' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H36",
+    "condition": 2,
+    "field_id": "qty.root",
+    "type": "nl_vis_mismatch",
+    "criticality": "warn",
+    "expected": "standardized GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, and GPU_TEMPERATURE_AVG",
+    "observed": "BIC",
+    "message": "NL\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H08",
+    "condition": 1,
+    "field_id": "comparator",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "NOT BETEEN",
+    "observed": ">=",
+    "message": "NL\u2192IR mismatch: 'NOT BETEEN' vs '>='"
+  },
+  {
+    "hypothesis_id": "H08",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "omnibus",
+    "observed": "single",
+    "message": "NL\u2192IR mismatch: 'omnibus' vs 'single'"
+  },
+  {
+    "hypothesis_id": "H08",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "logistic regression coefficient (difference on log odds scale)",
+    "observed": "COUNT(SubjectRef(type='subject_ref', name='@s.ci'))",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H08",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "COUNT(SubjectRef(type='subject_ref', name='@s.ci'))",
+    "observed": "coef",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H08",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "diff-contrast",
+    "observed": "level",
+    "message": "NL\u2192IR mismatch: 'diff-contrast' vs 'level'"
+  },
+  {
+    "hypothesis_id": "H08",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "interval",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'interval' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H08",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H08",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "modeled",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'modeled' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H08",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "0",
+    "observed": "1.0",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H19",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_ir",
+    "criticality": "warn",
+    "expected": "partition filter contains \"gpu\"",
+    "observed": null,
+    "message": "NL item not matched in IR: 'partition filter contains \"gpu\"'"
+  },
+  {
+    "hypothesis_id": "H19",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_ir",
+    "criticality": "warn",
+    "expected": "gpus_requested contrast-arm {> 1, = 1}",
+    "observed": null,
+    "message": "NL item not matched in IR: 'gpus_requested contrast-arm {> 1, = 1}'"
+  },
+  {
+    "hypothesis_id": "H19",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "partition stratification-key each",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'partition stratification-key each'"
+  },
+  {
+    "hypothesis_id": "H19",
+    "condition": 1,
+    "field_id": "conditions",
+    "type": "missing_in_vis",
+    "criticality": "warn",
+    "expected": "CONTAINS(partition, gpu) filter = True",
+    "observed": null,
+    "message": "IR item not matched in VIS: 'CONTAINS(partition, gpu) filter = True'"
+  },
+  {
+    "hypothesis_id": "H19",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "stratified",
+    "message": "NL\u2192IR mismatch: 'single' vs 'stratified'"
+  },
+  {
+    "hypothesis_id": "H19",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "MEDIAN(cpu_eff)",
+    "observed": "(MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_multi')) - MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_single')))",
+    "message": "NL\u2192IR BoW similarity 0.30 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H19",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "(MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_multi')) - MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_single')))",
+    "observed": "median_diff",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H19",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "underspecified",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'underspecified' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H19",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "0",
+    "observed": "0.0",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 1,
+    "field_id": "comparator",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "<",
+    "observed": ">",
+    "message": "NL\u2192IR mismatch: '<' vs '>'"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 1,
+    "field_id": "event.partition",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "single",
+    "observed": "omnibus",
+    "message": "IR\u2192VIS mismatch: 'single' vs 'omnibus'"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "correlation between GPU_UTILIZATION_AVG and GPU_POWER_USAGE_AVG",
+    "observed": "ExprRef(type='expr_ref', name='@e.rho')",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 1,
+    "field_id": "qty.root",
+    "type": "ir_vis_mismatch",
+    "criticality": "warn",
+    "expected": "ExprRef(type='expr_ref', name='@e.rho')",
+    "observed": "power_bin_lo util_bin_lo np.log10(heat['count']) q25_power util_center MEDIAN(power)",
+    "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 1,
+    "field_id": "qty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "association",
+    "observed": "level",
+    "message": "NL\u2192IR mismatch: 'association' vs 'level'"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 1,
+    "field_id": "qty.uncertainty.form",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "p-value",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'p-value' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 1,
+    "field_id": "qty.uncertainty.propagation",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "direct",
+    "observed": "NA",
+    "message": "NL\u2192IR mismatch: 'direct' vs 'NA'"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 1,
+    "field_id": "qty.uncertainty.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "modeled",
+    "observed": "none",
+    "message": "NL\u2192IR mismatch: 'modeled' vs 'none'"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 1,
+    "field_id": "ref.type",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "absent",
+    "observed": "threshold",
+    "message": "NL\u2192IR mismatch: 'absent' vs 'threshold'"
+  },
+  {
+    "hypothesis_id": "H22",
+    "condition": 1,
+    "field_id": "ref.value",
+    "type": "nl_ir_mismatch",
+    "criticality": "warn",
+    "expected": "0.01",
+    "observed": "0.0",
+    "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+  }
+]

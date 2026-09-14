@@ -1,0 +1,38 @@
+{
+  "hypothesis": {
+    "type": "hypothesis",
+    "event": {
+      "type": "comparison",
+      "quantity": {
+        "type": "conditioned_expr",
+        "expr": {
+          "type": "func",
+          "name": "MEDIAN",
+          "args": [
+            {
+              "type": "attr",
+              "name": "GPU_POWER_USAGE_AVG"
+            }
+          ]
+        },
+        "predicate": {
+          "type": "predicate",
+          "kind": "comparison",
+          "attr": "GPU_UTILIZATION_AVG",
+          "comparator": ">=",
+          "value": 98.5,
+          "lhs": null,
+          "rhs": null
+        }
+      },
+      "comparator": ">",
+      "referent": {
+        "type": "const",
+        "value": 221.9125
+      }
+    },
+    "across_partition": null,
+    "within_partition": null
+  },
+  "errors": []
+}

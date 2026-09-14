@@ -1,0 +1,62 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "lo MEAN(x) MEAN(y) SIZE(y) pd.DataFrame({'x': xg, 'fit': pred['mean'].values, 'lo': pred['mean_ci_lower'].values, 'hi': pred['mean_ci_upper'].values, 'segment': np.where(xg <= bp, 'Pre-breakpoint', 'Post-breakpoint')}) estimate",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "segment",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "Supports hypothesis",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [
+      {
+        "model_class": "OLS",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity",
+          "independence",
+          "homoscedasticity",
+          "normality"
+        ]
+      }
+    ],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.model": [
+      10,
+      11,
+      12,
+      13,
+      24,
+      28,
+      29
+    ],
+    "qty.uncertainty.type": [
+      19
+    ],
+    "qty.uncertainty.form": [
+      19
+    ],
+    "qty.uncertainty.propagation": [
+      19
+    ]
+  },
+  "warnings": []
+}

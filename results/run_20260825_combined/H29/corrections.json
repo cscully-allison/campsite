@@ -1,0 +1,34 @@
+{
+  "ir": {
+    "qty.root": "COUNT(*)"
+  },
+  "nl": {
+    "conditions": "[{\"attr\":\"user_hash\",\"role\":\"contrast-arm\",\"values\":\"{c6b628f, all}\",\"ordered\":false}]",
+    "qty.model": "[]"
+  },
+  "vis_c1": {
+    "comparator": ">",
+    "conditions": "[{\"attr\":\"user_hash\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"}]",
+    "event.partition": "omnibus",
+    "qty.root": "COUNT(*)",
+    "qty.type": "ratio-contrast",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "0.15"
+  },
+  "vis_c2": {
+    "conditions": "[{\"attr\":\"user_hash\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"}]",
+    "event.partition": "omnibus",
+    "qty.root": "COUNT(*)",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "0.15",
+    "qty.type": "ratio-contrast"
+  },
+  "_annotation": "This one is a pretty direct visualization and very similar between the two representations. The no-ir condition shows more users for reference."
+}

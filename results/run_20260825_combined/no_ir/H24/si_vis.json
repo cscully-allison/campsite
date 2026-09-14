@@ -1,0 +1,62 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "Mean_Power GPU_UTILIZATION_AVG Predicted_Power",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "Model",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [
+      {
+        "model_class": "OLS",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity",
+          "independence",
+          "homoscedasticity",
+          "normality"
+        ]
+      }
+    ],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.model": [
+      11,
+      12,
+      14,
+      15,
+      17,
+      18,
+      20,
+      22,
+      23,
+      28,
+      29,
+      32,
+      33
+    ],
+    "qty.uncertainty.type": [
+      14
+    ],
+    "qty.uncertainty.form": [
+      14
+    ],
+    "qty.uncertainty.propagation": [
+      14
+    ]
+  },
+  "warnings": []
+}

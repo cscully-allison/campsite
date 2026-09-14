@@ -1,0 +1,31 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": 100,
+    "qty.type": "ratio-contrast",
+    "qty.root": "queue_wait",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": "NA",
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "queue_wait",
+        "role": "filter",
+        "values": "nonmissing",
+        "ordered": true
+      },
+      {
+        "attr": "queue_wait",
+        "role": "contrast-arm",
+        "values": "{max, Q3}",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

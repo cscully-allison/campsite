@@ -1,0 +1,41 @@
+{
+  "ir": {
+    "qty.model": "[{\"outcomes\":\"median queue_wait\",\"predictors\":\"\",\"assumptions\":[\"two-regime Hidden Markov model\"]},{\"outcomes\":\"median queue_wait\",\"predictors\":\"\",\"assumptions\":[\"one-regime Hidden Markov model\"]}]",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.uncertainty.form": "information criterion",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled"
+  },
+  "nl": {
+    "comparator": "<=",
+    "conditions": "[]",
+    "qty.model": "[{\"outcomes\":\"median queue_wait\",\"predictors\":\"\u00de\",\"assumptions\":[\"two-regime Hidden Markov model\"]},{\"outcomes\":\"median queue_wait\",\"predictors\":\"\u00de\",\"assumptions\":[\"one-regime Hidden Markov model\"]}]",
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "comparator": "<=",
+    "conditions": "[]",
+    "event.partition": "single",
+    "qty.model": "[{\"outcomes\":\"median queue_wait\",\"predictors\":\"day\",\"assumptions\":[\"two-regime Hidden Markov model\"]},{\"outcomes\":\"median queue_wait\",\"predictors\":\"day\",\"assumptions\":[\"one-regime Hidden Markov model\"]}]",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "information criterion, probability",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "threshold",
+    "ref.value": "-10"
+  },
+  "vis_c2": {
+    "comparator": "< ",
+    "event.partition": "single",
+    "qty.model": "[{\"outcomes\":\"median queue_wait\",\"predictors\":\"day\",\"assumptions\":[\"two-regime Hidden Markov model\"]},{\"outcomes\":\"median queue_wait\",\"predictors\":\"day\",\"assumptions\":[\"one-regime Hidden Markov model\"]}]",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "information criterion, probability",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "threshold",
+    "ref.value": "10"
+  },
+  "_annotation": "IR Condition: Wooo finally a convergence for the IR condition! And not supported! Basically same outputs for both. More visualizations for the IR condition. Significant context showing the regimes as well. One regime works so much better. Its probably why the model does not converge.\n\nThere is an insane amount of variance in how these two models come out. But I appreciate that MCM are inherently random so that is showing a lot. \n\nOverall though we see similar encodings between both with the context + focused QA view. The context view is interesting showing probabilities of a day landing in one regime over another (presumably High wait v. Low). Maybe this would do better with more than one month's data.  I will pass this along to Kevin though and see what he thinks.\n\nThe no IR condition re-states the question but the IR condition again seems to distill it down to something more natural language-y"
+}

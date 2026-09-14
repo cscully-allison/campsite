@@ -1,0 +1,38 @@
+{
+  "ir": {
+    "qty.root": "MEDIAN(P(GPU_TEMPERATURE_AVG \u2265 54.25))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "probability",
+    "qty.uncertainty.propagation": "collapsed",
+    "qty.model": "[{\"assumptions\":[\"logistic regression\"],\"outcome\":\"GPU_TEMPERATURE_AVG\",\"predictors\":[\"HOST\"]}]",
+    "conditions": "[{\"attr\":\"HOST\",\"ordered\":false,\"role\":\"contrast-arm\",\"values\":\"{highest-risk host, fleet-average}\"}]"
+  },
+  "nl": {},
+  "vis_c1": {
+    "qty.model": "[{\"assumptions\":[\"logistic regression\"],\"outcome\":\"GPU_TEMPERATURE_AVG\",\"predictors\":[\"HOST\"]}]",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "distribution, interval",
+    "event.partition": "single",
+    "comparator": ">=",
+    "ref.type": "computed",
+    "ref.value": "AVERAGE(P(GPU_TEMPERATURE_AVG >= 54.25))",
+    "qty.type": "diff-contrast",
+    "qty.root": "MEDIAN(P(GPU_TEMPERATURE_AVG \u2265 54.25))",
+    "conditions": "[{\"attr\":\"HOST\",\"ordered\":false,\"role\":\"contrast-arm\",\"values\":\"{highest-risk host, fleet-average}\"}]"
+  },
+  "vis_c2": {
+    "qty.model": "[{\"assumptions\":[\"mixed-effects logistic regression\",\"random intercept for HOST\"],\"outcome\":\"GPU_TEMPERATURE_AVG >= 54.25\",\"predictors\":[\"HOST\"]}]",
+    "qty.uncertainty.form": "distribution, interval",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.propagation": "captured",
+    "event.partition": "single",
+    "comparator": ">=",
+    "qty.type": "diff-contrast",
+    "qty.root": "MEDIAN(P(GPU_TEMPERATURE_AVG \u2265 54.25))",
+    "ref.type": "computed",
+    "ref.value": "AVERAGE(P(GPU_TEMPERATURE_AVG >= 54.25))",
+    "conditions": "[{\"attr\":\"HOST\",\"ordered\":false,\"role\":\"contrast-arm\",\"values\":\"{highest-risk host, fleet-average}\"}]"
+  },
+  "_annotation": "The No IR modeling is pretty different than the IR vis. The IR condition flattened out the details about the type of model and reduced a \"mixed-effects\" logistic model to just a logistic model. This is a clear case of the IR causing bad semantic drift. The logistic model in the IR case didn't even plot the login nodes. I don't know enough about modeling to consider why this might be the case.\n\nIn this case, structuring the input into an IR seems to have produced a more rigid output which does not drift significantly from the information in the IR but caused drift from the NL and produced a different model even if the visualizations are roughly equivalent.\n\nThe conclusions are the same however and the hypothesis is supported either way."
+}

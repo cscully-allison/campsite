@@ -1,0 +1,33 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "level",
+    "qty.root": "MEDIAN(GPU_TEMPERATURE_AVG)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": [
+      {
+        "outcome": "GPU_TEMPERATURE_AVG",
+        "predictors": [],
+        "assumptions": [
+          "one-sample Wilcoxon signed-rank test"
+        ]
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "HOST",
+        "role": "filter",
+        "values": "= x3001c0s1b0n0",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

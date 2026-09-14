@@ -1,0 +1,67 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.slope_diff_ci",
+        "expr": {
+          "type": "extract",
+          "extract_type": "confidence_interval",
+          "model": {
+            "type": "model",
+            "ident": "segmented_regression",
+            "predictors": [
+              {
+                "type": "func",
+                "name": "LOG1P",
+                "args": [
+                  {
+                    "type": "attr",
+                    "name": "NODES_REQUESTED"
+                  }
+                ]
+              }
+            ],
+            "outcomes": [
+              {
+                "type": "func",
+                "name": "LOG1P",
+                "args": [
+                  {
+                    "type": "attr",
+                    "name": "RUNTIME_SECONDS"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "func",
+          "name": "MAX",
+          "args": [
+            {
+              "type": "expr_ref",
+              "name": "@e.slope_diff_ci"
+            }
+          ]
+        },
+        "comparator": "<",
+        "referent": {
+          "type": "const",
+          "value": 0.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

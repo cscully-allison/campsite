@@ -1,0 +1,36 @@
+{
+  "hypothesis": {
+    "type": "hypothesis",
+    "event": {
+      "type": "comparison",
+      "quantity": {
+        "type": "extract",
+        "extract_type": "p_value",
+        "model": {
+          "type": "model",
+          "ident": "generalized_additive_model",
+          "predictors": [
+            {
+              "type": "attr",
+              "name": "GPU_UTILIZATION_AVG"
+            }
+          ],
+          "outcomes": [
+            {
+              "type": "attr",
+              "name": "GPU_POWER_USAGE_AVG"
+            }
+          ]
+        }
+      },
+      "comparator": "<",
+      "referent": {
+        "type": "const",
+        "value": 0.01
+      }
+    },
+    "across_partition": null,
+    "within_partition": null
+  },
+  "errors": []
+}

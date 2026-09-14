@@ -1,0 +1,70 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": "!=",
+    "ref.type": "absent",
+    "ref.value": null,
+    "qty.type": "level",
+    "qty.root": "MEDIAN(QUEUED_WAIT_SECONDS)",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "QUEUE_NAME",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "QUEUE_NAME",
+        "role": "filter",
+        "values": "{tiny, nre-priority, diag, debug, lustre_scaling}",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 28,
+        "end": 30,
+        "text": "!="
+      }
+    ],
+    "qty.root": [
+      {
+        "start": 0,
+        "end": 27,
+        "text": "MEDIAN(QUEUED_WAIT_SECONDS)"
+      }
+    ],
+    "event.partition": [
+      {
+        "start": 33,
+        "end": 39,
+        "text": "ACROSS"
+      },
+      {
+        "start": 40,
+        "end": 44,
+        "text": "EACH"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 45,
+        "end": 55,
+        "text": "QUEUE_NAME"
+      },
+      {
+        "start": 63,
+        "end": 73,
+        "text": "QUEUE_NAME"
+      }
+    ]
+  },
+  "warnings": []
+}

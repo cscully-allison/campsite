@@ -10,6 +10,9 @@
 <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
 
+<!-- JSZip -->
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
 <!-- highlight.js -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -61,7 +64,10 @@ body {
   font-size: 12px;
 }
 #header button:hover { background: #45475a; }
-#save-btn { background: #1e6f4a; border-color: #2a9d6a; margin-left: auto; }
+#export-all-btn { background: #2e4a7a; border-color: #4a72c4; margin-left: auto; }
+#export-all-btn:hover { background: #4a72c4; }
+#export-all-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+#save-btn { background: #1e6f4a; border-color: #2a9d6a; }
 #save-btn:hover { background: #2a9d6a; }
 #status { font-size: 11px; color: #a6adc8; margin-left: 4px; }
 .sep { color: #45475a; }
@@ -569,6 +575,7 @@ body {
   <button id="prev-btn" title="Previous hypothesis">◀</button>
   <select id="hyp-select" title="Select hypothesis"></select>
   <button id="next-btn" title="Next hypothesis">▶</button>
+  <button id="export-all-btn" title="Download all visualizations for this run as a ZIP of PNGs">Export All PNGs</button>
   <button id="save-btn">Save Corrections</button>
   <span id="status"></span>
 </div>
@@ -695,7 +702,11 @@ const S = {
   dirty: false,         // true when corrections/annotation changed since last save
   visSpecCache: {},     // key: `${runId}/${hypId}/${cond}` → spec
   vegaView: null,       // current vega View instance (for export)
+  visGeneration: 0,     // incremented on each renderVis call; stale renders bail out
+  visAbort: null,       // AbortController for the in-flight render fetch
 }
+
+let READ_ONLY = false
 
 let _modalField = null
 let _clickingCodeLine = false  // prevents blur from clearing activeEditCell during a code-line click
@@ -717,7 +728,18 @@ const statusEl = $('status')
 
 // ── Startup ────────────────────────────────────────────────────────────────
 
+function applyReadOnly() {
+  $('save-btn').style.display = 'none'
+  $('code-edit-btn').style.display = 'none'
+  $('json-modal-save').style.display = 'none'
+  $('annotation-input').setAttribute('readonly', '')
+  $('annotation-input').style.opacity = '0.6'
+}
+
 async function init() {
+  const cfg = await fetchJSON('/api/config')
+  READ_ONLY = cfg.read_only ?? false
+  if (READ_ONLY) applyReadOnly()
   const runs = await fetchJSON('/api/runs')
   runSel.innerHTML = runs.map(r => `<option value="${r}">${r}</option>`).join('')
   if (runs.length) await selectRun(runs[0])
@@ -873,8 +895,8 @@ function buildSITable(data) {
       const isJson = fid === 'qty.model' || fid === 'conditions'
       html += `<td class="cell${isMismatch ? ' mismatch' : ''}${isCorr ? ' corrected' : ''}" `
         + `data-row="${row.id}" data-field="${fid}">`
-        + (isJson ? `<button class="expand-btn" data-field="${fid}" title="Edit JSON">⤢</button>` : '')
-        + `<input type="text" value="${escAttr(val)}" data-orig="${escAttr(orig)}">`
+        + (isJson && !READ_ONLY ? `<button class="expand-btn" data-field="${fid}" title="Edit JSON">⤢</button>` : '')
+        + `<input type="text" value="${escAttr(val)}" data-orig="${escAttr(orig)}"${READ_ONLY ? ' readonly' : ''}>`
         + `</td>`
     }
     html += '</tr>'
@@ -1017,6 +1039,16 @@ function renderCode(cond) {
 
 async function renderVis(cond) {
   if (!S.hypData) return
+
+  // Cancel any in-flight fetch from a previous render
+  if (S.visAbort) S.visAbort.abort()
+  S.visAbort = new AbortController()
+  const { signal } = S.visAbort
+
+  // Snapshot generation so stale completions can detect they've been superseded
+  S.visGeneration++
+  const gen = S.visGeneration
+
   const hypId = S.hypData.hyp_id
   const cacheKey = `${S.runId}/${hypId}/${cond}`
 
@@ -1037,19 +1069,23 @@ async function renderVis(cond) {
     try {
       const resp = await fetch(
         `/api/runs/${S.runId}/hypotheses/${hypId}/render/${cond}`,
-        { method: 'POST' }
+        { method: 'POST', signal }
       )
+      if (gen !== S.visGeneration) return
       const result = await resp.json()
       if (result.error) throw new Error(result.error)
       spec = result.spec
       S.visSpecCache[cacheKey] = spec
     } catch (err) {
+      if (err.name === 'AbortError' || gen !== S.visGeneration) return
       visSpin.style.display = 'none'
       visPH.style.display = 'block'
       visPH.textContent = `⚠ ${err.message}`
       return
     }
   }
+
+  if (gen !== S.visGeneration) return
 
   visSpin.style.display = 'none'
   if (!spec || Object.keys(spec).length === 0) {
@@ -1062,10 +1098,16 @@ async function renderVis(cond) {
   container.style.cssText = 'max-width:100%;max-height:100%;overflow:auto'
   visWrap.appendChild(container)
   try {
-    const result = await vegaEmbed(container, spec, { renderer: 'canvas', actions: false })
-    S.vegaView = result.view
+    const embedResult = await vegaEmbed(container, spec, { renderer: 'canvas', actions: false })
+    if (gen !== S.visGeneration) {
+      embedResult.view.finalize()
+      container.remove()
+      return
+    }
+    S.vegaView = embedResult.view
     setVisButtons(true)
   } catch (err) {
+    if (gen !== S.visGeneration) { container.remove(); return }
     container.textContent = `Render error: ${err.message}`
   }
 }
@@ -1129,6 +1171,70 @@ function triggerDownload(url, filename) {
   a.href = url
   a.download = filename
   a.click()
+}
+
+async function downloadAllVisualizations() {
+  if (!S.runId || !S.hypList.length) { showToast('No run selected.'); return }
+
+  const btn = $('export-all-btn')
+  btn.disabled = true
+  const zip = new JSZip()
+  const total = S.hypList.length * 2
+  let done = 0, exported = 0
+
+  for (const hyp of S.hypList) {
+    for (const cond of [1, 2]) {
+      const condLabel = cond === 1 ? 'ir' : 'no_ir'
+      setStatus(`Exporting ${done + 1}/${total}: ${hyp.hypothesis_id} (${condLabel})…`)
+      try {
+        const resp = await fetch(
+          `/api/runs/${S.runId}/hypotheses/${hyp.hypothesis_id}/render/${cond}`,
+          { method: 'POST' }
+        )
+        if (!resp.ok) { done++; continue }
+        const { spec } = await resp.json()
+
+        const container = document.createElement('div')
+        container.style.cssText = 'position:fixed;left:-9999px;top:0;width:800px;height:600px;visibility:hidden'
+        document.body.appendChild(container)
+        let embedResult = null
+        try {
+          embedResult = await vegaEmbed(container, spec, { renderer: 'canvas', actions: false })
+          const dataUrl = await embedResult.view.toImageURL('png', 2)
+          const base64 = dataUrl.split(',')[1]
+          zip.file(`${hyp.hypothesis_id}_${condLabel}.png`, base64, { base64: true })
+          exported++
+        } finally {
+          if (embedResult) embedResult.finalize()
+          document.body.removeChild(container)
+        }
+      } catch (err) {
+        console.warn(`Export skipped ${hyp.hypothesis_id} c${cond}:`, err)
+      }
+      done++
+    }
+  }
+
+  if (exported === 0) {
+    showToast('No visualizations could be exported.')
+    btn.disabled = false
+    setStatus('')
+    return
+  }
+
+  setStatus('Compressing…')
+  try {
+    const blob = await zip.generateAsync({ type: 'blob' })
+    const url = URL.createObjectURL(blob)
+    triggerDownload(url, `${S.runId}_visualizations_png.zip`)
+    setTimeout(() => URL.revokeObjectURL(url), 10000)
+    showToast(`Exported ${exported} visualization${exported !== 1 ? 's' : ''}.`)
+  } catch (err) {
+    showToast(`Zip error: ${err.message}`)
+  }
+
+  btn.disabled = false
+  setStatus('')
 }
 
 // ── Provenance Highlighting ───────────────────────────────────────────────
@@ -1340,7 +1446,7 @@ function showCodeEditPrompt() {
 // ── Save Corrections ──────────────────────────────────────────────────────
 
 async function saveCorrections() {
-  if (!S.hypData) return
+  if (READ_ONLY || !S.hypData) return
   const { runId } = S
   const hypId = S.hypData.hyp_id
   const resp = await fetch(
@@ -1471,6 +1577,7 @@ function saveJSONModal() {
   closeJSONModal()
 }
 
+$('export-all-btn').addEventListener('click', downloadAllVisualizations)
 $('fs-btn').addEventListener('click', openVisModal)
 $('dl-png-btn').addEventListener('click', downloadPNG)
 $('dl-svg-btn').addEventListener('click', downloadSVG)

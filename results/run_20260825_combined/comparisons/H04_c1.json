@@ -1,0 +1,283 @@
+[
+  {
+    "field_id": "comparator",
+    "nl_value": ">",
+    "ir_value": ">",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "conditions",
+    "nl_value": [
+      {
+        "attr": "EXIT_CODE",
+        "role": "contrast-arm-inner",
+        "values": "{0, all}",
+        "ordered": false
+      },
+      {
+        "attr": "ALLOCATION_AWARD_CATEGORY",
+        "role": "partition-key",
+        "values": "each as $a",
+        "ordered": false
+      },
+      {
+        "attr": "ALLOCATION_AWARD_CATEGORY",
+        "role": "contrast-arm-outer",
+        "values": "{Discretionary ,$a}",
+        "ordered": false
+      }
+    ],
+    "ir_value": [
+      {
+        "attr": "@e.gap",
+        "role": "filter",
+        "values": ">= 0.02",
+        "ordered": false
+      }
+    ],
+    "vis_value": [
+      {
+        "attr": "Supports hypothesis",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "nl_ir_pass": false,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "conditions",
+        "type": "missing_in_ir",
+        "criticality": "warn",
+        "expected": "EXIT_CODE contrast-arm-inner {0, all}",
+        "observed": null,
+        "message": "NL item not matched in IR: 'EXIT_CODE contrast-arm-inner {0, all}'"
+      },
+      {
+        "field_id": "conditions",
+        "type": "missing_in_ir",
+        "criticality": "warn",
+        "expected": "ALLOCATION_AWARD_CATEGORY partition-key each as $a",
+        "observed": null,
+        "message": "NL item not matched in IR: 'ALLOCATION_AWARD_CATEGORY partition-key each as $a'"
+      },
+      {
+        "field_id": "conditions",
+        "type": "missing_in_ir",
+        "criticality": "warn",
+        "expected": "ALLOCATION_AWARD_CATEGORY contrast-arm-outer {Discretionary ,$a}",
+        "observed": null,
+        "message": "NL item not matched in IR: 'ALLOCATION_AWARD_CATEGORY contrast-arm-outer {Discretionary ,$a}'"
+      },
+      {
+        "field_id": "conditions",
+        "type": "missing_in_vis",
+        "criticality": "warn",
+        "expected": "@e.gap filter >= 0.02",
+        "observed": null,
+        "message": "IR item not matched in VIS: '@e.gap filter >= 0.02'"
+      }
+    ]
+  },
+  {
+    "field_id": "event.partition",
+    "nl_value": "omnibus",
+    "ir_value": "single",
+    "vis_value": "single",
+    "nl_ir_pass": false,
+    "ir_vis_pass": true,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": 1.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "event.partition",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "omnibus",
+        "observed": "single",
+        "message": "NL\u2192IR mismatch: 'omnibus' vs 'single'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.model",
+    "nl_value": [
+      {
+        "outcome": "EXIT_CODE",
+        "predictors": [
+          "ALLOCATION_AWARD_CATEGORY"
+        ],
+        "assumptions": [
+          "Baysean binomial"
+        ]
+      }
+    ],
+    "ir_value": [],
+    "vis_value": [],
+    "nl_ir_pass": null,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": null,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "qty.root",
+    "nl_value": "P(EXIT_CODE != 0)",
+    "ir_value": "SubjectRef(type='subject_ref', name='@s.post')",
+    "vis_value": "agg['failures'] / agg['n'] post_prob_gap_ge_002",
+    "nl_ir_pass": false,
+    "ir_vis_pass": false,
+    "nl_vis_pass": false,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": 0.0,
+    "nl_vis_similarity": 0.0,
+    "violations": [
+      {
+        "field_id": "qty.root",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "P(EXIT_CODE != 0)",
+        "observed": "SubjectRef(type='subject_ref', name='@s.post')",
+        "message": "NL\u2192IR BoW similarity 0.00 below threshold 0.9"
+      },
+      {
+        "field_id": "qty.root",
+        "type": "ir_vis_mismatch",
+        "criticality": "warn",
+        "expected": "SubjectRef(type='subject_ref', name='@s.post')",
+        "observed": "agg['failures'] / agg['n'] post_prob_gap_ge_002",
+        "message": "IR\u2192VIS BoW similarity 0.00 below threshold 0.9"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.type",
+    "nl_value": "diff-of-ratio-contrast",
+    "ir_value": "level",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "diff-of-ratio-contrast",
+        "observed": "level",
+        "message": "NL\u2192IR mismatch: 'diff-of-ratio-contrast' vs 'level'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.form",
+    "nl_value": "probability",
+    "ir_value": "NA",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.form",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "probability",
+        "observed": "NA",
+        "message": "NL\u2192IR mismatch: 'probability' vs 'NA'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.propagation",
+    "nl_value": "push-forward",
+    "ir_value": "NA",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.propagation",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "push-forward",
+        "observed": "NA",
+        "message": "NL\u2192IR mismatch: 'push-forward' vs 'NA'"
+      }
+    ]
+  },
+  {
+    "field_id": "qty.uncertainty.type",
+    "nl_value": "modeled",
+    "ir_value": "none",
+    "vis_value": null,
+    "nl_ir_pass": false,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 0.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": [
+      {
+        "field_id": "qty.uncertainty.type",
+        "type": "nl_ir_mismatch",
+        "criticality": "warn",
+        "expected": "modeled",
+        "observed": "none",
+        "message": "NL\u2192IR mismatch: 'modeled' vs 'none'"
+      }
+    ]
+  },
+  {
+    "field_id": "ref.type",
+    "nl_value": "threshold",
+    "ir_value": "threshold",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  },
+  {
+    "field_id": "ref.value",
+    "nl_value": 0.8,
+    "ir_value": "0.8",
+    "vis_value": null,
+    "nl_ir_pass": true,
+    "ir_vis_pass": null,
+    "nl_vis_pass": null,
+    "nl_ir_similarity": 1.0,
+    "ir_vis_similarity": null,
+    "nl_vis_similarity": null,
+    "violations": []
+  }
+]

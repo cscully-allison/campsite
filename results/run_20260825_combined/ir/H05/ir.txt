@@ -1,0 +1,1 @@
+((MEDIAN(queue_wait) WHERE partition = $a) - (MEDIAN(queue_wait) WHERE partition = $b)) != 0 ACROSS PAIRS(partition) AS ($a, $b) WHERE partition IN {"standard", "short", "shared", "gpu-h100"}

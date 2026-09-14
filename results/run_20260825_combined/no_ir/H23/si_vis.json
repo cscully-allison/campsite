@@ -1,0 +1,59 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "base.transform_density('med_pow', groupby=['Group'], as_=['med_pow', 'density'], extent=[0, 500], steps=200).mark_area(opacity=0.45).encode(x=alt.X('med_pow:Q', title='Host-hour median GPU_POWER_USAGE_AVG (W)'), y=alt.Y('density:Q', title='Density'), color=alt.Color('Group:N', title='Host-hour group', scale=alt.Scale(domain=['median mem util < 24', 'median mem util >= 24'], range=['#4c78a8', '#e45756'])), tooltip=['Group:N']) MEDIAN(GPU_POWER_USAGE_AVG) ci_low",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "Group",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [
+      {
+        "model_class": "OLS",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity",
+          "independence",
+          "homoscedasticity",
+          "normality"
+        ]
+      }
+    ],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.model": [
+      10,
+      12,
+      15,
+      22,
+      54,
+      56,
+      57
+    ],
+    "qty.uncertainty.type": [
+      30,
+      43
+    ],
+    "qty.uncertainty.form": [
+      30,
+      43
+    ],
+    "qty.uncertainty.propagation": [
+      30,
+      43
+    ]
+  },
+  "warnings": []
+}

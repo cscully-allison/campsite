@@ -1,0 +1,1 @@
+LET EXPR @e.node_fail_rate := ((COUNT(id) WHERE state_simple = "NODE_FAIL") / COUNT(id)) IN STDDEV(@e.node_fail_rate) > 0 ACROSS EACH(partition) WHERE ᚦ(COUNT(id)) <= 5

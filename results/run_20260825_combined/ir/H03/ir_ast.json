@@ -1,0 +1,155 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "subject_binding",
+        "name": "@s.weekly_jobs",
+        "subject": {
+          "type": "unit_series",
+          "func_call": {
+            "type": "func",
+            "name": "COUNT",
+            "args": [
+              {
+                "type": "attr",
+                "name": "COBALT_JOBID"
+              }
+            ]
+          },
+          "grouping": [
+            {
+              "type": "grouping_key",
+              "attr": "QUEUED_TIMESTAMP",
+              "func": "WEEK",
+              "args": []
+            }
+          ]
+        }
+      },
+      {
+        "type": "predicate_binding",
+        "name": "@p.busy",
+        "predicate": {
+          "type": "predicate",
+          "kind": "comparison",
+          "attr": {
+            "type": "func",
+            "name": "COUNT",
+            "args": [
+              {
+                "type": "attr",
+                "name": "COBALT_JOBID"
+              }
+            ]
+          },
+          "comparator": ">",
+          "value": {
+            "type": "func",
+            "name": "PERCENTILE",
+            "args": [
+              {
+                "type": "subject_ref",
+                "name": "@s.weekly_jobs"
+              },
+              {
+                "type": "const",
+                "value": 75.0
+              }
+            ]
+          },
+          "lhs": null,
+          "rhs": null
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.failrate",
+        "expr": {
+          "type": "binary",
+          "lhs": {
+            "type": "conditioned_expr",
+            "expr": {
+              "type": "func",
+              "name": "COUNT",
+              "args": [
+                {
+                  "type": "attr",
+                  "name": "COBALT_JOBID"
+                }
+              ]
+            },
+            "predicate": {
+              "type": "predicate",
+              "kind": "comparison",
+              "attr": "EXIT_CODE",
+              "comparator": "!=",
+              "value": 0.0,
+              "lhs": null,
+              "rhs": null
+            }
+          },
+          "op": "/",
+          "rhs": {
+            "type": "func",
+            "name": "COUNT",
+            "args": [
+              {
+                "type": "attr",
+                "name": "COBALT_JOBID"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "binary",
+          "lhs": {
+            "type": "conditioned_expr",
+            "expr": {
+              "type": "expr_ref",
+              "name": "@e.failrate"
+            },
+            "predicate": {
+              "type": "predicate_ref",
+              "name": "@p.busy"
+            }
+          },
+          "op": "-",
+          "rhs": {
+            "type": "conditioned_expr",
+            "expr": {
+              "type": "expr_ref",
+              "name": "@e.failrate"
+            },
+            "predicate": {
+              "type": "predicate",
+              "kind": "negation",
+              "attr": "",
+              "comparator": "=",
+              "value": 0,
+              "lhs": {
+                "type": "predicate_ref",
+                "name": "@p.busy"
+              },
+              "rhs": null
+            }
+          }
+        },
+        "comparator": ">",
+        "referent": {
+          "type": "const",
+          "value": 0.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,1 @@
+LET EXPR @e.hmm2 := waic(hidden_markov_model_two_regime([], [MEDIAN(queue_wait)])); EXPR @e.hmm1 := waic(hidden_markov_model_one_regime([], [MEDIAN(queue_wait)])) IN (@e.hmm2 - @e.hmm1) <= -10

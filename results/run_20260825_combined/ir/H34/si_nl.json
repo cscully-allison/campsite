@@ -1,0 +1,26 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "distribution",
+    "qty.root": "GPU_UTILIZATION_AVG",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": [
+      {
+        "outcomes": "GPU_UTILIZATION_AVG",
+        "predictors": [],
+        "assumptions": [
+          "Hartigan's dip test"
+        ]
+      }
+    ],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {},
+  "warnings": []
+}

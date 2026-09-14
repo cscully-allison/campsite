@@ -1,0 +1,57 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "lo host_median_prob np.arange(1, len(host_prob) + 1)",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "is_max_host",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "label",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [
+      {
+        "model_class": "Logit",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity in log-odds",
+          "independence",
+          "no multicollinearity"
+        ]
+      }
+    ],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.model": [
+      12,
+      13,
+      15,
+      16,
+      29,
+      30,
+      31,
+      33,
+      34,
+      35,
+      38,
+      42
+    ]
+  },
+  "warnings": []
+}

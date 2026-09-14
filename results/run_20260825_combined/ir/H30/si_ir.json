@@ -1,0 +1,90 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": "0.01",
+    "qty.type": "level",
+    "qty.root": "p_value(chi_square_test([month], [state_simple]))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "model": "chi_square_test",
+        "characteristic": "p_value",
+        "predictors": [
+          "month"
+        ],
+        "outcomes": [
+          "state_simple"
+        ],
+        "assumptions": []
+      }
+    ],
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "month",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 50,
+        "end": 51,
+        "text": "<"
+      }
+    ],
+    "qty.root": [
+      {
+        "start": 0,
+        "end": 49,
+        "text": "p_value(chi_square_test([month], [state_simple]))"
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 52,
+        "end": 56,
+        "text": "0.01"
+      }
+    ],
+    "event.partition": [
+      {
+        "start": 57,
+        "end": 63,
+        "text": "ACROSS"
+      },
+      {
+        "start": 64,
+        "end": 68,
+        "text": "EACH"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 25,
+        "end": 30,
+        "text": "month"
+      },
+      {
+        "start": 69,
+        "end": 74,
+        "text": "month"
+      }
+    ],
+    "qty.model": [
+      {
+        "start": 8,
+        "end": 23,
+        "text": "chi_square_test"
+      }
+    ]
+  },
+  "warnings": []
+}

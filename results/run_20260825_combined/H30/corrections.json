@@ -1,0 +1,37 @@
+{
+  "ir": {
+    "qty.type": "association",
+    "qty.root": "association between state_simple monthly proportions",
+    "qty.uncertainty.form": "p-value",
+    "qty.model": "[{\"assumptions\":[\"chi-square goodness-of-fit test\",\"stationary state distribution\"],\"outcome\":\"state_simple\",\"predictors\":[\"month\"]}]"
+  },
+  "nl": {
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "conditions": "[{\"attr\":\"state_simple\",\"ordered\":true,\"role\":\"partition-key\",\"values\":\"each\"},{\"attr\":\"month\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"}]",
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": "0.01",
+    "qty.type": "association",
+    "qty.root": "association between state_simple and month",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": "[{\"assumptions\":[\"chi-square goodness-of-fit test\",\"stationary state distribution\"],\"outcome\":\"state_simple\",\"predictors\":[\"month\"]}]"
+  },
+  "vis_c2": {
+    "qty.model": "[{\"assumptions\":[\"chi-square goodness-of-fit test\",\"stationary state distribution\"],\"outcome\":\"state_simple\",\"predictors\":[\"month\"]}]",
+    "conditions": "[{\"attr\":\"state_simple\",\"ordered\":true,\"role\":\"partition-key\",\"values\":\"each\"},{\"attr\":\"month\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"}]",
+    "event.partition": "omnibus",
+    "qty.root": "association between state_simple and month",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "comparator": "< ",
+    "ref.type": "threshold",
+    "ref.value": "0.01",
+    "qty.type": "association"
+  },
+  "_annotation": "A rare case of IR and no IR diverging in supplying the context + focused visualizations. The heatmap is replicated almost 1:1 between the IR and no IR but the change between observed states between months is also supplied between months. \n\nThis is also another example of the IR condition inexplicably encoding a more semantically rich description up top to summarize the whole visualization. Both VIS are given the same prompt except for middle bit of content to be visualized so this is a fascinating divergence.\n\nA linear interpolation may be an expressiveness violation here implying that changes between months are trends in this case and not just independent events. But viewing them as trends is both a natural and logical way of summarizing changes over time. I would like to see this plot with many months instead of just 2. "
+}

@@ -1,0 +1,80 @@
+{
+  "hypothesis": {
+    "type": "hypothesis",
+    "event": {
+      "type": "comparison",
+      "quantity": {
+        "type": "conditioned_expr",
+        "expr": {
+          "type": "extract",
+          "extract_type": "p_value",
+          "model": {
+            "type": "model",
+            "ident": "mann_whitney_u",
+            "predictors": [
+              {
+                "type": "attr",
+                "name": "cpu_eff"
+              }
+            ],
+            "outcomes": [
+              {
+                "type": "attr",
+                "name": "queue_wait"
+              }
+            ]
+          }
+        },
+        "predicate": {
+          "type": "predicate",
+          "kind": "conjunction",
+          "attr": "",
+          "comparator": "=",
+          "value": 0,
+          "lhs": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "state_simple",
+            "comparator": "=",
+            "value": "COMPLETED",
+            "lhs": null,
+            "rhs": null
+          },
+          "rhs": {
+            "type": "predicate",
+            "kind": "disjunction",
+            "attr": "",
+            "comparator": "=",
+            "value": 0,
+            "lhs": {
+              "type": "predicate",
+              "kind": "comparison",
+              "attr": "cpu_eff",
+              "comparator": "<=",
+              "value": 0.030006,
+              "lhs": null,
+              "rhs": null
+            },
+            "rhs": {
+              "type": "predicate",
+              "kind": "comparison",
+              "attr": "cpu_eff",
+              "comparator": ">=",
+              "value": 0.922936,
+              "lhs": null,
+              "rhs": null
+            }
+          }
+        }
+      },
+      "comparator": "<",
+      "referent": {
+        "type": "const",
+        "value": 0.01
+      }
+    },
+    "across_partition": null,
+    "within_partition": null
+  },
+  "errors": []
+}

@@ -1,0 +1,58 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "np.clip(plot_df['power_rank_pct'] // (100 / nb) * (100 / nb), 0, 100 - 100 / nb) np.clip(plot_df['util_rank_pct'] // (100 / nb) * (100 / nb), 0, 100 - 100 / nb) np.log10(heat['count']) (ry - ry.mean()) / ry.std(ddof=1) x median_power_rank_pct trend['ubin'] + 50 / nb",
+    "event.partition": "omnibus",
+    "conditions": [],
+    "qty.model": [
+      {
+        "model_class": "OLS",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity",
+          "independence",
+          "homoscedasticity",
+          "normality"
+        ]
+      }
+    ],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.model": [
+      7,
+      8,
+      11,
+      12,
+      14,
+      19,
+      20,
+      35,
+      36,
+      37
+    ],
+    "qty.uncertainty.type": [
+      12,
+      35,
+      36
+    ],
+    "qty.uncertainty.form": [
+      12,
+      35,
+      36
+    ],
+    "qty.uncertainty.propagation": [
+      12,
+      35,
+      36
+    ]
+  },
+  "warnings": []
+}

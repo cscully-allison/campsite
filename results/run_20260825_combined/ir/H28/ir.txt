@@ -1,0 +1,1 @@
+LET EXPR @e.bic_mixture := BIC(two_component_mixture_log1p([], [RUNTIME_SECONDS])) ; EXPR @e.bic_lognormal := BIC(one_component_lognormal([], [RUNTIME_SECONDS])) IN (@e.bic_lognormal - @e.bic_mixture) >= 10

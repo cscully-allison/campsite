@@ -1,0 +1,44 @@
+{
+  "hypothesis": {
+    "type": "hypothesis",
+    "event": {
+      "type": "comparison",
+      "quantity": {
+        "type": "binary",
+        "lhs": {
+          "type": "func",
+          "name": "MAX",
+          "args": [
+            {
+              "type": "attr",
+              "name": "REQUESTED_CORE_HOURS"
+            }
+          ]
+        },
+        "op": "/",
+        "rhs": {
+          "type": "func",
+          "name": "PERCENTILE",
+          "args": [
+            {
+              "type": "attr",
+              "name": "REQUESTED_CORE_HOURS"
+            },
+            {
+              "type": "const",
+              "value": 75.0
+            }
+          ]
+        }
+      },
+      "comparator": ">",
+      "referent": {
+        "type": "const",
+        "value": 10000.0
+      }
+    },
+    "across_partition": null,
+    "within_partition": null
+  },
+  "errors": []
+}

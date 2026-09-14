@@ -1,0 +1,65 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "0.25",
+    "qty.type": "ratio-contrast",
+    "qty.root": "(ExprRef(type='expr_ref', name='@e.low') / ExprRef(type='expr_ref', name='@e.total'))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "stratified",
+    "conditions": [
+      {
+        "attr": "state_simple",
+        "role": "stratification-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "state_simple",
+        "role": "filter",
+        "values": "= COMPLETED",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 177,
+        "end": 178,
+        "text": ">"
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 179,
+        "end": 183,
+        "text": "0.25"
+      }
+    ],
+    "event.partition": [
+      {
+        "start": 191,
+        "end": 195,
+        "text": "EACH"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 196,
+        "end": 208,
+        "text": "state_simple"
+      },
+      {
+        "start": 216,
+        "end": 228,
+        "text": "state_simple"
+      }
+    ]
+  },
+  "warnings": []
+}

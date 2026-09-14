@@ -1,0 +1,47 @@
+{
+  "ir": {
+    "qty.model": "[{\"predictors\":[\"standardized GPU_UTILIZATION_AVG\",\"GPU_POWER_USAGE_AVG\",\"GPU_TEMPERATURE_AVG\"],\"outcomes\":\"\u00de\",\"assumptions\":[\"two-component Gaussian mixture\"]},{\"predictors\":[\"standardized GPU_UTILIZATION_AVG\",\"GPU_POWER_USAGE_AVG\",\"GPU_TEMPERATURE_AVG\"],\"outcomes\":\"\u00de\",\"assumptions\":[\"one-component Gaussian mixture\"]}]",
+    "qty.root": "GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, GPU_TEMPERATURE_AVG",
+    "qty.uncertainty.form": "information criterion",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled"
+  },
+  "nl": {
+    "qty.model": "[{\"outcomes\":[\"standardized GPU_UTILIZATION_AVG\",\"GPU_POWER_USAGE_AVG\",\"GPU_TEMPERATURE_AVG\"],\"predictors\":\"\u00de\",\"assumptions\":[\"two-component Gaussian mixture\"]},{\"outcomes\":[\"standardized GPU_UTILIZATION_AVG\",\"GPU_POWER_USAGE_AVG\",\"GPU_TEMPERATURE_AVG\"],\"predictors\":\"\u00de\",\"assumptions\":[\"one-component Gaussian mixture\"]}]",
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "comparator": ">=",
+    "conditions": "[{\"attr\":\"Component\",\"ordered\":false,\"role\":\"partition-key\",\"values\":\"each\"}]",
+    "event.partition": "single",
+    "qty.model": "[{\"predictors\":[\"standardized GPU_UTILIZATION_AVG\",\"GPU_POWER_USAGE_AVG\",\"GPU_TEMPERATURE_AVG\"],\"outcomes\":\"\u00de\",\"assumptions\":[\"two-component Gaussian mixture\"]},{\"predictors\":[\"standardized GPU_UTILIZATION_AVG\",\"GPU_POWER_USAGE_AVG\",\"GPU_TEMPERATURE_AVG\"],\"outcomes\":\"\u00de\",\"assumptions\":[\"one-component Gaussian mixture\"]}]",
+    "qty.root": "standardized GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, GPU_TEMPERATURE_AVG",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "information criterion, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.type": "threshold",
+    "ref.value": "10"
+  },
+  "vis_c2": {
+    "comparator": ">=",
+    "conditions": "[]",
+    "event.partition": "single",
+    "qty.model": "[{\"predictors\":[\"standardized GPU_UTILIZATION_AVG\",\"GPU_POWER_USAGE_AVG\",\"GPU_TEMPERATURE_AVG\"],\"outcomes\":\"\u00de\",\"assumptions\":[\"two-component Gaussian mixture\"]},{\"predictors\":[\"standardized GPU_UTILIZATION_AVG\",\"GPU_POWER_USAGE_AVG\",\"GPU_TEMPERATURE_AVG\"],\"outcomes\":\"\u00de\",\"assumptions\":[\"one-component Gaussian mixture\"]}]",
+    "qty.root": "standardized GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, and GPU_TEMPERATURE_AVG",
+    "qty.type": "diff-contrast",
+    "qty.uncertainty.form": "information crieterion",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled",
+    "ref.type": "threshold",
+    "ref.value": "10"
+  },
+  "_code_lines": {
+    "vis_c1": {
+      "qty.root": [
+        27
+      ]
+    }
+  },
+  "_annotation": "Last one, pre-pickups. This is a really different set of VIS, maybe the most divergent in terms of provided visualizations although the top two vis are really just showing the same thing. The right vis is the most direct encoding of the research question however.\n\nThe context visualization is a cool rendering of what two components have been learned from the dataset with the two component model. It reflects what was shown in the prior vis very clearly, that the majority of data is low GPU utilization. This does flatten out the high utilization component into \"the rest\". Probably a 3 or 4 component model would fit this data better. But it is also trained on three variables while only two are plotted in the context view.\n\nThe No-IR answers the question very directly.\n\nIR captures the standardized element of the model training even though the IR omitted that detail."
+}

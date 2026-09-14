@@ -1,0 +1,104 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": "0.01",
+    "qty.type": "level",
+    "qty.root": "p_value(spearman_test([LOG1P(NODES_REQUESTED)], [LOG1P(RUNTIME_SECONDS)]))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "model": "spearman_test",
+        "characteristic": "p_value",
+        "predictors": [
+          "LOG1P(NODES_REQUESTED)"
+        ],
+        "outcomes": [
+          "LOG1P(RUNTIME_SECONDS)"
+        ],
+        "assumptions": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "NODES_REQUESTED",
+        "role": "filter",
+        "values": "> 0.0",
+        "ordered": false
+      },
+      {
+        "attr": "@e.rho",
+        "role": "filter",
+        "values": "> 0.0",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 221,
+        "end": 222,
+        "text": "<"
+      }
+    ],
+    "qty.root": [
+      {
+        "start": 102,
+        "end": 176,
+        "text": "p_value(spearman_test([LOG1P(NODES_REQUESTED)], [LOG1P(RUNTIME_SECONDS)]))"
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 223,
+        "end": 227,
+        "text": "0.01"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 52,
+        "end": 67,
+        "text": "NODES_REQUESTED"
+      },
+      {
+        "start": 131,
+        "end": 146,
+        "text": "NODES_REQUESTED"
+      },
+      {
+        "start": 184,
+        "end": 199,
+        "text": "NODES_REQUESTED"
+      },
+      {
+        "start": 9,
+        "end": 15,
+        "text": "@e.rho"
+      },
+      {
+        "start": 208,
+        "end": 214,
+        "text": "@e.rho"
+      }
+    ],
+    "qty.model": [
+      {
+        "start": 31,
+        "end": 44,
+        "text": "spearman_test"
+      },
+      {
+        "start": 110,
+        "end": 123,
+        "text": "spearman_test"
+      }
+    ]
+  },
+  "warnings": []
+}

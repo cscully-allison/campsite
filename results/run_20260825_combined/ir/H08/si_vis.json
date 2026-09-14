@@ -1,0 +1,51 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "coef",
+    "event.partition": null,
+    "conditions": [
+      {
+        "attr": "CI excludes zero",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [
+      {
+        "model_class": "Logit",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity in log-odds",
+          "independence",
+          "no multicollinearity"
+        ]
+      }
+    ],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.model": [
+      18,
+      19,
+      23,
+      26,
+      28,
+      31,
+      34,
+      35,
+      42,
+      44,
+      45,
+      47
+    ]
+  },
+  "warnings": []
+}

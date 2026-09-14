@@ -1,0 +1,1 @@
+LET EXPR @e.rate := (COUNT(*) WHERE EXIT_CODE != 0 / COUNT(*)) ; EXPR @e.gap := MAX(ᚦ(@e.rate, "Discretionary")) ; SUBJECT @s.post := posterior_probability(bayesian_binomial_model([ALLOCATION_AWARD_CATEGORY], [EXIT_CODE])) IN @s.post WHERE @e.gap >= 0.02 > 0.80

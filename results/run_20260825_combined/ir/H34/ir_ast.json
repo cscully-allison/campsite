@@ -1,0 +1,31 @@
+{
+  "hypothesis": {
+    "type": "hypothesis",
+    "event": {
+      "type": "comparison",
+      "quantity": {
+        "type": "extract",
+        "extract_type": "p_value",
+        "model": {
+          "type": "model",
+          "ident": "dip_test",
+          "predictors": [
+            {
+              "type": "attr",
+              "name": "GPU_UTILIZATION_AVG"
+            }
+          ],
+          "outcomes": []
+        }
+      },
+      "comparator": "<",
+      "referent": {
+        "type": "const",
+        "value": 0.01
+      }
+    },
+    "across_partition": null,
+    "within_partition": null
+  },
+  "errors": []
+}

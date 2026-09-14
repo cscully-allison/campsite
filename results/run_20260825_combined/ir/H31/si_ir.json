@@ -1,0 +1,33 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "100.0",
+    "qty.type": "ratio-contrast",
+    "qty.root": "(MAX(queue_wait) / PERCENTILE(queue_wait, 0.75))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 49,
+        "end": 50,
+        "text": ">"
+      }
+    ],
+    "qty.root": [
+      {
+        "start": 0,
+        "end": 48,
+        "text": "(MAX(queue_wait) / PERCENTILE(queue_wait, 0.75))"
+      }
+    ]
+  },
+  "warnings": []
+}

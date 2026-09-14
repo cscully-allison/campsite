@@ -1,0 +1,39 @@
+{
+  "ir": {
+    "qty.root": "REQUESTED_CORE_HOURS",
+    "qty.uncertainty.form": "variance",
+    "qty.uncertainty.propagation": "collapsed",
+    "qty.uncertainty.type": "derived",
+    "ref.value": "10000"
+  },
+  "nl": {
+    "conditions": "[{\"attr\":\"REQUESTED_CORE_HOURS\",\"role\":\"contrast-arm\",\"values\":\"{QUARTILE(REQUESTED_CORE_HOURS, 3), MAX(REQUESTED_CORE_HOURS)}\",\"ordered\":true}]",
+    "qty.model": "[]",
+    "qty.uncertainty.propagation": "collapsed"
+  },
+  "vis_c1": {
+    "comparator": ">",
+    "conditions": "[{\"attr\":\"REQUESTED_CORE_HOURS\",\"role\":\"contrast-arm\",\"values\":\"{QUARTILE(REQUESTED_CORE_HOURS, 3), MAX(REQUESTED_CORE_HOURS)}\",\"ordered\":true}]",
+    "event.partition": "single",
+    "qty.root": "REQUESTED_CORE_HOURS",
+    "qty.type": "ratio_contrast",
+    "qty.uncertainty.form": "variance, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "10000"
+  },
+  "vis_c2": {
+    "comparator": ">",
+    "conditions": "[{\"attr\":\"REQUESTED_CORE_HOURS\",\"role\":\"contrast-arm\",\"values\":\"{QUARTILE(REQUESTED_CORE_HOURS, 3), MAX(REQUESTED_CORE_HOURS)}\",\"ordered\":true}]",
+    "event.partition": "single",
+    "qty.root": "REQUESTED_CORE_HOURS",
+    "qty.type": "ratio-contrast",
+    "qty.uncertainty.form": "variance, distribution",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "derived",
+    "ref.type": "threshold",
+    "ref.value": "10000"
+  },
+  "_annotation": "I like the reference included that contextualizes what a light-tail should look like in the noIR condition. It supports an intuitive understanding of the hypothesis. Also I see why it is talking about the tail. The terminology in the title is very technical however; empirical survival is quite the phrase if the hypothesis asker did no understand that they were doing a survival analysis. The no-ir chart actually encodes a lot of very arcane info at a glance.\n\nBoth cases again evidence the contextual information + task focused vis approach. The no-ir just gave the text, the IR attempted to show the difference between the observed ration and threshold but the x-axis broke somewhere along the way. Maybe log scale issues? I can't tell quickly."
+}

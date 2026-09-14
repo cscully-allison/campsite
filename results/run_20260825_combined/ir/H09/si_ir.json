@@ -1,0 +1,72 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "38.5",
+    "qty.type": "level",
+    "qty.root": "MEDIAN(GPU_TEMPERATURE_AVG)",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "stratified",
+    "conditions": [
+      {
+        "attr": "HOST",
+        "role": "stratification-key",
+        "values": "each",
+        "ordered": false
+      },
+      {
+        "attr": "HOST",
+        "role": "filter",
+        "values": "= x3001c0s1b0n0",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 28,
+        "end": 29,
+        "text": ">"
+      }
+    ],
+    "qty.root": [
+      {
+        "start": 0,
+        "end": 27,
+        "text": "MEDIAN(GPU_TEMPERATURE_AVG)"
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 30,
+        "end": 34,
+        "text": "38.5"
+      }
+    ],
+    "event.partition": [
+      {
+        "start": 42,
+        "end": 46,
+        "text": "EACH"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 47,
+        "end": 51,
+        "text": "HOST"
+      },
+      {
+        "start": 59,
+        "end": 63,
+        "text": "HOST"
+      }
+    ]
+  },
+  "warnings": []
+}

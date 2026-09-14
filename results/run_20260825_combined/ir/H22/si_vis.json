@@ -1,0 +1,69 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "power_bin_lo util_bin_lo np.log10(heat['count']) q25_power util_center MEDIAN(power)",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "flag",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [
+      {
+        "model_class": "OLS",
+        "outcome": null,
+        "predictors": [],
+        "assumptions": [
+          "linearity",
+          "independence",
+          "homoscedasticity",
+          "normality"
+        ]
+      }
+    ],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.model": [
+      12,
+      13,
+      15,
+      17,
+      19,
+      20,
+      29,
+      30,
+      35,
+      36,
+      37
+    ],
+    "qty.uncertainty.type": [
+      35,
+      36,
+      74,
+      75
+    ],
+    "qty.uncertainty.form": [
+      35,
+      36,
+      74,
+      75
+    ],
+    "qty.uncertainty.propagation": [
+      35,
+      36,
+      74,
+      75
+    ]
+  },
+  "warnings": []
+}

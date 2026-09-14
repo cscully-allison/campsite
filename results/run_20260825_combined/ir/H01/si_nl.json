@@ -1,0 +1,31 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "!=",
+    "ref.type": "absent",
+    "ref.value": "\u00de",
+    "qty.type": "level",
+    "qty.root": "MEDIAN(QUEUED_WAIT_SECONDS)",
+    "qty.uncertainty.type": "underspecified",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": "NA",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "QUEUE_NAME",
+        "role": "filter",
+        "values": "{tiny, nre-priority, diag, debug, lustre_scaling}",
+        "ordered": false
+      },
+      {
+        "attr": "QUEUE_NAME",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

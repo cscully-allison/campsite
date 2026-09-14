@@ -1,0 +1,44 @@
+{
+  "hypothesis": {
+    "type": "hypothesis",
+    "event": {
+      "type": "comparison",
+      "quantity": {
+        "type": "func",
+        "name": "MEDIAN",
+        "args": [
+          {
+            "type": "attr",
+            "name": "GPU_TEMPERATURE_AVG"
+          }
+        ]
+      },
+      "comparator": ">",
+      "referent": {
+        "type": "const",
+        "value": 38.5
+      }
+    },
+    "across_partition": null,
+    "within_partition": {
+      "type": "each_partition",
+      "grouping_key": {
+        "type": "grouping_key",
+        "attr": "HOST",
+        "func": null,
+        "args": []
+      },
+      "var": null,
+      "pred": {
+        "type": "predicate",
+        "kind": "comparison",
+        "attr": "HOST",
+        "comparator": "=",
+        "value": "x3001c0s1b0n0",
+        "lhs": null,
+        "rhs": null
+      }
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,36 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": ">=",
+    "ref.type": "threshold",
+    "ref.value": 10,
+    "qty.type": "diff-of-ratio-contrast",
+    "qty.root": "MEDIAN(P(GPU_TEMPERATURE_AVG \u2265 54.25))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "probability",
+    "qty.uncertainty.propagation": "collapsed",
+    "qty.model": [
+      {
+        "outcome": "GPU_TEMPERATURE_AVG >= 54.25",
+        "predictors": [
+          "HOST"
+        ],
+        "assumptions": [
+          "mixed-effects logistic regression",
+          "random intercept for HOST"
+        ]
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "HOST",
+        "role": "contrast-arm",
+        "values": "{highest-risk host, fleet-average}",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

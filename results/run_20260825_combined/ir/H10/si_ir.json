@@ -1,0 +1,73 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": "0.01",
+    "qty.type": "level",
+    "qty.root": "p_value(wilcoxon_signed_rank([\u16a6], [GPU_TEMPERATURE_AVG]))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "model": "wilcoxon_signed_rank",
+        "characteristic": "p_value",
+        "predictors": [
+          "\u16a6"
+        ],
+        "outcomes": [
+          "GPU_TEMPERATURE_AVG"
+        ],
+        "assumptions": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "HOST",
+        "role": "filter",
+        "values": "= x3001c0s1b0n0",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 87,
+        "end": 88,
+        "text": "<"
+      }
+    ],
+    "qty.root": [
+      {
+        "start": 0,
+        "end": 57,
+        "text": "p_value(wilcoxon_signed_rank([\u16a6], [GPU_TEMPERATURE_AVG]))"
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 89,
+        "end": 93,
+        "text": "0.01"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 64,
+        "end": 68,
+        "text": "HOST"
+      }
+    ],
+    "qty.model": [
+      {
+        "start": 8,
+        "end": 28,
+        "text": "wilcoxon_signed_rank"
+      }
+    ]
+  },
+  "warnings": []
+}

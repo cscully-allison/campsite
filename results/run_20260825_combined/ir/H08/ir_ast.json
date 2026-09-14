@@ -1,0 +1,113 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "subject_binding",
+        "name": "@s.ci",
+        "subject": {
+          "type": "extract",
+          "extract_type": "confidence_interval",
+          "model": {
+            "type": "model",
+            "ident": "logistic_regression",
+            "predictors": [
+              {
+                "type": "attr",
+                "name": "partition"
+              },
+              {
+                "type": "attr",
+                "name": "hour"
+              }
+            ],
+            "outcomes": [
+              {
+                "type": "attr",
+                "name": "state_simple"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "predicate_binding",
+        "name": "@p.excludes_zero",
+        "predicate": {
+          "type": "predicate",
+          "kind": "disjunction",
+          "attr": "",
+          "comparator": "=",
+          "value": 0,
+          "lhs": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": {
+              "type": "func",
+              "name": "MIN",
+              "args": [
+                {
+                  "type": "subject_ref",
+                  "name": "@s.ci"
+                }
+              ]
+            },
+            "comparator": ">",
+            "value": 0.0,
+            "lhs": null,
+            "rhs": null
+          },
+          "rhs": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": {
+              "type": "func",
+              "name": "MAX",
+              "args": [
+                {
+                  "type": "subject_ref",
+                  "name": "@s.ci"
+                }
+              ]
+            },
+            "comparator": "<",
+            "value": 0.0,
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "func",
+            "name": "COUNT",
+            "args": [
+              {
+                "type": "subject_ref",
+                "name": "@s.ci"
+              }
+            ]
+          },
+          "predicate": {
+            "type": "predicate_ref",
+            "name": "@p.excludes_zero"
+          }
+        },
+        "comparator": ">=",
+        "referent": {
+          "type": "const",
+          "value": 1.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

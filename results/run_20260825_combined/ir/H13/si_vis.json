@@ -1,0 +1,38 @@
+{
+  "representation": "vis",
+  "fields": {
+    "ref.value": null,
+    "qty.type": null,
+    "qty.uncertainty.form": null,
+    "qty.root": "np.log10(plot_df['rate'].clip(lower=0.001)) med_high - med_low",
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "group",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ],
+    "qty.model": [],
+    "comparator": null,
+    "ref.type": null,
+    "qty.uncertainty.type": null,
+    "qty.uncertainty.propagation": null
+  },
+  "source_locations": {
+    "qty.uncertainty.type": [
+      28,
+      35
+    ],
+    "qty.uncertainty.form": [
+      28,
+      35
+    ],
+    "qty.uncertainty.propagation": [
+      28,
+      35
+    ]
+  },
+  "warnings": []
+}

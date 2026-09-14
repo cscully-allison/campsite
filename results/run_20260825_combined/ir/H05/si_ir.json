@@ -1,0 +1,85 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": "!=",
+    "ref.type": "threshold",
+    "ref.value": "0.0",
+    "qty.type": "diff-contrast",
+    "qty.root": "(MEDIAN(queue_wait) - MEDIAN(queue_wait))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "pairwise",
+    "conditions": [
+      {
+        "attr": "partition",
+        "role": "filter",
+        "values": "= $a",
+        "ordered": false
+      },
+      {
+        "attr": "partition",
+        "role": "filter",
+        "values": "= $b",
+        "ordered": false
+      },
+      {
+        "attr": "partition",
+        "role": "contrast-arm",
+        "values": "pairs",
+        "ordered": false
+      },
+      {
+        "attr": "partition",
+        "role": "filter",
+        "values": "{standard, short, shared, gpu-h100}",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 88,
+        "end": 90,
+        "text": "!="
+      }
+    ],
+    "event.partition": [
+      {
+        "start": 93,
+        "end": 99,
+        "text": "ACROSS"
+      },
+      {
+        "start": 100,
+        "end": 105,
+        "text": "PAIRS"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 27,
+        "end": 36,
+        "text": "partition"
+      },
+      {
+        "start": 71,
+        "end": 80,
+        "text": "partition"
+      },
+      {
+        "start": 106,
+        "end": 115,
+        "text": "partition"
+      },
+      {
+        "start": 135,
+        "end": 144,
+        "text": "partition"
+      }
+    ]
+  },
+  "warnings": []
+}

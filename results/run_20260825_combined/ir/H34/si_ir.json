@@ -1,0 +1,57 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": "0.01",
+    "qty.type": "level",
+    "qty.root": "p_value(dip_test([GPU_UTILIZATION_AVG], []))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "model": "dip_test",
+        "characteristic": "p_value",
+        "predictors": [
+          "GPU_UTILIZATION_AVG"
+        ],
+        "outcomes": [],
+        "assumptions": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 45,
+        "end": 46,
+        "text": "<"
+      }
+    ],
+    "qty.root": [
+      {
+        "start": 0,
+        "end": 44,
+        "text": "p_value(dip_test([GPU_UTILIZATION_AVG], []))"
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 47,
+        "end": 51,
+        "text": "0.01"
+      }
+    ],
+    "qty.model": [
+      {
+        "start": 8,
+        "end": 16,
+        "text": "dip_test"
+      }
+    ]
+  },
+  "warnings": []
+}

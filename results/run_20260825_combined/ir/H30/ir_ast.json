@@ -1,0 +1,46 @@
+{
+  "hypothesis": {
+    "type": "hypothesis",
+    "event": {
+      "type": "comparison",
+      "quantity": {
+        "type": "extract",
+        "extract_type": "p_value",
+        "model": {
+          "type": "model",
+          "ident": "chi_square_test",
+          "predictors": [
+            {
+              "type": "attr",
+              "name": "month"
+            }
+          ],
+          "outcomes": [
+            {
+              "type": "attr",
+              "name": "state_simple"
+            }
+          ]
+        }
+      },
+      "comparator": "<",
+      "referent": {
+        "type": "const",
+        "value": 0.01
+      }
+    },
+    "across_partition": {
+      "type": "each_partition",
+      "grouping_key": {
+        "type": "grouping_key",
+        "attr": "month",
+        "func": null,
+        "args": []
+      },
+      "var": null,
+      "pred": null
+    },
+    "within_partition": null
+  },
+  "errors": []
+}

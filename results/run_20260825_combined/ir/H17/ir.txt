@@ -1,0 +1,1 @@
+LET EXPR @e.low := SUM(cpu_energy_tdp_estimated_max_watt_hours) WHERE cpu_eff <= 0.030006 ; EXPR @e.total := SUM(cpu_energy_tdp_estimated_max_watt_hours) IN (@e.low / @e.total) > 0.25 WITHIN EACH(state_simple) WHERE state_simple = "COMPLETED"

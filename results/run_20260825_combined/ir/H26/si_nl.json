@@ -1,0 +1,33 @@
+{
+  "representation": "nl",
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 2,
+    "qty.type": "level",
+    "qty.root": "REQUESTED_CORE_HOURS",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "direct",
+    "qty.model": [
+      {
+        "outcome": "REQUESTED_CORE_HOURS",
+        "predictors": [],
+        "assumptions": [
+          "Hill-tail estimator"
+        ]
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "REQUESTED_CORE_HOURS",
+        "role": "filter",
+        "values": "> 327.11104",
+        "ordered": true
+      }
+    ]
+  },
+  "source_locations": {},
+  "warnings": []
+}

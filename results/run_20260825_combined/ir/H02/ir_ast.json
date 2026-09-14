@@ -1,0 +1,72 @@
+{
+  "hypothesis": {
+    "type": "hypothesis",
+    "event": {
+      "type": "comparison",
+      "quantity": {
+        "type": "conditioned_expr",
+        "expr": {
+          "type": "extract",
+          "extract_type": "p_value",
+          "model": {
+            "type": "model",
+            "ident": "kruscal_wallis",
+            "predictors": [
+              {
+                "type": "attr",
+                "name": "QUEUE_NAME"
+              }
+            ],
+            "outcomes": [
+              {
+                "type": "attr",
+                "name": "QUEUED_WAIT_SECONDS"
+              }
+            ]
+          }
+        },
+        "predicate": {
+          "type": "predicate",
+          "kind": "set",
+          "attr": "QUEUE_NAME",
+          "comparator": "IN",
+          "value": {
+            "type": "set_referent",
+            "items": [
+              {
+                "type": "const",
+                "value": "tiny"
+              },
+              {
+                "type": "const",
+                "value": "nre-priority"
+              },
+              {
+                "type": "const",
+                "value": "diag"
+              },
+              {
+                "type": "const",
+                "value": "debug"
+              },
+              {
+                "type": "const",
+                "value": "lustre_scaling"
+              }
+            ]
+          },
+          "lhs": null,
+          "rhs": null
+        }
+      },
+      "comparator": "<",
+      "referent": {
+        "type": "const",
+        "value": 0.01
+      }
+    },
+    "across_partition": null,
+    "within_partition": null
+  },
+  "errors": []
+}

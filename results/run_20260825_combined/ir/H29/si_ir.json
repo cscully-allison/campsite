@@ -1,0 +1,47 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": "0.15",
+    "qty.type": "ratio-contrast",
+    "qty.root": "(COUNT(*) / COUNT(*))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "user_hash",
+        "role": "filter",
+        "values": "= 24b498e",
+        "ordered": false
+      }
+    ]
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 52,
+        "end": 53,
+        "text": ">"
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 54,
+        "end": 58,
+        "text": "0.15"
+      }
+    ],
+    "conditions": [
+      {
+        "start": 17,
+        "end": 26,
+        "text": "user_hash"
+      }
+    ]
+  },
+  "warnings": []
+}

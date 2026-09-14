@@ -1,0 +1,50 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">=",
+    "ref.type": "threshold",
+    "ref.value": "0.4",
+    "qty.type": "ratio-contrast",
+    "qty.root": "(COUNT(ExprRef(type='expr_ref', name='@e.edge')) / COUNT(ExprRef(type='expr_ref', name='@e.hh')))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 132,
+        "end": 134,
+        "text": ">="
+      },
+      {
+        "start": 173,
+        "end": 175,
+        "text": ">="
+      }
+    ],
+    "ref.value": [
+      {
+        "start": 176,
+        "end": 179,
+        "text": "0.4"
+      }
+    ],
+    "event.partition": [
+      {
+        "start": 49,
+        "end": 53,
+        "text": "EACH"
+      },
+      {
+        "start": 62,
+        "end": 66,
+        "text": "EACH"
+      }
+    ]
+  },
+  "warnings": []
+}

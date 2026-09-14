@@ -1,0 +1,147 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "subject_binding",
+        "name": "@s.ci",
+        "subject": {
+          "type": "extract",
+          "extract_type": "confidence_interval",
+          "model": {
+            "type": "model",
+            "ident": "robust_regression",
+            "predictors": [
+              {
+                "type": "func",
+                "name": "\u16a6",
+                "args": [
+                  {
+                    "type": "attr",
+                    "name": "processors_req"
+                  }
+                ]
+              }
+            ],
+            "outcomes": [
+              {
+                "type": "func",
+                "name": "\u16a6",
+                "args": [
+                  {
+                    "type": "attr",
+                    "name": "cpu_used"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.ci_upper",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "func",
+            "name": "MAX",
+            "args": [
+              {
+                "type": "subject_ref",
+                "name": "@s.ci"
+              }
+            ]
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "state_simple",
+            "comparator": "=",
+            "value": "COMPLETED",
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.slope",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "extract",
+            "extract_type": "expectation",
+            "model": {
+              "type": "model",
+              "ident": "robust_regression",
+              "predictors": [
+                {
+                  "type": "func",
+                  "name": "\u16a6",
+                  "args": [
+                    {
+                      "type": "attr",
+                      "name": "processors_req"
+                    }
+                  ]
+                }
+              ],
+              "outcomes": [
+                {
+                  "type": "func",
+                  "name": "\u16a6",
+                  "args": [
+                    {
+                      "type": "attr",
+                      "name": "cpu_used"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "state_simple",
+            "comparator": "=",
+            "value": "COMPLETED",
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "expr_ref",
+            "name": "@e.slope"
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "@e.ci_upper",
+            "comparator": "<",
+            "value": 1.0,
+            "lhs": null,
+            "rhs": null
+          }
+        },
+        "comparator": "<",
+        "referent": {
+          "type": "const",
+          "value": 1.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}

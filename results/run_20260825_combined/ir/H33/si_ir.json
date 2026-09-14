@@ -1,0 +1,33 @@
+{
+  "representation": "ir",
+  "fields": {
+    "comparator": ">=",
+    "ref.type": "threshold",
+    "ref.value": "90.0",
+    "qty.type": "diff-contrast",
+    "qty.root": "(PERCENTILE(GPU_UTILIZATION_AVG, 0.75) - PERCENTILE(GPU_UTILIZATION_AVG, 0.25))",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": []
+  },
+  "source_locations": {
+    "comparator": [
+      {
+        "start": 80,
+        "end": 82,
+        "text": ">="
+      }
+    ],
+    "qty.root": [
+      {
+        "start": 0,
+        "end": 79,
+        "text": "(PERCENTILE(GPU_UTILIZATION_AVG, 0.75) - PERCENTILE(GPU_UTILIZATION_AVG, 0.25))"
+      }
+    ]
+  },
+  "warnings": []
+}

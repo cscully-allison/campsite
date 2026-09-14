@@ -1,0 +1,41 @@
+{
+  "ir": {
+    "conditions": "[{\"attr\":\"NODES_REQUESTED\",\"ordered\":true,\"role\":\"filter\",\"values\":\"> 0.0\"},{\"attr\":\"p_value(spearman_rank_test([log1p(NODES_REQUESTED)], [log1p(RUNTIME_SECONDS)]))\",\"ordered\":false,\"role\":\"filter\",\"values\":\"> 0.1\"}]",
+    "event.partition": "none",
+    "qty.model": "{\"assumptions\":[\"Spearman Rank Test\"],\"outcome\":\"log1p(RUNTIME_SECONDS)\",\"predictors\":[\"log1p(NODES_REQUESTED)\"]}",
+    "qty.root": "positive association between log1p(NODES_REQUESTED) and log1p(RUNTIME_SECONDS)",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled"
+  },
+  "nl": {
+    "qty.uncertainty.propagation": "captured"
+  },
+  "vis_c1": {
+    "conditions": "[{\"attr\":\"NODES_REQUESTED\",\"ordered\":true,\"role\":\"filter\",\"values\":\"> 0.0\"}]",
+    "event.partition": "none",
+    "qty.model": "[{\"assumptions\":[\"Spearman Rank Test\"],\"outcome\":\"\",\"predictors\":[\"log1p(NODES_REQUESTED)\",\"log1p(RUNTIME_SECONDS)\"]}]",
+    "qty.root": "psotive association between log1p(RUNTIME_SECONDS) and log1p(NODES_REQUESTED)",
+    "qty.type": "association",
+    "qty.uncertainty.form": "p-value, distribution, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.type": "threshold",
+    "ref.value": "0.0",
+    "comparator": ">"
+  },
+  "vis_c2": {
+    "conditions": "[{\"attr\":\"NODES_REQUESTED\",\"ordered\":true,\"role\":\"filter\",\"values\":\"> 0.0\"}]",
+    "event.partition": "none",
+    "qty.model": "[{\"assumptions\":[\"Spearman Rank Test\"],\"outcome\":\"\",\"predictors\":[\"log1p(NODES_REQUESTED)\",\"log1p(RUNTIME_SECONDS)\"]}]",
+    "qty.root": "positive association between log1p(NODES_REQUESTED) and log1p(RUNTIME_SECONDS)",
+    "qty.type": "association",
+    "qty.uncertainty.form": "p-value, distribution, interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.uncertainty.type": "modeled, derived",
+    "ref.value": "0.01",
+    "comparator": "<",
+    "ref.type": "threshold"
+  },
+  "_annotation": "Oh look it's guidepost! :p With a linechart on top.\n\nThe IR really drifts from the express intent of the natural language hypothesis. Association (already tested by the rank test) is encoded in two tests, one producing a RHO and the other producting the QOI. The rhos is relegated to a predicate on the hypothesis that includes only signficant correlations. The visualization does not seem to be plotting this. In the vis it seems like it normalized itself back to just communicating the results of the spearman rank test and plotted everything out on a correct log1p scale. \n\nThe no-ir condition ended up encoding rank percentile instead of the original QOI which is just log1p(NODES) and log1p(RUNTIME). This is an error that produces a worse visualziation."
+}

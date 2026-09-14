@@ -1,0 +1,111 @@
+{
+  "hypothesis": {
+    "type": "bound_hypothesis",
+    "bindings": [
+      {
+        "type": "expr_binding",
+        "name": "@e.hill_index",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "func",
+            "name": "\u16a6",
+            "args": [
+              {
+                "type": "attr",
+                "name": "REQUESTED_CORE_HOURS"
+              }
+            ]
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "conjunction",
+            "attr": "",
+            "comparator": "=",
+            "value": 0,
+            "lhs": {
+              "type": "predicate",
+              "kind": "comparison",
+              "attr": "REQUESTED_CORE_HOURS",
+              "comparator": ">",
+              "value": 0.0,
+              "lhs": null,
+              "rhs": null
+            },
+            "rhs": {
+              "type": "predicate",
+              "kind": "comparison",
+              "attr": "REQUESTED_CORE_HOURS",
+              "comparator": ">",
+              "value": 327.11104,
+              "lhs": null,
+              "rhs": null
+            }
+          }
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.ci_upper",
+        "expr": {
+          "type": "func",
+          "name": "MAX",
+          "args": [
+            {
+              "type": "func",
+              "name": "CI",
+              "args": [
+                {
+                  "type": "expr_ref",
+                  "name": "@e.hill_index"
+                },
+                {
+                  "type": "const",
+                  "value": 0.95
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "expr_binding",
+        "name": "@e.hill_index_checked",
+        "expr": {
+          "type": "conditioned_expr",
+          "expr": {
+            "type": "expr_ref",
+            "name": "@e.hill_index"
+          },
+          "predicate": {
+            "type": "predicate",
+            "kind": "comparison",
+            "attr": "@e.ci_upper",
+            "comparator": "<",
+            "value": 2.0,
+            "lhs": null,
+            "rhs": null
+          }
+        }
+      }
+    ],
+    "body": {
+      "type": "hypothesis",
+      "event": {
+        "type": "comparison",
+        "quantity": {
+          "type": "expr_ref",
+          "name": "@e.hill_index_checked"
+        },
+        "comparator": "<",
+        "referent": {
+          "type": "const",
+          "value": 2.0
+        }
+      },
+      "across_partition": null,
+      "within_partition": null
+    }
+  },
+  "errors": []
+}
