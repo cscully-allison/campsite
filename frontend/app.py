@@ -208,9 +208,14 @@ def _corrections_key(run_id: str, hyp_id: str) -> str:
 
 
 def _load_corrections(run_id: str, hyp_id: str) -> dict:
+    # Prefer the local file (committed to slug) over S3 so that corrections
+    # baked into the deployment are always visible, even when S3 is configured.
+    local = RESULTS_DIR / run_id / hyp_id / "corrections.json"
+    if local.exists():
+        return _read_json(local) or {}
     if S3_BUCKET:
         return _s3_read_json(_corrections_key(run_id, hyp_id)) or {}
-    return _read_json(RESULTS_DIR / run_id / hyp_id / "corrections.json") or {}
+    return {}
 
 
 def _save_corrections(run_id: str, hyp_id: str, data: dict) -> None:

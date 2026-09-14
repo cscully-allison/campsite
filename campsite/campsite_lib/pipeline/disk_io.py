@@ -72,6 +72,7 @@ def _comparison_to_dict(comp: SIComparison) -> dict:
         "ir_vis_similarity": comp.ir_vis_similarity,
         "nl_vis_similarity": comp.nl_vis_similarity,
         "violations": [],
+        "scores": comp.scores,
     }
     for v in comp.violations:
         d["violations"].append({
