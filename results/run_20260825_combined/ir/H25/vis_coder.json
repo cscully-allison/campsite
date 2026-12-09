@@ -1,0 +1,38 @@
+{
+  "key": "b34b045cc0f0de8980b42d39366efc5d89a3712b7e7a4e005b94cd692e9698f7",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">",
+        "evidence": [
+          "title: 'Tail-heaviness of requested core hours: MAX(REQUESTED_CORE_HOURS) / P75 > 10,000?'",
+          "view 1 title 'B. Observed MAX / P75 ratio vs. hypothesized threshold of 10,000'",
+          "text: 'MAX/P75 = 38,572.3  vs  10,000  ->  hypothesis SUPPORTED'"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "view 1 rule (reference): x=t [literal [10000.0]]",
+          "text: '10,000.0'"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "10000",
+        "evidence": [
+          "rule (reference): x=t [literal [10000.0]]",
+          "title: '> 10,000?'"
+        ]
+      }
+    ]
+  }
+}

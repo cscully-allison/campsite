@@ -1,0 +1,4070 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.37,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$.vconcat[0].hconcat[0]",
+    "role": "D",
+    "role_reason": "diagnostic title or fields",
+    "title": "BIC: 1 component vs 2 components",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[0].hconcat[0]",
+      "mark": "bar",
+      "role": "estimate",
+      "data": "data-b3c52a9525dbaae9791ec86109b7b0f5",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Model",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Model",
+         "type": "nominal"
+        },
+        {
+         "field": "BIC",
+         "format": ".1f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "Model",
+        "type": "nominal",
+        "title": null
+       },
+       "y": {
+        "field": "BIC",
+        "type": "quantitative",
+        "title": "BIC (lower = better)"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "path": "$.vconcat[0].hconcat[1]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on y",
+    "title": "",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[0].hconcat[1].layer[0]",
+      "mark": "bar",
+      "role": "estimate",
+      "data": "data-1a4239586c336a928494df0ecdf3e3f1",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "delta",
+         "format": ".1f",
+         "title": "ΔBIC",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "label",
+        "type": "nominal",
+        "title": null
+       },
+       "y": {
+        "field": "delta",
+        "type": "quantitative",
+        "title": "ΔBIC (evidence for 2 components)"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].hconcat[1].layer[1]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-9af15a0887eaefbad3c053226c52a4dd",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].hconcat[1].layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-176b617cb2530ad4d133bf0c482f1a11",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "t",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "path": "$.vconcat[1]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[1].layer[0]",
+      "mark": "point",
+      "role": "distribution",
+      "data": "data-7495cb778e565ddb3d707f71d3bbe9d3",
+      "n_rows": 5000,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Component",
+        "type": "nominal",
+        "title": "Fitted component"
+       },
+       "size": {
+        "field": "GPU_TEMPERATURE_AVG",
+        "type": "quantitative",
+        "title": "Temp avg (C)"
+       },
+       "tooltip": [
+        {
+         "field": "GPU_UTILIZATION_AVG",
+         "format": ".1f",
+         "type": "quantitative"
+        },
+        {
+         "field": "GPU_POWER_USAGE_AVG",
+         "format": ".1f",
+         "type": "quantitative"
+        },
+        {
+         "field": "GPU_TEMPERATURE_AVG",
+         "format": ".1f",
+         "type": "quantitative"
+        },
+        {
+         "field": "Component",
+         "type": "nominal"
+        },
+        {
+         "field": "Assignment_confidence",
+         "format": ".2f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "GPU_UTILIZATION_AVG",
+        "type": "quantitative",
+        "title": "GPU utilization avg (%)"
+       },
+       "y": {
+        "field": "GPU_POWER_USAGE_AVG",
+        "type": "quantitative",
+        "title": "GPU power usage avg (W)"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[1].layer[1]",
+      "mark": "point",
+      "role": "estimate",
+      "data": "data-524d0a40635001364312a66bef265e31",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "Component",
+         "type": "nominal"
+        },
+        {
+         "field": "GPU_UTILIZATION_AVG",
+         "format": ".1f",
+         "title": "mean util",
+         "type": "quantitative"
+        },
+        {
+         "field": "GPU_POWER_USAGE_AVG",
+         "format": ".1f",
+         "title": "mean power",
+         "type": "quantitative"
+        },
+        {
+         "field": "GPU_TEMPERATURE_AVG",
+         "format": ".1f",
+         "title": "mean temp",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "GPU_UTILIZATION_AVG",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "GPU_POWER_USAGE_AVG",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Is GPU telemetry better described by two Gaussian components than one? Features: GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, GPU_TEMPERATURE_AVG  |  n = 20,000 sampled rows Hypothesis: BIC(1-component) − BIC(2-component) ≥ 10"
+   },
+   {
+    "source": "title@$.vconcat[0].hconcat[0]",
+    "text": "BIC: 1 component vs 2 components"
+   },
+   {
+    "source": "y.title@$.vconcat[0].hconcat[0]",
+    "text": "BIC (lower = better)"
+   },
+   {
+    "source": "title@$.vconcat[0].hconcat[1].layer[0]",
+    "text": "SUPPORTED: ΔBIC = 186817.0 ≥ 10"
+   },
+   {
+    "source": "y.title@$.vconcat[0].hconcat[1].layer[0]",
+    "text": "ΔBIC (evidence for 2 components)"
+   },
+   {
+    "source": "title@$.vconcat[0].hconcat[1].layer[0].encoding.tooltip[0]",
+    "text": "ΔBIC"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0]",
+    "text": "Observed telemetry with 2-component assignment (X = component means)"
+   },
+   {
+    "source": "color.title@$.vconcat[1].layer[0]",
+    "text": "Fitted component"
+   },
+   {
+    "source": "size.title@$.vconcat[1].layer[0]",
+    "text": "Temp avg (C)"
+   },
+   {
+    "source": "x.title@$.vconcat[1].layer[0]",
+    "text": "GPU utilization avg (%)"
+   },
+   {
+    "source": "y.title@$.vconcat[1].layer[0]",
+    "text": "GPU power usage avg (W)"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[1].encoding.tooltip[1]",
+    "text": "mean util"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[1].encoding.tooltip[2]",
+    "text": "mean power"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[1].encoding.tooltip[3]",
+    "text": "mean temp"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].hconcat[1].layer[2]",
+    "text": "decisive threshold = 10"
+   }
+  ]
+ },
+ "datasets": {
+  "data-b3c52a9525dbaae9791ec86109b7b0f5": {
+   "n_rows": 2,
+   "chart_line": 134,
+   "columns": {
+    "Model": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Model"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "BIC": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "BIC"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-1a4239586c336a928494df0ecdf3e3f1": {
+   "n_rows": 1,
+   "chart_line": 150,
+   "columns": {
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "delta": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "delta"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "threshold": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       10.0
+      ],
+      "describe": "literal [10.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  },
+  "data-9af15a0887eaefbad3c053226c52a4dd": {
+   "n_rows": 1,
+   "chart_line": 160,
+   "columns": {
+    "y": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       10.0
+      ],
+      "describe": "literal [10.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  },
+  "data-176b617cb2530ad4d133bf0c482f1a11": {
+   "n_rows": 1,
+   "chart_line": 165,
+   "columns": {
+    "y": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       10.0
+      ],
+      "describe": "literal [10.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "t": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "t"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-7495cb778e565ddb3d707f71d3bbe9d3": {
+   "n_rows": 5000,
+   "chart_line": 174,
+   "columns": {
+    "GPU_UTILIZATION_AVG": {
+     "lineage": {
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "GPU_UTILIZATION_AVG"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 174
+    },
+    "GPU_POWER_USAGE_AVG": {
+     "lineage": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "GPU_POWER_USAGE_AVG"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 174
+    },
+    "GPU_TEMPERATURE_AVG": {
+     "lineage": {
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "GPU_TEMPERATURE_AVG"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 174
+    },
+    "Component": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Component",
+       "line": 118
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": 118
+    },
+    "Assignment_confidence": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Assignment_confidence",
+       "line": 119
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": 119
+    }
+   }
+  },
+  "data-524d0a40635001364312a66bef265e31": {
+   "n_rows": 2,
+   "chart_line": 195,
+   "columns": {
+    "GPU_UTILIZATION_AVG": {
+     "lineage": {
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "GPU_UTILIZATION_AVG"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 195
+    },
+    "GPU_POWER_USAGE_AVG": {
+     "lineage": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "GPU_POWER_USAGE_AVG"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 195
+    },
+    "GPU_TEMPERATURE_AVG": {
+     "lineage": {
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "GPU_TEMPERATURE_AVG"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 195
+    },
+    "Component": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Component",
+       "line": 124
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": 124
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].hconcat[0]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-b3c52a9525dbaae9791ec86109b7b0f5",
+   "field": "BIC",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "BIC"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[0].hconcat[1].layer[0]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-1a4239586c336a928494df0ecdf3e3f1",
+   "field": "delta",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "delta"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[0].hconcat[1].layer[1]",
+   "role": "reference",
+   "channel": "y",
+   "data": "data-9af15a0887eaefbad3c053226c52a4dd",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      10.0
+     ],
+     "describe": "literal [10.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[0].hconcat[1].layer[2]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-176b617cb2530ad4d133bf0c482f1a11",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      10.0
+     ],
+     "describe": "literal [10.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 2,
+   "unit": "$.vconcat[1].layer[0]",
+   "role": "distribution",
+   "channel": "x",
+   "data": "data-7495cb778e565ddb3d707f71d3bbe9d3",
+   "field": "GPU_UTILIZATION_AVG",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_UTILIZATION_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "data",
+     "describe": "GPU_UTILIZATION_AVG"
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 174
+   }
+  },
+  {
+   "view": 2,
+   "unit": "$.vconcat[1].layer[0]",
+   "role": "distribution",
+   "channel": "y",
+   "data": "data-7495cb778e565ddb3d707f71d3bbe9d3",
+   "field": "GPU_POWER_USAGE_AVG",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_POWER_USAGE_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "data",
+     "describe": "GPU_POWER_USAGE_AVG"
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 174
+   }
+  },
+  {
+   "view": 2,
+   "unit": "$.vconcat[1].layer[1]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-524d0a40635001364312a66bef265e31",
+   "field": "GPU_UTILIZATION_AVG",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_UTILIZATION_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "data",
+     "describe": "GPU_UTILIZATION_AVG"
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 195
+   }
+  },
+  {
+   "view": 2,
+   "unit": "$.vconcat[1].layer[1]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-524d0a40635001364312a66bef265e31",
+   "field": "GPU_POWER_USAGE_AVG",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_POWER_USAGE_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "data",
+     "describe": "GPU_POWER_USAGE_AVG"
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 195
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "random",
+   "line": 23,
+   "op": "choice",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "random",
+   "line": 60,
+   "op": "choice",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "random",
+   "line": 60,
+   "op": "choice",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "random",
+   "line": 60,
+   "op": "choice",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "random",
+   "line": 60,
+   "op": "choice",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "random",
+   "line": 60,
+   "op": "choice",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 42,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 46,
+   "op": "MAX",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 47,
+   "op": "SUM",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "derive_column",
+   "line": 118,
+   "column": "Component",
+   "lineage": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 119,
+   "column": "Assignment_confidence",
+   "lineage": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 124,
+   "column": "Component",
+   "lineage": "?"
+  }
+ ],
+ "tests": [],
+ "resampling": true,
+ "static": {
+  "comments": [
+   {
+    "line": 6,
+    "text": "------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 7,
+    "text": "Hypothesis:",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 8,
+    "text": "BIC(1-component Gaussian model) - BIC(2-component Gaussian mixture) >= 10",
+    "tests": [
+     "bic",
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 9,
+    "text": "over the joint feature space",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 10,
+    "text": "[GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, GPU_TEMPERATURE_AVG]",
+    "tests": [],
+    "leaked": true
+   },
+   {
+    "line": 11,
+    "text": "",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 12,
+    "text": "i.e. a 2-cluster (bimodal) description of GPU telemetry is decisively",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 13,
+    "text": "better than a single-cluster description (BIC difference >= 10).",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 14,
+    "text": "------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 18,
+    "text": "---------- sample (dataset can be very large) ----------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 27,
+    "text": "standardize for numerical stability of the EM fit",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 59,
+    "text": "k-means++-ish init from random data points",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 87,
+    "text": "means + full covariances + mixing weights",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 91,
+    "text": "---------- fit K=1 and K=2, take best of several restarts for K=2 ----------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 102,
+    "text": "hypothesis: >= 10",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 104,
+    "text": "---------- Panel A data: BIC values and the decision ----------",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 112,
+    "text": "---------- Panel B data: observed structure with fitted cluster assignment ----------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 114,
+    "text": "order clusters by mean utilization so labels are stable/interpretable",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 132,
+    "text": "---------- Panel A chart: BIC comparison + Δ vs threshold ----------",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 172,
+    "text": "---------- Panel B chart: the two-component structure in the data ----------",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 8,
+    "text": "BIC(1-component Gaussian model) - BIC(2-component Gaussian mixture) >= 10",
+    "tests": [
+     "bic",
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 13,
+    "text": "better than a single-cluster description (BIC difference >= 10).",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 104,
+    "text": "---------- Panel A data: BIC values and the decision ----------",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 132,
+    "text": "---------- Panel A chart: BIC comparison + Δ vs threshold ----------",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 51,
+    "text": "EM for a full-covariance Gaussian mixture. Returns (loglik, resp, means).",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 107,
+    "text": "2 components (mixture)",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 108,
+    "text": "BIC",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 138,
+    "text": "BIC:Q",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 138,
+    "text": "BIC (lower = better)",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 141,
+    "text": "BIC:Q",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 143,
+    "text": "BIC: 1 component vs 2 components",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 147,
+    "text": "ΔBIC = BIC(1) − BIC(2)",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 219,
+    "text": "Hypothesis: BIC(1-component) − BIC(2-component) ≥ 10",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": [
+   10,
+   217
+  ]
+ }
+}

@@ -5,23 +5,24 @@
     "ref.type": "threshold",
     "ref.value": 0.01,
     "qty.type": "association",
-    "qty.root": "positive association between log1p(NODES_REQUESTED) and log1p(RUNTIME_SECONDS)",
+    "qty.root": "ASSOCIATION(log1p(NODES_REQUESTED), log1p(RUNTIME_SECONDS))",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "one tailed p-value",
     "qty.uncertainty.form": "p-value",
-    "qty.uncertainty.propagation": "direct",
+    "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
-        "outcome": "",
-        "predictors": [
+        "family": "spearman_rank",
+        "params": {},
+        "outcome": [
           "log1p(NODES_REQUESTED)",
           "log1p(RUNTIME_SECONDS)"
         ],
-        "assumptions": [
-          "Spearman Rank Test"
-        ]
+        "predictors": [],
+        "spec": []
       }
     ],
-    "event.partition": "none",
+    "event.partition": "single",
     "conditions": [
       {
         "attr": "NODES_REQUESTED",
@@ -32,5 +33,6 @@
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

@@ -1,0 +1,33 @@
+{
+  "key": "8af05f263d8586a6bd4f30fd518e2ae8f7f10d087235b758d1efe3998377dcff",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root",
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "DISTRIBUTION(log1p(RUNTIME_SECONDS))",
+        "evidence": [
+          "view 0 title 'RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture'",
+          "axis label 'log1p(RUNTIME_SECONDS)' / 'Density'",
+          "line 88: pd.DataFrame({\"log1p_runtime\": grid, \"density\": comp1 + comp2, \"model\": \"2-component mixture\"})",
+          "text: 'Is job runtime bimodal? n = 200,000 jobs used for fitting'"
+        ]
+      },
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"mixture\", \"params\": {\"k\": 2}, \"outcome\": [\"log1p(RUNTIME_SECONDS)\"], \"predictors\": [], \"spec\": [\"two-component Normal mixture on log1p scale (EM)\", \"1-component lognormal baseline\", \"BIC model selection, deltaBIC >= 10\"]}]",
+        "evidence": [
+          "line 41: '# Model 2: two-component Normal mixture on log1p scale (EM)'",
+          "lines 87-93: models '1-component lognormal', '2-component mixture', 'mixture component 1', 'mixture component 2'",
+          "lines 126-130: bic_df with BIC for both models, BIC_minus_best",
+          "line 124: '# BIC comparison panel with the ΔBIC >= 10 decision threshold'",
+          "text: 'ΔBIC = BIC(lognormal) - BIC(mixture) = 9,256.1 → SUPPORTED (need ≥ 10)'"
+        ]
+      }
+    ]
+  }
+}

@@ -1,25 +1,54 @@
 {
   "representation": "nl",
   "fields": {
-    "comparator": "<",
+    "comparator": "<=",
     "ref.type": "threshold",
     "ref.value": -10,
     "qty.type": "diff-contrast",
     "qty.root": "MEDIAN(queue_wait)",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "WAIC",
     "qty.uncertainty.form": "information criterion",
-    "qty.uncertainty.propagation": "direct",
-    "qty.model": "[{\"outcomes\": \"median queue_wait\",\"predictors\": \u00de\n,\"assumptions\": [\"two-regime Hidden Markov model\"]},{\"outcomes\": \"median queue_wait\",\"predictors\": \u00de\n,\"assumptions\": [\"one-regime Hidden Markov model\"]}]",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "hidden_markov_model",
+        "params": {
+          "states": 2
+        },
+        "outcome": [
+          "MEDIAN(queue_wait)"
+        ],
+        "predictors": [
+          "ᚦ"
+        ],
+        "spec": []
+      },
+      {
+        "family": "hidden_markov_model",
+        "params": {
+          "states": 1
+        },
+        "outcome": [
+          "MEDIAN(queue_wait)"
+        ],
+        "predictors": [
+          "ᚦ"
+        ],
+        "spec": []
+      }
+    ],
     "event.partition": "single",
     "conditions": [
       {
-        "attr": "date",
+        "attr": "submit_time",
         "role": "unit-change",
-        "values": "daily",
+        "values": "day",
         "ordered": true
       }
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

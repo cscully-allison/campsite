@@ -9,8 +9,7 @@ from flask_cors import CORS
 from .campsite_lib.utils import log
 from .campsite_lib.analysis_graph import direct_analysis
 from .campsite_lib.ir_parser import parse_hypothesis, hypothesis_to_dict
-from .campsite_lib.si_checkers import SICheckRunner
-from .campsite_lib.nl_extractors import NLExtractor
+from .campsite_lib.extract.check import check_artifacts, nl_fields_from_text
 
 
 def create_app() -> Flask:
@@ -46,18 +45,23 @@ def create_app() -> Flask:
         ir_dict = hypothesis_to_dict(parse_result.hypothesis)
         parse_errors = [hypothesis_to_dict(e) for e in parse_result.errors]
 
-        runner = SICheckRunner()
-        if nl_hyp:
-            nl_extractor = NLExtractor()
-            nl_values = nl_extractor.extract_all(nl_hyp)
-            violations = runner.run_all(nl_values=nl_values, ir=ir_dict)
-        else:
-            violations = runner.run_ir_only(ir=ir_dict)
+        # NL→IR comparison when an NL hypothesis is given; otherwise the IR extraction alone,
+        # reporting fields the formal IR cannot decide (low confidence)
+        nl_fields = nl_fields_from_text(nl_hyp) if nl_hyp else None
+        checked = check_artifacts(nl_fields=nl_fields, ir_text=hyp_text)
+        violations = [f for f in checked["failures"] if f["invariantID"] != "ir.parse"]
+        if not nl_hyp and checked["ir"]:
+            violations += [{"invariantID": fid, "violationType": "unresolved_in_ir",
+                            "message": f"{fid}: {p.get('notes', 'low-confidence extraction')}",
+                            "criticality": "warn", "expected": None,
+                            "observed": checked["ir"]["fields"].get(fid)}
+                           for fid, p in checked["ir"]["provenance"].items() if p.get("confidence") == "low"]
 
         return jsonify({
             "parsed": ir_dict,
             "parseErrors": parse_errors,
-            "violations": [v.to_dict() for v in violations],
+            "violations": violations,
+            "fields": (checked["ir"] or {}).get("fields"),
         })
 
     @app.route("/direct_analyze", methods=["POST"])

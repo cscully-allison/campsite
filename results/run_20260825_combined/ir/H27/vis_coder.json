@@ -1,0 +1,21 @@
+{
+  "key": "7e2885661e17f9f29e27904c98db4295e4ccb6c6a9ace442610059eade6b259a",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "COUNT(*)",
+        "evidence": [
+          "view 0: y=Daily job count [COUNT(?)] by QUEUED_DATE_ID",
+          "view 1 bar x=Value [COUNT(?) ratio] — index of dispersion = variance/mean of daily counts",
+          "text: 'H: VARIANCE(daily counts) / AVG(daily counts) > 5 ... mean = 2,043.2, variance = 3,673,831.2'",
+          "code line 30: vals = daily['job_count'].to_numpy()"
+        ]
+      }
+    ]
+  }
+}

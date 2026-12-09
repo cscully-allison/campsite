@@ -7,9 +7,10 @@
     "qty.type": "ratio-contrast",
     "qty.root": "queue_wait",
     "qty.uncertainty.type": "none",
+    "qty.uncertainty.value": "NA",
     "qty.uncertainty.form": "NA",
     "qty.uncertainty.propagation": "NA",
-    "qty.model": "NA",
+    "qty.model": [],
     "event.partition": "single",
     "conditions": [
       {
@@ -21,11 +22,12 @@
       {
         "attr": "queue_wait",
         "role": "contrast-arm",
-        "values": "{max, Q3}",
+        "values": "{MAX(queue_wait), QUANTILE(queue_wait, 0.75)}",
         "ordered": true
       }
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

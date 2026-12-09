@@ -1,12 +1,31 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "association",
+    "qty.root": "ASSOCIATION(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "one tailed p-value",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "spearman_rank",
+        "params": {},
+        "outcome": [
+          "GPU_UTILIZATION_AVG",
+          "GPU_POWER_USAGE_AVG"
+        ],
+        "predictors": [],
+        "spec": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": []
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

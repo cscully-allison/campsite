@@ -1,12 +1,45 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": 0.8,
+    "qty.type": "diff-of-ratio-contrast",
+    "qty.root": "P(EXIT_CODE != 0)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "D",
+    "qty.uncertainty.form": "probability",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "bayesian_binomial",
+        "params": {},
+        "outcome": [
+          "EXIT_CODE != 0"
+        ],
+        "predictors": [
+          "ALLOCATION_AWARD_CATEGORY"
+        ],
+        "spec": []
+      }
+    ],
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "ALLOCATION_AWARD_CATEGORY",
+        "role": "partition-key",
+        "values": "each as $a",
+        "ordered": false
+      },
+      {
+        "attr": "ALLOCATION_AWARD_CATEGORY",
+        "role": "contrast-arm-outer",
+        "values": "{Discretionary, $a}",
+        "ordered": false
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

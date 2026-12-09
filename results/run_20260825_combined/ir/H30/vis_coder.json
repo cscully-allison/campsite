@@ -1,0 +1,21 @@
+{
+  "key": "7482365ab1a2fdc9f47b6235b70cdfd16ced9a5d4b11acbb528960b97c836d7c",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "ASSOCIATION(month, state_simple)",
+        "evidence": [
+          "line 31: res = Table(ct.values).test_nominal_association() — chi-square test of independence on month x state_simple crosstab",
+          "visible text: 'Chi-square test of independence (month x state_simple):  chi2 = 2,392.8,  df = 6,  p = 0'",
+          "view 1 heatmap: x=month, y=state_simple, color=std_residual ('Deviation from independence: month x state_simple')",
+          "view 2: observed share by month per state vs pooled expected share ('Observed state mix by month (dashed = pooled expectation)')"
+        ]
+      }
+    ]
+  }
+}

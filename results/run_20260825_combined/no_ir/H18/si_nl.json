@@ -1,12 +1,43 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "diff-contrast",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "p-value",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "mann_whitney_u",
+        "params": {},
+        "outcome": [
+          "queue_wait"
+        ],
+        "predictors": [],
+        "spec": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "state_simple",
+        "role": "filter",
+        "values": "= COMPLETED",
+        "ordered": false
+      },
+      {
+        "attr": "cpu_eff",
+        "role": "contrast-arm",
+        "values": "{<= 0.030006, >= 0.922936}",
+        "ordered": true
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

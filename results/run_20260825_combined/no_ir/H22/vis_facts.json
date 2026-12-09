@@ -1,0 +1,1198 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.08,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Spearman rho = 0.877  (95% CI 0.875 to 0.878),  n = 200,000,  p = 0  ->  SUPPORTED at p < 0.01",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "rect",
+      "role": "distribution",
+      "data": "data-128f78bd98e59254ea1d5d2603b6da13",
+      "n_rows": 379,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "log_count",
+        "type": "quantitative",
+        "title": "log10(count)"
+       },
+       "tooltip": [
+        {
+         "field": "ubin",
+         "title": "util rank bin",
+         "type": "quantitative"
+        },
+        {
+         "field": "pbin",
+         "title": "power rank bin",
+         "type": "quantitative"
+        },
+        {
+         "field": "count",
+         "title": "samples",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "ubin",
+        "type": "quantitative",
+        "title": "GPU_UTILIZATION_AVG percentile rank"
+       },
+       "x2": {
+        "field": "ubin2"
+       },
+       "y": {
+        "field": "pbin",
+        "type": "quantitative",
+        "title": "GPU_POWER_USAGE_AVG percentile rank"
+       },
+       "y2": {
+        "field": "pbin2"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "line",
+      "role": "estimate",
+      "data": "data-657e202746b20e9f78fb7b5c08590918",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "line",
+      "role": "distribution",
+      "data": "data-a9d3052561bf980e363b7fec00e520fa",
+      "n_rows": 20,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "ubin_center",
+         "title": "util rank",
+         "type": "quantitative"
+        },
+        {
+         "field": "median_power_rank_pct",
+         "title": "median power rank",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "ubin_center",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "median_power_rank_pct",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[3]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-d7c993f7ada0e7c68513dc36ba07b8eb",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Spearman rho = 0.877  (95% CI 0.875 to 0.878),  n = 200,000,  p = 0  ->  SUPPORTED at p < 0.01"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "log10(count)"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "GPU_UTILIZATION_AVG percentile rank"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "GPU_POWER_USAGE_AVG percentile rank"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[0]",
+    "text": "util rank bin"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "power rank bin"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "samples"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[0]",
+    "text": "util rank"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[1]",
+    "text": "median power rank"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "rho = 0.877, p = 0"
+   }
+  ]
+ },
+ "datasets": {
+  "data-128f78bd98e59254ea1d5d2603b6da13": {
+   "n_rows": 379,
+   "chart_line": 67,
+   "columns": {
+    "ubin": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)",
+      "detail": {
+       "by": [
+        "ubin",
+        "pbin"
+       ]
+      }
+     },
+     "coverage": 0.182,
+     "line": 53,
+     "group_keys": [
+      "pbin",
+      "ubin"
+     ],
+     "method": "value-match",
+     "group_values": []
+    },
+    "pbin": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)",
+      "detail": {
+       "by": [
+        "ubin",
+        "pbin"
+       ]
+      }
+     },
+     "coverage": 0.169,
+     "line": 53,
+     "group_keys": [
+      "pbin",
+      "ubin"
+     ],
+     "method": "value-match",
+     "group_values": []
+    },
+    "count": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)",
+      "detail": {
+       "by": [
+        "ubin",
+        "pbin"
+       ]
+      }
+     },
+     "coverage": 0.942,
+     "line": 53,
+     "group_keys": [
+      "pbin",
+      "ubin"
+     ],
+     "method": "value-match",
+     "group_values": []
+    },
+    "ubin2": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)",
+      "detail": {
+       "by": [
+        "ubin",
+        "pbin"
+       ]
+      }
+     },
+     "coverage": 0.142,
+     "line": 53,
+     "group_keys": [
+      "pbin",
+      "ubin"
+     ],
+     "method": "value-match",
+     "group_values": []
+    },
+    "pbin2": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)",
+      "detail": {
+       "by": [
+        "ubin",
+        "pbin"
+       ]
+      }
+     },
+     "coverage": 0.219,
+     "line": 53,
+     "group_keys": [
+      "pbin",
+      "ubin"
+     ],
+     "method": "value-match",
+     "group_values": []
+    },
+    "log_count": {
+     "lineage": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "pvalues",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "model",
+      "describe": "pvalues(GPU_POWER_USAGE_AVG)",
+      "detail": {
+       "model": "OLS",
+       "term": "1"
+      }
+     },
+     "coverage": 0.061,
+     "line": null,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-657e202746b20e9f78fb7b5c08590918": {
+   "n_rows": 2,
+   "chart_line": 88,
+   "columns": {
+    "x": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       0.0,
+       100.0
+      ],
+      "describe": "literal [0.0, 100.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "y": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       0.0,
+       100.0
+      ],
+      "describe": "literal [0.0, 100.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  },
+  "data-a9d3052561bf980e363b7fec00e520fa": {
+   "n_rows": 20,
+   "chart_line": 81,
+   "columns": {
+    "ubin": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)",
+      "detail": {
+       "by": [
+        "ubin",
+        "pbin"
+       ]
+      }
+     },
+     "coverage": 0.2,
+     "line": 53,
+     "group_keys": [
+      "pbin",
+      "ubin"
+     ],
+     "method": "value-match",
+     "group_values": []
+    },
+    "median_power_rank_pct": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(?)",
+      "detail": {
+       "by": [
+        "ubin"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 81
+    },
+    "ubin_center": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)",
+      "arithmetic": "ratio",
+      "operands": [
+       {
+        "columns": [],
+        "filters": [],
+        "group": [
+         [
+          "ubin",
+          75.0
+         ],
+         [
+          "pbin",
+          75.0
+         ]
+        ],
+        "agg": "COUNT",
+        "q": null,
+        "resampled": false,
+        "transform": [],
+        "kind": "aggregate",
+        "describe": "COUNT(?) BY ubin=75.0, pbin=75.0",
+        "detail": {
+         "by": [
+          "ubin",
+          "pbin"
+         ]
+        }
+       },
+       {
+        "columns": [],
+        "filters": [],
+        "group": [
+         [
+          "ubin",
+          52.5
+         ],
+         [
+          "pbin",
+          25.0
+         ]
+        ],
+        "agg": "COUNT",
+        "q": null,
+        "resampled": false,
+        "transform": [],
+        "kind": "aggregate",
+        "describe": "COUNT(?) BY ubin=52.5, pbin=25.0",
+        "detail": {
+         "by": [
+          "ubin",
+          "pbin"
+         ]
+        }
+       }
+      ]
+     },
+     "coverage": 0.55,
+     "line": 13,
+     "group_keys": [],
+     "method": "value-match-derived"
+    }
+   }
+  },
+  "data-d7c993f7ada0e7c68513dc36ba07b8eb": {
+   "n_rows": 1,
+   "chart_line": 91,
+   "columns": {
+    "x": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       3.0
+      ],
+      "describe": "literal [3.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "y": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       96.0
+      ],
+      "describe": "literal [96.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "distribution",
+   "channel": "x",
+   "data": "data-128f78bd98e59254ea1d5d2603b6da13",
+   "field": "ubin",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?)",
+     "detail": {
+      "by": [
+       "ubin",
+       "pbin"
+      ]
+     }
+    },
+    "coverage": 0.182,
+    "line": 53,
+    "group_keys": [
+     "pbin",
+     "ubin"
+    ],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "distribution",
+   "channel": "y",
+   "data": "data-128f78bd98e59254ea1d5d2603b6da13",
+   "field": "pbin",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?)",
+     "detail": {
+      "by": [
+       "ubin",
+       "pbin"
+      ]
+     }
+    },
+    "coverage": 0.169,
+    "line": 53,
+    "group_keys": [
+     "pbin",
+     "ubin"
+    ],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "distribution",
+   "channel": "x2",
+   "data": "data-128f78bd98e59254ea1d5d2603b6da13",
+   "field": "ubin2",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?)",
+     "detail": {
+      "by": [
+       "ubin",
+       "pbin"
+      ]
+     }
+    },
+    "coverage": 0.142,
+    "line": 53,
+    "group_keys": [
+     "pbin",
+     "ubin"
+    ],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "distribution",
+   "channel": "y2",
+   "data": "data-128f78bd98e59254ea1d5d2603b6da13",
+   "field": "pbin2",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?)",
+     "detail": {
+      "by": [
+       "ubin",
+       "pbin"
+      ]
+     }
+    },
+    "coverage": 0.219,
+    "line": 53,
+    "group_keys": [
+     "pbin",
+     "ubin"
+    ],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-657e202746b20e9f78fb7b5c08590918",
+   "field": "x",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      0.0,
+      100.0
+     ],
+     "describe": "literal [0.0, 100.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-657e202746b20e9f78fb7b5c08590918",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      0.0,
+      100.0
+     ],
+     "describe": "literal [0.0, 100.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "distribution",
+   "channel": "x",
+   "data": "data-a9d3052561bf980e363b7fec00e520fa",
+   "field": "ubin_center",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?)",
+     "arithmetic": "ratio",
+     "operands": [
+      {
+       "columns": [],
+       "filters": [],
+       "group": [
+        [
+         "ubin",
+         75.0
+        ],
+        [
+         "pbin",
+         75.0
+        ]
+       ],
+       "agg": "COUNT",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "COUNT(?) BY ubin=75.0, pbin=75.0",
+       "detail": {
+        "by": [
+         "ubin",
+         "pbin"
+        ]
+       }
+      },
+      {
+       "columns": [],
+       "filters": [],
+       "group": [
+        [
+         "ubin",
+         52.5
+        ],
+        [
+         "pbin",
+         25.0
+        ]
+       ],
+       "agg": "COUNT",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "COUNT(?) BY ubin=52.5, pbin=25.0",
+       "detail": {
+        "by": [
+         "ubin",
+         "pbin"
+        ]
+       }
+      }
+     ]
+    },
+    "coverage": 0.55,
+    "line": 13,
+    "group_keys": [],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "distribution",
+   "channel": "y",
+   "data": "data-a9d3052561bf980e363b7fec00e520fa",
+   "field": "median_power_rank_pct",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(?)",
+     "detail": {
+      "by": [
+       "ubin"
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 81
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[3]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-d7c993f7ada0e7c68513dc36ba07b8eb",
+   "field": "x",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      3.0
+     ],
+     "describe": "literal [3.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[3]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-d7c993f7ada0e7c68513dc36ba07b8eb",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      96.0
+     ],
+     "describe": "literal [96.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "random",
+   "line": 14,
+   "op": "choice",
+   "of": null
+  },
+  {
+   "kind": "aggregate",
+   "line": 35,
+   "op": "MEAN",
+   "of": "RANK(GPU_UTILIZATION_AVG)"
+  },
+  {
+   "kind": "aggregate",
+   "line": 35,
+   "op": "STDDEV",
+   "of": "RANK(GPU_UTILIZATION_AVG)"
+  },
+  {
+   "kind": "aggregate",
+   "line": 36,
+   "op": "MEAN",
+   "of": "RANK(GPU_POWER_USAGE_AVG)"
+  },
+  {
+   "kind": "aggregate",
+   "line": 36,
+   "op": "STDDEV",
+   "of": "RANK(GPU_POWER_USAGE_AVG)"
+  },
+  {
+   "kind": "model",
+   "line": 37,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "·/57733.32579020471(·-100000.5(RANK(GPU_POWER_USAGE_AVG)))",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 37,
+   "name": "OLS",
+   "endog": "GPU_POWER_USAGE_AVG",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "derive_column",
+   "line": 50,
+   "column": "ubin",
+   "lineage": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 51,
+   "column": "pbin",
+   "lineage": "?"
+  },
+  {
+   "kind": "groupby",
+   "line": 53,
+   "by": [
+    "ubin",
+    "pbin"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 53,
+   "op": "COUNT",
+   "by": [
+    "ubin",
+    "pbin"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 54,
+   "column": "ubin2",
+   "lineage": "·+2.5(?)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 55,
+   "column": "pbin2",
+   "lineage": "·+2.5(?)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 56,
+   "column": "log_count",
+   "lineage": "LOG10(?)"
+  },
+  {
+   "kind": "groupby",
+   "line": 59,
+   "by": [
+    "ubin"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 59,
+   "op": "MEDIAN",
+   "by": [
+    "ubin"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 61,
+   "column": "ubin_center",
+   "lineage": "·+1.25(?)"
+  }
+ ],
+ "tests": [
+  {
+   "kind": "model",
+   "line": 37,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "·/57733.32579020471(·-100000.5(RANK(GPU_POWER_USAGE_AVG)))",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 37,
+   "name": "OLS",
+   "endog": "GPU_POWER_USAGE_AVG",
+   "exog": [],
+   "formula": "None"
+  }
+ ],
+ "resampling": true,
+ "static": {
+  "comments": [
+   {
+    "line": 6,
+    "text": "---- Prepare data -------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 10,
+    "text": "Subsample for tractability (rank correlation is stable under random sampling)",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 18,
+    "text": "---- Spearman rank correlation (ranks + Pearson on ranks) ---------------",
+    "tests": [
+     "pearson",
+     "spearman"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 24,
+    "text": "Significance via t-approximation, computed with statsmodels' distributions",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 25,
+    "text": "noqa: F401  (statsmodels available)",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 26,
+    "text": "noqa: F401",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 27,
+    "text": "noqa: F401",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 30,
+    "text": "t statistic for rank correlation",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 32,
+    "text": "two-sided p-value from t distribution (statsmodels exposes scipy-free? use OLS instead)",
+    "tests": [
+     "ols"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 34,
+    "text": "Use statsmodels OLS on ranks: slope t-test is equivalent to the Spearman t-test",
+    "tests": [
+     "ols",
+     "spearman",
+     "t-test"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 39,
+    "text": "Fisher z 95% CI for rho",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 44,
+    "text": "---- Binned rank-vs-rank summary (hexbin-like heat map on rank space) ---",
+    "tests": [
+     "rank sum"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 58,
+    "text": "Median power-rank per utilization-rank bin (monotone trend line)",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 18,
+    "text": "---- Spearman rank correlation (ranks + Pearson on ranks) ---------------",
+    "tests": [
+     "pearson",
+     "spearman"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 32,
+    "text": "two-sided p-value from t distribution (statsmodels exposes scipy-free? use OLS instead)",
+    "tests": [
+     "ols"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 34,
+    "text": "Use statsmodels OLS on ranks: slope t-test is equivalent to the Spearman t-test",
+    "tests": [
+     "ols",
+     "spearman",
+     "t-test"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 44,
+    "text": "---- Binned rank-vs-rank summary (hexbin-like heat map on rank space) ---",
+    "tests": [
+     "rank sum"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

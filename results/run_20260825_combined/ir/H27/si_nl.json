@@ -3,13 +3,14 @@
   "fields": {
     "comparator": ">",
     "ref.type": "computed",
-    "ref.value": "5 * MEAN(COUNT(Jobs))",
+    "ref.value": "5 * MEAN(COUNT(*))",
     "qty.type": "level",
-    "qty.root": "COUNT(Jobs)",
+    "qty.root": "COUNT(*)",
     "qty.uncertainty.type": "derived",
+    "qty.uncertainty.value": "COUNT(*)",
     "qty.uncertainty.form": "variance",
-    "qty.uncertainty.propagation": "direct",
-    "qty.model": "NA",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [],
     "event.partition": "single",
     "conditions": [
       {
@@ -21,5 +22,6 @@
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

@@ -1,0 +1,21 @@
+{
+  "key": "0db7cb4716655edca124808562d6f21ee45366219f5c2242aad4645368f67cf7",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "MEDIAN(GPU_TEMPERATURE_AVG)",
+        "evidence": [
+          "line 16: observed_median = float(np.median(vals))",
+          "view 0 rule (reference): x=observed_median [MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0']",
+          "title: 'is the median > 38.5?'",
+          "text: 'MEDIAN = 32.25 vs 38.5 -> NOT SUPPORTED | bootstrap 95% CI [32.00, 32.50]'"
+        ]
+      }
+    ]
+  }
+}

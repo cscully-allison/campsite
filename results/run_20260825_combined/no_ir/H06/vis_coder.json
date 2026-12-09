@@ -1,0 +1,21 @@
+{
+  "key": "af13a4b4cd5fe2628beb56f47490c752ce73f582c1fc9c015fe1871679d2cac1",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"kruskal_wallis\", \"params\": {}, \"outcome\": [\"queue_wait\"], \"predictors\": [], \"spec\": []}]",
+        "evidence": [
+          "line 16: '# ---- Kruskal-Wallis via rank-based one-way statistic (ties-corrected) ----'",
+          "line 18: d[\"rank\"] = d[\"queue_wait\"].rank(method=\"average\")",
+          "line 35: p_value = float(chi2.sf(H_corr, dof)) — chi-square only supplies the KW p-value, not a separate GOF test",
+          "title text: 'Kruskal–Wallis: H = 7,017.3, df = 3, p = 0 → Reject H0 at α = 0.01'"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "key": "9e36312d1a4a070624d65619b7b8a3fde7ff0f842f73411faec2e71f07c29394",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value",
+    "qty.type",
+    "qty.root",
+    "qty.uncertainty.type",
+    "qty.uncertainty.form",
+    "qty.uncertainty.propagation",
+    "qty.model",
+    "event.partition",
+    "conditions"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">=",
+        "evidence": [
+          "line 152: thresh_df = {\"x\": [waic2 + 10], \"lab\": [\"baseline WAIC needed for dWAIC = 10\"]}",
+          "Visible text: 'dWAIC = -857.4 (95% CI -978.5 to -736.3) -> NOT SUPPORTED: dW'",
+          "Decision criterion: dWAIC must reach 10 for the 2-regime HMM to be preferred"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "line 152-154: dashed firebrick rule at waic2 + 10, tooltip 'baseline WAIC needed for dWAIC = 10'",
+          "Visible text: 'Threshold'"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "10",
+        "evidence": [
+          "line 152: \"baseline WAIC needed for dWAIC = 10\"",
+          "subtitle text 'dWAIC = -857.4 ... NOT SUPPORTED'"
+        ]
+      },
+      {
+        "field_id": "qty.type",
+        "value": "diff-contrast",
+        "evidence": [
+          "line 74: delta = waic1 - waic2",
+          "view 1 bars compare WAIC of '1 regime baseline' vs '2 regime HMM'"
+        ]
+      },
+      {
+        "field_id": "qty.root",
+        "value": "log1p(median_wait)",
+        "evidence": [
+          "line 31: daily[\"y\"] = np.log1p(daily[\"median_wait\"])",
+          "axis title 'log(1 + daily median queue wait, s)'",
+          "WAIC computed from pointwise log-likelihood of y (lines 72-73)"
+        ]
+      },
+      {
+        "field_id": "qty.uncertainty.type",
+        "value": "modeled",
+        "evidence": [
+          "lines 38-73: Gaussian iid baseline and 2-state HMM fits, WAIC from pointwise log-likelihoods",
+          "line 78-79: se_delta and 95% CI from pointwise contributions (analytic, not resampling); RESAMPLING: False"
+        ]
+      },
+      {
+        "field_id": "qty.uncertainty.form",
+        "value": "information criterion, interval",
+        "evidence": [
+          "lines 72-73: waic1, waic2 = -2*lppd + 2*p_eff",
+          "line 79: lo, hi = delta +/- 1.96*se_delta; subtitle '95% CI -978.5 to -736.3'",
+          "view 0 point color=prob_high_regime (smoothed state probabilities, line 89)"
+        ]
+      },
+      {
+        "field_id": "qty.uncertainty.propagation",
+        "value": "captured",
+        "evidence": [
+          "subtitle shows dWAIC with 95% CI and verdict 'NOT SUPPORTED'",
+          "line 77-79: per-day WAIC contribution differences propagated into se_delta and interval"
+        ]
+      },
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"hidden_markov_model\", \"params\": {\"states\": 2}, \"outcome\": [\"log1p(median_wait)\"], \"predictors\": [], \"spec\": [\"filtered_marginal_probabilities\", \"smoothed state probabilities\", \"WAIC = -2*lppd + 2*p_eff\"]}, {\"family\": \"hidden_markov_model\", \"params\": {\"states\": 1}, \"outcome\": [\"log1p(median_wait)\"], \"predictors\": [], \"spec\": [\"Gaussian iid baseline\", \"WAIC = -2*lppd + 2*p_eff\"]}]",
+        "evidence": [
+          "line 36: '2. Fit 1-regime (Gaussian iid) baseline and 2-regime HMM'",
+          "line 38: mu1 = float(y.mean())",
+          "lines 52-54: pointwise_ll_2 uses res.filtered_marginal_probabilities",
+          "lines 69-73: k2 = len(res2.params); waic1/waic2",
+          "line 89: daily[\"prob_high_regime\"] = smp[:, hi_state]"
+        ]
+      },
+      {
+        "field_id": "event.partition",
+        "value": "single",
+        "evidence": [
+          "Single pooled daily series; one model comparison, no grouping variable (lines 25-33, 97-101)"
+        ]
+      },
+      {
+        "field_id": "conditions",
+        "value": "[{\"attr\": \"model\", \"role\": \"contrast-arm\", \"values\": \"{= 2 regime HMM, = 1 regime baseline}\", \"ordered\": false}, {\"attr\": \"date\", \"role\": \"unit-change\", \"values\": \"day\", \"ordered\": true}]",
+        "evidence": [
+          "line 98: \"model\": [\"1 regime baseline\", \"2 regime HMM\"]",
+          "line 74: delta = waic1 - waic2",
+          "lines 25-27: daily.set_index(\"date\").asfreq(\"D\")",
+          "axis title 'Submission date'; 'Daily median queue wait'"
+        ]
+      }
+    ]
+  }
+}

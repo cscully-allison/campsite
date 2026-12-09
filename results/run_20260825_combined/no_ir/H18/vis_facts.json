@@ -1,0 +1,527 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.03,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "Queue wait distributions for COMPLETED jobs: lowest vs highest CPU-efficiency quartile",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[0].layer[0]",
+      "mark": "line",
+      "role": "estimate",
+      "data": "data-e1deb08f4277d6a70fbf8f765dff0896",
+      "n_rows": 800,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "group",
+        "type": "nominal",
+        "title": "CPU efficiency group"
+       },
+       "tooltip": [
+        {
+         "field": "group",
+         "type": "nominal"
+        },
+        {
+         "field": "queue_wait_sec",
+         "format": ",.0f",
+         "type": "quantitative"
+        },
+        {
+         "field": "ecdf",
+         "format": ".3f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "queue_wait_sec",
+        "type": "quantitative",
+        "title": "Queue wait (seconds, log scale)"
+       },
+       "y": {
+        "field": "ecdf",
+        "type": "quantitative",
+        "title": "Empirical CDF"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[1]",
+      "mark": "rule",
+      "role": "reference-series",
+      "data": "data-191046a271ace476ef635b22339c56a4",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "group",
+         "type": "nominal"
+        },
+        {
+         "field": "queue_wait_sec",
+         "format": ",.0f",
+         "title": "median wait (s)",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "queue_wait_sec",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "T",
+    "role_reason": "text marks only",
+    "title": "",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[1]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-6144786f8dad2194272bdcd17cda9983",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "t",
+        "type": "nominal"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$.vconcat[0]",
+    "text": "Queue wait distributions for COMPLETED jobs: lowest vs highest CPU-efficiency quartile"
+   },
+   {
+    "source": "color.title@$.vconcat[0].layer[0]",
+    "text": "CPU efficiency group"
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0]",
+    "text": "Queue wait (seconds, log scale)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "Empirical CDF"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[1].encoding.tooltip[1]",
+    "text": "median wait (s)"
+   },
+   {
+    "source": "text-mark@$.vconcat[1]",
+    "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s"
+   }
+  ]
+ },
+ "datasets": {
+  "data-e1deb08f4277d6a70fbf8f765dff0896": {
+   "n_rows": 800,
+   "chart_line": 58,
+   "columns": {
+    "queue_wait_sec": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "CLIP"
+      ],
+      "kind": "derived",
+      "describe": "CLIP(?)",
+      "detail": {
+       "name": "queue_wait_sec"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "ecdf": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "ecdf"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "group": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "group"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-191046a271ace476ef635b22339c56a4": {
+   "n_rows": 2,
+   "chart_line": 72,
+   "columns": {
+    "queue_wait_sec": {
+     "lineage": {
+      "columns": [
+       "queue_wait"
+      ],
+      "filters": [
+       "state_simple = 'COMPLETED'",
+       "cpu_eff <= 0.030006"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006"
+     },
+     "coverage": 0.5,
+     "line": 34,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "group": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "group"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-6144786f8dad2194272bdcd17cda9983": {
+   "n_rows": 1,
+   "chart_line": 84,
+   "columns": {
+    "t": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "t"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-e1deb08f4277d6a70fbf8f765dff0896",
+   "field": "queue_wait_sec",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "CLIP"
+     ],
+     "kind": "derived",
+     "describe": "CLIP(?)",
+     "detail": {
+      "name": "queue_wait_sec"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-e1deb08f4277d6a70fbf8f765dff0896",
+   "field": "ecdf",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "ecdf"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[1]",
+   "role": "reference-series",
+   "channel": "x",
+   "data": "data-191046a271ace476ef635b22339c56a4",
+   "field": "queue_wait_sec",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "queue_wait"
+     ],
+     "filters": [
+      "state_simple = 'COMPLETED'",
+      "cpu_eff <= 0.030006"
+     ],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006"
+    },
+    "coverage": 0.5,
+    "line": 34,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "derive_column",
+   "line": 11,
+   "column": "cpu_eff",
+   "lineage": "cpu_eff"
+  },
+  {
+   "kind": "derive_column",
+   "line": 12,
+   "column": "queue_wait",
+   "lineage": "queue_wait"
+  },
+  {
+   "kind": "derive_column",
+   "line": 13,
+   "column": "state_simple",
+   "lineage": "state_simple"
+  },
+  {
+   "kind": "filter",
+   "line": 15,
+   "pred": "state_simple = 'COMPLETED'"
+  },
+  {
+   "kind": "filter",
+   "line": 20,
+   "pred": "cpu_eff <= 0.030006"
+  },
+  {
+   "kind": "filter",
+   "line": 21,
+   "pred": "cpu_eff >= 0.922936"
+  },
+  {
+   "kind": "test",
+   "line": 24,
+   "name": "rank_compare_2indep",
+   "module": "statsmodels.stats.nonparametric",
+   "args": [
+    "queue_wait WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006",
+    "queue_wait WHERE state_simple = 'COMPLETED' AND cpu_eff >= 0.922936"
+   ],
+   "kwargs": {
+    "use_t": false
+   },
+   "outputs": {
+    "statistic": -223.71844838961292,
+    "pvalue": 0.0
+   },
+   "columns": [
+    "queue_wait"
+   ],
+   "groups": []
+  },
+  {
+   "kind": "derive_column",
+   "line": 51,
+   "column": "queue_wait_sec",
+   "lineage": "CLIP(?)"
+  }
+ ],
+ "tests": [
+  {
+   "kind": "test",
+   "line": 24,
+   "name": "rank_compare_2indep",
+   "module": "statsmodels.stats.nonparametric",
+   "args": [
+    "queue_wait WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006",
+    "queue_wait WHERE state_simple = 'COMPLETED' AND cpu_eff >= 0.922936"
+   ],
+   "kwargs": {
+    "use_t": false
+   },
+   "outputs": {
+    "statistic": -223.71844838961292,
+    "pvalue": 0.0
+   },
+   "columns": [
+    "queue_wait"
+   ],
+   "groups": []
+  }
+ ],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 9,
+    "text": "---- Prepare data -------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 23,
+    "text": "---- Mann-Whitney U style rank test via statsmodels ---------------------",
+    "tests": [
+     "mann-whitney"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 27,
+    "text": "Probability a random \"low\" job waits longer than a random \"high\" job",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 28,
+    "text": "P(x_low < x_high) + 0.5 P(ties)",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 32,
+    "text": "Mann-Whitney U (low vs high)",
+    "tests": [
+     "mann-whitney"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 38,
+    "text": "---- Empirical CDFs (thinned for plotting) ------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 51,
+    "text": "for log scale",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 23,
+    "text": "---- Mann-Whitney U style rank test via statsmodels ---------------------",
+    "tests": [
+     "mann-whitney"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 32,
+    "text": "Mann-Whitney U (low vs high)",
+    "tests": [
+     "mann-whitney"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

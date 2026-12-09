@@ -1,12 +1,39 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "level",
+    "qty.root": "MEDIAN(GPU_TEMPERATURE_AVG)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "p-value",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "wilcoxon_signed_rank",
+        "params": {
+          "samples": 1
+        },
+        "outcome": [
+          "GPU_TEMPERATURE_AVG"
+        ],
+        "predictors": [],
+        "spec": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "HOST",
+        "role": "filter",
+        "values": "= x3001c0s1b0n0",
+        "ordered": false
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

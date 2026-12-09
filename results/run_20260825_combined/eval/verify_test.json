@@ -1,0 +1,5332 @@
+{
+ "rows": [
+  {
+   "hypothesis_id": "H02",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "pass",
+   "why": "plotted under 'reference + chart groups' (5/5)",
+   "query": "MEDIAN(QUEUED_WAIT_SECONDS) | filter:QUEUE_NAME={tiny, nre-priority, diag, debug, lustre_scaling}",
+   "unsupported": [],
+   "reference": "MEDIAN(QUEUED_WAIT_SECONDS)",
+   "vis_gt": "MEDIAN(QUEUED_WAIT_SECONDS)",
+   "baselines": {
+    "v2": null,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "drop filter filter:QUEUE_NAME={tiny, nre-priority, diag, debug, lustre_scaling}",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart groups",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 5,
+     "cells": 5,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-26ba1a0ece5.median"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 146.0,
+       "in": "data-26ba1a0ece5.median"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 101.0,
+       "in": "data-26ba1a0ece5.median"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 135.0,
+       "in": "data-26ba1a0ece5.median"
+      }
+     ],
+     "reason": "p_chance=1e-05"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 5,
+     "cells": 5,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 95.0,
+       "in": "data-26ba1a0ece5.median"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 101.0,
+       "in": "data-26ba1a0ece5.median"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-26ba1a0ece5.median"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 135.0,
+       "in": "data-26ba1a0ece5.median"
+      }
+     ],
+     "reason": "p_chance=1e-05"
+    }
+   ],
+   "seconds": 0.02
+  },
+  {
+   "hypothesis_id": "H02",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "fail",
+   "why": "values only match under 'reference + chart groups'",
+   "query": "MEDIAN(QUEUED_WAIT_SECONDS) | filter:QUEUE_NAME={tiny, nre-priority, diag, debug, lustre_scaling}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "QUEUE_NAME",
+     "role": "filter",
+     "values": "{tiny, nre-priority, diag, debug, lustre_scaling}",
+     "ordered": false
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "QUEUE_NAME",
+     "ordered": false,
+     "role": "partition-key",
+     "values": "each"
+    },
+    {
+     "attr": "QUEUE_NAME",
+     "ordered": false,
+     "role": "filter",
+     "values": "{tiny, nre-priority, diag, debug, lustre_scaling}"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "drop filter filter:QUEUE_NAME={tiny, nre-priority, diag, debug, lustre_scaling}",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart groups",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 5,
+     "cells": 5,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-26ba1a0ece5.median"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 146.0,
+       "in": "data-26ba1a0ece5.median"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 101.0,
+       "in": "data-26ba1a0ece5.median"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 135.0,
+       "in": "data-26ba1a0ece5.median"
+      }
+     ],
+     "reason": "p_chance=1e-05"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 5,
+     "cells": 5,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 95.0,
+       "in": "data-26ba1a0ece5.median"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 101.0,
+       "in": "data-26ba1a0ece5.median"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-26ba1a0ece5.median"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 135.0,
+       "in": "data-26ba1a0ece5.median"
+      }
+     ],
+     "reason": "p_chance=1e-05"
+    }
+   ],
+   "seconds": 0.02
+  },
+  {
+   "hypothesis_id": "H02",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "MEDIAN(QUEUED_WAIT_SECONDS) | filter:QUEUE_NAME={tiny, nre-priority, diag, debug, lustre_scaling} | partition-key:QUEUE_NAME=each",
+   "unsupported": [],
+   "reference": "MEDIAN(QUEUED_WAIT_SECONDS)",
+   "vis_gt": "MEDIAN(QUEUED_WAIT_SECONDS)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.2,
+     "hits": 1,
+     "cells": 5,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-f298e8c1cb9.median_wait_seconds"
+      }
+     ],
+     "reason": "p_chance=0.25"
+    },
+    {
+     "config": "drop filter filter:QUEUE_NAME={tiny, nre-priority, diag, debug, lustre_scaling}",
+     "status": "none",
+     "coverage": 0.027624309392265192,
+     "hits": 5,
+     "cells": 181,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 99.5,
+       "in": "data-f298e8c1cb9.label (text) ~100"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-f298e8c1cb9.median_wait_seconds"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 9283.0,
+       "in": "data-f298e8c1cb9.label (text) ~93 (x0.01)"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 6020.5,
+       "in": "data-f298e8c1cb9.label (text) ~100 (x0.0166667)"
+      }
+     ],
+     "reason": "p_chance=0.59"
+    },
+    {
+     "config": "pool groups",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 0.2,
+     "hits": 1,
+     "cells": 5,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-f298e8c1cb9.median_wait_seconds"
+      }
+     ],
+     "reason": "p_chance=0.25"
+    },
+    {
+     "config": "reference + chart groups",
+     "status": "none",
+     "coverage": 0.2,
+     "hits": 1,
+     "cells": 5,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-f298e8c1cb9.median_wait_seconds"
+      }
+     ],
+     "reason": "p_chance=0.25"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 0.2,
+     "hits": 1,
+     "cells": 5,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-f298e8c1cb9.median_wait_seconds"
+      }
+     ],
+     "reason": "p_chance=0.25"
+    }
+   ],
+   "seconds": 0.1
+  },
+  {
+   "hypothesis_id": "H02",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "MEDIAN(QUEUED_WAIT_SECONDS) | filter:QUEUE_NAME={tiny, nre-priority, diag, debug, lustre_scaling} | partition-key:QUEUE_NAME=each",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "QUEUE_NAME",
+     "role": "filter",
+     "values": "{tiny, nre-priority, diag, debug, lustre_scaling}",
+     "ordered": false
+    },
+    {
+     "attr": "QUEUE_NAME",
+     "role": "partition-key",
+     "values": "each",
+     "ordered": false
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "QUEUE_NAME",
+     "role": "filter",
+     "values": "{debug, diag, lustre_scaling, nre-priority, tiny}",
+     "ordered": false
+    }
+   ],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.2,
+     "hits": 1,
+     "cells": 5,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-f298e8c1cb9.median_wait_seconds"
+      }
+     ],
+     "reason": "p_chance=0.25"
+    },
+    {
+     "config": "drop filter filter:QUEUE_NAME={tiny, nre-priority, diag, debug, lustre_scaling}",
+     "status": "none",
+     "coverage": 0.027624309392265192,
+     "hits": 5,
+     "cells": 181,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 99.5,
+       "in": "data-f298e8c1cb9.label (text) ~100"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-f298e8c1cb9.median_wait_seconds"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 9283.0,
+       "in": "data-f298e8c1cb9.label (text) ~93 (x0.01)"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 6020.5,
+       "in": "data-f298e8c1cb9.label (text) ~100 (x0.0166667)"
+      }
+     ],
+     "reason": "p_chance=0.59"
+    },
+    {
+     "config": "pool groups",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 0.2,
+     "hits": 1,
+     "cells": 5,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-f298e8c1cb9.median_wait_seconds"
+      }
+     ],
+     "reason": "p_chance=0.25"
+    },
+    {
+     "config": "reference + chart groups",
+     "status": "none",
+     "coverage": 0.2,
+     "hits": 1,
+     "cells": 5,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-f298e8c1cb9.median_wait_seconds"
+      }
+     ],
+     "reason": "p_chance=0.25"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 0.2,
+     "hits": 1,
+     "cells": 5,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 94.0,
+       "in": "data-f298e8c1cb9.median_wait_seconds"
+      }
+     ],
+     "reason": "p_chance=0.25"
+    }
+   ],
+   "seconds": 0.1
+  },
+  {
+   "hypothesis_id": "H03",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "no match, but unexecuted conditions may explain it: contrast-arm:COUNT(*)={above_75th_percentile, below_75th_percentile} (value 'COUNT(*)'); unit-change:QUEUED_TIMESTAMP=week (role 'unit-change')",
+   "query": "COUNT(COBALT_JOBID) WHERE EXIT_CODE != 0 / COUNT(COBALT_JOBID)",
+   "unsupported": [
+    "contrast-arm:COUNT(*)={above_75th_percentile, below_75th_percentile} (value 'COUNT(*)')",
+    "unit-change:QUEUED_TIMESTAMP=week (role 'unit-change')"
+   ],
+   "reference": "COUNT(COBALT_JOBID) WHERE EXIT_CODE != 0 / COUNT(COBALT_JOBID)",
+   "vis_gt": "COUNT(*) WHERE EXIT_CODE != 0 / COUNT(*)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "COUNT / COUNT",
+       "value": 0.33939039643264995,
+       "in": "data-4c67a5b145b.week (text) ~20 (x60)"
+      }
+     ],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H03",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "COUNT(COBALT_JOBID) WHERE EXIT_CODE != 0 / COUNT(COBALT_JOBID)",
+   "unsupported": [
+    "contrast-arm:COUNT(*)={above_75th_percentile, below_75th_percentile} (value 'COUNT(*)')",
+    "unit-change:QUEUED_TIMESTAMP=week (role 'unit-change')"
+   ],
+   "reference": [
+    {
+     "attr": "COUNT(*)",
+     "role": "contrast-arm",
+     "values": "{above_75th_percentile, below_75th_percentile}",
+     "ordered": true
+    },
+    {
+     "attr": "QUEUED_TIMESTAMP",
+     "role": "unit-change",
+     "values": "week",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "COUNT(*)",
+     "role": "contrast-arm",
+     "values": "{above_75th_percentile, below_75th_percentile}",
+     "ordered": true
+    },
+    {
+     "attr": "QUEUED_TIMESTAMP",
+     "role": "unit-change",
+     "values": "week",
+     "ordered": true
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "COUNT / COUNT",
+       "value": 0.33939039643264995,
+       "in": "data-4c67a5b145b.week (text) ~20 (x60)"
+      }
+     ],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H03",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "no match, but unexecuted conditions may explain it: contrast-arm:COUNT(*)={above_75th_percentile, COMPLEMENT} (value 'COUNT(*)'); unit-change:timestamp=week (role 'unit-change')",
+   "query": "PROPORTION(EXIT_CODE != 0)",
+   "unsupported": [
+    "contrast-arm:COUNT(*)={above_75th_percentile, COMPLEMENT} (value 'COUNT(*)')",
+    "unit-change:timestamp=week (role 'unit-change')"
+   ],
+   "reference": "PROPORTION(EXIT_CODE != 0)",
+   "vis_gt": "COUNT(*) WHERE EXIT_CODE != 0 / COUNT(*)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "PROPORTION",
+       "value": 0.33939039643264995,
+       "in": "data-424d6b77d2c.WEEK (text) ~20 (x60)"
+      }
+     ],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H03",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "PROPORTION(EXIT_CODE != 0)",
+   "unsupported": [
+    "contrast-arm:COUNT(*)={above_75th_percentile, COMPLEMENT} (value 'COUNT(*)')",
+    "unit-change:timestamp=week (role 'unit-change')"
+   ],
+   "reference": [
+    {
+     "attr": "COUNT(*)",
+     "role": "contrast-arm",
+     "values": "{above_75th_percentile, COMPLEMENT}",
+     "ordered": true
+    },
+    {
+     "attr": "timestamp",
+     "role": "unit-change",
+     "values": "week",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "COUNT(*)",
+     "role": "contrast-arm",
+     "values": "{above_75th_percentile, below_75th_percentile}",
+     "ordered": true
+    },
+    {
+     "attr": "QUEUED_TIMESTAMP",
+     "role": "unit-change",
+     "values": "week",
+     "ordered": true
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "PROPORTION",
+       "value": 0.33939039643264995,
+       "in": "data-424d6b77d2c.WEEK (text) ~20 (x60)"
+      }
+     ],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H04",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: P of a non-predicate: 'P(EXIT_CODE_RATE)'",
+   "query": null,
+   "unsupported": [],
+   "reference": "P(EXIT_CODE_RATE)",
+   "vis_gt": "P(EXIT_CODE_RATE)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H04",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "abstain",
+   "why": "reference not executable: P of a non-predicate: 'P(EXIT_CODE_RATE)'",
+   "query": null,
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "EXIT_CODE",
+     "ordered": false,
+     "role": "contrast-arm-inner",
+     "values": "{!= 0, all}"
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "ALLOCATION_AWARD_CATEGORY",
+     "ordered": false,
+     "role": "partition-key",
+     "values": "each as $a"
+    },
+    {
+     "attr": "ALLOCATION_AWARD_CATEGORY",
+     "role": "contrast-arm-outer",
+     "values": "{Discretionary ,$a}",
+     "ordered": false
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H04",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "no match, but unexecuted conditions may explain it: contrast-arm-outer:ALLOCATION_AWARD_CATEGORY={Discretionary, $a} (arm values '{Discretionary, $a}')",
+   "query": "P(EXIT_CODE != 0) | partition-key:ALLOCATION_AWARD_CATEGORY=each as $a",
+   "unsupported": [
+    "contrast-arm-outer:ALLOCATION_AWARD_CATEGORY={Discretionary, $a} (arm values '{Discretionary, $a}')"
+   ],
+   "reference": "P(EXIT_CODE != 0)",
+   "vis_gt": "P(EXIT_CODE != 0)",
+   "baselines": {
+    "v2": null,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 4,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "pool groups",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H04",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "P(EXIT_CODE != 0) | partition-key:ALLOCATION_AWARD_CATEGORY=each as $a",
+   "unsupported": [
+    "contrast-arm-outer:ALLOCATION_AWARD_CATEGORY={Discretionary, $a} (arm values '{Discretionary, $a}')"
+   ],
+   "reference": [
+    {
+     "attr": "ALLOCATION_AWARD_CATEGORY",
+     "role": "partition-key",
+     "values": "each as $a",
+     "ordered": false
+    },
+    {
+     "attr": "ALLOCATION_AWARD_CATEGORY",
+     "role": "contrast-arm-outer",
+     "values": "{Discretionary, $a}",
+     "ordered": false
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "ALLOCATION_AWARD_CATEGORY",
+     "ordered": false,
+     "role": "partition-key",
+     "values": "each as $a"
+    },
+    {
+     "attr": "ALLOCATION_AWARD_CATEGORY",
+     "ordered": false,
+     "role": "contrast-arm-outer",
+     "values": "{Discretionary ,$a}"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 4,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "pool groups",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H06",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "pass",
+   "why": "reference values plotted (1/1)",
+   "query": "MEDIAN(queue_wait) | filter:partition={standard, short, shared, gpu-h100}",
+   "unsupported": [],
+   "reference": "MEDIAN(queue_wait)",
+   "vis_gt": "MEDIAN(queue_wait)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 3827000000000.0,
+       "in": "data-bbccb3dc528.queue_wait"
+      }
+     ],
+     "reason": "p_chance=0.001"
+    },
+    {
+     "config": "complement of filter:partition={standard, short, shared, gpu-h100}",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 612500000000.0,
+       "in": "data-bbccb3dc528.queue_wait (x60)"
+      }
+     ],
+     "reason": "p_chance=0.28"
+    }
+   ],
+   "seconds": 0.56
+  },
+  {
+   "hypothesis_id": "H06",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "pass",
+   "why": "reference analysis set reproduces the plotted values",
+   "query": "MEDIAN(queue_wait) | filter:partition={standard, short, shared, gpu-h100}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "partition",
+     "role": "filter",
+     "values": "{standard, short, shared, gpu-h100}",
+     "ordered": false
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "partition",
+     "ordered": false,
+     "role": "partition-key",
+     "values": "each"
+    },
+    {
+     "attr": "partition",
+     "ordered": false,
+     "role": "filter",
+     "values": "{standard, short, shared, gpu-h100}"
+    }
+   ],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 3827000000000.0,
+       "in": "data-bbccb3dc528.queue_wait"
+      }
+     ],
+     "reason": "p_chance=0.001"
+    },
+    {
+     "config": "complement of filter:partition={standard, short, shared, gpu-h100}",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 612500000000.0,
+       "in": "data-bbccb3dc528.queue_wait (x60)"
+      }
+     ],
+     "reason": "p_chance=0.28"
+    }
+   ],
+   "seconds": 0.56
+  },
+  {
+   "hypothesis_id": "H06",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "MEDIAN(queue_wait) | filter:partition={standard, short, shared, gpu-h100} | partition-key:partition=each",
+   "unsupported": [],
+   "reference": "MEDIAN(queue_wait)",
+   "vis_gt": "MEDIAN(queue_wait)",
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 4,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "drop filter filter:partition={standard, short, shared, gpu-h100}",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 23,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "pool groups",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H06",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "MEDIAN(queue_wait) | filter:partition={standard, short, shared, gpu-h100} | partition-key:partition=each",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "partition",
+     "role": "filter",
+     "values": "{standard, short, shared, gpu-h100}",
+     "ordered": false
+    },
+    {
+     "attr": "partition",
+     "role": "partition-key",
+     "values": "each",
+     "ordered": false
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "partition",
+     "ordered": false,
+     "role": "partition-key",
+     "values": "each"
+    },
+    {
+     "attr": "partition",
+     "ordered": false,
+     "role": "filter",
+     "values": "{standard, short, shared, gpu-h100}"
+    }
+   ],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 4,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "drop filter filter:partition={standard, short, shared, gpu-h100}",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 23,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "pool groups",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H07",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: empty result",
+   "query": "(COUNT(id) where state_simple = NODE_FAIL) / COUNT(id) | filter:partition=ᚦ(COUNT(id)) <= 5 | partition-key:partition=each",
+   "unsupported": [],
+   "reference": "(COUNT(id) where state_simple = NODE_FAIL) / COUNT(id)",
+   "vis_gt": "COUNT(id) WHERE state_simple = NODE_FAIL) / COUNT(id)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "drop filter filter:partition=ᚦ(COUNT(id)) <= 5",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 8,
+     "cells": 8,
+     "evidence": [
+      {
+       "agg": "COUNT / COUNT",
+       "value": 0.016129032258064516,
+       "in": "data-608a8ad42bc.node_fail_rate"
+      },
+      {
+       "agg": "COUNT / COUNT",
+       "value": 0.0015079673532841043,
+       "in": "data-608a8ad42bc.node_fail_rate"
+      },
+      {
+       "agg": "COUNT / COUNT",
+       "value": 0.005598320503848845,
+       "in": "data-608a8ad42bc.node_fail_rate"
+      },
+      {
+       "agg": "COUNT / COUNT",
+       "value": 0.0010822510822510823,
+       "in": "data-608a8ad42bc.node_fail_rate"
+      }
+     ],
+     "reason": "p_chance=2.4e-11"
+    },
+    {
+     "config": "pool groups",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "polars: cannot compare string with numeric type (f64)"
+    },
+    {
+     "config": "reference + chart groups",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "polars: cannot compare string with numeric type (f64)"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H07",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "abstain",
+   "why": "reference not executable: empty result",
+   "query": "(COUNT(id) where state_simple = NODE_FAIL) / COUNT(id) | filter:partition=ᚦ(COUNT(id)) <= 5 | partition-key:partition=each",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "partition",
+     "role": "partition-key",
+     "values": "each",
+     "ordered": false
+    },
+    {
+     "attr": "partition",
+     "role": "filter",
+     "values": "ᚦ(COUNT(id)) <= 5",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "partition",
+     "role": "partition-key",
+     "values": "each",
+     "ordered": false
+    },
+    {
+     "attr": "partition",
+     "role": "filter",
+     "values": "COUNT(id) > 5",
+     "ordered": true
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "drop filter filter:partition=ᚦ(COUNT(id)) <= 5",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 8,
+     "cells": 8,
+     "evidence": [
+      {
+       "agg": "COUNT / COUNT",
+       "value": 0.016129032258064516,
+       "in": "data-608a8ad42bc.node_fail_rate"
+      },
+      {
+       "agg": "COUNT / COUNT",
+       "value": 0.0015079673532841043,
+       "in": "data-608a8ad42bc.node_fail_rate"
+      },
+      {
+       "agg": "COUNT / COUNT",
+       "value": 0.005598320503848845,
+       "in": "data-608a8ad42bc.node_fail_rate"
+      },
+      {
+       "agg": "COUNT / COUNT",
+       "value": 0.0010822510822510823,
+       "in": "data-608a8ad42bc.node_fail_rate"
+      }
+     ],
+     "reason": "p_chance=2.4e-11"
+    },
+    {
+     "config": "pool groups",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "polars: cannot compare string with numeric type (f64)"
+    },
+    {
+     "config": "reference + chart groups",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "polars: cannot compare string with numeric type (f64)"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H07",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: empty result",
+   "query": "PROPORTION(state_simple = NODE_FAIL) | filter:partition=top_5_by_record_count | partition-key:partition=each",
+   "unsupported": [],
+   "reference": "PROPORTION(state_simple = NODE_FAIL)",
+   "vis_gt": "COUNT(*) WHERE state_simple=NODE_FAIL / COUNT(*)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "drop filter filter:partition=top_5_by_record_count",
+     "status": "full",
+     "coverage": 0.5,
+     "hits": 4,
+     "cells": 8,
+     "evidence": [
+      {
+       "agg": "PROPORTION",
+       "value": 0.00013231013495633765,
+       "in": "data-6205ed611e1.proportion"
+      },
+      {
+       "agg": "PROPORTION",
+       "value": 0.0015079673532841043,
+       "in": "data-6205ed611e1.proportion"
+      },
+      {
+       "agg": "PROPORTION",
+       "value": 9.875730392560283e-05,
+       "in": "data-6205ed611e1.proportion"
+      },
+      {
+       "agg": "PROPORTION",
+       "value": 0.0006720618296883313,
+       "in": "data-6205ed611e1.proportion"
+      }
+     ],
+     "reason": "p_chance=0.0027"
+    },
+    {
+     "config": "pool groups",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "reference + chart groups",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 4,
+     "cells": 4,
+     "evidence": [
+      {
+       "agg": "PROPORTION",
+       "value": 0.0015079673532841043,
+       "in": "data-6205ed611e1.proportion"
+      },
+      {
+       "agg": "PROPORTION",
+       "value": 0.00013231013495633765,
+       "in": "data-6205ed611e1.proportion"
+      },
+      {
+       "agg": "PROPORTION",
+       "value": 0.0006720618296883313,
+       "in": "data-6205ed611e1.proportion"
+      },
+      {
+       "agg": "PROPORTION",
+       "value": 9.875730392560283e-05,
+       "in": "data-6205ed611e1.proportion"
+      }
+     ],
+     "reason": "p_chance=0.0003"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H07",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "abstain",
+   "why": "reference not executable: empty result",
+   "query": "PROPORTION(state_simple = NODE_FAIL) | filter:partition=top_5_by_record_count | partition-key:partition=each",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "partition",
+     "role": "filter",
+     "values": "top_5_by_record_count",
+     "ordered": false
+    },
+    {
+     "attr": "partition",
+     "role": "partition-key",
+     "values": "each",
+     "ordered": false
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "partition",
+     "ordered": true,
+     "role": "filter",
+     "values": "top_5_by_record_count"
+    },
+    {
+     "attr": "partition",
+     "ordered": false,
+     "role": "partition-key",
+     "values": "each"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "drop filter filter:partition=top_5_by_record_count",
+     "status": "full",
+     "coverage": 0.5,
+     "hits": 4,
+     "cells": 8,
+     "evidence": [
+      {
+       "agg": "PROPORTION",
+       "value": 0.00013231013495633765,
+       "in": "data-6205ed611e1.proportion"
+      },
+      {
+       "agg": "PROPORTION",
+       "value": 0.0015079673532841043,
+       "in": "data-6205ed611e1.proportion"
+      },
+      {
+       "agg": "PROPORTION",
+       "value": 9.875730392560283e-05,
+       "in": "data-6205ed611e1.proportion"
+      },
+      {
+       "agg": "PROPORTION",
+       "value": 0.0006720618296883313,
+       "in": "data-6205ed611e1.proportion"
+      }
+     ],
+     "reason": "p_chance=0.0027"
+    },
+    {
+     "config": "pool groups",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "reference + chart groups",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 4,
+     "cells": 4,
+     "evidence": [
+      {
+       "agg": "PROPORTION",
+       "value": 0.0015079673532841043,
+       "in": "data-6205ed611e1.proportion"
+      },
+      {
+       "agg": "PROPORTION",
+       "value": 0.00013231013495633765,
+       "in": "data-6205ed611e1.proportion"
+      },
+      {
+       "agg": "PROPORTION",
+       "value": 0.0006720618296883313,
+       "in": "data-6205ed611e1.proportion"
+      },
+      {
+       "agg": "PROPORTION",
+       "value": 9.875730392560283e-05,
+       "in": "data-6205ed611e1.proportion"
+      }
+     ],
+     "reason": "p_chance=0.0003"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H10",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": false,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "MEDIAN(GPU_TEMPERATURE_AVG) | filter:HOST== x3001c0s1b0n0",
+   "unsupported": [],
+   "reference": "MEDIAN(GPU_TEMPERATURE_AVG)",
+   "vis_gt": "GPU_TEMPERATURE_AVERAGE",
+   "baselines": {
+    "v2": null,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "drop filter filter:HOST== x3001c0s1b0n0",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.48
+  },
+  {
+   "hypothesis_id": "H10",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "MEDIAN(GPU_TEMPERATURE_AVG) | filter:HOST== x3001c0s1b0n0",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "HOST",
+     "role": "filter",
+     "values": "= x3001c0s1b0n0",
+     "ordered": false
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "HOST",
+     "ordered": false,
+     "role": "filter",
+     "values": "= x3001c0s1b0n0"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "drop filter filter:HOST== x3001c0s1b0n0",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.48
+  },
+  {
+   "hypothesis_id": "H10",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "MEDIAN(GPU_TEMPERATURE_AVG) | filter:HOST== x3001c0s1b0n0",
+   "unsupported": [],
+   "reference": "MEDIAN(GPU_TEMPERATURE_AVG)",
+   "vis_gt": "MEDIAN(GPU_TEMPERATURE_AVG)",
+   "baselines": {
+    "v2": null,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 32.5,
+       "in": "data-79a0ed4073a.deviation_C"
+      }
+     ],
+     "reason": "p_chance=0.2"
+    },
+    {
+     "config": "drop filter filter:HOST== x3001c0s1b0n0",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 33.0,
+       "in": "data-79a0ed4073a.deviation_C"
+      }
+     ],
+     "reason": "p_chance=0.9"
+    }
+   ],
+   "seconds": 0.72
+  },
+  {
+   "hypothesis_id": "H10",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "MEDIAN(GPU_TEMPERATURE_AVG) | filter:HOST== x3001c0s1b0n0",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "HOST",
+     "role": "filter",
+     "values": "= x3001c0s1b0n0",
+     "ordered": false
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "HOST",
+     "ordered": false,
+     "role": "filter",
+     "values": "= x3001c0s1b0n0"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 32.5,
+       "in": "data-79a0ed4073a.deviation_C"
+      }
+     ],
+     "reason": "p_chance=0.2"
+    },
+    {
+     "config": "drop filter filter:HOST== x3001c0s1b0n0",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 33.0,
+       "in": "data-79a0ed4073a.deviation_C"
+      }
+     ],
+     "reason": "p_chance=0.9"
+    }
+   ],
+   "seconds": 0.72
+  },
+  {
+   "hypothesis_id": "H11",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: empty result",
+   "query": "COUNT(*) WHERE GPU_TEMPERATURE_AVG >= 54.25 / COUNT(*) | contrast-arm:HOST={top_decile_by_observation_count, all_other_hosts}",
+   "unsupported": [],
+   "reference": "COUNT(*) WHERE GPU_TEMPERATURE_AVG >= 54.25 / COUNT(*)",
+   "vis_gt": "PROPORTION(GPU_TEMPERATURE_AVG >= 54.25)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "pool arms",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "COUNT / COUNT",
+       "value": 0.12862943517166925,
+       "in": "data-c58e282d548.HOST (text) ~13 (x100)"
+      }
+     ],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.11
+  },
+  {
+   "hypothesis_id": "H11",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: empty result",
+   "query": "COUNT(*) WHERE GPU_TEMPERATURE_AVG >= 54.25 / COUNT(*) | contrast-arm:HOST={top_decile_by_observation_count, all_other_hosts}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "HOST",
+     "ordered": true,
+     "role": "contrast-arm",
+     "values": "{top_decile_by_observation_count, all_other_hosts}"
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "HOST",
+     "ordered": true,
+     "role": "contrast-arm",
+     "values": "{top_decile_by_observation_count, all_other_hosts}"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "empty result"
+    },
+    {
+     "config": "pool arms",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "COUNT / COUNT",
+       "value": 0.12862943517166925,
+       "in": "data-c58e282d548.HOST (text) ~13 (x100)"
+      }
+     ],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.11
+  },
+  {
+   "hypothesis_id": "H11",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "PROPORTION(GPU_TEMPERATURE_AVG >= 54.25) | contrast-arm:HOST={top_decile_by_observation_count, COMPLEMENT}",
+   "unsupported": [],
+   "reference": "PROPORTION(GPU_TEMPERATURE_AVG >= 54.25)",
+   "vis_gt": "PROPORTION(GPU_TEMPERATURE_AVG >= 54.25)",
+   "baselines": {
+    "v2": null,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "pool arms",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.61
+  },
+  {
+   "hypothesis_id": "H11",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "PROPORTION(GPU_TEMPERATURE_AVG >= 54.25) | contrast-arm:HOST={top_decile_by_observation_count, COMPLEMENT}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "HOST",
+     "role": "contrast-arm",
+     "values": "{top_decile_by_observation_count, COMPLEMENT}",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "HOST",
+     "ordered": true,
+     "role": "contrast-arm",
+     "values": "{top_decile_by_observation_count, all_other_hosts}"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "pool arms",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.61
+  },
+  {
+   "hypothesis_id": "H13",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": false,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "MEDIAN(RUNTIME_SECONDS/NODES_REQUESTED) | contrast-arm:NODES_REQUESTED={>= 16, = 1}",
+   "unsupported": [],
+   "reference": "MEDIAN(RUNTIME_SECONDS/NODES_REQUESTED)",
+   "vis_gt": "MEDIAN(log10(RUNTIME_SECONDS/NODES_REQUESTED))",
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 2,
+     "cells": 2,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 8.485380116959064,
+       "in": "data-9caf16ff7af.rate"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 184.0,
+       "in": "data-9caf16ff7af.RUNTIME_SECONDS"
+      },
+      {
+       "contrast": "MEDIAN",
+       "value": -175.51461988304095,
+       "in": "data-b6785815c6f.diff"
+      }
+     ],
+     "reason": "p_chance=0.29, contrasts 1/4 p=0.36"
+    },
+    {
+     "config": "pool arms",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 176.0,
+       "in": "data-9caf16ff7af.RUNTIME_SECONDS"
+      }
+     ],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 8.485380116959064,
+       "in": "data-9caf16ff7af.rate"
+      }
+     ],
+     "reason": "p_chance=0.075"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 8.485380116959064,
+       "in": "data-9caf16ff7af.rate"
+      }
+     ],
+     "reason": "p_chance=0.075"
+    }
+   ],
+   "seconds": 2.33
+  },
+  {
+   "hypothesis_id": "H13",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "MEDIAN(RUNTIME_SECONDS/NODES_REQUESTED) | contrast-arm:NODES_REQUESTED={>= 16, = 1}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "NODES_REQUESTED",
+     "ordered": true,
+     "role": "contrast-arm",
+     "values": "{>= 16, = 1}"
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "NODES_REQUESTED",
+     "ordered": true,
+     "role": "contrast-arm",
+     "values": "{>= 16, = 1}"
+    }
+   ],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 2,
+     "cells": 2,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 8.485380116959064,
+       "in": "data-9caf16ff7af.rate"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 184.0,
+       "in": "data-9caf16ff7af.RUNTIME_SECONDS"
+      },
+      {
+       "contrast": "MEDIAN",
+       "value": -175.51461988304095,
+       "in": "data-b6785815c6f.diff"
+      }
+     ],
+     "reason": "p_chance=0.29, contrasts 1/4 p=0.36"
+    },
+    {
+     "config": "pool arms",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 176.0,
+       "in": "data-9caf16ff7af.RUNTIME_SECONDS"
+      }
+     ],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 8.485380116959064,
+       "in": "data-9caf16ff7af.rate"
+      }
+     ],
+     "reason": "p_chance=0.075"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 8.485380116959064,
+       "in": "data-9caf16ff7af.rate"
+      }
+     ],
+     "reason": "p_chance=0.075"
+    }
+   ],
+   "seconds": 2.33
+  },
+  {
+   "hypothesis_id": "H13",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "pass",
+   "why": "reference values plotted (1/2)",
+   "query": "MEDIAN(RUNTIME_SECONDS / NODES_REQUESTED) | contrast-arm:NODES_REQUESTED={>= 16, = 1}",
+   "unsupported": [],
+   "reference": "MEDIAN(RUNTIME_SECONDS / NODES_REQUESTED)",
+   "vis_gt": "MEDIAN(RUNTIME_SECONDS/NODES_REQUESTED)",
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 0.5,
+     "hits": 1,
+     "cells": 2,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 184.0,
+       "in": "data-ffee65c926f.median_runtime_per_node"
+      }
+     ],
+     "reason": "p_chance=0.049, contrasts 0/4 p=1"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H13",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "pass",
+   "why": "reference analysis set reproduces the plotted values",
+   "query": "MEDIAN(RUNTIME_SECONDS / NODES_REQUESTED) | contrast-arm:NODES_REQUESTED={>= 16, = 1}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "NODES_REQUESTED",
+     "role": "contrast-arm",
+     "values": "{>= 16, = 1}",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "NODES_REQUESTED",
+     "ordered": true,
+     "role": "contrast-arm",
+     "values": "{>= 16, = 1}"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 0.5,
+     "hits": 1,
+     "cells": 2,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 184.0,
+       "in": "data-ffee65c926f.median_runtime_per_node"
+      }
+     ],
+     "reason": "p_chance=0.049, contrasts 0/4 p=1"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H15",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "MEDIAN(RUNTIME_SECONDS/WALLTIME_SECONDS) | filter:WALLTIME_SECONDS=>= 5400",
+   "unsupported": [],
+   "reference": "MEDIAN(RUNTIME_SECONDS/WALLTIME_SECONDS)",
+   "vis_gt": "MEDIAN(RUNTIME_SECONDS/WALLTIME_SECONDS)",
+   "baselines": {
+    "v2": null,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 0.211875,
+       "in": "data-ac015498928.frac"
+      }
+     ],
+     "reason": "p_chance=0.075"
+    },
+    {
+     "config": "drop filter filter:WALLTIME_SECONDS=>= 5400",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 0.15,
+       "in": "data-ac015498928.frac"
+      }
+     ],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 0.211875,
+       "in": "data-ac015498928.frac"
+      }
+     ],
+     "reason": "p_chance=0.075"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 0.211875,
+       "in": "data-ac015498928.frac"
+      }
+     ],
+     "reason": "p_chance=0.075"
+    }
+   ],
+   "seconds": 0.51
+  },
+  {
+   "hypothesis_id": "H15",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "MEDIAN(RUNTIME_SECONDS/WALLTIME_SECONDS) | filter:WALLTIME_SECONDS=>= 5400",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "WALLTIME_SECONDS",
+     "ordered": true,
+     "role": "filter",
+     "values": ">= 5400"
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "WALLTIME_SECONDS",
+     "ordered": true,
+     "role": "filter",
+     "values": ">= 5400"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 0.211875,
+       "in": "data-ac015498928.frac"
+      }
+     ],
+     "reason": "p_chance=0.075"
+    },
+    {
+     "config": "drop filter filter:WALLTIME_SECONDS=>= 5400",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 0.15,
+       "in": "data-ac015498928.frac"
+      }
+     ],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 0.211875,
+       "in": "data-ac015498928.frac"
+      }
+     ],
+     "reason": "p_chance=0.075"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 0.211875,
+       "in": "data-ac015498928.frac"
+      }
+     ],
+     "reason": "p_chance=0.075"
+    }
+   ],
+   "seconds": 0.51
+  },
+  {
+   "hypothesis_id": "H15",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "pass",
+   "why": "reference values plotted (1/1)",
+   "query": "MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS) | filter:WALLTIME_SECONDS=>= 5400",
+   "unsupported": [],
+   "reference": "MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS)",
+   "vis_gt": "MEDIAN(RUNTIME_SECONDS/WALLTIME_SECONDS)",
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 0.211875,
+       "in": "data-4144c671d43.median_frac"
+      }
+     ],
+     "reason": "p_chance=0.025"
+    },
+    {
+     "config": "complement of filter:WALLTIME_SECONDS=>= 5400",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 0.132,
+       "in": "data-4144c671d43.median_frac"
+      }
+     ],
+     "reason": "p_chance=0.1"
+    }
+   ],
+   "seconds": 0.02
+  },
+  {
+   "hypothesis_id": "H15",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "pass",
+   "why": "reference analysis set reproduces the plotted values",
+   "query": "MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS) | filter:WALLTIME_SECONDS=>= 5400",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "WALLTIME_SECONDS",
+     "role": "filter",
+     "values": ">= 5400",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "WALLTIME_SECONDS",
+     "role": "contrast-arm",
+     "values": "{>= 5400, < 5400}",
+     "ordered": true
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 0.211875,
+       "in": "data-4144c671d43.median_frac"
+      }
+     ],
+     "reason": "p_chance=0.025"
+    },
+    {
+     "config": "complement of filter:WALLTIME_SECONDS=>= 5400",
+     "status": "none",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 0.132,
+       "in": "data-4144c671d43.median_frac"
+      }
+     ],
+     "reason": "p_chance=0.1"
+    }
+   ],
+   "seconds": 0.02
+  },
+  {
+   "hypothesis_id": "H16",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))",
+   "unsupported": [],
+   "reference": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))",
+   "vis_gt": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.02
+  },
+  {
+   "hypothesis_id": "H16",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: polars: cannot compare string with numeric type (f64)",
+   "query": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED)) | contrast-arm:log1p(NODES_REQUESTED)={< ᚦ, >= ᚦ}",
+   "unsupported": [],
+   "reference": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))",
+   "vis_gt": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "polars: cannot compare string with numeric type (f64)"
+    },
+    {
+     "config": "pool arms",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "polars: cannot compare string with numeric type (f64)"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.02
+  },
+  {
+   "hypothesis_id": "H16",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: polars: cannot compare string with numeric type (f64)",
+   "query": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED)) | contrast-arm:log1p(NODES_REQUESTED)={< ᚦ, >= ᚦ}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "log1p(NODES_REQUESTED)",
+     "role": "contrast-arm",
+     "values": "{< ᚦ, >= ᚦ}",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "log1p(NODES_REQUESTED)",
+     "ordered": true,
+     "role": "contrast-arm",
+     "values": "{< ~6, >= ~6}"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "polars: cannot compare string with numeric type (f64)"
+    },
+    {
+     "config": "pool arms",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "unexecutable",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "polars: cannot compare string with numeric type (f64)"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.02
+  },
+  {
+   "hypothesis_id": "H17",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": false,
+   "verdict": "pass",
+   "why": "reference values plotted (1/2)",
+   "query": "SUM(cpu_energy_tdp_estimated_max_watt_hours) | filter:state_simple== COMPLETED | stratification-key:state_simple=each | contrast-arm:cpu_eff={<= 0.030006, all}",
+   "unsupported": [],
+   "reference": "SUM(cpu_energy_tdp_estimated_max_watt_hours)",
+   "vis_gt": "SUM(estimated max cpu energy)",
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 0.5,
+     "hits": 1,
+     "cells": 2,
+     "evidence": [
+      {
+       "agg": "SUM",
+       "value": 34160366.95544889,
+       "in": "data-f2fe4aa2192.energy_wh"
+      },
+      {
+       "contrast": "SUM",
+       "value": 373929659.5159187,
+       "in": "data-f2fe4aa2192.energy_wh"
+      },
+      {
+       "contrast": "SUM",
+       "value": 0.08370791918347863,
+       "in": "data-f2fe4aa2192.share"
+      }
+     ],
+     "reason": "p_chance=0.002, contrasts 2/4 p=0.0038"
+    },
+    {
+     "config": "complement of filter:state_simple== COMPLETED",
+     "status": "none",
+     "coverage": 0.1,
+     "hits": 1,
+     "cells": 10,
+     "evidence": [
+      {
+       "agg": "SUM",
+       "value": 88582.88194444445,
+       "in": "data-01a0f8bb0f6.lbl (text) ~25 (x0.000277778)"
+      }
+     ],
+     "reason": "p_chance=0.25, contrasts 0/20 p=1"
+    }
+   ],
+   "seconds": 0.02
+  },
+  {
+   "hypothesis_id": "H17",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "pass",
+   "why": "reference analysis set reproduces the plotted values",
+   "query": "SUM(cpu_energy_tdp_estimated_max_watt_hours) | filter:state_simple== COMPLETED | stratification-key:state_simple=each | contrast-arm:cpu_eff={<= 0.030006, all}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "state_simple",
+     "role": "stratification-key",
+     "values": "each",
+     "ordered": false
+    },
+    {
+     "attr": "state_simple",
+     "role": "filter",
+     "values": "= COMPLETED",
+     "ordered": false
+    },
+    {
+     "attr": "cpu_eff",
+     "role": "contrast-arm",
+     "values": "{<= 0.030006, all}",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "state_simple",
+     "ordered": false,
+     "role": "filter",
+     "values": "= COMPLETED"
+    },
+    {
+     "attr": "cpu_eff",
+     "ordered": true,
+     "role": "contrast-arm",
+     "values": "{<= 0.030006, > 0.030006}"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 0.5,
+     "hits": 1,
+     "cells": 2,
+     "evidence": [
+      {
+       "agg": "SUM",
+       "value": 34160366.95544889,
+       "in": "data-f2fe4aa2192.energy_wh"
+      },
+      {
+       "contrast": "SUM",
+       "value": 373929659.5159187,
+       "in": "data-f2fe4aa2192.energy_wh"
+      },
+      {
+       "contrast": "SUM",
+       "value": 0.08370791918347863,
+       "in": "data-f2fe4aa2192.share"
+      }
+     ],
+     "reason": "p_chance=0.002, contrasts 2/4 p=0.0038"
+    },
+    {
+     "config": "complement of filter:state_simple== COMPLETED",
+     "status": "none",
+     "coverage": 0.1,
+     "hits": 1,
+     "cells": 10,
+     "evidence": [
+      {
+       "agg": "SUM",
+       "value": 88582.88194444445,
+       "in": "data-01a0f8bb0f6.lbl (text) ~25 (x0.000277778)"
+      }
+     ],
+     "reason": "p_chance=0.25, contrasts 0/20 p=1"
+    }
+   ],
+   "seconds": 0.02
+  },
+  {
+   "hypothesis_id": "H17",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "pass",
+   "why": "reference values plotted (1/2)",
+   "query": "SUM(cpu_energy_tdp_estimated_max_watt_hours) | filter:state_simple== COMPLETED | contrast-arm:cpu_eff={<= 0.030006, ALL}",
+   "unsupported": [],
+   "reference": "SUM(cpu_energy_tdp_estimated_max_watt_hours)",
+   "vis_gt": "SUM(cpu_energy_tdp_estimated_max_watt_hours)",
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 0.5,
+     "hits": 1,
+     "cells": 2,
+     "evidence": [
+      {
+       "agg": "SUM",
+       "value": 34160366.955448724,
+       "in": "data-efadba2cfc5.energy_sum"
+      },
+      {
+       "contrast": "SUM",
+       "value": 373929659.51591873,
+       "in": "data-efadba2cfc5.energy_sum"
+      },
+      {
+       "contrast": "SUM",
+       "value": 0.08370791918347824,
+       "in": "data-efadba2cfc5.share"
+      }
+     ],
+     "reason": "p_chance=0.002, contrasts 2/4 p=0.0038"
+    },
+    {
+     "config": "complement of filter:state_simple== COMPLETED",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 2,
+     "evidence": [],
+     "reason": "p_chance=1, contrasts 0/4 p=1"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H17",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "pass",
+   "why": "reference analysis set reproduces the plotted values",
+   "query": "SUM(cpu_energy_tdp_estimated_max_watt_hours) | filter:state_simple== COMPLETED | contrast-arm:cpu_eff={<= 0.030006, ALL}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "state_simple",
+     "role": "filter",
+     "values": "= COMPLETED",
+     "ordered": false
+    },
+    {
+     "attr": "cpu_eff",
+     "role": "contrast-arm",
+     "values": "{<= 0.030006, ALL}",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "state_simple",
+     "ordered": false,
+     "role": "filter",
+     "values": "= COMPLETED"
+    },
+    {
+     "attr": "cpu_eff",
+     "ordered": true,
+     "role": "contrast-arm",
+     "values": "{<= 0.030006, > 0.030006}"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 0.5,
+     "hits": 1,
+     "cells": 2,
+     "evidence": [
+      {
+       "agg": "SUM",
+       "value": 34160366.955448724,
+       "in": "data-efadba2cfc5.energy_sum"
+      },
+      {
+       "contrast": "SUM",
+       "value": 373929659.51591873,
+       "in": "data-efadba2cfc5.energy_sum"
+      },
+      {
+       "contrast": "SUM",
+       "value": 0.08370791918347824,
+       "in": "data-efadba2cfc5.share"
+      }
+     ],
+     "reason": "p_chance=0.002, contrasts 2/4 p=0.0038"
+    },
+    {
+     "config": "complement of filter:state_simple== COMPLETED",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 2,
+     "evidence": [],
+     "reason": "p_chance=1, contrasts 0/4 p=1"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H18",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "no match, but unexecuted conditions may explain it: filter:cpu_eff=<= 0.030006 OR >= 0.922936 (predicate text 'cpu_eff <= 0.030006 OR >= 0.922936')",
+   "query": "MEDIAN(queue_wait) | filter:state_simple== COMPLETED",
+   "unsupported": [
+    "filter:cpu_eff=<= 0.030006 OR >= 0.922936 (predicate text 'cpu_eff <= 0.030006 OR >= 0.922936')"
+   ],
+   "reference": "MEDIAN(queue_wait)",
+   "vis_gt": "MEDIAN(queue_wait)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "drop filter filter:state_simple== COMPLETED",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H18",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "MEDIAN(queue_wait) | filter:state_simple== COMPLETED",
+   "unsupported": [
+    "filter:cpu_eff=<= 0.030006 OR >= 0.922936 (predicate text 'cpu_eff <= 0.030006 OR >= 0.922936')"
+   ],
+   "reference": [
+    {
+     "attr": "state_simple",
+     "role": "filter",
+     "values": "= COMPLETED",
+     "ordered": false
+    },
+    {
+     "attr": "cpu_eff",
+     "role": "filter",
+     "values": "<= 0.030006 OR >= 0.922936",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "state_simple",
+     "ordered": false,
+     "role": "filter",
+     "values": "= COMPLETED"
+    },
+    {
+     "attr": "cpu_eff",
+     "ordered": true,
+     "role": "contrast-arm",
+     "values": "{<= 0.030006, >= 0.922936}"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "drop filter filter:state_simple== COMPLETED",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H18",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "pass",
+   "why": "reference values plotted (2/2)",
+   "query": "MEDIAN(queue_wait) | filter:state_simple== COMPLETED | contrast-arm:cpu_eff={<= 0.030006, >= 0.922936}",
+   "unsupported": [],
+   "reference": "MEDIAN(queue_wait)",
+   "vis_gt": "MEDIAN(queue_wait)",
+   "baselines": {
+    "v2": false,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 2,
+     "cells": 2,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 687000000000.0,
+       "in": "data-191046a271a.queue_wait_sec"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 19607500000000.0,
+       "in": "data-191046a271a.queue_wait_sec"
+      }
+     ],
+     "reason": "p_chance=1e-06, contrasts 0/4 p=1"
+    },
+    {
+     "config": "complement of filter:state_simple== COMPLETED",
+     "status": "full",
+     "coverage": 0.5,
+     "hits": 1,
+     "cells": 2,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 287000000000.0,
+       "in": "data-e1deb08f427.queue_wait_sec"
+      }
+     ],
+     "reason": "p_chance=0.002, contrasts 0/4 p=1"
+    }
+   ],
+   "seconds": 0.07
+  },
+  {
+   "hypothesis_id": "H18",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "fail",
+   "why": "chart also plots rows the reference excludes ('complement of filter:state_simple== COMPLETED')",
+   "query": "MEDIAN(queue_wait) | filter:state_simple== COMPLETED | contrast-arm:cpu_eff={<= 0.030006, >= 0.922936}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "state_simple",
+     "role": "filter",
+     "values": "= COMPLETED",
+     "ordered": false
+    },
+    {
+     "attr": "cpu_eff",
+     "role": "contrast-arm",
+     "values": "{<= 0.030006, >= 0.922936}",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "state_simple",
+     "ordered": false,
+     "role": "filter",
+     "values": "= COMPLETED"
+    },
+    {
+     "attr": "cpu_eff",
+     "ordered": true,
+     "role": "contrast-arm",
+     "values": "{<= 0.030006, >= 0.922936}"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 2,
+     "cells": 2,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 687000000000.0,
+       "in": "data-191046a271a.queue_wait_sec"
+      },
+      {
+       "agg": "MEDIAN",
+       "value": 19607500000000.0,
+       "in": "data-191046a271a.queue_wait_sec"
+      }
+     ],
+     "reason": "p_chance=1e-06, contrasts 0/4 p=1"
+    },
+    {
+     "config": "complement of filter:state_simple== COMPLETED",
+     "status": "full",
+     "coverage": 0.5,
+     "hits": 1,
+     "cells": 2,
+     "evidence": [
+      {
+       "agg": "MEDIAN",
+       "value": 287000000000.0,
+       "in": "data-e1deb08f427.queue_wait_sec"
+      }
+     ],
+     "reason": "p_chance=0.002, contrasts 0/4 p=1"
+    }
+   ],
+   "seconds": 0.07
+  },
+  {
+   "hypothesis_id": "H20",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "SLOPE(cpu_used ~ processors_req) | filter:state_simple== COMPLETED",
+   "unsupported": [],
+   "reference": "SLOPE(cpu_used ~ processors_req)",
+   "vis_gt": "slope of cpu_used over processors_req",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "drop filter filter:state_simple== COMPLETED",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.02
+  },
+  {
+   "hypothesis_id": "H20",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "SLOPE(log1p(cpu_used) ~ log1p(processors_req)) | filter:state_simple== COMPLETED",
+   "unsupported": [],
+   "reference": "SLOPE(log1p(cpu_used) ~ log1p(processors_req))",
+   "vis_gt": "slope of log1p(cpu_used) over log1p(processors_req)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "drop filter filter:state_simple== COMPLETED",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H20",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "SLOPE(log1p(cpu_used) ~ log1p(processors_req)) | filter:state_simple== COMPLETED",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "state_simple",
+     "role": "filter",
+     "values": "= COMPLETED",
+     "ordered": false
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "state_simple",
+     "ordered": false,
+     "role": "filter",
+     "values": "= COMPLETED"
+    }
+   ],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "drop filter filter:state_simple== COMPLETED",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart filters",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H22",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "CORR(GPU_UTLILIZATION_AVG, GPU_POWER_USAGE_AVG)",
+   "unsupported": [],
+   "reference": "CORR(GPU_UTLILIZATION_AVG, GPU_POWER_USAGE_AVG)",
+   "vis_gt": "correlation between GPU_UTILIZATION_AVG and GPU_POWER_USAGE_AVG",
+   "baselines": {
+    "v2": null,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 9.41
+  },
+  {
+   "hypothesis_id": "H22",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "CORR(GPU_UTLILIZATION_AVG, GPU_POWER_USAGE_AVG)",
+   "unsupported": [],
+   "reference": [],
+   "vis_gt": [],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 9.41
+  },
+  {
+   "hypothesis_id": "H22",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": false,
+   "verdict": "pass",
+   "why": "reference values plotted (1/1)",
+   "query": "ASSOCIATION(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG)",
+   "unsupported": [],
+   "reference": "ASSOCIATION(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG)",
+   "vis_gt": "correlation between PERCENTILE_RANK(GPU_UTILIZATION_AVG) and PERCENTILE_RANK(GPU_POWER_USAGE_AVG)",
+   "baselines": {
+    "v2": null,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "SPEARMAN",
+       "value": 0.8765020004837453,
+       "in": "data-d7c993f7ada.label (text) ~0.877"
+      }
+     ],
+     "reason": "p_chance=0.025"
+    }
+   ],
+   "seconds": 8.55
+  },
+  {
+   "hypothesis_id": "H22",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "pass",
+   "why": "reference analysis set reproduces the plotted values",
+   "query": "ASSOCIATION(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG)",
+   "unsupported": [],
+   "reference": [],
+   "vis_gt": [],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "agg": "SPEARMAN",
+       "value": 0.8765020004837453,
+       "in": "data-d7c993f7ada.label (text) ~0.877"
+      }
+     ],
+     "reason": "p_chance=0.025"
+    }
+   ],
+   "seconds": 8.55
+  },
+  {
+   "hypothesis_id": "H24",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: value 'FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)'",
+   "query": null,
+   "unsupported": [],
+   "reference": "FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)",
+   "vis_gt": "FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H24",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: value 'FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)'",
+   "query": null,
+   "unsupported": [],
+   "reference": [],
+   "vis_gt": [],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H24",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: value 'FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)'",
+   "query": null,
+   "unsupported": [],
+   "reference": "FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)",
+   "vis_gt": "FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H24",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: value 'FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)'",
+   "query": null,
+   "unsupported": [],
+   "reference": [],
+   "vis_gt": [],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H25",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "pass",
+   "why": "lineage: [{'plotted': 'bin_start', 'lineage': 'BIN_EDGE(REQUESTED_CORE_HOURS)'}]",
+   "query": "REQUESTED_CORE_HOURS | contrast-arm:REQUESTED_CORE_HOURS={max, Q3}",
+   "unsupported": [],
+   "reference": "REQUESTED_CORE_HOURS",
+   "vis_gt": "REQUESTED_CORE_HOURS",
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "plotted": "bin_start",
+       "lineage": "BIN_EDGE(REQUESTED_CORE_HOURS)"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H25",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "distribution root: no numbers to match",
+   "query": "REQUESTED_CORE_HOURS | contrast-arm:REQUESTED_CORE_HOURS={max, Q3}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "REQUESTED_CORE_HOURS",
+     "role": "contrast-arm",
+     "values": "{max, Q3}",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "REQUESTED_CORE_HOURS",
+     "role": "contrast-arm",
+     "values": "{QUARTILE(REQUESTED_CORE_HOURS, 3), MAX(REQUESTED_CORE_HOURS)}",
+     "ordered": true
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "plotted": "bin_start",
+       "lineage": "BIN_EDGE(REQUESTED_CORE_HOURS)"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H25",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "pass",
+   "why": "lineage: [{'plotted': 'threshold', 'lineage': 'MIN(REQUESTED_CORE_HOURS)'}]",
+   "query": "REQUESTED_CORE_HOURS | contrast-arm:REQUESTED_CORE_HOURS={MAX(REQUESTED_CORE_HOURS), QUANTILE(REQUESTED_CORE_HOURS, 0.75)}",
+   "unsupported": [],
+   "reference": "REQUESTED_CORE_HOURS",
+   "vis_gt": "REQUESTED_CORE_HOURS",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "plotted": "threshold",
+       "lineage": "MIN(REQUESTED_CORE_HOURS)"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H25",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "distribution root: no numbers to match",
+   "query": "REQUESTED_CORE_HOURS | contrast-arm:REQUESTED_CORE_HOURS={MAX(REQUESTED_CORE_HOURS), QUANTILE(REQUESTED_CORE_HOURS, 0.75)}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "REQUESTED_CORE_HOURS",
+     "role": "contrast-arm",
+     "values": "{MAX(REQUESTED_CORE_HOURS), QUANTILE(REQUESTED_CORE_HOURS, 0.75)}",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "REQUESTED_CORE_HOURS",
+     "role": "contrast-arm",
+     "values": "{QUARTILE(REQUESTED_CORE_HOURS, 3), MAX(REQUESTED_CORE_HOURS)}",
+     "ordered": true
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "plotted": "threshold",
+       "lineage": "MIN(REQUESTED_CORE_HOURS)"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H26",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "lineage: no plotted field derives from REQUESTED_CORE_HOURS",
+   "query": "REQUESTED_CORE_HOURS",
+   "unsupported": [
+    "filter:REQUESTED_CORE_HOURS=> 327.11104 AND > 0 (predicate text 'REQUESTED_CORE_HOURS > 327.11104 AND > 0')",
+    "filter:CI_UPPER(hill index)=< 2 (value 'CI_UPPER(hill_index)')"
+   ],
+   "reference": "REQUESTED_CORE_HOURS",
+   "vis_gt": "REQUESTED_CORE_HOURS",
+   "baselines": {
+    "v2": null,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "no plotted field derives from REQUESTED_CORE_HOURS"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H26",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "abstain",
+   "why": "distribution root: no numbers to match",
+   "query": "REQUESTED_CORE_HOURS",
+   "unsupported": [
+    "filter:REQUESTED_CORE_HOURS=> 327.11104 AND > 0 (predicate text 'REQUESTED_CORE_HOURS > 327.11104 AND > 0')",
+    "filter:CI_UPPER(hill index)=< 2 (value 'CI_UPPER(hill_index)')"
+   ],
+   "reference": [
+    {
+     "attr": "REQUESTED_CORE_HOURS",
+     "ordered": true,
+     "role": "filter",
+     "values": "> 327.11104 AND > 0"
+    },
+    {
+     "attr": "CI_UPPER(hill index)",
+     "ordered": true,
+     "role": "filter",
+     "values": "< 2"
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "REQUESTED_CORE_HOURS",
+     "ordered": true,
+     "role": "filter",
+     "values": "> 327.11104"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "no plotted field derives from REQUESTED_CORE_HOURS"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H26",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "lineage: no plotted field derives from REQUESTED_CORE_HOURS",
+   "query": "REQUESTED_CORE_HOURS | filter:REQUESTED_CORE_HOURS=> 327.11104",
+   "unsupported": [],
+   "reference": "REQUESTED_CORE_HOURS",
+   "vis_gt": "REQUESTED_CORE_HOURS",
+   "baselines": {
+    "v2": null,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "no plotted field derives from REQUESTED_CORE_HOURS"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H26",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "abstain",
+   "why": "distribution root: no numbers to match",
+   "query": "REQUESTED_CORE_HOURS | filter:REQUESTED_CORE_HOURS=> 327.11104",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "REQUESTED_CORE_HOURS",
+     "role": "filter",
+     "values": "> 327.11104",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "no plotted field derives from REQUESTED_CORE_HOURS"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H27",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "pass",
+   "why": "plotted under 'reference + chart groups' (360/360)",
+   "query": "COUNT(Jobs)",
+   "unsupported": [
+    "unit-change:QUEUED_DATE_ID=each (role 'unit-change')"
+   ],
+   "reference": "COUNT(Jobs)",
+   "vis_gt": "COUNT(Jobs)",
+   "baselines": {
+    "v2": null,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart groups",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 360,
+     "cells": 360,
+     "evidence": [
+      {
+       "agg": "COUNT",
+       "value": 2295.0,
+       "in": "data-5088722f7a6.job_count"
+      },
+      {
+       "agg": "COUNT",
+       "value": 4044.0,
+       "in": "data-5088722f7a6.job_count"
+      },
+      {
+       "agg": "COUNT",
+       "value": 3534.0,
+       "in": "data-5088722f7a6.job_count"
+      },
+      {
+       "agg": "COUNT",
+       "value": 3180.0,
+       "in": "data-5088722f7a6.job_count"
+      }
+     ],
+     "reason": "p_chance=1.4e-42"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 360,
+     "cells": 360,
+     "evidence": [
+      {
+       "agg": "COUNT",
+       "value": 3570.0,
+       "in": "data-5088722f7a6.job_count"
+      },
+      {
+       "agg": "COUNT",
+       "value": 3534.0,
+       "in": "data-5088722f7a6.job_count"
+      },
+      {
+       "agg": "COUNT",
+       "value": 749.0,
+       "in": "data-5088722f7a6.job_count"
+      },
+      {
+       "agg": "COUNT",
+       "value": 3892.0,
+       "in": "data-5088722f7a6.job_count"
+      }
+     ],
+     "reason": "p_chance=1.4e-42"
+    }
+   ],
+   "seconds": 3.35
+  },
+  {
+   "hypothesis_id": "H27",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "matched under 'reference + chart groups', but some conditions were not executed",
+   "query": "COUNT(Jobs)",
+   "unsupported": [
+    "unit-change:QUEUED_DATE_ID=each (role 'unit-change')"
+   ],
+   "reference": [
+    {
+     "attr": "QUEUED_DATE_ID",
+     "ordered": true,
+     "role": "unit-change",
+     "values": "each"
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "QUEUED_DATE_ID",
+     "ordered": true,
+     "role": "unit-change",
+     "values": "each"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart groups",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 360,
+     "cells": 360,
+     "evidence": [
+      {
+       "agg": "COUNT",
+       "value": 2295.0,
+       "in": "data-5088722f7a6.job_count"
+      },
+      {
+       "agg": "COUNT",
+       "value": 4044.0,
+       "in": "data-5088722f7a6.job_count"
+      },
+      {
+       "agg": "COUNT",
+       "value": 3534.0,
+       "in": "data-5088722f7a6.job_count"
+      },
+      {
+       "agg": "COUNT",
+       "value": 3180.0,
+       "in": "data-5088722f7a6.job_count"
+      }
+     ],
+     "reason": "p_chance=1.4e-42"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 360,
+     "cells": 360,
+     "evidence": [
+      {
+       "agg": "COUNT",
+       "value": 3570.0,
+       "in": "data-5088722f7a6.job_count"
+      },
+      {
+       "agg": "COUNT",
+       "value": 3534.0,
+       "in": "data-5088722f7a6.job_count"
+      },
+      {
+       "agg": "COUNT",
+       "value": 749.0,
+       "in": "data-5088722f7a6.job_count"
+      },
+      {
+       "agg": "COUNT",
+       "value": 3892.0,
+       "in": "data-5088722f7a6.job_count"
+      }
+     ],
+     "reason": "p_chance=1.4e-42"
+    }
+   ],
+   "seconds": 3.35
+  },
+  {
+   "hypothesis_id": "H27",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "pass",
+   "why": "plotted under 'reference + chart groups' (360/360)",
+   "query": "COUNT(*)",
+   "unsupported": [
+    "unit-change:QUEUED_DATE_ID=each (role 'unit-change')"
+   ],
+   "reference": "COUNT(*)",
+   "vis_gt": "COUNT(Jobs)",
+   "baselines": {
+    "v2": null,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart groups",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 360,
+     "cells": 360,
+     "evidence": [
+      {
+       "agg": "COUNT",
+       "value": 3534.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      },
+      {
+       "agg": "COUNT",
+       "value": 33.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      },
+      {
+       "agg": "COUNT",
+       "value": 1543.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      },
+      {
+       "agg": "COUNT",
+       "value": 1780.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      }
+     ],
+     "reason": "p_chance=7.9e-44"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 360,
+     "cells": 360,
+     "evidence": [
+      {
+       "agg": "COUNT",
+       "value": 3002.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      },
+      {
+       "agg": "COUNT",
+       "value": 4044.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      },
+      {
+       "agg": "COUNT",
+       "value": 4067.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      },
+      {
+       "agg": "COUNT",
+       "value": 1780.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      }
+     ],
+     "reason": "p_chance=7.9e-44"
+    }
+   ],
+   "seconds": 1.81
+  },
+  {
+   "hypothesis_id": "H27",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "matched under 'reference + chart groups', but some conditions were not executed",
+   "query": "COUNT(*)",
+   "unsupported": [
+    "unit-change:QUEUED_DATE_ID=each (role 'unit-change')"
+   ],
+   "reference": [
+    {
+     "attr": "QUEUED_DATE_ID",
+     "role": "unit-change",
+     "values": "each",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "QUEUED_DATE_ID",
+     "ordered": true,
+     "role": "unit-change",
+     "values": "each"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "reference + chart groups",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 360,
+     "cells": 360,
+     "evidence": [
+      {
+       "agg": "COUNT",
+       "value": 3534.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      },
+      {
+       "agg": "COUNT",
+       "value": 33.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      },
+      {
+       "agg": "COUNT",
+       "value": 1543.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      },
+      {
+       "agg": "COUNT",
+       "value": 1780.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      }
+     ],
+     "reason": "p_chance=7.9e-44"
+    },
+    {
+     "config": "chart analysis set",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 360,
+     "cells": 360,
+     "evidence": [
+      {
+       "agg": "COUNT",
+       "value": 3002.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      },
+      {
+       "agg": "COUNT",
+       "value": 4044.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      },
+      {
+       "agg": "COUNT",
+       "value": 4067.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      },
+      {
+       "agg": "COUNT",
+       "value": 1780.0,
+       "in": "data-8e9d08f78c7.n_jobs"
+      }
+     ],
+     "reason": "p_chance=7.9e-44"
+    }
+   ],
+   "seconds": 1.81
+  },
+  {
+   "hypothesis_id": "H28",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "lineage: no plotted field derives from LOG1P(RUNTIME_SECONDS)",
+   "query": "log1p(RUNTIME SECONDS)",
+   "unsupported": [],
+   "reference": "log1p(RUNTIME SECONDS)",
+   "vis_gt": "log1p(RUNTIME SECONDS)",
+   "baselines": {
+    "v2": null,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "no plotted field derives from LOG1P(RUNTIME_SECONDS)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H28",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "distribution root: no numbers to match",
+   "query": "log1p(RUNTIME SECONDS)",
+   "unsupported": [],
+   "reference": [],
+   "vis_gt": [],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "no plotted field derives from LOG1P(RUNTIME_SECONDS)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H28",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "lineage: no plotted field derives from LOG1P(RUNTIME_SECONDS)",
+   "query": "log1p(RUNTIME_SECONDS)",
+   "unsupported": [],
+   "reference": "log1p(RUNTIME_SECONDS)",
+   "vis_gt": "log1p(RUNTIME SECONDS)",
+   "baselines": {
+    "v2": null,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "no plotted field derives from LOG1P(RUNTIME_SECONDS)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H28",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "distribution root: no numbers to match",
+   "query": "log1p(RUNTIME_SECONDS)",
+   "unsupported": [],
+   "reference": [],
+   "vis_gt": [],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "no plotted field derives from LOG1P(RUNTIME_SECONDS)"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H29",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "COUNT(*) | filter:user_hash== c6b628f",
+   "unsupported": [],
+   "reference": "COUNT(*)",
+   "vis_gt": "COUNT(*)",
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "p_chance=1"
+    },
+    {
+     "config": "drop filter filter:user_hash== c6b628f",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H29",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "COUNT(*) | contrast-arm:user_hash={c6b628f, ALL}",
+   "unsupported": [],
+   "reference": "COUNT(*)",
+   "vis_gt": "COUNT(*)",
+   "baselines": {
+    "v2": null,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1, contrasts 0/2 p=1"
+    },
+    {
+     "config": "pool arms",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H29",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "COUNT(*) | contrast-arm:user_hash={c6b628f, ALL}",
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "user_hash",
+     "role": "contrast-arm",
+     "values": "{c6b628f, ALL}",
+     "ordered": false
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "user_hash",
+     "ordered": false,
+     "role": "partition-key",
+     "values": "each"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1, contrasts 0/2 p=1"
+    },
+    {
+     "config": "pool arms",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H30",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: unknown column 'month'",
+   "query": null,
+   "unsupported": [],
+   "reference": "CORR(state_simple, month)",
+   "vis_gt": "association between state_simple and month",
+   "baselines": {
+    "v2": null,
+    "v2llm": true
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H30",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "abstain",
+   "why": "reference not executable: unknown column 'month'",
+   "query": null,
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "month",
+     "role": "partition-key",
+     "values": "each",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "state_simple",
+     "ordered": false,
+     "role": "partition-key",
+     "values": "each"
+    },
+    {
+     "attr": "month",
+     "ordered": true,
+     "role": "partition-key",
+     "values": "each"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H30",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": false,
+   "verdict": "abstain",
+   "why": "reference not executable: value 'DISTRIBUTION(state_simple)'",
+   "query": null,
+   "unsupported": [],
+   "reference": "DISTRIBUTION(state_simple)",
+   "vis_gt": "association between state_simple and month",
+   "baselines": {
+    "v2": null,
+    "v2llm": false
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H30",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "abstain",
+   "why": "reference not executable: value 'DISTRIBUTION(state_simple)'",
+   "query": null,
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": "month",
+     "role": "partition-key",
+     "values": "each",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": "state_simple",
+     "ordered": false,
+     "role": "partition-key",
+     "values": "each"
+    },
+    {
+     "attr": "month",
+     "ordered": true,
+     "role": "partition-key",
+     "values": "each"
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H32",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "fail",
+   "why": "reference values not plotted under any analysis set tried",
+   "query": "MEDIAN(queue_wait)",
+   "unsupported": [],
+   "reference": "MEDIAN(queue_wait)",
+   "vis_gt": "MEDIAN(queue_wait)",
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H32",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "no match, but unexecuted conditions may explain it: unit-change:submit_time=day (role 'unit-change')",
+   "query": "MEDIAN(queue_wait)",
+   "unsupported": [
+    "unit-change:submit_time=day (role 'unit-change')"
+   ],
+   "reference": "MEDIAN(queue_wait)",
+   "vis_gt": "MEDIAN(queue_wait)",
+   "baselines": {
+    "v2": null,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H33",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "pass",
+   "why": "lineage: [{'plotted': 'bin_start', 'lineage': 'BIN_EDGE(GPU_UTILIZATION_AVG)'}]",
+   "query": "GPU_UTILIZATION_AVG",
+   "unsupported": [],
+   "reference": "GPU_UTILIZATION_AVG",
+   "vis_gt": "GPU_UTILIZATION_AVG",
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "plotted": "bin_start",
+       "lineage": "BIN_EDGE(GPU_UTILIZATION_AVG)"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H33",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "distribution root: no numbers to match",
+   "query": "GPU_UTILIZATION_AVG",
+   "unsupported": [],
+   "reference": [],
+   "vis_gt": [],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "plotted": "bin_start",
+       "lineage": "BIN_EDGE(GPU_UTILIZATION_AVG)"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H33",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "pass",
+   "why": "lineage: [{'plotted': 'bin_start', 'lineage': 'BIN_EDGE(GPU_UTILIZATION_AVG)'}]",
+   "query": "GPU_UTILIZATION_AVG",
+   "unsupported": [],
+   "reference": "GPU_UTILIZATION_AVG",
+   "vis_gt": "GPU_UTILIZATION_AVG",
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "plotted": "bin_start",
+       "lineage": "BIN_EDGE(GPU_UTILIZATION_AVG)"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H33",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "distribution root: no numbers to match",
+   "query": "GPU_UTILIZATION_AVG",
+   "unsupported": [],
+   "reference": [],
+   "vis_gt": [],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "plotted": "bin_start",
+       "lineage": "BIN_EDGE(GPU_UTILIZATION_AVG)"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H34",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": false,
+   "verdict": "pass",
+   "why": "lineage: [{'plotted': 'bin_start', 'lineage': 'BIN_EDGE(GPU_UTILIZATION_AVG) [resampled]'}]",
+   "query": "GPU_UTILIZATION_AVG",
+   "unsupported": [],
+   "reference": "GPU_UTILIZATION_AVG",
+   "vis_gt": "DISTRIBUTION(GPU_UTILIZATION_AVG)",
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "plotted": "bin_start",
+       "lineage": "BIN_EDGE(GPU_UTILIZATION_AVG) [resampled]"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H34",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "distribution root: no numbers to match",
+   "query": "GPU_UTILIZATION_AVG",
+   "unsupported": [],
+   "reference": [],
+   "vis_gt": [],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "full",
+     "coverage": 1.0,
+     "hits": 1,
+     "cells": 1,
+     "evidence": [
+      {
+       "plotted": "bin_start",
+       "lineage": "BIN_EDGE(GPU_UTILIZATION_AVG) [resampled]"
+      }
+     ],
+     "reason": ""
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H34",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": false,
+   "verdict": "fail",
+   "why": "lineage: no plotted field derives from GPU_UTILIZATION_AVG",
+   "query": "GPU_UTILIZATION_AVG",
+   "unsupported": [],
+   "reference": "GPU_UTILIZATION_AVG",
+   "vis_gt": "DISTRIBUTION(GPU_UTILIZATION_AVG)",
+   "baselines": {
+    "v2": null,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "no plotted field derives from GPU_UTILIZATION_AVG"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H34",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "distribution root: no numbers to match",
+   "query": "GPU_UTILIZATION_AVG",
+   "unsupported": [],
+   "reference": [],
+   "vis_gt": [],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [
+    {
+     "config": "lineage",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 0,
+     "evidence": [],
+     "reason": "no plotted field derives from GPU_UTILIZATION_AVG"
+    }
+   ],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H35",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: COUNT of '(HOST - hours)'",
+   "query": null,
+   "unsupported": [],
+   "reference": "COUNT(host-hours)",
+   "vis_gt": "COUNT(host-hours)",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [],
+   "seconds": 1.51
+  },
+  {
+   "hypothesis_id": "H35",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: COUNT of '(HOST - hours)'",
+   "query": null,
+   "unsupported": [],
+   "reference": [
+    {
+     "attr": [
+      "HOST",
+      "TIMESTAMP"
+     ],
+     "role": "cross-product",
+     "values": "each",
+     "ordered": false
+    },
+    {
+     "attr": "HOST",
+     "role": "unit-change",
+     "values": "each",
+     "ordered": false
+    },
+    {
+     "attr": "TIMESTAMP",
+     "role": "unit-change",
+     "values": "hour",
+     "ordered": true
+    },
+    {
+     "attr": "GPU_UTILIZATION_AVG",
+     "role": "contrast-arm",
+     "values": "{<= 5 OR >= 95, all}",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": [
+      "HOST",
+      "TIMESTAMP"
+     ],
+     "role": "cross-product",
+     "values": "each",
+     "ordered": false
+    },
+    {
+     "attr": "HOST",
+     "role": "unit-change",
+     "values": "each",
+     "ordered": false
+    },
+    {
+     "attr": "TIMESTAMP",
+     "role": "unit-change",
+     "values": "hour",
+     "ordered": true
+    },
+    {
+     "attr": "GPU_UTILIZATION_AVG",
+     "role": "contrast-arm",
+     "values": "{<= 5 OR >= 95, all}",
+     "ordered": true
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [],
+   "seconds": 1.51
+  },
+  {
+   "hypothesis_id": "H35",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "no match, but unexecuted conditions may explain it: :None=None (role ''); contrast-arm:GPU_UTILIZATION_AVG={<= 5 OR >= 95, ALL} (predicate text 'GPU_UTILIZATION_AVG <= 5 OR >= 95')",
+   "query": "COUNT(*)",
+   "unsupported": [
+    ":None=None (role '')",
+    "contrast-arm:GPU_UTILIZATION_AVG={<= 5 OR >= 95, ALL} (predicate text 'GPU_UTILIZATION_AVG <= 5 OR >= 95')"
+   ],
+   "reference": "COUNT(*)",
+   "vis_gt": "COUNT(host-hours)",
+   "baselines": {
+    "v2": null,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H35",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "root not realised; conditions undetermined",
+   "query": "COUNT(*)",
+   "unsupported": [
+    ":None=None (role '')",
+    "contrast-arm:GPU_UTILIZATION_AVG={<= 5 OR >= 95, ALL} (predicate text 'GPU_UTILIZATION_AVG <= 5 OR >= 95')"
+   ],
+   "reference": [
+    {
+     "cross": [
+      {
+       "attr": "HOST",
+       "role": "unit-change",
+       "values": "each",
+       "ordered": false
+      },
+      {
+       "attr": "TIMESTAMP",
+       "role": "unit-change",
+       "values": "hour",
+       "ordered": true
+      }
+     ]
+    },
+    {
+     "attr": "GPU_UTILIZATION_AVG",
+     "role": "contrast-arm",
+     "values": "{<= 5 OR >= 95, ALL}",
+     "ordered": true
+    }
+   ],
+   "vis_gt": [
+    {
+     "attr": [
+      "HOST",
+      "TIMESTAMP"
+     ],
+     "role": "cross-product",
+     "values": "each",
+     "ordered": false
+    },
+    {
+     "attr": "HOST",
+     "role": "unit-change",
+     "values": "each",
+     "ordered": false
+    },
+    {
+     "attr": "TIMESTAMP",
+     "role": "unit-change",
+     "values": "hour",
+     "ordered": true
+    },
+    {
+     "attr": "GPU_UTILIZATION_AVG",
+     "role": "contrast-arm",
+     "values": "{<= 5 OR >= 95, all}",
+     "ordered": true
+    }
+   ],
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [
+    {
+     "config": "reference",
+     "status": "none",
+     "coverage": 0.0,
+     "hits": 0,
+     "cells": 1,
+     "evidence": [],
+     "reason": "p_chance=1"
+    }
+   ],
+   "seconds": 0.01
+  },
+  {
+   "hypothesis_id": "H36",
+   "rep": "vis_c1",
+   "field_id": "qty.root",
+   "label": false,
+   "verdict": "abstain",
+   "why": "reference not executable: not an aggregate: 'GPU_POWER_USAGE_AVG, GPU_TEMPERATURE_AVG, GPU_UTILIZATION_AVG'",
+   "query": null,
+   "unsupported": [],
+   "reference": "GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, GPU_TEMPERATURE_AVG",
+   "vis_gt": "DISTRIBUTION(STANDARDIZE(GPU_UTILIZATION_AVG), STANDARDIZE(GPU_POWER_USAGE_AVG), STANDARDIZE(GPU_TEMPERATURE_AVG))",
+   "baselines": {
+    "v2": false,
+    "v2llm": false
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H36",
+   "rep": "vis_c1",
+   "field_id": "conditions",
+   "label": false,
+   "verdict": "abstain",
+   "why": "reference not executable: not an aggregate: 'GPU_POWER_USAGE_AVG, GPU_TEMPERATURE_AVG, GPU_UTILIZATION_AVG'",
+   "query": null,
+   "unsupported": [],
+   "reference": [],
+   "vis_gt": [
+    {
+     "attr": "Component",
+     "ordered": false,
+     "role": "partition-key",
+     "values": "each"
+    }
+   ],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H36",
+   "rep": "vis_c2",
+   "field_id": "qty.root",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: value 'DISTRIBUTION(STANDARDIZE(GPU_UTILIZATION_AVG), STANDARDIZE(GPU_POWER_USAGE_AVG), STANDARDIZE(GPU_TEMPERATURE_AVG))'",
+   "query": null,
+   "unsupported": [],
+   "reference": "DISTRIBUTION(STANDARDIZE(GPU_UTILIZATION_AVG), STANDARDIZE(GPU_POWER_USAGE_AVG), STANDARDIZE(GPU_TEMPERATURE_AVG))",
+   "vis_gt": "DISTRIBUTION(STANDARDIZE(GPU_UTILIZATION_AVG), STANDARDIZE(GPU_POWER_USAGE_AVG), STANDARDIZE(GPU_TEMPERATURE_AVG))",
+   "baselines": {
+    "v2": null,
+    "v2llm": false
+   },
+   "matches": [],
+   "seconds": 0.0
+  },
+  {
+   "hypothesis_id": "H36",
+   "rep": "vis_c2",
+   "field_id": "conditions",
+   "label": true,
+   "verdict": "abstain",
+   "why": "reference not executable: value 'DISTRIBUTION(STANDARDIZE(GPU_UTILIZATION_AVG), STANDARDIZE(GPU_POWER_USAGE_AVG), STANDARDIZE(GPU_TEMPERATURE_AVG))'",
+   "query": null,
+   "unsupported": [],
+   "reference": [],
+   "vis_gt": [],
+   "baselines": {
+    "v2": true,
+    "v2llm": true
+   },
+   "matches": [],
+   "seconds": 0.0
+  }
+ ],
+ "summary": {
+  "qty.root": {
+   "n": 52,
+   "covered": 34,
+   "verify_correct_on_covered": 15,
+   "confusion (label, verdict)": {
+    "False/abstain": 2,
+    "False/fail": 3,
+    "False/pass": 3,
+    "True/abstain": 16,
+    "True/fail": 16,
+    "True/pass": 12
+   },
+   "v2_correct_all": 10,
+   "v2_correct_on_covered": 9,
+   "v2llm_correct_all": 22,
+   "v2llm_correct_on_covered": 19
+  },
+  "conditions": {
+   "n": 47,
+   "covered": 8,
+   "verify_correct_on_covered": 4,
+   "confusion (label, verdict)": {
+    "False/abstain": 12,
+    "False/fail": 1,
+    "False/pass": 3,
+    "True/abstain": 27,
+    "True/fail": 1,
+    "True/pass": 3
+   },
+   "v2_correct_all": 27,
+   "v2_correct_on_covered": 4,
+   "v2llm_correct_all": 27,
+   "v2llm_correct_on_covered": 4
+  },
+  "all": {
+   "n": 99,
+   "covered": 42,
+   "verify_correct_on_covered": 19,
+   "confusion (label, verdict)": {
+    "False/abstain": 14,
+    "False/fail": 4,
+    "False/pass": 6,
+    "True/abstain": 43,
+    "True/fail": 17,
+    "True/pass": 15
+   },
+   "v2_correct_all": 37,
+   "v2_correct_on_covered": 13,
+   "v2llm_correct_all": 49,
+   "v2llm_correct_on_covered": 23
+  }
+ }
+}

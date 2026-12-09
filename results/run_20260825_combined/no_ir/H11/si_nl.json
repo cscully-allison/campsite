@@ -1,12 +1,27 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": 0,
+    "qty.type": "diff-of-ratio-contrast",
+    "qty.root": "PROPORTION(GPU_TEMPERATURE_AVG >= 54.25)",
+    "qty.uncertainty.type": "underspecified",
+    "qty.uncertainty.value": "NA",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "HOST",
+        "role": "contrast-arm",
+        "values": "{top_decile_by_observation_count, COMPLEMENT}",
+        "ordered": true
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

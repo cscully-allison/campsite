@@ -1,0 +1,35 @@
+{
+  "key": "d2d4b3e4abf4fecc5043dc7b1f80d7dbeb84820cf820af4b401e52de8c73d0d3",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">",
+        "evidence": [
+          "Title: 'Heavy tail check for queue_wait: survival function on log-log axes (max/Q3 = 268.2)'",
+          "Text: 'max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED'"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "Text: '>100? SUPPORTED' states a fixed numeric criterion of 100 for the max/Q3 ratio"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "100",
+        "evidence": [
+          "Text: 'max/Q3 = ... = 268.2  ->  >100? SUPPORTED'"
+        ]
+      }
+    ]
+  }
+}

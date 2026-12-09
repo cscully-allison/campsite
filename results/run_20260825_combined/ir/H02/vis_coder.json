@@ -1,0 +1,33 @@
+{
+  "key": "3f05ff0aa829acd1a750c06b9770855feaf69700ef35e35c9af8caa8f63d3f8d",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root",
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "MEDIAN(QUEUED_WAIT_SECONDS)",
+        "evidence": [
+          "view 0 'Queued wait distribution by queue (bar = IQR, diamond = median, line = 5-95 pct)' with point (estimate) median_plot",
+          "visible text: 'Median wait (s)', '25th pct (s)', '75th pct (s)'",
+          "view 1 'Mean rank of QUEUED_WAIT_SECONDS' — rank-based comparison of the wait distribution's location",
+          "text: 'Kruskal-Wallis H test: QUEUED_WAIT_SECONDS ~ QUEUE_NAME'"
+        ]
+      },
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"kruskal_wallis\", \"params\": {}, \"outcome\": [\"QUEUED_WAIT_SECONDS\"], \"predictors\": [], \"spec\": []}]",
+        "evidence": [
+          "line 16: '# ---- Kruskal-Wallis test (rank-based, via statsmodels rank machinery)'",
+          "lines 17-18: KW statistic computed directly from mid-ranks (hand-implemented still counts as the test)",
+          "line 115: 'Kruskal-Wallis H test: QUEUED_WAIT_SECONDS ~ QUEUE_NAME'",
+          "line 117: 'H = {H:,.1f}   df = {k-1}   p = {p_disp}'",
+          "grouping QUEUE_NAME is a condition, not a predictor"
+        ]
+      }
+    ]
+  }
+}

@@ -214,10 +214,12 @@ _CODE_GEN_RULES = """\
 Visualization and modeling requirements:
 - Construct **one visualization only**. \
 - Use altair for any visualization. \ 
-- If modeling is required (regression, confidence intervals, bootstrap, etc.), \
-use statsmodels only — no other modeling library.
-- Do not implement a statistical test yourself if it exists in a modeling library.
-- Use pandas and numpy as needed; do not import other libraries.
+- For statistical tests and distribution functions (e.g. kruskal, mannwhitneyu, \
+chi2.sf, t.ppf), use scipy.stats. For fitted models (regression, GLM, ANOVA \
+tables, confidence intervals), use statsmodels.
+- Never implement a statistical test or distribution function yourself.
+- Only import pandas, numpy, altair, statsmodels, and scipy.stats, and only \
+import what you use. Do not add placeholder imports.
 - Write top-level code (not wrapped in a function) that assumes `df` is already \
 defined as a pandas DataFrame.
 - Store the final Altair chart in a variable named `chart`.
@@ -232,12 +234,12 @@ Vega-Lite silently misinterprets field names containing >, <, (, ), [, ], or . a
 expressions, causing the mark to not render.
 
 You must provide:
-1. **python_code**: Complete top-level Python code using altair (and statsmodels if needed).
+1. **python_code**: Complete top-level Python code using altair (and statsmodels or scipy.stats if needed).
 2. **explanation**: A concise explanation of how this visualization evaluates the hypothesis.
 """
 
 _IR_CODE_PROMPT = """\
-I will pass you a formal hypothesis written in a structured grammar.
+I will pass you a formal hypothesis written in a structured grammar with comments clarifying certian details.
 Write Python code using altair that visualizes this hypothesis, allowing a user to evaluate it.
 
 The hypothesis is expressed using the following grammar definition:

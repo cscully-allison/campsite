@@ -1,6 +1,27 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": 0.15,
+    "qty.type": "ratio-contrast",
+    "qty.root": "COUNT(*)",
+    "qty.uncertainty.type": "none",
+    "qty.uncertainty.value": "NA",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "user_hash",
+        "role": "contrast-arm",
+        "values": "{c6b628f, ALL}",
+        "ordered": false
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

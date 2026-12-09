@@ -22,6 +22,17 @@ hypothesis-scope    :- WITHIN partition
                      | ACROSS partition WITHIN partition
 
 
+// --------------------
+// Comments
+// --------------------
+// A hypothesis may contain comments anywhere whitespace is allowed;
+// they are ignored by the parser. (The "//" lines in this file are
+// design notes, not hypothesis syntax.)
+
+line-comment        :- "#" <any characters to end of line>
+
+block-comment       :- "/*" <any characters, including newlines> "*/"
+
 
 // --------------------
 // Event

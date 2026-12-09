@@ -1,0 +1,978 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 66.95,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Mixed-effects logistic model (random intercept by HOST): per-host posterior median P(GPU_TEMPERATURE_AVG >= 54.25)",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "rect",
+      "role": "interval",
+      "data": "data-74ddf7c235c79f1bc2b8e64f221eb0dd",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "x2"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       },
+       "y2": {
+        "field": "y2"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "point",
+      "role": "distribution",
+      "data": "data-fe9b3827a4077d6f5e879c33ee5664e1",
+      "n_rows": 624,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "HOST",
+         "type": "nominal"
+        },
+        {
+         "field": "p_median",
+         "format": ".3f",
+         "type": "quantitative"
+        },
+        {
+         "field": "rank",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "rank",
+        "type": "quantitative",
+        "title": "Hosts ranked by posterior median hot-reading probability"
+       },
+       "y": {
+        "field": "p_median",
+        "type": "quantitative",
+        "title": "Posterior median P(hot reading)"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "point",
+      "role": "estimate",
+      "data": "data-e5f97a7bb6277edb120c527a2062e6d1",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "HOST",
+         "type": "nominal"
+        },
+        {
+         "field": "p_median",
+         "format": ".3f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "rank",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "p_median",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[3]",
+      "mark": "rule",
+      "role": "reference-series",
+      "data": "data-b0e75e21cf35d16d183648fde5a18a5c",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "label",
+         "type": "nominal"
+        }
+       ],
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[4]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-b0e75e21cf35d16d183648fde5a18a5c",
+      "n_rows": 2,
+      "datum": {
+       "x": 5
+      },
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[5]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-cd3d94b0f5b322910cb113118df88087",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "t",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Mixed-effects logistic model (random intercept by HOST): per-host posterior median P(GPU_TEMPERATURE_AVG >= 54.25)"
+   },
+   {
+    "source": "x.title@$.layer[1]",
+    "text": "Hosts ranked by posterior median hot-reading probability"
+   },
+   {
+    "source": "y.title@$.layer[1]",
+    "text": "Posterior median P(hot reading)"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "Fleet average = 0.089"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "Fleet average + 0.10 = 0.189"
+   },
+   {
+    "source": "text-mark@$.layer[5]",
+    "text": "Top host x3016c0s31b0n0: 0.262 vs fleet 0.089 | gap median = 0.196 (95% CrI 0.173–0.229) -> SUPPORTED (>=0.10)"
+   }
+  ]
+ },
+ "datasets": {
+  "data-74ddf7c235c79f1bc2b8e64f221eb0dd": {
+   "n_rows": 1,
+   "chart_line": 102,
+   "columns": {
+    "x": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       1.0
+      ],
+      "describe": "literal [1.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "x2": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)"
+     },
+     "coverage": 1.0,
+     "line": 64,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "y": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(?)"
+     },
+     "coverage": 1.0,
+     "line": 60,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "y2": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "y2"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-fe9b3827a4077d6f5e879c33ee5664e1": {
+   "n_rows": 624,
+   "chart_line": 74,
+   "columns": {
+    "HOST": {
+     "lineage": {
+      "columns": [
+       "HOST"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "HOST"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 74
+    },
+    "p_median": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "p_median"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "rank": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)"
+     },
+     "coverage": 0.002,
+     "line": 64,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-e5f97a7bb6277edb120c527a2062e6d1": {
+   "n_rows": 1,
+   "chart_line": 97,
+   "columns": {
+    "HOST": {
+     "lineage": {
+      "columns": [
+       "HOST"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "HOST"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 97
+    },
+    "p_median": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "p_median"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "rank": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       1.0
+      ],
+      "describe": "literal [1.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  },
+  "data-b0e75e21cf35d16d183648fde5a18a5c": {
+   "n_rows": 2,
+   "chart_line": 89,
+   "columns": {
+    "y": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(?)"
+     },
+     "coverage": 0.5,
+     "line": 60,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-cd3d94b0f5b322910cb113118df88087": {
+   "n_rows": 1,
+   "chart_line": 108,
+   "columns": {
+    "x": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)",
+      "arithmetic": "*0.35"
+     },
+     "coverage": 1.0,
+     "line": 64,
+     "group_keys": [],
+     "method": "value-match-derived"
+    },
+    "y": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "y"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "t": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "t"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "interval",
+   "channel": "x",
+   "data": "data-74ddf7c235c79f1bc2b8e64f221eb0dd",
+   "field": "x",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      1.0
+     ],
+     "describe": "literal [1.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "interval",
+   "channel": "y",
+   "data": "data-74ddf7c235c79f1bc2b8e64f221eb0dd",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(?)"
+    },
+    "coverage": 1.0,
+    "line": 60,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "interval",
+   "channel": "x2",
+   "data": "data-74ddf7c235c79f1bc2b8e64f221eb0dd",
+   "field": "x2",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?)"
+    },
+    "coverage": 1.0,
+    "line": 64,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "interval",
+   "channel": "y2",
+   "data": "data-74ddf7c235c79f1bc2b8e64f221eb0dd",
+   "field": "y2",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "y2"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "distribution",
+   "channel": "x",
+   "data": "data-fe9b3827a4077d6f5e879c33ee5664e1",
+   "field": "rank",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?)"
+    },
+    "coverage": 0.002,
+    "line": 64,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "distribution",
+   "channel": "y",
+   "data": "data-fe9b3827a4077d6f5e879c33ee5664e1",
+   "field": "p_median",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "p_median"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-e5f97a7bb6277edb120c527a2062e6d1",
+   "field": "rank",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      1.0
+     ],
+     "describe": "literal [1.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-e5f97a7bb6277edb120c527a2062e6d1",
+   "field": "p_median",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "p_median"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[3]",
+   "role": "reference-series",
+   "channel": "y",
+   "data": "data-b0e75e21cf35d16d183648fde5a18a5c",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(?)"
+    },
+    "coverage": 0.5,
+    "line": 60,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[4]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-b0e75e21cf35d16d183648fde5a18a5c",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(?)"
+    },
+    "coverage": 0.5,
+    "line": 60,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[5]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-cd3d94b0f5b322910cb113118df88087",
+   "field": "x",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?)",
+     "arithmetic": "*0.35"
+    },
+    "coverage": 1.0,
+    "line": 64,
+    "group_keys": [],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[5]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-cd3d94b0f5b322910cb113118df88087",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "y"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "derive_column",
+   "line": 15,
+   "column": "HOST",
+   "lineage": "HOST"
+  },
+  {
+   "kind": "derive_column",
+   "line": 16,
+   "column": "hot",
+   "lineage": "GPU_TEMPERATURE_AVG"
+  },
+  {
+   "kind": "groupby",
+   "line": 22,
+   "by": [
+    "HOST"
+   ]
+  },
+  {
+   "kind": "model",
+   "line": 28,
+   "name": "BinomialBayesMixedGLM",
+   "module": "statsmodels.genmod.bayes_mixed_glm",
+   "args": [
+    "hot ~ 1",
+    "dict",
+    "?"
+   ],
+   "formula": "hot ~ 1",
+   "variables": {},
+   "arg_columns": [
+    [
+     "HOST",
+     "hot"
+    ]
+   ]
+  },
+  {
+   "kind": "random",
+   "line": 54,
+   "op": "normal",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 55,
+   "op": "normal",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 57,
+   "op": "MEDIAN",
+   "of": "?",
+   "resampled": false
+  },
+  {
+   "kind": "derive_column",
+   "line": 64,
+   "column": "rank",
+   "lineage": "?"
+  }
+ ],
+ "tests": [
+  {
+   "kind": "model",
+   "line": 28,
+   "name": "BinomialBayesMixedGLM",
+   "module": "statsmodels.genmod.bayes_mixed_glm",
+   "args": [
+    "hot ~ 1",
+    "dict",
+    "?"
+   ],
+   "formula": "hot ~ 1",
+   "variables": {},
+   "arg_columns": [
+    [
+     "HOST",
+     "hot"
+    ]
+   ]
+  }
+ ],
+ "resampling": true,
+ "static": {
+  "comments": [
+   {
+    "line": 10,
+    "text": "---- Defensive preparation: make sure HOST is a real column ----",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 18,
+    "text": "---- Subsample for tractability (stratified by host, capped per host) ----",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 26,
+    "text": "---- Mixed-effects logistic model: hot ~ 1 + (1 | HOST) ----",
+    "tests": [
+     "logistic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 31,
+    "text": "Fixed intercept posterior (fleet average, random effect = 0)",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 35,
+    "text": "Random intercept posteriors, one per host",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 38,
+    "text": "Fallback: recover host labels in the order used by the design matrix",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 52,
+    "text": "---- Posterior draws -> median hot probability per host ----",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 66,
+    "text": "Posterior of the gap (max host - fleet average), per draw",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 26,
+    "text": "---- Mixed-effects logistic model: hot ~ 1 + (1 | HOST) ----",
+    "tests": [
+     "logistic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 119,
+    "text": "Mixed-effects logistic model (random intercept by HOST): per-host posterior median P(GPU_TEMPERATURE_AVG >= 54.25)",
+    "tests": [
+     "logistic"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

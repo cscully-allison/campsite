@@ -1,0 +1,40 @@
+{
+  "key": "ea6756b50da4d609d7164d7b4a48be5b039ff03864d00c90adb9f243829ced67",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": "!=",
+        "evidence": [
+          "view 0 title: 'Weekly job volume vs. non-zero EXIT_CODE rate (horizontal lines = pooled rate per group, 95% Wilson CI band)'",
+          "visible text: 'Logistic regression: high-volume vs other, OR = 0.731, p = 0' — tests whether failure odds differ between high-volume and other weeks",
+          "line 19: wk[\"Week Type\"] = np.where(wk[\"n_jobs\"] > thr, 'High-volume weeks (>75th pct)', 'Other weeks')"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "computed",
+        "evidence": [
+          "line 19 / line 18 threshold: weeks split at the 75th percentile of weekly job counts",
+          "visible text: '75th pct of weekly job counts'",
+          "rule (reference): x=t [PERCENTILE(COUNT([EXIT_CODE != 0](EXIT_CODE)))]"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "QUANTILE(COUNT(*), 0.75)",
+        "evidence": [
+          "visible text: '75th pct of weekly job counts'",
+          "rule (reference): x=t [PERCENTILE(COUNT([EXIT_CODE != 0](EXIT_CODE)))]",
+          "line 19: np.where(wk[\"n_jobs\"] > thr, ...)"
+        ]
+      }
+    ]
+  }
+}

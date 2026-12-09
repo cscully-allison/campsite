@@ -5,12 +5,13 @@
     "ref.type": "threshold",
     "ref.value": 0.5,
     "qty.type": "level",
-    "qty.root": "MEDIAN(RUNTIME_SECONDS/WALLTIME_SECONDS)",
+    "qty.root": "MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS)",
     "qty.uncertainty.type": "none",
+    "qty.uncertainty.value": "NA",
     "qty.uncertainty.form": "NA",
     "qty.uncertainty.propagation": "NA",
-    "qty.model": "NA",
-    "event.partition": "none",
+    "qty.model": [],
+    "event.partition": "single",
     "conditions": [
       {
         "attr": "WALLTIME_SECONDS",
@@ -21,5 +22,6 @@
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

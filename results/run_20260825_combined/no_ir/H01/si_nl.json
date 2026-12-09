@@ -1,12 +1,33 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "!=",
+    "ref.type": "absent",
+    "ref.value": "ᚦ",
+    "qty.type": "level",
+    "qty.root": "MEDIAN(QUEUED_WAIT_SECONDS)",
+    "qty.uncertainty.type": "underspecified",
+    "qty.uncertainty.value": "NA",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "QUEUE_NAME",
+        "role": "filter",
+        "values": "{tiny, nre-priority, diag, debug, lustre_scaling}",
+        "ordered": false
+      },
+      {
+        "attr": "QUEUE_NAME",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

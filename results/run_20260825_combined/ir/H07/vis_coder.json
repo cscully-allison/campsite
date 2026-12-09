@@ -1,0 +1,40 @@
+{
+  "key": "1b4b83d068ea8bc040fca3ac2c2e75877dfede3dd3e3d519a63e431e9e09167b",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": "!=",
+        "evidence": [
+          "title: 'NODE_FAIL rate varies across partitions ... STDDEV(node_fail_rate) = 0.364% [bootstrap 95% CI 0.042%, 0.575%]'",
+          "code line 35 comment: 'Bootstrap CI for the standard deviation (is STDDEV > 0 meaningfully?)'",
+          "rule (reference): x=mean_rate_pct — bars compared against the mean rate across partitions"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "computed",
+        "evidence": [
+          "rule (reference): x=mean_rate_pct [MEAN((SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT(id))) WHERE id > 5 *100]",
+          "legend text: 'Mean rate across partitions (%)'",
+          "title: 'mean = 0.130%'"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "MEAN(*)",
+        "evidence": [
+          "rule (reference): x=mean_rate_pct = MEAN of per-partition NODE_FAIL rates",
+          "code line 33: mean_rate = float(np.mean(rates))",
+          "visible text: 'Mean rate across partitions (%)'; 'mean = 0.130%'"
+        ]
+      }
+    ]
+  }
+}

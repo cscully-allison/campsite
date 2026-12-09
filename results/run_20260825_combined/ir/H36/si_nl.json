@@ -5,14 +5,49 @@
     "ref.type": "threshold",
     "ref.value": -10,
     "qty.type": "diff-contrast",
-    "qty.root": "standardized GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, and GPU_TEMPERATURE_AVG",
+    "qty.root": "DISTRIBUTION(STANDARDIZE(GPU_UTILIZATION_AVG), STANDARDIZE(GPU_POWER_USAGE_AVG), STANDARDIZE(GPU_TEMPERATURE_AVG))",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "BIC",
     "qty.uncertainty.form": "information criterion",
-    "qty.uncertainty.propagation": "direct",
-    "qty.model": "[{\"outcomes\": [\"standardized GPU_UTILIZATION_AVG\", \"GPU_POWER_USAGE_AVG\", \"GPU_TEMPERATURE_AVG\"],\"predictors\": \u00de\n,\"assumptions\": [\"two-component Gaussian mixture\"]}, {\"outcomes\": [\"standardized GPU_UTILIZATION_AVG\", \"GPU_POWER_USAGE_AVG\", \"GPU_TEMPERATURE_AVG\"],\"predictors\": \u00de\n,\"assumptions\": [\"one-component Gaussian mixture\"]}]",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "mixture",
+        "params": {
+          "k": 2,
+          "component": "gaussian"
+        },
+        "outcome": [
+          "STANDARDIZE(GPU_UTILIZATION_AVG)",
+          "STANDARDIZE(GPU_POWER_USAGE_AVG)",
+          "STANDARDIZE(GPU_TEMPERATURE_AVG)"
+        ],
+        "predictors": [
+          "ᚦ"
+        ],
+        "spec": []
+      },
+      {
+        "family": "mixture",
+        "params": {
+          "k": 1,
+          "component": "gaussian"
+        },
+        "outcome": [
+          "STANDARDIZE(GPU_UTILIZATION_AVG)",
+          "STANDARDIZE(GPU_POWER_USAGE_AVG)",
+          "STANDARDIZE(GPU_TEMPERATURE_AVG)"
+        ],
+        "predictors": [
+          "ᚦ"
+        ],
+        "spec": []
+      }
+    ],
     "event.partition": "single",
     "conditions": []
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

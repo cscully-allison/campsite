@@ -1,0 +1,57 @@
+{
+  "key": "4922371a497937c0dd598c43bc82ff59a026a987fda29b9581337bf818b16b32",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value",
+    "qty.root",
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">",
+        "evidence": [
+          "Visible text: 'ΔBIC (1-comp − 2-comp) = 9,261.0  →  SUPPORTED (threshold 10)'",
+          "line 60: delta_bic = bic1 - bic2  # positive => mixture preferred"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "Visible text: '(threshold 10)'"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "10",
+        "evidence": [
+          "Visible text: 'ΔBIC (1-comp − 2-comp) = 9,261.0  →  SUPPORTED (threshold 10)'"
+        ]
+      },
+      {
+        "field_id": "qty.root",
+        "value": "DISTRIBUTION(log1p(RUNTIME_SECONDS))",
+        "evidence": [
+          "title 'Two-component Gaussian mixture vs single lognormal fit to log1p(RUNTIME_SECONDS)'",
+          "axis label 'log1p(RUNTIME_SECONDS)', y 'Density'",
+          "bar (estimate): y=density [HISTOGRAM_COUNT(?)]"
+        ]
+      },
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"mixture\", \"params\": {\"k\": 2}, \"outcome\": [\"log1p(RUNTIME_SECONDS)\"], \"predictors\": [], \"spec\": [\"EM, 5 free params\", \"BIC comparison vs single lognormal (1-component) fit\", \"delta_bic = bic1 - bic2\"]}, {\"family\": \"lognormal_fit\", \"params\": {\"k\": 1}, \"outcome\": [\"log1p(RUNTIME_SECONDS)\"], \"predictors\": [], \"spec\": [\"single Gaussian on log1p scale\", \"bic1 = k1*log(n) - 2*ll1\"]}]",
+        "evidence": [
+          "line 32: '# ---------- Model 2: two-component normal mixture via EM (5 free params) ----------'",
+          "line 58-60: k2 = 5; bic2 = k2*np.log(n) - 2*ll2; delta_bic = bic1 - bic2",
+          "line 30: bic1 = k1 * np.log(n) - 2 * ll1",
+          "title mentions 'single lognormal fit'",
+          "text: 'weights = 0.82 / 0.18   means = 5.21 / 8.73   sds = 1.56 / 0.98'"
+        ]
+      }
+    ]
+  }
+}

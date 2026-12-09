@@ -1,0 +1,1141 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.03,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Does user 24b498e account for more than 15% of all jobs? Total jobs = 400,896; user 24b498e jobs = 115,507 (28.81%) Black rules show 95% binomial confidence intervals; dashed line marks the 0.15 threshold.",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "bar",
+      "role": "estimate",
+      "data": "data-20dc49e36c13a7aec7c8374da4cef3d5",
+      "n_rows": 10,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "is_target",
+        "type": "nominal",
+        "title": ""
+       },
+       "tooltip": [
+        {
+         "field": "user_hash",
+         "title": "User",
+         "type": "nominal"
+        },
+        {
+         "field": "job_count",
+         "format": ",",
+         "title": "Jobs",
+         "type": "quantitative"
+        },
+        {
+         "field": "proportion",
+         "format": ".3%",
+         "title": "Share",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".3%",
+         "title": "95% CI low",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".3%",
+         "title": "95% CI high",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "proportion",
+        "type": "quantitative",
+        "title": "Share of all jobs"
+       },
+       "y": {
+        "field": "user_hash",
+        "type": "nominal",
+        "title": "User hash"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "rule",
+      "role": "interval",
+      "data": "data-20dc49e36c13a7aec7c8374da4cef3d5",
+      "n_rows": 10,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "ci_high"
+       },
+       "y": {
+        "field": "user_hash",
+        "type": "nominal"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-20dc49e36c13a7aec7c8374da4cef3d5",
+      "n_rows": 10,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "pct_label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "proportion",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "user_hash",
+        "type": "nominal"
+       }
+      }
+     },
+     {
+      "path": "$.layer[3]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-3e33f2a98bc47a63b3ebcb759f6d5bfa",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "threshold",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[4]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-3e33f2a98bc47a63b3ebcb759f6d5bfa",
+      "n_rows": 1,
+      "datum": {
+       "y": 0
+      },
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "threshold",
+        "type": "quantitative"
+       },
+       "y": {}
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Does user 24b498e account for more than 15% of all jobs? Total jobs = 400,896; user 24b498e jobs = 115,507 (28.81%) Black rules show 95% binomial confidence intervals; dashed line marks the 0.15 threshold."
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": ""
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Share of all jobs"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "User hash"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[0]",
+    "text": "User"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "Jobs"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "Share"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[3]",
+    "text": "95% CI low"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[4]",
+    "text": "95% CI high"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "28.81%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "8.89%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "8.0%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "6.56%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "5.16%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "4.56%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "2.94%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "2.46%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "2.1%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "1.8%"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "Hypothesized threshold = 15%"
+   }
+  ]
+ },
+ "datasets": {
+  "data-20dc49e36c13a7aec7c8374da4cef3d5": {
+   "n_rows": 10,
+   "chart_line": 40,
+   "columns": {
+    "user_hash": {
+     "lineage": {
+      "columns": [
+       "user_hash"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "user_hash"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 40
+    },
+    "job_count": {
+     "lineage": {
+      "columns": [
+       "user_hash"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(user_hash)"
+     },
+     "coverage": 1.0,
+     "line": 15,
+     "group_keys": [
+      "user_hash"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "22e9885",
+      "24b498e",
+      "3bed8ef",
+      "6bf3b34",
+      "82c0754",
+      "881c415",
+      "8b0053f",
+      "b5fe0d4",
+      "cbc920d",
+      "d96c1ef"
+     ]
+    },
+    "proportion": {
+     "lineage": {
+      "columns": [
+       "user_hash"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(user_hash)",
+      "arithmetic": "ratio",
+      "operands": [
+       {
+        "columns": [
+         "user_hash"
+        ],
+        "filters": [],
+        "group": [
+         [
+          "user_hash",
+          "24b498e"
+         ]
+        ],
+        "agg": "COUNT",
+        "q": null,
+        "resampled": false,
+        "transform": [],
+        "kind": "aggregate",
+        "describe": "COUNT(user_hash) BY user_hash=24b498e"
+       },
+       {
+        "columns": [
+         "user_hash"
+        ],
+        "filters": [],
+        "group": [],
+        "agg": "COUNT",
+        "q": null,
+        "resampled": false,
+        "transform": [],
+        "kind": "aggregate",
+        "describe": "COUNT(user_hash)"
+       }
+      ]
+     },
+     "coverage": 1.0,
+     "line": 13,
+     "group_keys": [],
+     "method": "value-match-derived"
+    },
+    "ci_low": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "out0",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "test",
+      "describe": "out0(?)",
+      "detail": {
+       "test": "proportion_confint",
+       "groups": []
+      }
+     },
+     "coverage": 1.0,
+     "line": 25,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "ci_high": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "out1",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "test",
+      "describe": "out1(?)",
+      "detail": {
+       "test": "proportion_confint",
+       "groups": []
+      }
+     },
+     "coverage": 1.0,
+     "line": 25,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "is_target": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "is_target"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "pct_label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "pct_label",
+       "line": 36
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": 36
+    }
+   }
+  },
+  "data-3e33f2a98bc47a63b3ebcb759f6d5bfa": {
+   "n_rows": 1,
+   "chart_line": 76,
+   "columns": {
+    "threshold": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       0.15
+      ],
+      "describe": "literal [0.15]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-20dc49e36c13a7aec7c8374da4cef3d5",
+   "field": "proportion",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "user_hash"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(user_hash)",
+     "arithmetic": "ratio",
+     "operands": [
+      {
+       "columns": [
+        "user_hash"
+       ],
+       "filters": [],
+       "group": [
+        [
+         "user_hash",
+         "24b498e"
+        ]
+       ],
+       "agg": "COUNT",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "COUNT(user_hash) BY user_hash=24b498e"
+      },
+      {
+       "columns": [
+        "user_hash"
+       ],
+       "filters": [],
+       "group": [],
+       "agg": "COUNT",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "COUNT(user_hash)"
+      }
+     ]
+    },
+    "coverage": 1.0,
+    "line": 13,
+    "group_keys": [],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "interval",
+   "channel": "x",
+   "data": "data-20dc49e36c13a7aec7c8374da4cef3d5",
+   "field": "ci_low",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "out0",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "test",
+     "describe": "out0(?)",
+     "detail": {
+      "test": "proportion_confint",
+      "groups": []
+     }
+    },
+    "coverage": 1.0,
+    "line": 25,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "interval",
+   "channel": "x2",
+   "data": "data-20dc49e36c13a7aec7c8374da4cef3d5",
+   "field": "ci_high",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "out1",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "test",
+     "describe": "out1(?)",
+     "detail": {
+      "test": "proportion_confint",
+      "groups": []
+     }
+    },
+    "coverage": 1.0,
+    "line": 25,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-20dc49e36c13a7aec7c8374da4cef3d5",
+   "field": "proportion",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "user_hash"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(user_hash)",
+     "arithmetic": "ratio",
+     "operands": [
+      {
+       "columns": [
+        "user_hash"
+       ],
+       "filters": [],
+       "group": [
+        [
+         "user_hash",
+         "24b498e"
+        ]
+       ],
+       "agg": "COUNT",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "COUNT(user_hash) BY user_hash=24b498e"
+      },
+      {
+       "columns": [
+        "user_hash"
+       ],
+       "filters": [],
+       "group": [],
+       "agg": "COUNT",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "COUNT(user_hash)"
+      }
+     ]
+    },
+    "coverage": 1.0,
+    "line": 13,
+    "group_keys": [],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[3]",
+   "role": "reference",
+   "channel": "x",
+   "data": "data-3e33f2a98bc47a63b3ebcb759f6d5bfa",
+   "field": "threshold",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      0.15
+     ],
+     "describe": "literal [0.15]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[4]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-3e33f2a98bc47a63b3ebcb759f6d5bfa",
+   "field": "threshold",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      0.15
+     ],
+     "describe": "literal [0.15]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "aggregate",
+   "line": 15,
+   "op": "COUNT",
+   "of": "value_counts(user_hash)"
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    115507,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.2867201863459733,
+    "out1": 0.2895240266169896
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    35654,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.08805464369029209,
+    "out1": 0.08981692399808594
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    32059,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.0791287315980055,
+    "out1": 0.08080801010058965
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    26314,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.06487137345372708,
+    "out1": 0.06640456843643895
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    20667,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.05086754176213079,
+    "out1": 0.052236505172735107
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    18290,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.04497687820140766,
+    "out1": 0.04626873163256424
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    11768,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.028831732312135483,
+    "out1": 0.029876760663598873
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    9846,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.024080863130943167,
+    "out1": 0.02503910813342465
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    8424,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.020568950402773272,
+    "out1": 0.021456911666192246
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    7217,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.017590599183164243,
+    "out1": 0.0184137510722636
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "derive_column",
+   "line": 36,
+   "column": "pct_label",
+   "lineage": "?"
+  }
+ ],
+ "tests": [
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    115507,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.2867201863459733,
+    "out1": 0.2895240266169896
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    35654,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.08805464369029209,
+    "out1": 0.08981692399808594
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    32059,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.0791287315980055,
+    "out1": 0.08080801010058965
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    26314,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.06487137345372708,
+    "out1": 0.06640456843643895
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    20667,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.05086754176213079,
+    "out1": 0.052236505172735107
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    18290,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.04497687820140766,
+    "out1": 0.04626873163256424
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    11768,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.028831732312135483,
+    "out1": 0.029876760663598873
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    9846,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.024080863130943167,
+    "out1": 0.02503910813342465
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    8424,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.020568950402773272,
+    "out1": 0.021456911666192246
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    7217,
+    400896
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "normal"
+   },
+   "outputs": {
+    "out0": 0.017590599183164243,
+    "out1": 0.0184137510722636
+   },
+   "columns": [],
+   "groups": []
+  }
+ ],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 17,
+    "text": "Top 10 users by job count, ensuring the target user is included",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 92,
+    "text": "Black rules show 95% binomial confidence intervals; dashed line marks the 0.15 threshold.",
+    "tests": [
+     "binomial"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

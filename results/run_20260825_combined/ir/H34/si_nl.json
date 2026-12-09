@@ -7,20 +7,24 @@
     "qty.type": "distribution",
     "qty.root": "GPU_UTILIZATION_AVG",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "p-value",
     "qty.uncertainty.form": "p-value",
-    "qty.uncertainty.propagation": "direct",
+    "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
-        "outcomes": "GPU_UTILIZATION_AVG",
+        "family": "hartigan_dip",
+        "params": {},
+        "outcome": [
+          "GPU_UTILIZATION_AVG"
+        ],
         "predictors": [],
-        "assumptions": [
-          "Hartigan's dip test"
-        ]
+        "spec": []
       }
     ],
     "event.partition": "single",
     "conditions": []
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

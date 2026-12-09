@@ -1,0 +1,37 @@
+{
+  "key": "16965b4482f8fa15a76b6db488b69864ddba76ba8c2003fb51f02fb78975c008",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">=",
+        "evidence": [
+          "view 0 title: 'Hypothesis: PERCENTILE(GPU_UTILIZATION_AVG, 0.75) - PERCENTILE(GPU_UTILIZATION_AVG, 0.25) >= 90'",
+          "visible text: 'IQR(GPU_UTILIZATION_AVG) = 59.25  >= 90 ?  NOT SUPPORTED   (95% CI [59.00, 59.25])'"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "visible text: 'Required width = 90'",
+          "title states '>= 90' — a fixed numeric criterion, not computed from data"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "90",
+        "evidence": [
+          "visible text: 'Required width = 90'",
+          "view 0 title: '... >= 90'"
+        ]
+      }
+    ]
+  }
+}

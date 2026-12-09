@@ -1,0 +1,33 @@
+{
+  "key": "207d1dad23bbcc1c5d0383a63bec6c5b44d0ad0a0fe692b95e652080a7f7e166",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root",
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "DISTRIBUTION(REQUESTED_CORE_HOURS)",
+        "evidence": [
+          "title: 'Hill plot: is the tail index of REQUESTED_CORE_HOURS below 2?'",
+          "line 18 logx = np.log(x) on REQUESTED_CORE_HOURS tail",
+          "lines 21-27 Hill(k) tail index of the distribution of REQUESTED_CORE_HOURS",
+          "subtitle: 'n = 183,887 jobs with REQUESTED_CORE_HOURS > 327.11'"
+        ]
+      },
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"hill_estimator\", \"params\": {}, \"outcome\": [\"REQUESTED_CORE_HOURS\"], \"predictors\": [], \"spec\": [\"sweep over tail sizes k (250 geomspace values, lines 22-27)\", \"asymptotic SE = hill/sqrt(k), 95% CI = hill +/- CRIT*se (lines 28-30)\"]}]",
+        "evidence": [
+          "line 20 '# --- Hill estimator sweep over tail sizes k ---'",
+          "line 21 'Hill(k) = (1/k) * sum_{i=1..k} log(X_(i)) - log(X_(k+1))'",
+          "line 27 hill = np.array([cumlog[k-1]/k - logx[k] for k in ks])",
+          "line 28 se = hill / np.sqrt(ks)  # asymptotic SE of Hill estimator",
+          "lines 29-30 ci_lo/ci_hi"
+        ]
+      }
+    ]
+  }
+}

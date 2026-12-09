@@ -1,0 +1,47 @@
+{
+  "key": "708742f2d500ba7aef6f19365064e1d3f8b738fce3bca99d5cb284022630fea2",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value",
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">",
+        "evidence": [
+          "title: 'Is user_hash 24b498e the most frequent user, with >15% of all records?'",
+          "rule (reference): x=t [literal [0.15]] with label '15% threshold'"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "rule (reference): x=t [literal [0.15]]",
+          "visible text: '15% threshold = 60,134 records'"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "0.15",
+        "evidence": [
+          "literal [0.15] on reference rule",
+          "title: '15% threshold = 60,134 records'"
+        ]
+      },
+      {
+        "field_id": "qty.root",
+        "value": "PROPORTION(user_hash)",
+        "evidence": [
+          "bar x=share [·/400896.0] — count of records per user divided by total records",
+          "axis title 'Share of all records'; labels '28.81%', '8.89%'",
+          "test proportion_confint line 24"
+        ]
+      }
+    ]
+  }
+}

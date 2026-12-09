@@ -1,0 +1,3521 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 3.88,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "A. Segmented fit: log1p(runtime) vs log1p(nodes requested)",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[0].layer[0]",
+      "mark": "area",
+      "role": "interval",
+      "data": "data-2b55dcb0e7829f2879416776f8d14320",
+      "n_rows": 300,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "x",
+        "type": "quantitative",
+        "title": "log1p(NODES_REQUESTED)"
+       },
+       "y": {
+        "field": "lo",
+        "type": "quantitative",
+        "title": "log1p(RUNTIME_SECONDS)"
+       },
+       "y2": {
+        "field": "hi"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[1]",
+      "mark": "point",
+      "role": "estimate",
+      "data": "data-88a6febf6f40e209b03e91f8206b462f",
+      "n_rows": 57,
+      "datum": {},
+      "encoding": {
+       "size": {
+        "field": "n",
+        "type": "quantitative",
+        "title": "jobs in bin"
+       },
+       "tooltip": [
+        {
+         "field": "x",
+         "format": ".2f",
+         "type": "quantitative"
+        },
+        {
+         "field": "y",
+         "format": ".2f",
+         "type": "quantitative"
+        },
+        {
+         "field": "n",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[2]",
+      "mark": "line",
+      "role": "estimate",
+      "data": "data-2b55dcb0e7829f2879416776f8d14320",
+      "n_rows": 300,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "segment",
+        "type": "nominal",
+        "title": "Segment"
+       },
+       "tooltip": [
+        {
+         "field": "x",
+         "format": ".2f",
+         "type": "quantitative"
+        },
+        {
+         "field": "fit",
+         "format": ".2f",
+         "type": "quantitative"
+        },
+        {
+         "field": "segment",
+         "type": "nominal"
+        }
+       ],
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "fit",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[3]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-f0f6e7c33c881ce77b14e7bed0493c0e",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "bp",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[4]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-c4c223041014b124922c00ce07f30cd3",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "bp",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "B. Slopes with 95% CIs Slope difference = -0.779  95% CI [-0.794, -0.763]  p = 0 Hypothesis SUPPORTED: post-breakpoint slope is smaller (CI below 0)",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[1].layer[0]",
+      "mark": "rule",
+      "role": "interval",
+      "data": "data-dfa466ed0537eb353e59c3fb8e486922",
+      "n_rows": 3,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Supports hypothesis",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "lo",
+        "type": "quantitative",
+        "title": "Slope (change in log1p(runtime) per unit log1p(nodes))"
+       },
+       "x2": {
+        "field": "hi"
+       },
+       "y": {
+        "field": "term",
+        "type": "nominal",
+        "title": null
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[1].layer[1]",
+      "mark": "point",
+      "role": "estimate",
+      "data": "data-dfa466ed0537eb353e59c3fb8e486922",
+      "n_rows": 3,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Supports hypothesis",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "term",
+         "type": "nominal"
+        },
+        {
+         "field": "estimate",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "lo",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "hi",
+         "format": ".4f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "estimate",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "term",
+        "type": "nominal"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[1].layer[2]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-8b3a17ce41fee0e9e7207dba2e51e98b",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "z",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[1].layer[3]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-dfa466ed0537eb353e59c3fb8e486922",
+      "n_rows": 3,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "estimate",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "estimate",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "term",
+        "type": "nominal"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Does the runtime–nodes log-log relationship flatten after a breakpoint?"
+   },
+   {
+    "source": "title@$.vconcat[0]",
+    "text": "A. Segmented fit: log1p(runtime) vs log1p(nodes requested)"
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0]",
+    "text": "log1p(NODES_REQUESTED)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "log1p(RUNTIME_SECONDS)"
+   },
+   {
+    "source": "size.title@$.vconcat[0].layer[1]",
+    "text": "jobs in bin"
+   },
+   {
+    "source": "color.title@$.vconcat[0].layer[2]",
+    "text": "Segment"
+   },
+   {
+    "source": "title@$.vconcat[1]",
+    "text": "B. Slopes with 95% CIs Slope difference = -0.779  95% CI [-0.794, -0.763]  p = 0 Hypothesis SUPPORTED: post-breakpoint slope is smaller (CI below 0)"
+   },
+   {
+    "source": "x.title@$.vconcat[1].layer[0]",
+    "text": "Slope (change in log1p(runtime) per unit log1p(nodes))"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].layer[4]",
+    "text": "breakpoint = 1.94  (nodes ≈ 6)"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[3]",
+    "text": "0.8471620947552468"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[3]",
+    "text": "0.06833231195957756"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[3]",
+    "text": "-0.7788297827956693"
+   }
+  ]
+ },
+ "datasets": {
+  "data-2b55dcb0e7829f2879416776f8d14320": {
+   "n_rows": 300,
+   "chart_line": 68,
+   "columns": {
+    "x": {
+     "lineage": {
+      "columns": [
+       "NODES_REQUESTED"
+      ],
+      "filters": [
+       "(NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0)",
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+      ],
+      "group": [],
+      "agg": "PERCENTILE",
+      "q": 0.1,
+      "resampled": false,
+      "transform": [
+       "LOG1P"
+      ],
+      "kind": "aggregate",
+      "describe": "PERCENTILE(LOG1P(NODES_REQUESTED), 0.1) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+     },
+     "coverage": 0.003,
+     "line": 19,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "fit": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "summary_frame",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "model",
+      "describe": "summary_frame(?)",
+      "detail": {
+       "model": "PredictionResults"
+      }
+     },
+     "coverage": 1.0,
+     "line": 58,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "lo": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "summary_frame",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "model",
+      "describe": "summary_frame(?)",
+      "detail": {
+       "model": "PredictionResults"
+      }
+     },
+     "coverage": 1.0,
+     "line": 58,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "hi": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "summary_frame",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "model",
+      "describe": "summary_frame(?)",
+      "detail": {
+       "model": "PredictionResults"
+      }
+     },
+     "coverage": 1.0,
+     "line": 58,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "segment": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "segment"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-88a6febf6f40e209b03e91f8206b462f": {
+   "n_rows": 57,
+   "chart_line": 74,
+   "columns": {
+    "x": {
+     "lineage": {
+      "columns": [
+       "NODES_REQUESTED"
+      ],
+      "filters": [
+       "(NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0)",
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+      ],
+      "group": [],
+      "agg": "MEAN",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P"
+      ],
+      "kind": "aggregate",
+      "describe": "MEAN(LOG1P(NODES_REQUESTED)) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+      "detail": {
+       "by": [
+        "xbin"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 74
+    },
+    "y": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS"
+      ],
+      "filters": [
+       "(NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0)",
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+      ],
+      "group": [],
+      "agg": "MEAN",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P"
+      ],
+      "kind": "aggregate",
+      "describe": "MEAN(LOG1P(RUNTIME_SECONDS)) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+      "detail": {
+       "by": [
+        "xbin"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 74
+    },
+    "n": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS"
+      ],
+      "filters": [
+       "(NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0)",
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P"
+      ],
+      "kind": "aggregate",
+      "describe": "COUNT(LOG1P(RUNTIME_SECONDS)) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+      "detail": {
+       "by": [
+        "xbin"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 74
+    }
+   }
+  },
+  "data-f0f6e7c33c881ce77b14e7bed0493c0e": {
+   "n_rows": 1,
+   "chart_line": 90,
+   "columns": {
+    "bp": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "bp"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-c4c223041014b124922c00ce07f30cd3": {
+   "n_rows": 1,
+   "chart_line": 93,
+   "columns": {
+    "bp": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "bp"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "y": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS"
+      ],
+      "filters": [
+       "(NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0)",
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+      ],
+      "group": [],
+      "agg": "MAX",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P"
+      ],
+      "kind": "aggregate",
+      "describe": "MAX(LOG1P(RUNTIME_SECONDS)) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+     },
+     "coverage": 1.0,
+     "line": 94,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-dfa466ed0537eb353e59c3fb8e486922": {
+   "n_rows": 3,
+   "chart_line": 118,
+   "columns": {
+    "term": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "term"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "estimate": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "params",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "model",
+      "describe": "params(RUNTIME_SECONDS)",
+      "detail": {
+       "model": "OLS",
+       "term": "1"
+      }
+     },
+     "coverage": 0.667,
+     "line": null,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "lo": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "conf_int",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "model",
+      "describe": "conf_int(RUNTIME_SECONDS)",
+      "detail": {
+       "model": "OLS"
+      }
+     },
+     "coverage": 0.667,
+     "line": null,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "hi": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "conf_int",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "model",
+      "describe": "conf_int(RUNTIME_SECONDS)",
+      "detail": {
+       "model": "OLS"
+      }
+     },
+     "coverage": 0.667,
+     "line": null,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "Supports hypothesis": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Supports hypothesis",
+       "line": 110
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": 110
+    }
+   }
+  },
+  "data-8b3a17ce41fee0e9e7207dba2e51e98b": {
+   "n_rows": 1,
+   "chart_line": 136,
+   "columns": {
+    "z": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       0.0
+      ],
+      "describe": "literal [0.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "interval",
+   "channel": "x",
+   "data": "data-2b55dcb0e7829f2879416776f8d14320",
+   "field": "x",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "NODES_REQUESTED"
+     ],
+     "filters": [
+      "(NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0)",
+      "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+     ],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 0.1,
+     "resampled": false,
+     "transform": [
+      "LOG1P"
+     ],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(LOG1P(NODES_REQUESTED), 0.1) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+    },
+    "coverage": 0.003,
+    "line": 19,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "interval",
+   "channel": "y",
+   "data": "data-2b55dcb0e7829f2879416776f8d14320",
+   "field": "lo",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "summary_frame",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "model",
+     "describe": "summary_frame(?)",
+     "detail": {
+      "model": "PredictionResults"
+     }
+    },
+    "coverage": 1.0,
+    "line": 58,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "interval",
+   "channel": "y2",
+   "data": "data-2b55dcb0e7829f2879416776f8d14320",
+   "field": "hi",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "summary_frame",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "model",
+     "describe": "summary_frame(?)",
+     "detail": {
+      "model": "PredictionResults"
+     }
+    },
+    "coverage": 1.0,
+    "line": 58,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[1]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-88a6febf6f40e209b03e91f8206b462f",
+   "field": "x",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "NODES_REQUESTED"
+     ],
+     "filters": [
+      "(NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0)",
+      "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+     ],
+     "group": [],
+     "agg": "MEAN",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "LOG1P"
+     ],
+     "kind": "aggregate",
+     "describe": "MEAN(LOG1P(NODES_REQUESTED)) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+     "detail": {
+      "by": [
+       "xbin"
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 74
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[1]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-88a6febf6f40e209b03e91f8206b462f",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "RUNTIME_SECONDS"
+     ],
+     "filters": [
+      "(NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0)",
+      "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+     ],
+     "group": [],
+     "agg": "MEAN",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "LOG1P"
+     ],
+     "kind": "aggregate",
+     "describe": "MEAN(LOG1P(RUNTIME_SECONDS)) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+     "detail": {
+      "by": [
+       "xbin"
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 74
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[2]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-2b55dcb0e7829f2879416776f8d14320",
+   "field": "x",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "NODES_REQUESTED"
+     ],
+     "filters": [
+      "(NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0)",
+      "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+     ],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 0.1,
+     "resampled": false,
+     "transform": [
+      "LOG1P"
+     ],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(LOG1P(NODES_REQUESTED), 0.1) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+    },
+    "coverage": 0.003,
+    "line": 19,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[2]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-2b55dcb0e7829f2879416776f8d14320",
+   "field": "fit",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "summary_frame",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "model",
+     "describe": "summary_frame(?)",
+     "detail": {
+      "model": "PredictionResults"
+     }
+    },
+    "coverage": 1.0,
+    "line": 58,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[3]",
+   "role": "reference",
+   "channel": "x",
+   "data": "data-f0f6e7c33c881ce77b14e7bed0493c0e",
+   "field": "bp",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "bp"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[4]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-c4c223041014b124922c00ce07f30cd3",
+   "field": "bp",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "bp"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[4]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-c4c223041014b124922c00ce07f30cd3",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "RUNTIME_SECONDS"
+     ],
+     "filters": [
+      "(NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0)",
+      "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+     ],
+     "group": [],
+     "agg": "MAX",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "LOG1P"
+     ],
+     "kind": "aggregate",
+     "describe": "MAX(LOG1P(RUNTIME_SECONDS)) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+    },
+    "coverage": 1.0,
+    "line": 94,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[1].layer[0]",
+   "role": "interval",
+   "channel": "x",
+   "data": "data-dfa466ed0537eb353e59c3fb8e486922",
+   "field": "lo",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "RUNTIME_SECONDS"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "conf_int",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "model",
+     "describe": "conf_int(RUNTIME_SECONDS)",
+     "detail": {
+      "model": "OLS"
+     }
+    },
+    "coverage": 0.667,
+    "line": null,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[1].layer[0]",
+   "role": "interval",
+   "channel": "x2",
+   "data": "data-dfa466ed0537eb353e59c3fb8e486922",
+   "field": "hi",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "RUNTIME_SECONDS"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "conf_int",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "model",
+     "describe": "conf_int(RUNTIME_SECONDS)",
+     "detail": {
+      "model": "OLS"
+     }
+    },
+    "coverage": 0.667,
+    "line": null,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[1].layer[1]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-dfa466ed0537eb353e59c3fb8e486922",
+   "field": "estimate",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "RUNTIME_SECONDS"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "params",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "model",
+     "describe": "params(RUNTIME_SECONDS)",
+     "detail": {
+      "model": "OLS",
+      "term": "1"
+     }
+    },
+    "coverage": 0.667,
+    "line": null,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[1].layer[2]",
+   "role": "reference",
+   "channel": "x",
+   "data": "data-8b3a17ce41fee0e9e7207dba2e51e98b",
+   "field": "z",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      0.0
+     ],
+     "describe": "literal [0.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[1].layer[3]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-dfa466ed0537eb353e59c3fb8e486922",
+   "field": "estimate",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "RUNTIME_SECONDS"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "params",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "model",
+     "describe": "params(RUNTIME_SECONDS)",
+     "detail": {
+      "model": "OLS",
+      "term": "1"
+     }
+    },
+    "coverage": 0.667,
+    "line": null,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "filter",
+   "line": 12,
+   "pred": "(NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0)"
+  },
+  {
+   "kind": "filter",
+   "line": 13,
+   "pred": "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 15,
+   "column": "x",
+   "lineage": "LOG1P(NODES_REQUESTED) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 16,
+   "column": "y",
+   "lineage": "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+  },
+  {
+   "kind": "aggregate",
+   "line": 19,
+   "op": "PERCENTILE",
+   "of": "LOG1P(NODES_REQUESTED) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+  },
+  {
+   "kind": "aggregate",
+   "line": 19,
+   "op": "PERCENTILE",
+   "of": "LOG1P(NODES_REQUESTED) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "derive_column",
+   "line": 50,
+   "column": "xbin",
+   "lineage": "LOG1P(NODES_REQUESTED) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+  },
+  {
+   "kind": "groupby",
+   "line": 51,
+   "by": [
+    "NODES_REQUESTED"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 51,
+   "op": "COUNT,MEAN",
+   "by": [
+    "NODES_REQUESTED"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 56,
+   "op": "MIN",
+   "of": "LOG1P(NODES_REQUESTED) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+  },
+  {
+   "kind": "aggregate",
+   "line": 56,
+   "op": "MAX",
+   "of": "LOG1P(NODES_REQUESTED) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+  },
+  {
+   "kind": "model_output",
+   "line": 58,
+   "name": "PredictionResults",
+   "method": "summary_frame"
+  },
+  {
+   "kind": "aggregate",
+   "line": 94,
+   "op": "MAX",
+   "of": "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+  },
+  {
+   "kind": "label",
+   "line": 112,
+   "pred": "hi < 0",
+   "true": "CI entirely below 0",
+   "false": "CI includes/above 0"
+  },
+  {
+   "kind": "derive_column",
+   "line": 110,
+   "column": "Supports hypothesis",
+   "lineage": "?"
+  }
+ ],
+ "tests": [
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED >= 0) AND (RUNTIME_SECONDS >= 0) AND (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "RUNTIME_SECONDS"
+    ],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "RUNTIME_SECONDS",
+   "exog": [],
+   "formula": "None"
+  }
+ ],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 9,
+    "text": "---- Data prep -------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 18,
+    "text": "---- Grid search for the breakpoint (continuous piecewise-linear / hinge) ---",
+    "tests": [
+     "piecewise"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 35,
+    "text": "---- Slopes and the slope difference (hinge coefficient) -------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 36,
+    "text": "pre-breakpoint slope",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 37,
+    "text": "slope difference (post - pre)",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 38,
+    "text": "post-breakpoint slope",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 43,
+    "text": "Post slope CI via linear combination",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 49,
+    "text": "---- Binned observed means for background scatter --------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 55,
+    "text": "---- Fitted segmented line -------------------------------------------------",
+    "tests": [
+     "segmented"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 67,
+    "text": "---- Panel A: data + segmented fit ----------------------------------------",
+    "tests": [
+     "segmented"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 103,
+    "text": "---- Panel B: slope estimates and the slope-difference CI ------------------",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 18,
+    "text": "---- Grid search for the breakpoint (continuous piecewise-linear / hinge) ---",
+    "tests": [
+     "piecewise"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 55,
+    "text": "---- Fitted segmented line -------------------------------------------------",
+    "tests": [
+     "segmented"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 67,
+    "text": "---- Panel A: data + segmented fit ----------------------------------------",
+    "tests": [
+     "segmented"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 100,
+    "text": "A. Segmented fit: log1p(runtime) vs log1p(nodes requested)",
+    "tests": [
+     "segmented"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

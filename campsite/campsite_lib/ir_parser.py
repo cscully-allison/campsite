@@ -21,7 +21,7 @@ from .ir_ast import (
     GroupingKey, Model,
     Partition, PartitionPred, EachPartition, PairsPartition, CrossPartition,
     SubjectRef, ExprRef, PredicateRef,
-    ErrorNode, ParseResult,
+    ErrorNode, ParseResult, Comment, Clause,
     VALID_COMPARATORS,
 )
 
@@ -362,16 +362,162 @@ def parse_hypothesis(text: str) -> ParseResult:
     """Parse a hypothesis string into an AST with partial recovery on failure."""
     parser = get_parser()
     transformer = HypothesisTransformer()
+    blanked, comments = _scan_comments(text)
 
+    clauses = segment_clauses(blanked, text)
     try:
         tree = parser.parse(text)
         hypothesis = transformer.transform(tree)
-        return ParseResult(hypothesis=hypothesis, errors=[])
+        result = ParseResult(hypothesis=hypothesis, errors=[])
     except UnexpectedInput as e:
-        return _attempt_recovery(text, e)
+        # Recovery scans raw text, so hand it the comment-free version
+        result = _attempt_recovery(blanked, e, clauses)
     except Exception as e:
         err = ErrorNode(boundary="event", message=f"Parse error: {e}", text=text)
-        return ParseResult(hypothesis=Hypothesis(event=err), errors=[err])
+        result = ParseResult(hypothesis=Hypothesis(event=err), errors=[err])
+    result.clauses = clauses
+    result.comments = _anchor_comments(comments, clauses)
+    return result
+
+
+# ── Clause segmentation ───────────────────────────────────────────────────
+
+_WORD_RE = re.compile(r"[A-Za-z_@$][\w.]*")
+_BINDING_KINDS = ("SUBJECT", "EXPR", "PREDICATE")
+
+
+def _top_level_words(text: str):
+    """Yield (word, start, end) for identifiers/keywords at bracket depth 0, skipping strings."""
+    depth, i, n = 0, 0, len(text)
+    while i < n:
+        ch = text[i]
+        if ch == '"':
+            j = text.find('"', i + 1)
+            i = n if j < 0 else j + 1
+            continue
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth = max(0, depth - 1)
+        elif depth == 0:
+            m = _WORD_RE.match(text, i)
+            if m and (i == 0 or not (text[i - 1].isalnum() or text[i - 1] == "_")):
+                yield m.group(), m.start(), m.end()
+                i = m.end()
+                continue
+        i += 1
+
+
+def _is_let_in(text: str, end: int) -> bool:
+    """An IN closing LET is not followed by a set-referent ``{`` (``attr IN {..}``)."""
+    rest = text[end:].lstrip()
+    return not rest.startswith("{") and not rest.startswith("ᚦ")
+
+
+def _trimmed(blanked: str, raw: str, start: int, end: int, kind: str, name=None) -> Clause:
+    seg = blanked[start:end]
+    lead = len(seg) - len(seg.lstrip())
+    tail = len(seg.rstrip())
+    s, e = start + lead, start + max(lead, tail)
+    return Clause(kind=kind, name=name, start=s, end=e, text=raw[s:e])
+
+
+def segment_clauses(blanked: str, raw: str = None) -> list:
+    """Split a hypothesis into top-level clauses: LET bindings, the event, ACROSS/WITHIN scopes.
+
+    Works on comment-blanked text (offsets are preserved), so it never fails: it is used
+    both for partial-parse recovery and to anchor comments to the clause they describe.
+    """
+    raw = raw if raw is not None else blanked
+    words = list(_top_level_words(blanked))
+    clauses = []
+    body_start = 0
+
+    if words and words[0][0] == "LET":
+        let_end = None
+        for w, s, e in words[1:]:
+            if w == "IN" and _is_let_in(blanked, e):
+                let_end = (s, e)
+                break
+        if let_end is not None:
+            # bindings are separated by top-level ";"
+            region_start, region_end = words[0][2], let_end[0]
+            depth, cut = 0, [region_start]
+            for i in range(region_start, region_end):
+                ch = blanked[i]
+                if ch in "([{":
+                    depth += 1
+                elif ch in ")]}":
+                    depth = max(0, depth - 1)
+                elif ch == ";" and depth == 0:
+                    cut.append(i)
+            cut.append(region_end)
+            for a, b in zip(cut, cut[1:]):
+                a = a + 1 if blanked[a] == ";" else a
+                seg = blanked[a:b]
+                m = re.match(r"\s*(SUBJECT|EXPR|PREDICATE)\s+(@[spe]\.\w+)", seg)
+                if seg.strip():
+                    clauses.append(_trimmed(blanked, raw, a, b, "binding", m.group(2) if m else None))
+            body_start = let_end[1]
+
+    scope_marks = [(w, s, e) for w, s, e in words if s >= body_start and w in ("ACROSS", "WITHIN")]
+    event_end = scope_marks[0][1] if scope_marks else len(blanked)
+    clauses.append(_trimmed(blanked, raw, body_start, event_end, "event"))
+    for k, (w, s, e) in enumerate(scope_marks):
+        nxt = scope_marks[k + 1][1] if k + 1 < len(scope_marks) else len(blanked)
+        clauses.append(_trimmed(blanked, raw, s, nxt, w.lower()))
+    return clauses
+
+
+def _anchor_comments(comments: list, clauses: list) -> list:
+    """Attach each comment to the clause it describes.
+
+    - a comment inside a clause's span describes that clause (multi-line events);
+    - otherwise it describes the next clause (comments precede what they annotate);
+    - a trailing comment describes the last clause;
+    - block comments that are translator's notes describe the whole hypothesis.
+    """
+    for c in comments:
+        if c.kind == "block" and re.match(r"\s*translator", c.text, re.I):
+            c.scope, c.anchor = "hypothesis", None
+            continue
+        inside = [i for i, cl in enumerate(clauses) if cl.start <= c.start < cl.end]
+        if inside:
+            c.anchor = inside[0]
+            continue
+        nxt = [i for i, cl in enumerate(clauses) if cl.start >= c.end]
+        c.anchor = nxt[0] if nxt else (len(clauses) - 1 if clauses else None)
+    return comments
+
+
+# ── Comments ──────────────────────────────────────────────────────────────
+
+# String literals are matched first so a "#" or "/*" inside quotes is skipped.
+_COMMENT_RE = re.compile(r'"[^"]*"|#[^\n]*|/\*.*?\*/', re.DOTALL)
+
+
+def _scan_comments(text: str) -> tuple[str, list[Comment]]:
+    """Collect comments and return text with them blanked to spaces.
+
+    Blanking preserves length and newlines so error offsets stay valid.
+    An unterminated "/*" is left in place and surfaces as a parse error.
+    """
+    comments = []
+    chars = list(text)
+    for m in _COMMENT_RE.finditer(text):
+        raw = m.group()
+        if raw.startswith('"'):
+            continue
+        if raw.startswith("#"):
+            comments.append(Comment(kind="line", text=raw[1:].strip(),
+                                    start=m.start(), end=m.end()))
+        else:
+            comments.append(Comment(kind="block", text=raw[2:-2].strip(),
+                                    start=m.start(), end=m.end()))
+        for i in range(m.start(), m.end()):
+            if chars[i] != "\n":
+                chars[i] = " "
+    return "".join(chars), comments
 
 
 # ── Partial recovery ──────────────────────────────────────────────────────
@@ -472,8 +618,60 @@ def _first_line(e: Exception) -> str:
     return str(e).split("\n")[0]
 
 
-def _attempt_recovery(text: str, original_error: Exception) -> ParseResult:
-    """Attempt partial recovery by splitting at the event-level comparator."""
+def _parse_binding(text: str):
+    """Parse one binding by wrapping it in a trivial LET."""
+    tree = get_parser().parse(f"LET {text} IN x > 0")
+    return HypothesisTransformer().transform(tree).bindings[0]
+
+
+def _parse_scope(kind: str, text: str):
+    """Parse an ``ACROSS``/``WITHIN`` clause by attaching it to a trivial event."""
+    hyp = HypothesisTransformer().transform(get_parser().parse(f"x > 0 {text}"))
+    return hyp.across_partition if kind == "across" else hyp.within_partition
+
+
+def _attempt_recovery(text: str, original_error: Exception, clauses: list = None) -> ParseResult:
+    """Recover clause by clause: bindings, event and scopes are parsed independently.
+
+    A failure in one clause becomes an ErrorNode for that clause only, so LET bindings
+    and ACROSS/WITHIN partitions survive an unparseable event (and vice versa).
+    """
+    clauses = clauses if clauses is not None else segment_clauses(text)
+    errors, bindings, scopes = [], [], {}
+    event_clause = next(c for c in clauses if c.kind == "event")
+
+    for cl in clauses:
+        seg = text[cl.start:cl.end]   # comment-blanked slice (cl.text keeps the raw text)
+        if cl.kind == "binding":
+            try:
+                bindings.append(_parse_binding(seg))
+            except Exception as e:
+                errors.append(ErrorNode(boundary="binding", message=f"Parse error: {_first_line(e)}",
+                                        text=cl.text, start=cl.start, end=cl.end))
+        elif cl.kind in ("across", "within"):
+            try:
+                scopes[cl.kind] = _parse_scope(cl.kind, seg)
+            except Exception as e:
+                err = ErrorNode(boundary=cl.kind, message=f"Parse error: {_first_line(e)}",
+                                text=cl.text, start=cl.start, end=cl.end)
+                errors.append(err)
+                scopes[cl.kind] = err
+
+    event, event_errors = _recover_event(text[event_clause.start:event_clause.end],
+                                         event_clause.start, original_error)
+    errors.extend(event_errors)
+    body = Hypothesis(event=event, across_partition=scopes.get("across"),
+                      within_partition=scopes.get("within"))
+    hyp = BoundHypothesis(bindings=bindings, body=body) if any(c.kind == "binding" for c in clauses) else body
+    return ParseResult(hypothesis=hyp, errors=errors)
+
+
+def _recover_event(text: str, offset: int, original_error: Exception):
+    """Parse the event alone; on failure split at its top-level comparator."""
+    try:
+        return HypothesisTransformer().transform(get_parser().parse(text)).event, []
+    except Exception:
+        pass
     errors = []
 
     comp_match = _find_event_comparator(text)
@@ -482,35 +680,30 @@ def _attempt_recovery(text: str, original_error: Exception) -> ParseResult:
             boundary="event",
             message=f"Parse error: {_first_line(original_error)}",
             text=text,
-            start=getattr(original_error, "pos_in_stream", 0) or 0,
-            end=len(text),
+            start=offset,
+            end=offset + len(text),
         )
-        return ParseResult(hypothesis=Hypothesis(event=err), errors=[err])
+        return err, [err]
 
     comp_str, comp_start, comp_end = comp_match
     quantity_node, q_err = _try_parse_segment(text[:comp_start], "quantity")
     if q_err:
-        q_err.start = 0
-        q_err.end = comp_start
+        q_err.start = offset
+        q_err.end = offset + comp_start
         errors.append(q_err)
 
     referent_node, r_err = _try_parse_segment(text[comp_end:], "referent")
     if r_err:
-        r_err.start = comp_end
-        r_err.end = len(text)
+        r_err.start = offset + comp_end
+        r_err.end = offset + len(text)
         errors.append(r_err)
 
     if comp_str not in VALID_COMPARATORS:
         c_err = ErrorNode(boundary="comparator", message=f"Invalid comparator: {comp_str}",
-                          text=comp_str, start=comp_start, end=comp_end)
+                          text=comp_str, start=offset + comp_start, end=offset + comp_end)
         errors.append(c_err)
 
-    return ParseResult(
-        hypothesis=Hypothesis(event=Comparison(quantity=quantity_node,
-                                               comparator=comp_str,
-                                               referent=referent_node)),
-        errors=errors,
-    )
+    return Comparison(quantity=quantity_node, comparator=comp_str, referent=referent_node), errors
 
 
 # ── Serialization ─────────────────────────────────────────────────────────
@@ -530,4 +723,6 @@ def parse_result_to_dict(pr: ParseResult) -> dict:
     return {
         "hypothesis": hypothesis_to_dict(pr.hypothesis),
         "errors": [hypothesis_to_dict(e) for e in pr.errors],
+        "comments": [hypothesis_to_dict(c) for c in pr.comments],
+        "clauses": [hypothesis_to_dict(c) for c in pr.clauses],
     }

@@ -1,12 +1,37 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 2,
+    "qty.type": "level",
+    "qty.root": "REQUESTED_CORE_HOURS",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "Pareto tail index",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "hill_estimator",
+        "params": {},
+        "outcome": [
+          "REQUESTED_CORE_HOURS"
+        ],
+        "predictors": [],
+        "spec": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "REQUESTED_CORE_HOURS",
+        "role": "filter",
+        "values": "> 327.11104",
+        "ordered": true
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

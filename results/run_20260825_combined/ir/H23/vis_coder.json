@@ -1,0 +1,37 @@
+{
+  "key": "aa714d731dc972aa672929358cd9f803d7b06872982dac8cb4b604a9ccf9934e",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">",
+        "evidence": [
+          "title: 'Do host-hour cells with high GPU memory utilization draw more power? ... high vs low memo'",
+          "visible text: 'difference = +147.1 W | rank-test p = 0 -> hypothesis (diff > 0) SUPPORTED'",
+          "line 31: diff = med_high - med_low"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "visible text: 'hypothesis (diff > 0) SUPPORTED'",
+          "line 31: diff = med_high - med_low compared to zero"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "0",
+        "evidence": [
+          "visible text: 'difference = +147.1 W ... hypothesis (diff > 0) SUPPORTED'"
+        ]
+      }
+    ]
+  }
+}

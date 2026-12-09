@@ -1,0 +1,878 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.14,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "Do larger jobs run longer? Spearman test of log1p(NODES_REQUESTED) vs log1p(RUNTIME_SECONDS)",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[0].layer[0]",
+      "mark": "rect",
+      "role": "distribution",
+      "data": "data-02e75ca263aac157c5347ac0ffaf9c19",
+      "n_rows": 1277,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "log_count",
+        "type": "quantitative",
+        "title": "log10(# jobs)"
+       },
+       "tooltip": [
+        {
+         "field": "log_nodes_lo",
+         "format": ".2f",
+         "title": "log1p nodes (lo)",
+         "type": "quantitative"
+        },
+        {
+         "field": "log_runtime_lo",
+         "format": ".2f",
+         "title": "log1p runtime (lo)",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_jobs",
+         "title": "# jobs",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "log_nodes_lo",
+        "type": "quantitative",
+        "title": "log1p(NODES_REQUESTED)"
+       },
+       "x2": {
+        "field": "log_nodes_hi"
+       },
+       "y": {
+        "field": "log_runtime_lo",
+        "type": "quantitative",
+        "title": "log1p(RUNTIME_SECONDS)"
+       },
+       "y2": {
+        "field": "log_runtime_hi"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[1]",
+      "mark": "line",
+      "role": "estimate",
+      "data": "data-3b799143bc46191b89305f34b4ba4d30",
+      "n_rows": 4,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "log_nodes_mid",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "median_log_runtime",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[2]",
+      "mark": "point",
+      "role": "estimate",
+      "data": "data-3b799143bc46191b89305f34b4ba4d30",
+      "n_rows": 4,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "log_nodes_mid",
+         "format": ".2f",
+         "title": "median log1p nodes",
+         "type": "quantitative"
+        },
+        {
+         "field": "median_log_runtime",
+         "format": ".2f",
+         "title": "median log1p runtime",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_jobs",
+         "title": "# jobs in decile",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "log_nodes_mid",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "median_log_runtime",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "T",
+    "role_reason": "text marks only",
+    "title": "",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[1]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-212fe457848976bcf0927af69fd8bbe6",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$.vconcat[0]",
+    "text": "Do larger jobs run longer? Spearman test of log1p(NODES_REQUESTED) vs log1p(RUNTIME_SECONDS)"
+   },
+   {
+    "source": "color.title@$.vconcat[0].layer[0]",
+    "text": "log10(# jobs)"
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0]",
+    "text": "log1p(NODES_REQUESTED)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "log1p(RUNTIME_SECONDS)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[0]",
+    "text": "log1p nodes (lo)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[1]",
+    "text": "log1p runtime (lo)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[2]",
+    "text": "# jobs"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[2].encoding.tooltip[0]",
+    "text": "median log1p nodes"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[2].encoding.tooltip[1]",
+    "text": "median log1p runtime"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[2].encoding.tooltip[2]",
+    "text": "# jobs in decile"
+   },
+   {
+    "source": "text-mark@$.vconcat[1]",
+    "text": "Spearman rho = 0.243  (95% CI 0.241, 0.245)   p = < 1e-300   n = 735,559   HYPOTHESIS SUPPORTED (rho > 0 and p < 0.01)"
+   }
+  ]
+ },
+ "datasets": {
+  "data-02e75ca263aac157c5347ac0ffaf9c19": {
+   "n_rows": 1277,
+   "chart_line": 61,
+   "columns": {
+    "log_runtime_lo": {
+     "lineage": {
+      "columns": [],
+      "filters": [
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+      "detail": {
+       "by": [
+        "x_bin",
+        "y_bin"
+       ]
+      },
+      "arithmetic": "/1000"
+     },
+     "coverage": 0.1,
+     "line": 48,
+     "group_keys": [
+      "x_bin",
+      "y_bin"
+     ],
+     "method": "value-match-derived"
+    },
+    "log_runtime_hi": {
+     "lineage": {
+      "columns": [],
+      "filters": [
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+      "detail": {
+       "by": [
+        "x_bin",
+        "y_bin"
+       ]
+      },
+      "arithmetic": "/1000"
+     },
+     "coverage": 0.017,
+     "line": 48,
+     "group_keys": [
+      "x_bin",
+      "y_bin"
+     ],
+     "method": "value-match-derived"
+    },
+    "n_jobs": {
+     "lineage": {
+      "columns": [],
+      "filters": [
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+      "detail": {
+       "by": [
+        "x_bin",
+        "y_bin"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "line": 48,
+     "group_keys": [
+      "x_bin",
+      "y_bin"
+     ],
+     "method": "value-match",
+     "group_values": []
+    },
+    "log_count": {
+     "lineage": {
+      "columns": [],
+      "filters": [
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+      "detail": {
+       "by": [
+        "x_bin",
+        "y_bin"
+       ]
+      }
+     },
+     "coverage": 0.009,
+     "line": 48,
+     "group_keys": [
+      "x_bin",
+      "y_bin"
+     ],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-3b799143bc46191b89305f34b4ba4d30": {
+   "n_rows": 4,
+   "chart_line": 94,
+   "columns": {
+    "log_nodes_mid": {
+     "lineage": {
+      "columns": [
+       "NODES_REQUESTED"
+      ],
+      "filters": [
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P"
+      ],
+      "kind": "aggregate",
+      "describe": "MEDIAN(LOG1P(NODES_REQUESTED)) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+      "detail": {
+       "by": [
+        "node_decile"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 94
+    },
+    "median_log_runtime": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS"
+      ],
+      "filters": [
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P"
+      ],
+      "kind": "aggregate",
+      "describe": "MEDIAN(LOG1P(RUNTIME_SECONDS)) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+      "detail": {
+       "by": [
+        "node_decile"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 94
+    },
+    "n_jobs": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS"
+      ],
+      "filters": [
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P"
+      ],
+      "kind": "aggregate",
+      "describe": "COUNT(LOG1P(RUNTIME_SECONDS)) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+      "detail": {
+       "by": [
+        "node_decile"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 94
+    }
+   }
+  },
+  "data-212fe457848976bcf0927af69fd8bbe6": {
+   "n_rows": 1,
+   "chart_line": 129,
+   "columns": {
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "distribution",
+   "channel": "x",
+   "data": "data-02e75ca263aac157c5347ac0ffaf9c19",
+   "field": "log_nodes_lo",
+   "aggregate": null,
+   "lineage": null
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "distribution",
+   "channel": "y",
+   "data": "data-02e75ca263aac157c5347ac0ffaf9c19",
+   "field": "log_runtime_lo",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [
+      "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+     ],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+     "detail": {
+      "by": [
+       "x_bin",
+       "y_bin"
+      ]
+     },
+     "arithmetic": "/1000"
+    },
+    "coverage": 0.1,
+    "line": 48,
+    "group_keys": [
+     "x_bin",
+     "y_bin"
+    ],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "distribution",
+   "channel": "x2",
+   "data": "data-02e75ca263aac157c5347ac0ffaf9c19",
+   "field": "log_nodes_hi",
+   "aggregate": null,
+   "lineage": null
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "distribution",
+   "channel": "y2",
+   "data": "data-02e75ca263aac157c5347ac0ffaf9c19",
+   "field": "log_runtime_hi",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [
+      "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+     ],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+     "detail": {
+      "by": [
+       "x_bin",
+       "y_bin"
+      ]
+     },
+     "arithmetic": "/1000"
+    },
+    "coverage": 0.017,
+    "line": 48,
+    "group_keys": [
+     "x_bin",
+     "y_bin"
+    ],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[1]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-3b799143bc46191b89305f34b4ba4d30",
+   "field": "log_nodes_mid",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "NODES_REQUESTED"
+     ],
+     "filters": [
+      "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+     ],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "LOG1P"
+     ],
+     "kind": "aggregate",
+     "describe": "MEDIAN(LOG1P(NODES_REQUESTED)) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+     "detail": {
+      "by": [
+       "node_decile"
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 94
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[1]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-3b799143bc46191b89305f34b4ba4d30",
+   "field": "median_log_runtime",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "RUNTIME_SECONDS"
+     ],
+     "filters": [
+      "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+     ],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "LOG1P"
+     ],
+     "kind": "aggregate",
+     "describe": "MEDIAN(LOG1P(RUNTIME_SECONDS)) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+     "detail": {
+      "by": [
+       "node_decile"
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 94
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[2]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-3b799143bc46191b89305f34b4ba4d30",
+   "field": "log_nodes_mid",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "NODES_REQUESTED"
+     ],
+     "filters": [
+      "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+     ],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "LOG1P"
+     ],
+     "kind": "aggregate",
+     "describe": "MEDIAN(LOG1P(NODES_REQUESTED)) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+     "detail": {
+      "by": [
+       "node_decile"
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 94
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[2]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-3b799143bc46191b89305f34b4ba4d30",
+   "field": "median_log_runtime",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "RUNTIME_SECONDS"
+     ],
+     "filters": [
+      "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+     ],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "LOG1P"
+     ],
+     "kind": "aggregate",
+     "describe": "MEDIAN(LOG1P(RUNTIME_SECONDS)) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)",
+     "detail": {
+      "by": [
+       "node_decile"
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 94
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "filter",
+   "line": 9,
+   "pred": "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 11,
+   "column": "log_nodes",
+   "lineage": "LOG1P(NODES_REQUESTED) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 12,
+   "column": "log_runtime",
+   "lineage": "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 43,
+   "column": "x_bin",
+   "lineage": "LOG1P(NODES_REQUESTED) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 44,
+   "column": "y_bin",
+   "lineage": "LOG1P(RUNTIME_SECONDS) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+  },
+  {
+   "kind": "groupby",
+   "line": 47,
+   "by": [
+    "NODES_REQUESTED",
+    "RUNTIME_SECONDS"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 48,
+   "op": "COUNT",
+   "by": [
+    "NODES_REQUESTED",
+    "RUNTIME_SECONDS"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 51,
+   "column": "log_nodes_lo",
+   "lineage": "APPLY(?) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 52,
+   "column": "log_nodes_hi",
+   "lineage": "APPLY(?) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 53,
+   "column": "log_runtime_lo",
+   "lineage": "APPLY(?) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 54,
+   "column": "log_runtime_hi",
+   "lineage": "APPLY(?) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 58,
+   "column": "log_count",
+   "lineage": "LOG10(?) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 82,
+   "column": "node_decile",
+   "lineage": "LOG1P(NODES_REQUESTED) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS >= 0)"
+  },
+  {
+   "kind": "groupby",
+   "line": 84,
+   "by": [
+    "NODES_REQUESTED"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 85,
+   "op": "COUNT,MEDIAN",
+   "by": [
+    "NODES_REQUESTED"
+   ]
+  }
+ ],
+ "tests": [],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 5,
+    "text": "noqa: F401  (only used if available)",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 7,
+    "text": "---- Prepare data: jobs with NODES_REQUESTED > 0 ----",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 16,
+    "text": "---- Spearman correlation via ranks (Pearson on ranks) + asymptotic test ----",
+    "tests": [
+     "pearson",
+     "spearman"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 21,
+    "text": "Asymptotic t-based p-value for Spearman's rho (two-sided)",
+    "tests": [
+     "spearman"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 24,
+    "text": "two-sided p-value from the normal approximation of the t distribution",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 25,
+    "text": "(df is enormous here, so normal approx is essentially exact)",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 26,
+    "text": "noqa",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 33,
+    "text": "Fisher z 95% CI for rho",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 41,
+    "text": "---- Bin the (rank-relevant) data for a readable 2D density ----",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 81,
+    "text": "---- Monotone trend: median log runtime within deciles of log nodes ----",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 118,
+    "text": "---- Annotation with the test result ----",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 16,
+    "text": "---- Spearman correlation via ranks (Pearson on ranks) + asymptotic test ----",
+    "tests": [
+     "pearson",
+     "spearman"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 21,
+    "text": "Asymptotic t-based p-value for Spearman's rho (two-sided)",
+    "tests": [
+     "spearman"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 139,
+    "text": "Do larger jobs run longer? Spearman test of log1p(NODES_REQUESTED) vs log1p(RUNTIME_SECONDS)",
+    "tests": [
+     "spearman"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": [
+   123
+  ]
+ }
+}

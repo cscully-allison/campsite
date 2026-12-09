@@ -1,12 +1,38 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "association",
+    "qty.root": "ASSOCIATION(log1p(NODES_REQUESTED), log1p(RUNTIME_SECONDS))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "one tailed p-value",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "spearman_rank",
+        "params": {},
+        "outcome": [
+          "log1p(NODES_REQUESTED)",
+          "log1p(RUNTIME_SECONDS)"
+        ],
+        "predictors": [],
+        "spec": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "NODES_REQUESTED",
+        "role": "filter",
+        "values": "> 0",
+        "ordered": true
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

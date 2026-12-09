@@ -1,0 +1,39 @@
+{
+  "key": "b11ea463bc197c37ccf3f4d9080ad953c2645129085073abb679bc13fce9fe48",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": "!=",
+        "evidence": [
+          "view 0 title: 'Hypothesis: MEDIAN(QUEUED_WAIT_SECONDS) != ᚦ ACROSS EACH(QUEUE...'",
+          "bar color encoding 'differs_from_reference'",
+          "visible text: 'vs. reference median', 'Diff from reference (s)'"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "computed",
+        "evidence": [
+          "line 15: pooled_median = float(d[\"QUEUED_WAIT_SECONDS\"].median())",
+          "rule (reference): x=ref [MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {...}]",
+          "visible text: 'Reference (pooled) median'"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "MEDIAN(*)",
+        "evidence": [
+          "line 15: pooled median of QUEUED_WAIT_SECONDS over the pooled (filtered) data",
+          "rule (reference) tooltip=ref [MEDIAN(QUEUED_WAIT_SECONDS)]"
+        ]
+      }
+    ]
+  }
+}

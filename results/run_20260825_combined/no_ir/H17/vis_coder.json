@@ -1,0 +1,37 @@
+{
+  "key": "35d9c2d3e4ab85a4e229030bd04059b5803ee81c316f84086dd26f3f3931a48d",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">",
+        "evidence": [
+          "title: 'Do low-CPU-efficiency completed jobs consume >25% of estimated max CPU energy?'",
+          "visible text: 'Low-eff share = 8.4% (95% bootstrap CI: 7.9%-8.9%); REJECTED'"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "rule (reference): y=y [literal [0.25]]",
+          "text: '25% threshold'"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "0.25",
+        "evidence": [
+          "rule (reference): y=y [literal [0.25]]",
+          "title: '>25% of estimated max CPU energy'"
+        ]
+      }
+    ]
+  }
+}

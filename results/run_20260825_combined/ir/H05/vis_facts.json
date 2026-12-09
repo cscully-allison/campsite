@@ -1,0 +1,874 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.57,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Pairwise difference in MEDIAN(queue_wait) across partitions (bootstrap 95% CI); hypothesis: every pair differs from 0",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "rule",
+      "role": "interval",
+      "data": "data-1555b4b0d61273654adc28124723fea8",
+      "n_rows": 6,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "differs from zero",
+        "type": "nominal",
+        "title": "Bootstrap 95% CI"
+       },
+       "tooltip": [
+        {
+         "field": "pair",
+         "type": "nominal"
+        },
+        {
+         "field": "median a hours",
+         "type": "quantitative"
+        },
+        {
+         "field": "median b hours",
+         "type": "quantitative"
+        },
+        {
+         "field": "median diff hours",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci low hours",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci high hours",
+         "type": "quantitative"
+        },
+        {
+         "field": "n a",
+         "type": "quantitative"
+        },
+        {
+         "field": "n b",
+         "type": "quantitative"
+        },
+        {
+         "field": "differs from zero",
+         "type": "nominal"
+        }
+       ],
+       "x": {
+        "field": "ci low hours",
+        "type": "quantitative",
+        "title": "Difference in median queue wait (hours)"
+       },
+       "x2": {
+        "field": "ci high hours"
+       },
+       "y": {
+        "field": "pair",
+        "type": "nominal",
+        "title": "Partition pair ($a - $b)"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "point",
+      "role": "estimate",
+      "data": "data-1555b4b0d61273654adc28124723fea8",
+      "n_rows": 6,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "differs from zero",
+        "type": "nominal",
+        "title": "Bootstrap 95% CI"
+       },
+       "tooltip": [
+        {
+         "field": "pair",
+         "type": "nominal"
+        },
+        {
+         "field": "median diff hours",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci low hours",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci high hours",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "median diff hours",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "pair",
+        "type": "nominal"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-1555b4b0d61273654adc28124723fea8",
+      "n_rows": 6,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "ci high hours",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "pair",
+        "type": "nominal"
+       }
+      }
+     },
+     {
+      "path": "$.layer[3]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-8b3a17ce41fee0e9e7207dba2e51e98b",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "z",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Pairwise difference in MEDIAN(queue_wait) across partitions (bootstrap 95% CI); hypothesis: every pair differs from 0"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "Bootstrap 95% CI"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Difference in median queue wait (hours)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Partition pair ($a - $b)"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "+311666666.67 h"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "-485833333.33 h"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "+818611111.11 h"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "-797500000.00 h"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "+506944444.44 h"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "+1304444444.44 h"
+   }
+  ]
+ },
+ "datasets": {
+  "data-1555b4b0d61273654adc28124723fea8": {
+   "n_rows": 6,
+   "chart_line": 65,
+   "columns": {
+    "pair": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "pair"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "partition a": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "partition a"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "partition b": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "partition b"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "median diff hours": {
+     "lineage": {
+      "columns": [
+       "queue_wait"
+      ],
+      "filters": [
+       "partition IN {standard, short, shared, gpu-h100}",
+       "partition = 'standard'"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(queue_wait) WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'standard'",
+      "arithmetic": "difference /3600",
+      "operands": [
+       {
+        "columns": [
+         "queue_wait"
+        ],
+        "filters": [
+         "partition IN {standard, short, shared, gpu-h100}",
+         "partition = 'standard'"
+        ],
+        "group": [],
+        "agg": "MEDIAN",
+        "q": null,
+        "resampled": false,
+        "transform": [],
+        "kind": "aggregate",
+        "describe": "MEDIAN(queue_wait) WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'standard'"
+       },
+       {
+        "columns": [
+         "queue_wait"
+        ],
+        "filters": [
+         "partition IN {standard, short, shared, gpu-h100}",
+         "partition = 'short'"
+        ],
+        "group": [],
+        "agg": "MEDIAN",
+        "q": null,
+        "resampled": false,
+        "transform": [],
+        "kind": "aggregate",
+        "describe": "MEDIAN(queue_wait) WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'short'"
+       }
+      ]
+     },
+     "coverage": 1.0,
+     "line": 26,
+     "group_keys": [],
+     "method": "value-match-derived"
+    },
+    "ci low hours": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "PERCENTILE",
+      "q": 2.5,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "PERCENTILE(?, 2.5)",
+      "arithmetic": "/3600"
+     },
+     "coverage": 1.0,
+     "line": 45,
+     "group_keys": [],
+     "method": "value-match-derived"
+    },
+    "ci high hours": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "PERCENTILE",
+      "q": 97.5,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "PERCENTILE(?, 97.5)",
+      "arithmetic": "/3600"
+     },
+     "coverage": 1.0,
+     "line": 45,
+     "group_keys": [],
+     "method": "value-match-derived"
+    },
+    "median a hours": {
+     "lineage": {
+      "columns": [
+       "queue_wait"
+      ],
+      "filters": [
+       "partition IN {standard, short, shared, gpu-h100}",
+       "partition = 'standard'"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(queue_wait) WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'standard'",
+      "arithmetic": "/3600"
+     },
+     "coverage": 0.5,
+     "line": 26,
+     "group_keys": [],
+     "method": "value-match-derived"
+    },
+    "median b hours": {
+     "lineage": {
+      "columns": [
+       "queue_wait"
+      ],
+      "filters": [
+       "partition IN {standard, short, shared, gpu-h100}",
+       "partition = 'gpu-h100'"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(queue_wait) WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'gpu-h100'",
+      "arithmetic": "/3600"
+     },
+     "coverage": 0.5,
+     "line": 26,
+     "group_keys": [],
+     "method": "value-match-derived"
+    },
+    "n a": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "n a"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "n b": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "n b"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "differs from zero": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "differs from zero"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "MAP"
+      ],
+      "kind": "derived",
+      "describe": "MAP(?)",
+      "detail": {
+       "name": "median diff hours"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-8b3a17ce41fee0e9e7207dba2e51e98b": {
+   "n_rows": 1,
+   "chart_line": 95,
+   "columns": {
+    "z": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       0.0
+      ],
+      "describe": "literal [0.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "interval",
+   "channel": "x",
+   "data": "data-1555b4b0d61273654adc28124723fea8",
+   "field": "ci low hours",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 2.5,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(?, 2.5)",
+     "arithmetic": "/3600"
+    },
+    "coverage": 1.0,
+    "line": 45,
+    "group_keys": [],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "interval",
+   "channel": "x2",
+   "data": "data-1555b4b0d61273654adc28124723fea8",
+   "field": "ci high hours",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 97.5,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(?, 97.5)",
+     "arithmetic": "/3600"
+    },
+    "coverage": 1.0,
+    "line": 45,
+    "group_keys": [],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-1555b4b0d61273654adc28124723fea8",
+   "field": "median diff hours",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "queue_wait"
+     ],
+     "filters": [
+      "partition IN {standard, short, shared, gpu-h100}",
+      "partition = 'standard'"
+     ],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(queue_wait) WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'standard'",
+     "arithmetic": "difference /3600",
+     "operands": [
+      {
+       "columns": [
+        "queue_wait"
+       ],
+       "filters": [
+        "partition IN {standard, short, shared, gpu-h100}",
+        "partition = 'standard'"
+       ],
+       "group": [],
+       "agg": "MEDIAN",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "MEDIAN(queue_wait) WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'standard'"
+      },
+      {
+       "columns": [
+        "queue_wait"
+       ],
+       "filters": [
+        "partition IN {standard, short, shared, gpu-h100}",
+        "partition = 'short'"
+       ],
+       "group": [],
+       "agg": "MEDIAN",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "MEDIAN(queue_wait) WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'short'"
+      }
+     ]
+    },
+    "coverage": 1.0,
+    "line": 26,
+    "group_keys": [],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-1555b4b0d61273654adc28124723fea8",
+   "field": "ci high hours",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 97.5,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(?, 97.5)",
+     "arithmetic": "/3600"
+    },
+    "coverage": 1.0,
+    "line": 45,
+    "group_keys": [],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[3]",
+   "role": "reference",
+   "channel": "x",
+   "data": "data-8b3a17ce41fee0e9e7207dba2e51e98b",
+   "field": "z",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      0.0
+     ],
+     "describe": "literal [0.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "derive_column",
+   "line": 12,
+   "column": "partition",
+   "lineage": "partition"
+  },
+  {
+   "kind": "derive_column",
+   "line": 13,
+   "column": "queue_wait",
+   "lineage": "queue_wait"
+  },
+  {
+   "kind": "filter",
+   "line": 14,
+   "pred": "partition IN {standard, short, shared, gpu-h100}"
+  },
+  {
+   "kind": "filter",
+   "line": 24,
+   "pred": "partition = 'standard'"
+  },
+  {
+   "kind": "random",
+   "line": 28,
+   "op": "choice",
+   "of": "queue_wait WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'standard'"
+  },
+  {
+   "kind": "filter",
+   "line": 24,
+   "pred": "partition = 'short'"
+  },
+  {
+   "kind": "random",
+   "line": 28,
+   "op": "choice",
+   "of": "queue_wait WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'short'"
+  },
+  {
+   "kind": "filter",
+   "line": 24,
+   "pred": "partition = 'shared'"
+  },
+  {
+   "kind": "random",
+   "line": 28,
+   "op": "choice",
+   "of": "queue_wait WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'shared'"
+  },
+  {
+   "kind": "filter",
+   "line": 24,
+   "pred": "partition = 'gpu-h100'"
+  },
+  {
+   "kind": "random",
+   "line": 38,
+   "op": "integers",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 39,
+   "op": "MEDIAN",
+   "of": "queue_wait WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'standard' [resampled]",
+   "resampled": true
+  },
+  {
+   "kind": "random",
+   "line": 38,
+   "op": "integers",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 39,
+   "op": "MEDIAN",
+   "of": "queue_wait WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'short' [resampled]",
+   "resampled": true
+  },
+  {
+   "kind": "random",
+   "line": 38,
+   "op": "integers",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 39,
+   "op": "MEDIAN",
+   "of": "queue_wait WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'shared' [resampled]",
+   "resampled": true
+  },
+  {
+   "kind": "random",
+   "line": 38,
+   "op": "integers",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 39,
+   "op": "MEDIAN",
+   "of": "queue_wait WHERE partition IN {standard, short, shared, gpu-h100} AND partition = 'gpu-h100' [resampled]",
+   "resampled": true
+  },
+  {
+   "kind": "derive_column",
+   "line": 61,
+   "column": "label",
+   "lineage": "MAP(?)"
+  }
+ ],
+ "tests": [],
+ "resampling": true,
+ "static": {
+  "comments": [
+   {
+    "line": 17,
+    "text": "subsample cap per partition for bootstrap tractability",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 18,
+    "text": "bootstrap replicates",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 31,
+    "text": "bootstrap median distribution per partition",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 17,
+    "text": "subsample cap per partition for bootstrap tractability",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 18,
+    "text": "bootstrap replicates",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 31,
+    "text": "bootstrap median distribution per partition",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 74,
+    "text": "Bootstrap 95% CI",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 85,
+    "text": "Bootstrap 95% CI",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 101,
+    "text": "Pairwise difference in MEDIAN(queue_wait) across partitions (bootstrap 95% CI); hypothesis: every pair differs from 0",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

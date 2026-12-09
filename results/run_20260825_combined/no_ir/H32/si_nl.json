@@ -1,12 +1,54 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "<=",
+    "ref.type": "threshold",
+    "ref.value": -10,
+    "qty.type": "diff-contrast",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "WAIC",
+    "qty.uncertainty.form": "information criterion",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "hidden_markov_model",
+        "params": {
+          "states": 2
+        },
+        "outcome": [
+          "MEDIAN(queue_wait)"
+        ],
+        "predictors": [
+          "ᚦ"
+        ],
+        "spec": []
+      },
+      {
+        "family": "hidden_markov_model",
+        "params": {
+          "states": 1
+        },
+        "outcome": [
+          "MEDIAN(queue_wait)"
+        ],
+        "predictors": [
+          "ᚦ"
+        ],
+        "spec": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "submit_time",
+        "role": "unit-change",
+        "values": "day",
+        "ordered": true
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

@@ -1,0 +1,695 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 12.44,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Do host-hour cells with high GPU memory utilization draw more power? (MEDIAN of host-hour median power, high vs low memory)",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "bar",
+      "role": "distribution",
+      "data": "data-c9729bd5001ecba9d356b52f989d101d",
+      "n_rows": 1306212,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Memory Group",
+        "type": "nominal",
+        "title": "Cell memory-utilization group"
+       },
+       "tooltip": [
+        {
+         "field": "Memory Group",
+         "type": "nominal"
+        },
+        {
+         "aggregate": "count",
+         "title": "cells",
+         "type": "quantitative"
+        },
+        {
+         "aggregate": "mean",
+         "field": "power_median",
+         "format": ".1f",
+         "title": "mean power (W)",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "power_median",
+        "type": "quantitative",
+        "bin": {
+         "maxbins": 60
+        },
+        "title": "Host-hour median GPU power usage (W)"
+       },
+       "y": {
+        "type": "quantitative",
+        "aggregate": "count",
+        "title": "Number of host-hour cells"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "rule",
+      "role": "reference-series",
+      "data": "data-9e5ee8641f6a292f4f5f88c403ea9d6a",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Memory Group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Memory Group",
+         "type": "nominal"
+        },
+        {
+         "field": "median_power",
+         "format": ".2f",
+         "title": "group median power (W)",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_cells",
+         "title": "# host-hour cells",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "median_power",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-9e5ee8641f6a292f4f5f88c403ea9d6a",
+      "n_rows": 2,
+      "datum": {
+       "y": 10
+      },
+      "encoding": {
+       "color": {
+        "field": "Memory Group",
+        "type": "nominal"
+       },
+       "text": {
+        "field": "median_power",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "median_power",
+        "type": "quantitative"
+       },
+       "y": {}
+      }
+     },
+     {
+      "path": "$.layer[3]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-e4dfda7e242a8b40128b342f69fe20ab",
+      "n_rows": 1,
+      "datum": {
+       "x": 5,
+       "y": 5
+      },
+      "encoding": {
+       "text": {
+        "field": "text",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {}
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Do host-hour cells with high GPU memory utilization draw more power? (MEDIAN of host-hour median power, high vs low memory)"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "Cell memory-utilization group"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Host-hour median GPU power usage (W)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Number of host-hour cells"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "cells"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "mean power (W)"
+   },
+   {
+    "source": "title@$.layer[1].encoding.tooltip[1]",
+    "text": "group median power (W)"
+   },
+   {
+    "source": "title@$.layer[1].encoding.tooltip[2]",
+    "text": "# host-hour cells"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "202.35"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "55.245"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "median(high) = 202.3 W   |   median(low) = 55.2 W   |   difference = +147.1 W   |   rank-test p = 0   ->   hypothesis (diff > 0) SUPPORTED"
+   }
+  ]
+ },
+ "datasets": {
+  "data-c9729bd5001ecba9d356b52f989d101d": {
+   "n_rows": 1306212,
+   "chart_line": 60,
+   "columns": {
+    "HOST": {
+     "lineage": {
+      "columns": [
+       "HOST"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "?",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "?(HOST)",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 60
+    },
+    "HOUR": {
+     "lineage": {
+      "columns": [
+       "TIMESTAMP"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "?",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "?(TIMESTAMP)",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 60
+    },
+    "power_median": {
+     "lineage": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(GPU_POWER_USAGE_AVG)",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 60
+    },
+    "mem_median": {
+     "lineage": {
+      "columns": [
+       "GPU_MEMORY_UTILIZATION_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(GPU_MEMORY_UTILIZATION_AVG)",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 60
+    },
+    "n_samples": {
+     "lineage": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(GPU_POWER_USAGE_AVG)",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 60
+    }
+   }
+  },
+  "data-9e5ee8641f6a292f4f5f88c403ea9d6a": {
+   "n_rows": 2,
+   "chart_line": 75,
+   "columns": {
+    "Memory Group": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Memory Group"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "median_power": {
+     "lineage": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [
+       "<mask>"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>) WHERE <mask>",
+      "inner": {
+       "columns": [
+        "GPU_POWER_USAGE_AVG"
+       ],
+       "filters": [
+        "<mask>"
+       ],
+       "group": [],
+       "agg": "MEDIAN",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>",
+       "detail": {
+        "by": [
+         null
+        ]
+       }
+      }
+     },
+     "coverage": 1.0,
+     "line": 29,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "n_cells": {
+     "lineage": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [
+       "<mask>"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>"
+     },
+     "coverage": 1.0,
+     "line": 29,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-e4dfda7e242a8b40128b342f69fe20ab": {
+   "n_rows": 1,
+   "chart_line": 90,
+   "columns": {
+    "text": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "text"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "distribution",
+   "channel": "x",
+   "data": "data-c9729bd5001ecba9d356b52f989d101d",
+   "field": "power_median",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_POWER_USAGE_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(GPU_POWER_USAGE_AVG)",
+     "detail": {
+      "by": [
+       null
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 60
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "reference-series",
+   "channel": "x",
+   "data": "data-9e5ee8641f6a292f4f5f88c403ea9d6a",
+   "field": "median_power",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_POWER_USAGE_AVG"
+     ],
+     "filters": [
+      "<mask>"
+     ],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>) WHERE <mask>",
+     "inner": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [
+       "<mask>"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     }
+    },
+    "coverage": 1.0,
+    "line": 29,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-9e5ee8641f6a292f4f5f88c403ea9d6a",
+   "field": "median_power",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_POWER_USAGE_AVG"
+     ],
+     "filters": [
+      "<mask>"
+     ],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>) WHERE <mask>",
+     "inner": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [
+       "<mask>"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     }
+    },
+    "coverage": 1.0,
+    "line": 29,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "derive_column",
+   "line": 11,
+   "column": "TIMESTAMP",
+   "lineage": "TIMESTAMP"
+  },
+  {
+   "kind": "derive_column",
+   "line": 13,
+   "column": "HOUR",
+   "lineage": "TIMESTAMP"
+  },
+  {
+   "kind": "groupby",
+   "line": 16,
+   "by": [
+    "HOST",
+    "TIMESTAMP"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 17,
+   "op": "COUNT,MEDIAN",
+   "by": [
+    "HOST",
+    "TIMESTAMP"
+   ]
+  },
+  {
+   "kind": "label",
+   "line": 22,
+   "pred": "GPU_MEMORY_UTILIZATION_AVG >= 24",
+   "true": "High memory (median MEM >= 24)",
+   "false": "Low memory (median MEM < 24)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 22,
+   "column": "Memory Group",
+   "lineage": "?"
+  },
+  {
+   "kind": "filter",
+   "line": 26,
+   "pred": "<mask>"
+  },
+  {
+   "kind": "filter",
+   "line": 27,
+   "pred": "<mask>"
+  },
+  {
+   "kind": "test",
+   "line": 39,
+   "name": "ztest",
+   "module": "statsmodels.stats.weightstats",
+   "args": [
+    "?",
+    "?"
+   ],
+   "kwargs": {},
+   "outputs": {
+    "out0": 769.0405376469162,
+    "out1": 0.0
+   },
+   "columns": [],
+   "groups": []
+  }
+ ],
+ "tests": [
+  {
+   "kind": "test",
+   "line": 39,
+   "name": "ztest",
+   "module": "statsmodels.stats.weightstats",
+   "args": [
+    "?",
+    "?"
+   ],
+   "kwargs": {},
+   "outputs": {
+    "out0": 769.0405376469162,
+    "out1": 0.0
+   },
+   "columns": [],
+   "groups": []
+  }
+ ],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 9,
+    "text": "---- Build host x hour cells -------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 33,
+    "text": "Test on ranks (rank-based two-sample test, equivalent in spirit to Mann-Whitney)",
+    "tests": [
+     "mann-whitney"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 43,
+    "text": "---- Summary layer data ------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 59,
+    "text": "---- Chart -------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 33,
+    "text": "Test on ranks (rank-based two-sample test, equivalent in spirit to Mann-Whitney)",
+    "tests": [
+     "mann-whitney"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

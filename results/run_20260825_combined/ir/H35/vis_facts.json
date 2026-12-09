@@ -1,0 +1,796 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 6.96,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[0].layer[0]",
+      "mark": "bar",
+      "role": "distribution",
+      "data": "data-c8672c59711a480a73b1ad7c3232ab8c",
+      "n_rows": 1306212,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Cell type",
+        "type": "nominal",
+        "title": "Cell type"
+       },
+       "tooltip": [
+        {
+         "field": "Cell type",
+         "type": "nominal"
+        },
+        {
+         "aggregate": "count",
+         "title": "cells",
+         "type": "quantitative"
+        },
+        {
+         "bin": {
+          "step": 2.5
+         },
+         "field": "median_util",
+         "title": "median util bin",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "median_util",
+        "type": "quantitative",
+        "bin": {
+         "step": 2.5
+        },
+        "title": "Median GPU_UTILIZATION_AVG per HOST x HOUR cell"
+       },
+       "y": {
+        "type": "quantitative",
+        "aggregate": "count",
+        "title": "Number of host-hour cells"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[1]",
+      "mark": "rule",
+      "role": "reference-series",
+      "data": "data-ade157bd5606eea3f22bd60f55fdc434",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "cut",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[1].layer[0]",
+      "mark": "bar",
+      "role": "estimate",
+      "data": "data-bc7612810d91f9305ac8fef426202ff8",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Cell type",
+        "type": "nominal",
+        "title": "Cell type"
+       },
+       "order": {
+        "field": "order",
+        "type": "quantitative"
+       },
+       "tooltip": [
+        {
+         "field": "Cell type",
+         "type": "nominal"
+        },
+        {
+         "field": "fraction",
+         "format": ".3f",
+         "title": "component fraction",
+         "type": "quantitative"
+        },
+        {
+         "field": "total_edge_fraction",
+         "format": ".3f",
+         "title": "total edge fraction",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_cells",
+         "title": "total host-hour cells",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "fraction",
+        "type": "quantitative",
+        "aggregate": "sum",
+        "title": "Fraction of host-hour cells"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[1].layer[1]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-dc430144638c138a77ed6adbd954c53b",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "tooltip": {
+        "field": "thr",
+        "type": "quantitative",
+        "title": "threshold"
+       },
+       "x": {
+        "field": "thr",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[1].layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-a18a4af3b5bc4cbdff5929e1d334afff",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Are host-hour median GPU utilizations concentrated at the extremes (>= 40% of cells)?"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0]",
+    "text": "Distribution of host-hour median GPU utilization"
+   },
+   {
+    "source": "color.title@$.vconcat[0].layer[0]",
+    "text": "Cell type"
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0]",
+    "text": "Median GPU_UTILIZATION_AVG per HOST x HOUR cell"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "Number of host-hour cells"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[1]",
+    "text": "cells"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[2]",
+    "text": "median util bin"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0]",
+    "text": "Observed edge fraction  COUNT(@e.edge)/COUNT(@e.hh)  vs. hypothesized >= 0.40"
+   },
+   {
+    "source": "x.title@$.vconcat[1].layer[0]",
+    "text": "Fraction of host-hour cells"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0].encoding.tooltip[1]",
+    "text": "component fraction"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0].encoding.tooltip[2]",
+    "text": "total edge fraction"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0].encoding.tooltip[3]",
+    "text": "total host-hour cells"
+   },
+   {
+    "source": "tooltip.title@$.vconcat[1].layer[1]",
+    "text": "threshold"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[2]",
+    "text": "edge fraction = 0.611  (>=) 0.40  -> hypothesis SUPPORTED"
+   }
+  ]
+ },
+ "datasets": {
+  "data-c8672c59711a480a73b1ad7c3232ab8c": {
+   "n_rows": 1306212,
+   "chart_line": 41,
+   "columns": {
+    "HOST": {
+     "lineage": {
+      "columns": [
+       "HOST"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "HOST"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 41
+    },
+    "median_util": {
+     "lineage": {
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(GPU_UTILIZATION_AVG)",
+      "detail": {
+       "by": [
+        "HOST",
+        "HOUR"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "line": 16,
+     "group_keys": [
+      "HOST",
+      "HOUR"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "polaris-adminvm-01",
+      "polaris-gateway-08",
+      "x3001c0s19b1n0",
+      "x3001c0s7b0n0",
+      "x3001c0s7b1n0",
+      "x3002c0s13b0n0",
+      "x3002c0s1b0n0",
+      "x3002c0s25b1n0",
+      "x3002c0s31b0n0",
+      "x3002c0s31b1n0",
+      "x3002c0s7b1n0"
+     ]
+    },
+    "is_edge": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "is_edge",
+       "line": 23
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": 23
+    },
+    "Cell type": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Cell type",
+       "line": 24
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": 24
+    }
+   }
+  },
+  "data-ade157bd5606eea3f22bd60f55fdc434": {
+   "n_rows": 2,
+   "chart_line": 59,
+   "columns": {
+    "cut": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       5.0,
+       95.0
+      ],
+      "describe": "literal [5.0, 95.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  },
+  "data-bc7612810d91f9305ac8fef426202ff8": {
+   "n_rows": 2,
+   "chart_line": 76,
+   "columns": {
+    "Cell type": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Cell type"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "fraction": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEAN",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[median_util <= 5]"
+      ],
+      "kind": "aggregate",
+      "describe": "MEAN([median_util <= 5](?))"
+     },
+     "coverage": 0.5,
+     "line": 31,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "order": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       0.0,
+       1.0
+      ],
+      "describe": "literal [0.0, 1.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "total_edge_fraction": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEAN(?)"
+     },
+     "coverage": 1.0,
+     "line": 30,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "n_cells": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)"
+     },
+     "coverage": 1.0,
+     "line": 29,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-dc430144638c138a77ed6adbd954c53b": {
+   "n_rows": 1,
+   "chart_line": 96,
+   "columns": {
+    "thr": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       0.4
+      ],
+      "describe": "literal [0.4]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  },
+  "data-a18a4af3b5bc4cbdff5929e1d334afff": {
+   "n_rows": 1,
+   "chart_line": 112,
+   "columns": {
+    "x": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEAN(?)",
+      "arithmetic": "+0.02"
+     },
+     "coverage": 1.0,
+     "line": 30,
+     "group_keys": [],
+     "method": "value-match-derived"
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "distribution",
+   "channel": "x",
+   "data": "data-c8672c59711a480a73b1ad7c3232ab8c",
+   "field": "median_util",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_UTILIZATION_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(GPU_UTILIZATION_AVG)",
+     "detail": {
+      "by": [
+       "HOST",
+       "HOUR"
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "line": 16,
+    "group_keys": [
+     "HOST",
+     "HOUR"
+    ],
+    "method": "value-match",
+    "group_values": [
+     "polaris-adminvm-01",
+     "polaris-gateway-08",
+     "x3001c0s19b1n0",
+     "x3001c0s7b0n0",
+     "x3001c0s7b1n0",
+     "x3002c0s13b0n0",
+     "x3002c0s1b0n0",
+     "x3002c0s25b1n0",
+     "x3002c0s31b0n0",
+     "x3002c0s31b1n0",
+     "x3002c0s7b1n0"
+    ]
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[1]",
+   "role": "reference-series",
+   "channel": "x",
+   "data": "data-ade157bd5606eea3f22bd60f55fdc434",
+   "field": "cut",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      5.0,
+      95.0
+     ],
+     "describe": "literal [5.0, 95.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[1].layer[0]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-bc7612810d91f9305ac8fef426202ff8",
+   "field": "fraction",
+   "aggregate": "sum",
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MEAN",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "[median_util <= 5]"
+     ],
+     "kind": "aggregate",
+     "describe": "MEAN([median_util <= 5](?))"
+    },
+    "coverage": 0.5,
+    "line": 31,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[1].layer[1]",
+   "role": "reference",
+   "channel": "x",
+   "data": "data-dc430144638c138a77ed6adbd954c53b",
+   "field": "thr",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      0.4
+     ],
+     "describe": "literal [0.4]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[1].layer[2]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-a18a4af3b5bc4cbdff5929e1d334afff",
+   "field": "x",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MEAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEAN(?)",
+     "arithmetic": "+0.02"
+    },
+    "coverage": 1.0,
+    "line": 30,
+    "group_keys": [],
+    "method": "value-match-derived"
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "derive_column",
+   "line": 9,
+   "column": "TIMESTAMP",
+   "lineage": "TIMESTAMP"
+  },
+  {
+   "kind": "derive_column",
+   "line": 11,
+   "column": "HOUR",
+   "lineage": "TIMESTAMP"
+  },
+  {
+   "kind": "groupby",
+   "line": 15,
+   "by": [
+    "HOST",
+    "TIMESTAMP"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 16,
+   "op": "MEDIAN",
+   "by": [
+    "HOST",
+    "TIMESTAMP"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 21,
+   "column": "is_idle_edge",
+   "lineage": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 22,
+   "column": "is_sat_edge",
+   "lineage": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 23,
+   "column": "is_edge",
+   "lineage": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 24,
+   "column": "Cell type",
+   "lineage": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 30,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 31,
+   "op": "MEAN",
+   "of": "[median_util <= 5](?)"
+  },
+  {
+   "kind": "aggregate",
+   "line": 32,
+   "op": "MEAN",
+   "of": "[median_util >= 95](?)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 72,
+   "column": "total_edge_fraction",
+   "lineage": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 73,
+   "column": "n_cells",
+   "lineage": "?"
+  }
+ ],
+ "tests": [],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 13,
+    "text": "@e.hh := MEDIAN(GPU_UTILIZATION_AVG) BY EACH(HOST) X EACH(HOUR(TIMESTAMP))",
+    "tests": [],
+    "leaked": true
+   },
+   {
+    "line": 20,
+    "text": "@e.edge := @e.hh WHERE @e.hh <= 5 OR @e.hh >= 95",
+    "tests": [],
+    "leaked": true
+   },
+   {
+    "line": 39,
+    "text": "---- Panel 1: distribution of host-hour median utilization ----",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 66,
+    "text": "---- Panel 2: observed edge fraction vs. 0.4 threshold ----",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [],
+  "leaked_lines": [
+   13,
+   20,
+   91
+  ]
+ }
+}

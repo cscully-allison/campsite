@@ -1,12 +1,33 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "!=",
+    "ref.type": "absent",
+    "ref.value": "ᚦ",
+    "qty.type": "level",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.uncertainty.type": "underspecified",
+    "qty.uncertainty.value": "NA",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "partition",
+        "role": "filter",
+        "values": "{standard, short, shared, gpu-h100}",
+        "ordered": false
+      },
+      {
+        "attr": "partition",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

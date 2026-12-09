@@ -307,12 +307,43 @@ class Hypothesis:
     within_partition: Optional[PartitionType] = None
 
 
+# ---------- Clauses ----------
+@dataclass
+class Clause:
+    """A top-level span of the hypothesis text: one LET binding, the event, or a scope."""
+    type: Literal["clause"] = "clause"
+    kind: Literal["binding", "event", "across", "within"] = "event"
+    name: Optional[str] = None   # binding name (@s.x / @e.x / @p.x) for kind="binding"
+    start: int = 0
+    end: int = 0
+    text: str = ""
+
+
+# ---------- Comments ----------
+@dataclass
+class Comment:
+    """A `# ...` or `/* ... */` comment; start/end span the delimiters.
+
+    ``anchor`` is the index into ``ParseResult.clauses`` the comment describes
+    (None for hypothesis-level notes, ``scope="hypothesis"``).
+    """
+    type: Literal["comment"] = "comment"
+    kind: Literal["line", "block"] = "line"
+    text: str = ""
+    start: int = 0
+    end: int = 0
+    scope: Literal["clause", "hypothesis"] = "clause"
+    anchor: Optional[int] = None
+
+
 # ---------- Parse Result ----------
 @dataclass
 class ParseResult:
     """Result of parsing a hypothesis string."""
     hypothesis: Union[Hypothesis, BoundHypothesis] = None
     errors: list = field(default_factory=list)   # list of ErrorNode
+    comments: list = field(default_factory=list)  # list of Comment
+    clauses: list = field(default_factory=list)   # list of Clause
 
     @property
     def is_partial(self) -> bool:

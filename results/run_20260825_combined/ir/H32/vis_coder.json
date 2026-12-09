@@ -1,0 +1,23 @@
+{
+  "key": "8d42c66bc2eb5d551eab091a7a8b7a42d2d32cb160521abe90276f10035e36cc",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"hidden_markov_model\", \"params\": {\"states\": 2}, \"outcome\": [\"log(MEDIAN(queue_wait))\"], \"predictors\": [], \"spec\": [\"switching_variance\", \"trend=c\", \"MarkovRegression\", \"WAIC comparison vs 1-regime model\"]}, {\"family\": \"hidden_markov_model\", \"params\": {\"states\": 1}, \"outcome\": [\"log(MEDIAN(queue_wait))\"], \"predictors\": [], \"spec\": [\"one-regime baseline\"]}]",
+        "evidence": [
+          "line 67: mod2 = sm.tsa.MarkovRegression(y, k_regimes=2, trend=\"c\", switching_variance=True)",
+          "line 64: waic1 = waic_from_pointwise(ll1_point, k1) ('--- two regimes' comment at line 66 implies one-regime baseline fit)",
+          "lines 46-49: waic_from_pointwise(loglike_pointwise, k_params) WAIC analogue",
+          "lines 109-110: metrics 'WAIC one-regime', 'WAIC two-regime', 'Delta WAIC (2 - 1)'",
+          "title text: 'Markov-switching (HMM) fits to log daily MEDIAN(queue_wait); hypothesis holds if WAIC(2...'",
+          "view 1: area P(high-wait regime) by date; view 2 bar WAIC by metric"
+        ]
+      }
+    ]
+  }
+}

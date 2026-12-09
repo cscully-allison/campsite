@@ -1,12 +1,43 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "association",
+    "qty.root": "MEDIAN(queue_wait)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "p-value",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "kruskal_wallis",
+        "params": {},
+        "outcome": [
+          "queue_wait"
+        ],
+        "predictors": [],
+        "spec": []
+      }
+    ],
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "partition",
+        "role": "filter",
+        "values": "{standard, short, shared, gpu-h100}",
+        "ordered": false
+      },
+      {
+        "attr": "partition",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

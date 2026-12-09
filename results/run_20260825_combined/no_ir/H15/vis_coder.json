@@ -1,0 +1,39 @@
+{
+  "key": "fdcf9f748a165e2ffa76dccb8ee3a4f7b2419261b30daafe73d181ec214a8825",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": "<",
+        "evidence": [
+          "title: 'Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)'",
+          "text labels: '0.132  (95% CI 0.127–0.135);  66.4% below 0.50;  n=551516'",
+          "rule (reference) drawn at 0.50 as dashed threshold line"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "title: 'black dashed = 0.50'",
+          "rule (reference) mark with fixed value",
+          "text: '66.4% below 0.50'"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "0.50",
+        "evidence": [
+          "title: 'Median runtime fraction vs. the 0.50 threshold ... (black dashed = 0.50 ...)'",
+          "visible text: '63.8% below 0.50'"
+        ]
+      }
+    ]
+  }
+}

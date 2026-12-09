@@ -1,0 +1,36 @@
+{
+  "key": "7a4d7e5341e98f1c13604ae450ea62b7557eaedd7b557b5b0b02b5f2714bec81",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": "NA",
+        "evidence": [
+          "Title/subtitle states 'Median queued wait differs sharply across Aurora queues', 'Rank-based ANOVA (Kruskal-Wallis equivalent): F = ..., p = ...' — an omnibus association claim with no reference level compared against",
+          "No reference rule/mark in view 0 (only bar estimate, CI rule, text label)"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "absent",
+        "evidence": [
+          "view 0 has no reference mark; marks are bar (estimate), rule (interval), text",
+          "code lines 77-81 title/subtitle show no comparison criterion other than p<0.05 significance wording"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "ᚦ",
+        "evidence": [
+          "no reference value encoded or drawn in the chart (no reference rule, no threshold on the median axis)"
+        ]
+      }
+    ]
+  }
+}

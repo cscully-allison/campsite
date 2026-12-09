@@ -1,0 +1,1015 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.54,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)",
+    "facet": [
+     "Group"
+    ],
+    "units": [
+     {
+      "path": "$.spec.layer[0]",
+      "mark": "bar",
+      "role": "distribution",
+      "data": "data-4144c671d4336707deae5c439f1baebc",
+      "n_rows": 53,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Group",
+         "type": "nominal"
+        },
+        {
+         "field": "bin_start",
+         "type": "quantitative"
+        },
+        {
+         "field": "bin_end",
+         "type": "quantitative"
+        },
+        {
+         "field": "count",
+         "type": "quantitative"
+        },
+        {
+         "field": "share_pct",
+         "format": ".2f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "bin_start",
+        "type": "quantitative",
+        "title": "Runtime fraction = RUNTIME_SECONDS / WALLTIME_SECONDS (clipped at 1.5)"
+       },
+       "x2": {
+        "field": "bin_end"
+       },
+       "y": {
+        "field": "share_pct",
+        "type": "quantitative",
+        "title": "Share of jobs in group (%)"
+       }
+      }
+     },
+     {
+      "path": "$.spec.layer[1]",
+      "mark": "rect",
+      "role": "interval",
+      "data": "data-4144c671d4336707deae5c439f1baebc",
+      "n_rows": 53,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "ci_high"
+       }
+      }
+     },
+     {
+      "path": "$.spec.layer[2]",
+      "mark": "rule",
+      "role": "reference-series",
+      "data": "data-4144c671d4336707deae5c439f1baebc",
+      "n_rows": 53,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "median_frac",
+         "format": ".3f",
+         "title": "Median fraction",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".3f",
+         "title": "CI low",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".3f",
+         "title": "CI high",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "median_frac",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.spec.layer[3]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-4144c671d4336707deae5c439f1baebc",
+      "n_rows": 53,
+      "datum": {
+       "x": 0.5
+      },
+      "encoding": {
+       "x": {}
+      }
+     },
+     {
+      "path": "$.spec.layer[4]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-4144c671d4336707deae5c439f1baebc",
+      "n_rows": 53,
+      "datum": {
+       "x": 0.55,
+       "y": 12
+      },
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {}
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)"
+   },
+   {
+    "source": "x.title@$.spec.layer[0]",
+    "text": "Runtime fraction = RUNTIME_SECONDS / WALLTIME_SECONDS (clipped at 1.5)"
+   },
+   {
+    "source": "y.title@$.spec.layer[0]",
+    "text": "Share of jobs in group (%)"
+   },
+   {
+    "source": "title@$.spec.layer[2].encoding.tooltip[0]",
+    "text": "Median fraction"
+   },
+   {
+    "source": "title@$.spec.layer[2].encoding.tooltip[1]",
+    "text": "CI low"
+   },
+   {
+    "source": "title@$.spec.layer[2].encoding.tooltip[2]",
+    "text": "CI high"
+   },
+   {
+    "source": "text-mark@$.spec.layer[4]",
+    "text": "0.132  (95% CI 0.127–0.135);  66.4% below 0.50;  n=551516"
+   },
+   {
+    "source": "text-mark@$.spec.layer[4]",
+    "text": "0.212  (95% CI 0.203–0.224);  63.8% below 0.50;  n=184041"
+   }
+  ]
+ },
+ "datasets": {
+  "data-4144c671d4336707deae5c439f1baebc": {
+   "n_rows": 53,
+   "chart_line": 58,
+   "columns": {
+    "Group": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Group"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "bin_start": {
+     "lineage": {
+      "columns": [],
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+      "detail": {
+       "by": [
+        "Group",
+        "bin_start"
+       ]
+      }
+     },
+     "coverage": 0.038,
+     "line": 51,
+     "group_keys": [
+      "Group",
+      "bin_start"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "Walltime < 5400s"
+     ]
+    },
+    "count": {
+     "lineage": {
+      "columns": [],
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+      "detail": {
+       "by": [
+        "Group",
+        "bin_start"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "line": 51,
+     "group_keys": [
+      "Group",
+      "bin_start"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "Walltime < 5400s",
+      "Walltime >= 5400s"
+     ]
+    },
+    "bin_end": {
+     "lineage": {
+      "columns": [],
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+      "detail": {
+       "by": [
+        "Group",
+        "bin_start"
+       ]
+      }
+     },
+     "coverage": 0.038,
+     "line": 51,
+     "group_keys": [
+      "Group",
+      "bin_start"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "Walltime < 5400s"
+     ]
+    },
+    "share_pct": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "share_pct"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "median_frac": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS",
+       "WALLTIME_SECONDS"
+      ],
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+      "detail": {
+       "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+      }
+     },
+     "coverage": 1.0,
+     "line": 25,
+     "group_keys": [
+      "Group"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "Walltime < 5400s",
+      "Walltime >= 5400s"
+     ]
+    },
+    "ci_low": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS",
+       "WALLTIME_SECONDS"
+      ],
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "agg": "PERCENTILE",
+      "q": 2.5,
+      "resampled": true,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "PERCENTILE(MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+      "inner": {
+       "columns": [
+        "RUNTIME_SECONDS",
+        "WALLTIME_SECONDS"
+       ],
+       "filters": [
+        "(WALLTIME_SECONDS > 0) AND (?)",
+        "<mask>"
+       ],
+       "group": [],
+       "agg": "MEDIAN",
+       "q": null,
+       "resampled": true,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+       "detail": {
+        "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+       }
+      }
+     },
+     "coverage": 1.0,
+     "line": 30,
+     "group_keys": [
+      "Group"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "Walltime < 5400s",
+      "Walltime >= 5400s"
+     ]
+    },
+    "ci_high": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS",
+       "WALLTIME_SECONDS"
+      ],
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "agg": "PERCENTILE",
+      "q": 97.5,
+      "resampled": true,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "PERCENTILE(MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+      "inner": {
+       "columns": [
+        "RUNTIME_SECONDS",
+        "WALLTIME_SECONDS"
+       ],
+       "filters": [
+        "(WALLTIME_SECONDS > 0) AND (?)",
+        "<mask>"
+       ],
+       "group": [],
+       "agg": "MEDIAN",
+       "q": null,
+       "resampled": true,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+       "detail": {
+        "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+       }
+      }
+     },
+     "coverage": 1.0,
+     "line": 30,
+     "group_keys": [
+      "Group"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "Walltime < 5400s",
+      "Walltime >= 5400s"
+     ]
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.spec.layer[0]",
+   "role": "distribution",
+   "channel": "x",
+   "data": "data-4144c671d4336707deae5c439f1baebc",
+   "field": "bin_start",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [
+      "(WALLTIME_SECONDS > 0) AND (?)",
+      "<mask>"
+     ],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+     "detail": {
+      "by": [
+       "Group",
+       "bin_start"
+      ]
+     }
+    },
+    "coverage": 0.038,
+    "line": 51,
+    "group_keys": [
+     "Group",
+     "bin_start"
+    ],
+    "method": "value-match",
+    "group_values": [
+     "Walltime < 5400s"
+    ]
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.spec.layer[0]",
+   "role": "distribution",
+   "channel": "y",
+   "data": "data-4144c671d4336707deae5c439f1baebc",
+   "field": "share_pct",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "share_pct"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.spec.layer[0]",
+   "role": "distribution",
+   "channel": "x2",
+   "data": "data-4144c671d4336707deae5c439f1baebc",
+   "field": "bin_end",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [
+      "(WALLTIME_SECONDS > 0) AND (?)",
+      "<mask>"
+     ],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+     "detail": {
+      "by": [
+       "Group",
+       "bin_start"
+      ]
+     }
+    },
+    "coverage": 0.038,
+    "line": 51,
+    "group_keys": [
+     "Group",
+     "bin_start"
+    ],
+    "method": "value-match",
+    "group_values": [
+     "Walltime < 5400s"
+    ]
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.spec.layer[1]",
+   "role": "interval",
+   "channel": "x",
+   "data": "data-4144c671d4336707deae5c439f1baebc",
+   "field": "ci_low",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "RUNTIME_SECONDS",
+      "WALLTIME_SECONDS"
+     ],
+     "filters": [
+      "(WALLTIME_SECONDS > 0) AND (?)",
+      "<mask>"
+     ],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 2.5,
+     "resampled": true,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+     "inner": {
+      "columns": [
+       "RUNTIME_SECONDS",
+       "WALLTIME_SECONDS"
+      ],
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": true,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+      "detail": {
+       "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+      }
+     }
+    },
+    "coverage": 1.0,
+    "line": 30,
+    "group_keys": [
+     "Group"
+    ],
+    "method": "value-match",
+    "group_values": [
+     "Walltime < 5400s",
+     "Walltime >= 5400s"
+    ]
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.spec.layer[1]",
+   "role": "interval",
+   "channel": "x2",
+   "data": "data-4144c671d4336707deae5c439f1baebc",
+   "field": "ci_high",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "RUNTIME_SECONDS",
+      "WALLTIME_SECONDS"
+     ],
+     "filters": [
+      "(WALLTIME_SECONDS > 0) AND (?)",
+      "<mask>"
+     ],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 97.5,
+     "resampled": true,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+     "inner": {
+      "columns": [
+       "RUNTIME_SECONDS",
+       "WALLTIME_SECONDS"
+      ],
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": true,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+      "detail": {
+       "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+      }
+     }
+    },
+    "coverage": 1.0,
+    "line": 30,
+    "group_keys": [
+     "Group"
+    ],
+    "method": "value-match",
+    "group_values": [
+     "Walltime < 5400s",
+     "Walltime >= 5400s"
+    ]
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.spec.layer[2]",
+   "role": "reference-series",
+   "channel": "x",
+   "data": "data-4144c671d4336707deae5c439f1baebc",
+   "field": "median_frac",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "RUNTIME_SECONDS",
+      "WALLTIME_SECONDS"
+     ],
+     "filters": [
+      "(WALLTIME_SECONDS > 0) AND (?)",
+      "<mask>"
+     ],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+     "detail": {
+      "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+     }
+    },
+    "coverage": 1.0,
+    "line": 25,
+    "group_keys": [
+     "Group"
+    ],
+    "method": "value-match",
+    "group_values": [
+     "Walltime < 5400s",
+     "Walltime >= 5400s"
+    ]
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "filter",
+   "line": 12,
+   "pred": "(WALLTIME_SECONDS > 0) AND (?)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 13,
+   "column": "frac",
+   "lineage": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+  },
+  {
+   "kind": "filter",
+   "line": 14,
+   "pred": "<mask>"
+  },
+  {
+   "kind": "derive_column",
+   "line": 15,
+   "column": "frac_clipped",
+   "lineage": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+  },
+  {
+   "kind": "label",
+   "line": 16,
+   "pred": "WALLTIME_SECONDS >= 5400",
+   "true": "Walltime >= 5400s",
+   "false": "Walltime < 5400s"
+  },
+  {
+   "kind": "derive_column",
+   "line": 16,
+   "column": "Group",
+   "lineage": "?"
+  },
+  {
+   "kind": "groupby",
+   "line": 22,
+   "by": [
+    "Group"
+   ]
+  },
+  {
+   "kind": "random",
+   "line": 29,
+   "op": "choice",
+   "of": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 29,
+   "op": "MEDIAN",
+   "of": "(RUNTIME_SECONDS / WALLTIME_SECONDS)",
+   "resampled": true
+  },
+  {
+   "kind": "test",
+   "line": 33,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    365953,
+    551516
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "outputs": {
+    "out0": 0.6622919896711481,
+    "out1": 0.6647859981721393
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "random",
+   "line": 29,
+   "op": "choice",
+   "of": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 29,
+   "op": "MEDIAN",
+   "of": "(RUNTIME_SECONDS / WALLTIME_SECONDS)",
+   "resampled": true
+  },
+  {
+   "kind": "test",
+   "line": 33,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    117346,
+    184041
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "outputs": {
+    "out0": 0.6354089484459351,
+    "out1": 0.639801155779306
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "derive_column",
+   "line": 40,
+   "column": "label",
+   "lineage": "(? + ?)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 48,
+   "column": "bin_start",
+   "lineage": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+  },
+  {
+   "kind": "groupby",
+   "line": 51,
+   "by": [
+    "Group",
+    "RUNTIME_SECONDS"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 51,
+   "op": "COUNT",
+   "by": [
+    "Group",
+    "RUNTIME_SECONDS"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 52,
+   "column": "bin_end",
+   "lineage": "·+0.05(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>"
+  },
+  {
+   "kind": "groupby",
+   "line": 53,
+   "by": [
+    "Group"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 54,
+   "column": "share_pct",
+   "lineage": "(100.0*·(?) / ?)"
+  }
+ ],
+ "tests": [
+  {
+   "kind": "test",
+   "line": 33,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    365953,
+    551516
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "outputs": {
+    "out0": 0.6622919896711481,
+    "out1": 0.6647859981721393
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 33,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    117346,
+    184041
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "outputs": {
+    "out0": 0.6354089484459351,
+    "out1": 0.639801155779306
+   },
+   "columns": [],
+   "groups": []
+  }
+ ],
+ "resampling": true,
+ "static": {
+  "comments": [
+   {
+    "line": 10,
+    "text": "---- Build analysis frame -------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 19,
+    "text": "---- Median + bootstrap CI of the median for each group -------------------",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 26,
+    "text": "bootstrap CI for the median",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 31,
+    "text": "sign-test style: proportion of jobs with frac < 0.50 and its CI",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 46,
+    "text": "---- Histogram of runtime fraction per group (density, shared data) -------",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 19,
+    "text": "---- Median + bootstrap CI of the median for each group -------------------",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 26,
+    "text": "bootstrap CI for the median",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 96,
+    "text": "Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

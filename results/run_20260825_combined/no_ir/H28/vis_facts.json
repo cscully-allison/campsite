@@ -1,0 +1,585 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.19,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Two-component Gaussian mixture vs single lognormal fit to log1p(RUNTIME_SECONDS)",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "bar",
+      "role": "estimate",
+      "data": "data-f52104bf5f6e2cded07a7b9ee7bb6a58",
+      "n_rows": 80,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "log1p_runtime",
+         "format": ".2f",
+         "type": "quantitative"
+        },
+        {
+         "field": "density",
+         "format": ".4f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "log1p_runtime",
+        "type": "quantitative",
+        "title": "log1p(RUNTIME_SECONDS)"
+       },
+       "y": {
+        "field": "density",
+        "type": "quantitative",
+        "title": "Density"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "line",
+      "role": "estimate",
+      "data": "data-a8c1f5c770ee5028d21465bdc57369fd",
+      "n_rows": 1000,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Model",
+        "type": "nominal",
+        "title": "Fitted model"
+       },
+       "tooltip": [
+        {
+         "field": "Model",
+         "type": "nominal"
+        },
+        {
+         "field": "density",
+         "format": ".4f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "log1p_runtime",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "density",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-509dcd04521e3430e142f33657185511",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "log1p_runtime",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "density",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Two-component Gaussian mixture vs single lognormal fit to log1p(RUNTIME_SECONDS)"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "log1p(RUNTIME_SECONDS)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Density"
+   },
+   {
+    "source": "color.title@$.layer[1]",
+    "text": "Fitted model"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "ΔBIC (1-comp − 2-comp) = 9,261.0  →  SUPPORTED (threshold 10)\nn = 200,000   weights = 0.82 / 0.18   means = 5.21 / 8.73   sds = 1.56 / 0.98"
+   }
+  ]
+ },
+ "datasets": {
+  "data-f52104bf5f6e2cded07a7b9ee7bb6a58": {
+   "n_rows": 80,
+   "chart_line": 99,
+   "columns": {
+    "log1p_runtime": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "BIN_EDGE",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "BIN_EDGE(?)",
+      "arithmetic": "*0.5"
+     },
+     "coverage": 0.65,
+     "line": 67,
+     "group_keys": [],
+     "method": "value-match-derived"
+    },
+    "density": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "HISTOGRAM_COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "HISTOGRAM_COUNT(?)"
+     },
+     "coverage": 0.087,
+     "line": 67,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "bin_width": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "BIN_EDGE",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "BIN_EDGE(?)"
+     },
+     "coverage": 1.0,
+     "line": 67,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-a8c1f5c770ee5028d21465bdc57369fd": {
+   "n_rows": 1000,
+   "chart_line": 107,
+   "columns": {
+    "log1p_runtime": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "HISTOGRAM_COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "HISTOGRAM_COUNT(?)"
+     },
+     "coverage": 0.004,
+     "line": 67,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "density": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "density"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "Model": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Model"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-509dcd04521e3430e142f33657185511": {
+   "n_rows": 1,
+   "chart_line": 116,
+   "columns": {
+    "log1p_runtime": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "BIN_EDGE",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "BIN_EDGE(?)",
+      "arithmetic": "*0.02"
+     },
+     "coverage": 1.0,
+     "line": 67,
+     "group_keys": [],
+     "method": "value-match-derived"
+    },
+    "density": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "density"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-f52104bf5f6e2cded07a7b9ee7bb6a58",
+   "field": "log1p_runtime",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "BIN_EDGE",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "BIN_EDGE(?)",
+     "arithmetic": "*0.5"
+    },
+    "coverage": 0.65,
+    "line": 67,
+    "group_keys": [],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-f52104bf5f6e2cded07a7b9ee7bb6a58",
+   "field": "density",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "HISTOGRAM_COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "HISTOGRAM_COUNT(?)"
+    },
+    "coverage": 0.087,
+    "line": 67,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-a8c1f5c770ee5028d21465bdc57369fd",
+   "field": "log1p_runtime",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "HISTOGRAM_COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "HISTOGRAM_COUNT(?)"
+    },
+    "coverage": 0.004,
+    "line": 67,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-a8c1f5c770ee5028d21465bdc57369fd",
+   "field": "density",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "density"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-509dcd04521e3430e142f33657185511",
+   "field": "log1p_runtime",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "BIN_EDGE",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "BIN_EDGE(?)",
+     "arithmetic": "*0.02"
+    },
+    "coverage": 1.0,
+    "line": 67,
+    "group_keys": [],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-509dcd04521e3430e142f33657185511",
+   "field": "density",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "density"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "random",
+   "line": 17,
+   "op": "choice",
+   "of": null
+  },
+  {
+   "kind": "histogram",
+   "line": 67,
+   "of": "?"
+  }
+ ],
+ "tests": [],
+ "resampling": true,
+ "static": {
+  "comments": [
+   {
+    "line": 6,
+    "text": "not used; avoid",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 8,
+    "text": "---------- Data ----------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 14,
+    "text": "Subsample for tractability but keep it large",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 20,
+    "text": "---------- Helper: normal pdf ----------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 25,
+    "text": "---------- Model 1: single normal on log1p (i.e., lognormal-type, 2 params) ----------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 32,
+    "text": "---------- Model 2: two-component normal mixture via EM (5 free params) ----------",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 33,
+    "text": "init with quantile split",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 60,
+    "text": "positive => mixture preferred",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 62,
+    "text": "---------- Build density comparison over histogram ----------",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 32,
+    "text": "---------- Model 2: two-component normal mixture via EM (5 free params) ----------",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 60,
+    "text": "positive => mixture preferred",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 126,
+    "text": "Two-component Gaussian mixture vs single lognormal fit to log1p(RUNTIME_SECONDS)",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

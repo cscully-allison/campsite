@@ -1,12 +1,39 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 1,
+    "qty.type": "association",
+    "qty.root": "SLOPE(log1p(cpu_used) ~ log1p(processors_req))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "slope estimate",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "robust_regression",
+        "params": {},
+        "outcome": [
+          "log1p(cpu_used)"
+        ],
+        "predictors": [
+          "log1p(processors_req)"
+        ],
+        "spec": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "state_simple",
+        "role": "filter",
+        "values": "= COMPLETED",
+        "ordered": false
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

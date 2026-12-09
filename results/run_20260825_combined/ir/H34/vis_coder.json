@@ -1,0 +1,24 @@
+{
+  "key": "06627d50e6ff5da625e8c1eda6d80d93e57afeddef109f7064684bb78a3c8a7d",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"hartigan_dip\", \"params\": {}, \"outcome\": [\"GPU_UTILIZATION_AVG\"], \"predictors\": [], \"spec\": [\"monte_carlo_null: 500 uniform samples, n=20000\"]}]",
+        "evidence": [
+          "line 26-30: '# ---- Hartigan's dip statistic ---- def dip_statistic(sample): Hartigan & Hartigan (1985) dip statistic'",
+          "line 68: dip_obs = dip_statistic(x)",
+          "line 14: x_all = pd.to_numeric(df[\"GPU_UTILIZATION_AVG\"]...)",
+          "line 70-72: '# Monte-Carlo null: dip of Uniform samples'; B = 500",
+          "visible text: 'Hypothesis: p_value(dip_test([GPU_UTILIZATION_AVG])) < 0.01'",
+          "visible text: 'Dip statistic (Monte-Carlo null: 500 uniform samples, n=20000)'",
+          "visible text: 'Hartigan dip = 0.25870 | p = < 0.0020 | REJECT H0 of unimodality at alpha = 0.01'"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "key": "4ae3988d3cbcb38deb5a1144f5d859386ac8a87782a1ecf041ce598528a393a7",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "COUNT(n_jobs)",
+        "evidence": [
+          "line 19: vmr = var_c / mean_c  # variance-to-mean ratio of daily counts",
+          "line 22: y = daily['n_jobs'].values",
+          "view 0 point (estimate): y=n_jobs [COUNT(?)]",
+          "visible text: 'Jobs queued per day', 'Daily queued-job counts'",
+          "view 1 point (estimate): x=vmr [COUNT(?) ratio]"
+        ]
+      }
+    ]
+  }
+}

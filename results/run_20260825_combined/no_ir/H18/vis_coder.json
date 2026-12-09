@@ -1,0 +1,22 @@
+{
+  "key": "0595911f0a32cacf6fb882175097526ebe2e72e063beee0605d76ea1e5032bf0",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "MEDIAN(queue_wait)",
+        "evidence": [
+          "line 21: high = d.loc[d['cpu_eff'] >= HIGH_T, 'queue_wait']",
+          "line 24: rank_compare_2indep(low, high) on queue_wait",
+          "line 34: med_low = float(np.median(low))",
+          "visible text: 'median wait (s)' and 'medians: 687,'",
+          "view 0: line x=queue_wait_sec, rule reference-series at median wait"
+        ]
+      }
+    ]
+  }
+}

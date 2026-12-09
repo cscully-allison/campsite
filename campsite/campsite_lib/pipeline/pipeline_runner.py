@@ -60,13 +60,10 @@ from .disk_io import (
     write_ir,
     write_no_ir,
     write_hypothesis_metadata,
-    write_violations_log,
     write_summary,
-    write_sqlite,
     write_cost_summary,
 )
 from .records import HypothesisRecord, HypothesisResult, RunSummary, SIBundle
-from .si_comparators import SIComparatorRunner
 
 
 # ── CSV parsing ───────────────────────────────────────────────────────────────
@@ -152,7 +149,6 @@ class PipelineRunner:
         self.datafiles_dir: Optional[Path] = Path(datafiles_dir) if datafiles_dir else None
         self._summary_cache: dict[str, dict] = {}
         self._df_cache: dict[str, pd.DataFrame] = {}
-        self._comparator = SIComparatorRunner()
 
     def _load_summary(self, dataset_name: str) -> dict:
         """Load and cache the data summary for dataset_name from DATASET_REGISTRY."""
@@ -265,14 +261,11 @@ class PipelineRunner:
 
         c1_success = 0
         c2_success = 0
-        all_comparisons: dict[str, dict[int, list]] = {}
         errors: list[dict] = []
-        violations_by_field: dict[str, int] = {}
         all_hyp_costs: list[dict] = []
 
         for record in records:
             hyp_id = record.hypothesis_id
-            all_comparisons[hyp_id] = {}
             data_summary = self._get_summary(record)
             real_df = self._get_df(record)
             usage_records: list[dict] = []
@@ -289,16 +282,8 @@ class PipelineRunner:
                                        "message": c1_result.error})
                     else:
                         c1_success += 1
-                    nl_b = SIBundle("nl", record.nl_si_bundle)
-                    c1_result.nl_bundle = nl_b
-                    comps = self._comparator.compare_ir(
-                        nl_b, c1_result.ir_bundle, c1_result.vis_bundle
-                    )
-                    all_comparisons[hyp_id][1] = comps
-                    write_ir(run_dir, c1_result, comps)
-                    for comp in comps:
-                        violations_by_field.setdefault(comp.field_id, 0)
-                        violations_by_field[comp.field_id] += len(comp.violations)
+                    c1_result.nl_bundle = SIBundle("nl", record.nl_si_bundle)
+                    write_ir(run_dir, c1_result)
                 except Exception as exc:
                     log(f"[IR:{hyp_id}] Unhandled error: {exc}\n")
                     errors.append({"hypothesis_id": hyp_id, "condition": 1,
@@ -316,13 +301,8 @@ class PipelineRunner:
                                        "message": c2_result.error})
                     else:
                         c2_success += 1
-                    nl_b = SIBundle("nl", record.nl_si_bundle)
-                    comps = self._comparator.compare_no_ir(nl_b, c2_result.vis_bundle)
-                    all_comparisons[hyp_id][2] = comps
-                    write_no_ir(run_dir, c2_result, comps)
-                    for comp in comps:
-                        violations_by_field.setdefault(comp.field_id, 0)
-                        violations_by_field[comp.field_id] += len(comp.violations)
+                    c2_result.nl_bundle = SIBundle("nl", record.nl_si_bundle)
+                    write_no_ir(run_dir, c2_result)
                 except Exception as exc:
                     log(f"[NoIR:{hyp_id}] Unhandled error: {exc}\n")
                     errors.append({"hypothesis_id": hyp_id, "condition": 2,
@@ -339,24 +319,22 @@ class PipelineRunner:
                 "calls": usage_records,
             })
 
-        total_violations = sum(violations_by_field.values())
+        # Violations are computed post-hoc (extract.run); the run summary records generation only.
         summary = RunSummary(
             run_id=run_id,
             total=len(records),
             ir_success=c1_success,
             no_ir_success=c2_success,
-            total_violations=total_violations,
-            violations_by_field=violations_by_field,
+            total_violations=0,
+            violations_by_field={},
             errors=errors,
         )
-        write_violations_log(run_dir, all_comparisons)
         write_summary(run_dir, summary)
-        write_sqlite(run_dir, summary, all_comparisons)
         write_cost_summary(run_dir, all_hyp_costs)
 
         log(f"Run {run_id} complete. "
-            f"IR={c1_success}/{len(records)}, NoIR={c2_success}/{len(records)}, "
-            f"violations={total_violations}\n")
+            f"IR={c1_success}/{len(records)}, NoIR={c2_success}/{len(records)}. "
+            f"Extract with: python -m campsite.campsite_lib.extract.run {run_dir}\n")
         return summary
 
     async def run_one(
@@ -375,19 +353,16 @@ class PipelineRunner:
             c1 = await run_ir(
                 record.hypothesis_id, record.hypothesis_text, data_summary, df=real_df
             )
-            nl_b = SIBundle("nl", record.nl_si_bundle)
-            c1.nl_bundle = nl_b
-            comps = self._comparator.compare_ir(nl_b, c1.ir_bundle, c1.vis_bundle)
-            write_ir(run_dir, c1, comps)
+            c1.nl_bundle = SIBundle("nl", record.nl_si_bundle)
+            write_ir(run_dir, c1)
             result.ir = c1
 
         if 2 in conditions:
             c2 = await run_no_ir(
                 record.hypothesis_id, record.hypothesis_text, data_summary, df=real_df
             )
-            nl_b = SIBundle("nl", record.nl_si_bundle)
-            comps = self._comparator.compare_no_ir(nl_b, c2.vis_bundle)
-            write_no_ir(run_dir, c2, comps)
+            c2.nl_bundle = SIBundle("nl", record.nl_si_bundle)
+            write_no_ir(run_dir, c2)
             result.no_ir = c2
 
         return result

@@ -1,0 +1,1209 @@
+{
+  "_source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')",
+  "H01": {
+    "hypothesis_text": "Among jobs in QUEUE_NAME ∈ {tiny, nre-priority, diag, debug, lustre_scaling}, median QUEUED_WAIT_SECONDS differs by QUEUE_NAME.",
+    "fields": {
+      "comparator": "!=",
+      "ref.type": "absent",
+      "ref.value": "ᚦ",
+      "qty.type": "level",
+      "qty.root": "MEDIAN(QUEUED_WAIT_SECONDS)",
+      "qty.uncertainty.type": "underspecified",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "omnibus",
+      "conditions": [
+        {
+          "attr": "QUEUE_NAME",
+          "role": "filter",
+          "values": "{tiny, nre-priority, diag, debug, lustre_scaling}",
+          "ordered": false
+        },
+        {
+          "attr": "QUEUE_NAME",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ]
+    }
+  },
+  "H02": {
+    "hypothesis_text": "A Kruskal–Wallis test on QUEUED_WAIT_SECONDS across QUEUE_NAME ∈ {tiny, nre-priority, diag, debug, lustre_scaling} will reject equal queue-wait distributions at α = 0.01.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0.01,
+      "qty.type": "association",
+      "qty.root": "MEDIAN(QUEUED_WAIT_SECONDS)",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "p-value",
+      "qty.uncertainty.form": "p-value",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "kruskal_wallis",
+          "params": {},
+          "outcome": [
+            "QUEUED_WAIT_SECONDS"
+          ],
+          "predictors": [],
+          "spec": []
+        }
+      ],
+      "event.partition": "omnibus",
+      "conditions": [
+        {
+          "attr": "QUEUE_NAME",
+          "role": "filter",
+          "values": "{tiny, nre-priority, diag, debug, lustre_scaling}",
+          "ordered": false
+        },
+        {
+          "attr": "QUEUE_NAME",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ]
+    }
+  },
+  "H03": {
+    "hypothesis_text": "Calendar weeks whose job count is above the 75th percentile of weekly job counts have a higher EXIT_CODE != 0 rate than all other weeks.",
+    "fields": {
+      "comparator": ">",
+      "ref.type": "threshold",
+      "ref.value": 0,
+      "qty.type": "diff-of-ratio-contrast",
+      "qty.root": "PROPORTION(EXIT_CODE != 0)",
+      "qty.uncertainty.type": "underspecified",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "COUNT(*)",
+          "role": "contrast-arm",
+          "values": "{above_75th_percentile, COMPLEMENT}",
+          "ordered": true
+        },
+        {
+          "attr": "timestamp",
+          "role": "unit-change",
+          "values": "week",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H04": {
+    "hypothesis_text": "A Bayesian binomial model of EXIT_CODE != 0 by ALLOCATION_AWARD_CATEGORY will assign posterior probability > 0.80 that at least one category differs from Discretionary by at least 2 percentage points.",
+    "fields": {
+      "comparator": ">",
+      "ref.type": "threshold",
+      "ref.value": 0.8,
+      "qty.type": "diff-of-ratio-contrast",
+      "qty.root": "P(EXIT_CODE != 0)",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "D",
+      "qty.uncertainty.form": "probability",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "bayesian_binomial",
+          "params": {},
+          "outcome": [
+            "EXIT_CODE != 0"
+          ],
+          "predictors": [
+            "ALLOCATION_AWARD_CATEGORY"
+          ],
+          "spec": []
+        }
+      ],
+      "event.partition": "omnibus",
+      "conditions": [
+        {
+          "attr": "ALLOCATION_AWARD_CATEGORY",
+          "role": "partition-key",
+          "values": "each as $a",
+          "ordered": false
+        },
+        {
+          "attr": "ALLOCATION_AWARD_CATEGORY",
+          "role": "contrast-arm-outer",
+          "values": "{Discretionary, $a}",
+          "ordered": false
+        }
+      ]
+    }
+  },
+  "H05": {
+    "hypothesis_text": "Among partition ∈ {standard, short, shared, gpu-h100}, median queue_wait differs by partition.",
+    "fields": {
+      "comparator": "!=",
+      "ref.type": "absent",
+      "ref.value": "ᚦ",
+      "qty.type": "level",
+      "qty.root": "MEDIAN(queue_wait)",
+      "qty.uncertainty.type": "underspecified",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "omnibus",
+      "conditions": [
+        {
+          "attr": "partition",
+          "role": "filter",
+          "values": "{standard, short, shared, gpu-h100}",
+          "ordered": false
+        },
+        {
+          "attr": "partition",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ]
+    }
+  },
+  "H06": {
+    "hypothesis_text": "A Kruskal–Wallis test on queue_wait across partition ∈ {standard, short, shared, gpu-h100} will reject equal queue-wait distributions at α = 0.01.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0.01,
+      "qty.type": "association",
+      "qty.root": "MEDIAN(queue_wait)",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "p-value",
+      "qty.uncertainty.form": "p-value",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "kruskal_wallis",
+          "params": {},
+          "outcome": [
+            "queue_wait"
+          ],
+          "predictors": [],
+          "spec": []
+        }
+      ],
+      "event.partition": "omnibus",
+      "conditions": [
+        {
+          "attr": "partition",
+          "role": "filter",
+          "values": "{standard, short, shared, gpu-h100}",
+          "ordered": false
+        },
+        {
+          "attr": "partition",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ]
+    }
+  },
+  "H07": {
+    "hypothesis_text": "Among the five most frequent partition values by record count, the proportion of jobs with state_simple = NODE_FAIL differs by partition.",
+    "fields": {
+      "comparator": "!=",
+      "ref.type": "absent",
+      "ref.value": "ᚦ",
+      "qty.type": "level",
+      "qty.root": "PROPORTION(state_simple = NODE_FAIL)",
+      "qty.uncertainty.type": "underspecified",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "omnibus",
+      "conditions": [
+        {
+          "attr": "partition",
+          "role": "filter",
+          "values": "top_5_by_record_count",
+          "ordered": false
+        },
+        {
+          "attr": "partition",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ]
+    }
+  },
+  "H08": {
+    "hypothesis_text": "A logistic regression for state_simple = TIMEOUT, using partition and hour ∈ {0,…,23} as predictors, will have at least one partition coefficient with a 95% confidence interval excluding 0.",
+    "fields": {
+      "comparator": "NOT BETWEEN",
+      "ref.type": "threshold",
+      "ref.value": 0,
+      "qty.type": "diff-contrast",
+      "qty.root": "LOGIT(P(state_simple = TIMEOUT))",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "coefficient",
+      "qty.uncertainty.form": "interval",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "logistic_regression",
+          "params": {},
+          "outcome": [
+            "state_simple = TIMEOUT"
+          ],
+          "predictors": [
+            "partition",
+            "hour"
+          ],
+          "spec": []
+        }
+      ],
+      "event.partition": "omnibus",
+      "conditions": [
+        {
+          "attr": "partition",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ]
+    }
+  },
+  "H09": {
+    "hypothesis_text": "For HOST = x3001c0s1b0n0, median GPU_TEMPERATURE_AVG exceeds the fleet median reference value of 38.5°C.",
+    "fields": {
+      "comparator": ">",
+      "ref.type": "computed",
+      "ref.value": "fleet median reference (38.5)",
+      "qty.type": "level",
+      "qty.root": "MEDIAN(GPU_TEMPERATURE_AVG)",
+      "qty.uncertainty.type": "none",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "HOST",
+          "role": "filter",
+          "values": "= x3001c0s1b0n0",
+          "ordered": false
+        }
+      ]
+    }
+  },
+  "H10": {
+    "hypothesis_text": "A one-sample Wilcoxon signed-rank test of GPU_TEMPERATURE_AVG for HOST = x3001c0s1b0n0 against 38.5°C will reject equality at α = 0.01.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0.01,
+      "qty.type": "level",
+      "qty.root": "MEDIAN(GPU_TEMPERATURE_AVG)",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "p-value",
+      "qty.uncertainty.form": "p-value",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "wilcoxon_signed_rank",
+          "params": {
+            "samples": 1
+          },
+          "outcome": [
+            "GPU_TEMPERATURE_AVG"
+          ],
+          "predictors": [],
+          "spec": []
+        }
+      ],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "HOST",
+          "role": "filter",
+          "values": "= x3001c0s1b0n0",
+          "ordered": false
+        }
+      ]
+    }
+  },
+  "H11": {
+    "hypothesis_text": "Hosts in the top decile of observation count have a higher proportion of hot readings, defined as GPU_TEMPERATURE_AVG ≥ 54.25°C, than all other hosts.",
+    "fields": {
+      "comparator": ">",
+      "ref.type": "threshold",
+      "ref.value": 0,
+      "qty.type": "diff-of-ratio-contrast",
+      "qty.root": "PROPORTION(GPU_TEMPERATURE_AVG >= 54.25)",
+      "qty.uncertainty.type": "underspecified",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "HOST",
+          "role": "contrast-arm",
+          "values": "{top_decile_by_observation_count, COMPLEMENT}",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H12": {
+    "hypothesis_text": "A mixed-effects logistic model for hot readings, defined as GPU_TEMPERATURE_AVG ≥ 54.25°C, with a random intercept for HOST, will estimate that the highest-risk host has a posterior median hot-reading probability at least 10 percentage points higher than the fleet-average hot-reading probability.",
+    "fields": {
+      "comparator": ">=",
+      "ref.type": "threshold",
+      "ref.value": 0.1,
+      "qty.type": "diff-of-ratio-contrast",
+      "qty.root": "MEDIAN(P(GPU_TEMPERATURE_AVG >= 54.25))",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "P(GPU_TEMPERATURE_AVG >= 54.25)",
+      "qty.uncertainty.form": "probability",
+      "qty.uncertainty.propagation": "collapsed",
+      "qty.model": [
+        {
+          "family": "logistic_regression",
+          "params": {
+            "mixed_effects": true
+          },
+          "outcome": [
+            "GPU_TEMPERATURE_AVG >= 54.25"
+          ],
+          "predictors": [
+            "HOST"
+          ],
+          "spec": [
+            "random intercept: HOST"
+          ]
+        }
+      ],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "HOST",
+          "role": "contrast-arm",
+          "values": "{highest-risk host, fleet-average}",
+          "ordered": false
+        }
+      ]
+    }
+  },
+  "H13": {
+    "hypothesis_text": "Median RUNTIME_SECONDS / NODES_REQUESTED is lower for jobs with NODES_REQUESTED ≥ 16 than for jobs with NODES_REQUESTED = 1.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0,
+      "qty.type": "diff-contrast",
+      "qty.root": "MEDIAN(RUNTIME_SECONDS / NODES_REQUESTED)",
+      "qty.uncertainty.type": "underspecified",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "NODES_REQUESTED",
+          "role": "contrast-arm",
+          "values": "{>= 16, = 1}",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H14": {
+    "hypothesis_text": "A Spearman rank test between log1p(NODES_REQUESTED) and log1p(RUNTIME_SECONDS) for jobs with NODES_REQUESTED > 0 will estimate positive association with p < 0.01.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0.01,
+      "qty.type": "association",
+      "qty.root": "ASSOCIATION(log1p(NODES_REQUESTED), log1p(RUNTIME_SECONDS))",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "one tailed p-value",
+      "qty.uncertainty.form": "p-value",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "spearman_rank",
+          "params": {},
+          "outcome": [
+            "log1p(NODES_REQUESTED)",
+            "log1p(RUNTIME_SECONDS)"
+          ],
+          "predictors": [],
+          "spec": []
+        }
+      ],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "NODES_REQUESTED",
+          "role": "filter",
+          "values": "> 0",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H15": {
+    "hypothesis_text": "Jobs with WALLTIME_SECONDS ≥ 5400 have median runtime fraction RUNTIME_SECONDS / WALLTIME_SECONDS < 0.50.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0.5,
+      "qty.type": "level",
+      "qty.root": "MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS)",
+      "qty.uncertainty.type": "none",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "WALLTIME_SECONDS",
+          "role": "filter",
+          "values": ">= 5400",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H16": {
+    "hypothesis_text": "A segmented regression of log1p(RUNTIME_SECONDS) on log1p(NODES_REQUESTED) will estimate a post-breakpoint slope smaller than the pre-breakpoint slope, with the 95% confidence interval for the slope difference below 0.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0,
+      "qty.type": "diff-of-diff-contrast",
+      "qty.root": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "pre- and post-breakpoint slopes",
+      "qty.uncertainty.form": "interval",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "segmented_regression",
+          "params": {},
+          "outcome": [
+            "log1p(RUNTIME_SECONDS)"
+          ],
+          "predictors": [
+            "log1p(NODES_REQUESTED)"
+          ],
+          "spec": []
+        }
+      ],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "log1p(NODES_REQUESTED)",
+          "role": "contrast-arm",
+          "values": "{< ᚦ, >= ᚦ}",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H17": {
+    "hypothesis_text": "Among completed jobs, jobs with cpu_eff ≤ 0.030006 account for more than 25% of total cpu_energy_tdp_estimated_max_watt_hours.",
+    "fields": {
+      "comparator": ">",
+      "ref.type": "threshold",
+      "ref.value": 0.25,
+      "qty.type": "ratio-contrast",
+      "qty.root": "SUM(cpu_energy_tdp_estimated_max_watt_hours)",
+      "qty.uncertainty.type": "none",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "state_simple",
+          "role": "filter",
+          "values": "= COMPLETED",
+          "ordered": false
+        },
+        {
+          "attr": "cpu_eff",
+          "role": "contrast-arm",
+          "values": "{<= 0.030006, ALL}",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H18": {
+    "hypothesis_text": "A Mann–Whitney U test comparing queue_wait for completed jobs with cpu_eff ≤ 0.030006 versus cpu_eff ≥ 0.922936 will reject equal distributions at α = 0.01.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0.01,
+      "qty.type": "diff-contrast",
+      "qty.root": "MEDIAN(queue_wait)",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "p-value",
+      "qty.uncertainty.form": "p-value",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "mann_whitney_u",
+          "params": {},
+          "outcome": [
+            "queue_wait"
+          ],
+          "predictors": [],
+          "spec": []
+        }
+      ],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "state_simple",
+          "role": "filter",
+          "values": "= COMPLETED",
+          "ordered": false
+        },
+        {
+          "attr": "cpu_eff",
+          "role": "contrast-arm",
+          "values": "{<= 0.030006, >= 0.922936}",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H19": {
+    "hypothesis_text": "Within partitions whose name contains \"gpu\", jobs with gpus_requested > 1 have lower median cpu_eff than jobs with gpus_requested = 1.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0,
+      "qty.type": "diff-contrast",
+      "qty.root": "MEDIAN(cpu_eff)",
+      "qty.uncertainty.type": "underspecified",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "partition",
+          "role": "filter",
+          "values": "contains \"gpu\"",
+          "ordered": false
+        },
+        {
+          "attr": "gpus_requested",
+          "role": "contrast-arm",
+          "values": "{> 1, = 1}",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H20": {
+    "hypothesis_text": "A robust regression among state_simple = COMPLETED jobs of log1p(cpu_used) on log1p(processors_req) will estimate a slope below 1, with the 95% confidence interval upper bound below 1.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 1,
+      "qty.type": "association",
+      "qty.root": "SLOPE(log1p(cpu_used) ~ log1p(processors_req))",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "slope estimate",
+      "qty.uncertainty.form": "interval",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "robust_regression",
+          "params": {},
+          "outcome": [
+            "log1p(cpu_used)"
+          ],
+          "predictors": [
+            "log1p(processors_req)"
+          ],
+          "spec": []
+        }
+      ],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "state_simple",
+          "role": "filter",
+          "values": "= COMPLETED",
+          "ordered": false
+        }
+      ]
+    }
+  },
+  "H21": {
+    "hypothesis_text": "Readings with GPU_UTILIZATION_AVG ≥ 98.5 have median GPU_POWER_USAGE_AVG > 221.9125 watts.",
+    "fields": {
+      "comparator": ">",
+      "ref.type": "threshold",
+      "ref.value": 221.9125,
+      "qty.type": "level",
+      "qty.root": "MEDIAN(GPU_POWER_USAGE_AVG)",
+      "qty.uncertainty.type": "none",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "GPU_UTILIZATION_AVG",
+          "role": "filter",
+          "values": ">= 98.5",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H22": {
+    "hypothesis_text": "A Spearman rank test between GPU_UTILIZATION_AVG and GPU_POWER_USAGE_AVG will estimate positive association with p < 0.01.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0.01,
+      "qty.type": "association",
+      "qty.root": "ASSOCIATION(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG)",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "one tailed p-value",
+      "qty.uncertainty.form": "p-value",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "spearman_rank",
+          "params": {},
+          "outcome": [
+            "GPU_UTILIZATION_AVG",
+            "GPU_POWER_USAGE_AVG"
+          ],
+          "predictors": [],
+          "spec": []
+        }
+      ],
+      "event.partition": "single",
+      "conditions": []
+    }
+  },
+  "H23": {
+    "hypothesis_text": "For host-hour aggregates derived from HOST and TIMESTAMP, host-hours with median GPU_MEMORY_UTILIZATION_AVG ≥ 24 have higher median GPU_POWER_USAGE_AVG than host-hours below 24.",
+    "fields": {
+      "comparator": ">",
+      "ref.type": "threshold",
+      "ref.value": 0,
+      "qty.type": "diff-contrast",
+      "qty.root": "MEDIAN(GPU_POWER_USAGE_AVG)",
+      "qty.uncertainty.type": "underspecified",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "cross": [
+            {
+              "attr": "HOST",
+              "role": "unit-change",
+              "values": "each",
+              "ordered": false
+            },
+            {
+              "attr": "TIMESTAMP",
+              "role": "unit-change",
+              "values": "hour",
+              "ordered": true
+            }
+          ]
+        },
+        {
+          "attr": "GPU_MEMORY_UTILIZATION_AVG",
+          "role": "contrast-arm",
+          "values": "{>= 24, < 24}",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H24": {
+    "hypothesis_text": "A generalized additive model of GPU_POWER_USAGE_AVG as a function of GPU_UTILIZATION_AVG will show nonlinearity by a likelihood-ratio test against a linear term at α = 0.01.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0.01,
+      "qty.type": "ratio-contrast",
+      "qty.root": "FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "likelihood",
+      "qty.uncertainty.form": "p-value",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "gam",
+          "params": {},
+          "outcome": [
+            "GPU_POWER_USAGE_AVG"
+          ],
+          "predictors": [
+            "GPU_UTILIZATION_AVG"
+          ],
+          "spec": []
+        },
+        {
+          "family": "linear_model",
+          "params": {},
+          "outcome": [
+            "GPU_POWER_USAGE_AVG"
+          ],
+          "predictors": [
+            "GPU_UTILIZATION_AVG"
+          ],
+          "spec": []
+        },
+        {
+          "family": "likelihood_ratio_test",
+          "params": {},
+          "outcome": [
+            "GPU_POWER_USAGE_AVG"
+          ],
+          "predictors": [],
+          "spec": [
+            "compares: gam vs linear_model"
+          ]
+        }
+      ],
+      "event.partition": "single",
+      "conditions": []
+    }
+  },
+  "H25": {
+    "hypothesis_text": "The distribution of REQUESTED_CORE_HOURS is heavy-tailed by the criterion max / Q3 > 10000, using max = 12617427.609088 and Q3 = 327.11104.",
+    "fields": {
+      "comparator": ">",
+      "ref.type": "threshold",
+      "ref.value": 10000,
+      "qty.type": "ratio-contrast",
+      "qty.root": "REQUESTED_CORE_HOURS",
+      "qty.uncertainty.type": "derived",
+      "qty.uncertainty.value": "REQUESTED_CORE_HOURS",
+      "qty.uncertainty.form": "variance",
+      "qty.uncertainty.propagation": "collapsed",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "REQUESTED_CORE_HOURS",
+          "role": "contrast-arm",
+          "values": "{MAX(REQUESTED_CORE_HOURS), QUANTILE(REQUESTED_CORE_HOURS, 0.75)}",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H26": {
+    "hypothesis_text": "A Hill-tail estimator applied to positive REQUESTED_CORE_HOURS above 327.11104 will estimate a Pareto tail index below 2, with a 95% confidence interval upper bound below 2.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 2,
+      "qty.type": "level",
+      "qty.root": "REQUESTED_CORE_HOURS",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "Pareto tail index",
+      "qty.uncertainty.form": "interval",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "hill_estimator",
+          "params": {},
+          "outcome": [
+            "REQUESTED_CORE_HOURS"
+          ],
+          "predictors": [],
+          "spec": []
+        }
+      ],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "REQUESTED_CORE_HOURS",
+          "role": "filter",
+          "values": "> 327.11104",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H27": {
+    "hypothesis_text": "Daily job counts grouped by QUEUED_DATE_ID are overdispersed, with variance greater than 5 × mean.",
+    "fields": {
+      "comparator": ">",
+      "ref.type": "computed",
+      "ref.value": "5 * MEAN(COUNT(*))",
+      "qty.type": "level",
+      "qty.root": "COUNT(*)",
+      "qty.uncertainty.type": "derived",
+      "qty.uncertainty.value": "COUNT(*)",
+      "qty.uncertainty.form": "variance",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "QUEUED_DATE_ID",
+          "role": "unit-change",
+          "values": "each",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H28": {
+    "hypothesis_text": "A two-component mixture model for log1p(RUNTIME_SECONDS) will have BIC at least 10 lower than a one-component lognormal model.",
+    "fields": {
+      "comparator": "<=",
+      "ref.type": "threshold",
+      "ref.value": -10,
+      "qty.type": "diff-contrast",
+      "qty.root": "log1p(RUNTIME_SECONDS)",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "BIC",
+      "qty.uncertainty.form": "information criterion",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "mixture",
+          "params": {
+            "k": 2,
+            "component": "ᚦ"
+          },
+          "outcome": [
+            "log1p(RUNTIME_SECONDS)"
+          ],
+          "predictors": [
+            "ᚦ"
+          ],
+          "spec": []
+        },
+        {
+          "family": "mixture",
+          "params": {
+            "k": 1,
+            "component": "gaussian"
+          },
+          "outcome": [
+            "log1p(RUNTIME_SECONDS)"
+          ],
+          "predictors": [
+            "ᚦ"
+          ],
+          "spec": [
+            "equivalent to lognormal on RUNTIME_SECONDS + 1"
+          ]
+        }
+      ],
+      "event.partition": "single",
+      "conditions": []
+    }
+  },
+  "H29": {
+    "hypothesis_text": "The most frequent user_hash, c6b628f, accounts for more than 15% of all records.",
+    "fields": {
+      "comparator": ">",
+      "ref.type": "threshold",
+      "ref.value": 0.15,
+      "qty.type": "ratio-contrast",
+      "qty.root": "COUNT(*)",
+      "qty.uncertainty.type": "none",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "user_hash",
+          "role": "contrast-arm",
+          "values": "{c6b628f, ALL}",
+          "ordered": false
+        }
+      ]
+    }
+  },
+  "H30": {
+    "hypothesis_text": "A chi-square goodness-of-fit test of monthly state_simple proportions will reject a stationary state distribution across month at α = 0.01.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0.01,
+      "qty.type": "association",
+      "qty.root": "DISTRIBUTION(state_simple)",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "p-value",
+      "qty.uncertainty.form": "p-value",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "chi_square_gof",
+          "params": {},
+          "outcome": [
+            "state_simple"
+          ],
+          "predictors": [],
+          "spec": [
+            "H0: stationary state distribution"
+          ]
+        }
+      ],
+      "event.partition": "omnibus",
+      "conditions": [
+        {
+          "attr": "month",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H31": {
+    "hypothesis_text": "The distribution of nonmissing queue_wait is heavy-tailed by the criterion max / Q3 > 100, using max = 10064936 and Q3 = 29497.",
+    "fields": {
+      "comparator": ">",
+      "ref.type": "threshold",
+      "ref.value": 100,
+      "qty.type": "ratio-contrast",
+      "qty.root": "queue_wait",
+      "qty.uncertainty.type": "none",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "queue_wait",
+          "role": "filter",
+          "values": "nonmissing",
+          "ordered": true
+        },
+        {
+          "attr": "queue_wait",
+          "role": "contrast-arm",
+          "values": "{MAX(queue_wait), QUANTILE(queue_wait, 0.75)}",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H32": {
+    "hypothesis_text": "A two-regime hidden Markov model for daily median queue_wait will have WAIC at least 10 lower than a one-regime baseline.",
+    "fields": {
+      "comparator": "<=",
+      "ref.type": "threshold",
+      "ref.value": -10,
+      "qty.type": "diff-contrast",
+      "qty.root": "MEDIAN(queue_wait)",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "WAIC",
+      "qty.uncertainty.form": "information criterion",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "hidden_markov_model",
+          "params": {
+            "states": 2
+          },
+          "outcome": [
+            "MEDIAN(queue_wait)"
+          ],
+          "predictors": [
+            "ᚦ"
+          ],
+          "spec": []
+        },
+        {
+          "family": "hidden_markov_model",
+          "params": {
+            "states": 1
+          },
+          "outcome": [
+            "MEDIAN(queue_wait)"
+          ],
+          "predictors": [
+            "ᚦ"
+          ],
+          "spec": []
+        }
+      ],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "submit_time",
+          "role": "unit-change",
+          "values": "day",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H33": {
+    "hypothesis_text": "The interquartile range of GPU_UTILIZATION_AVG is at least 90 percentage points, using Q1 = 0.0 and Q3 = 98.5.",
+    "fields": {
+      "comparator": ">=",
+      "ref.type": "threshold",
+      "ref.value": 90,
+      "qty.type": "level",
+      "qty.root": "GPU_UTILIZATION_AVG",
+      "qty.uncertainty.type": "derived",
+      "qty.uncertainty.value": "IQR",
+      "qty.uncertainty.form": "interval",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": []
+    }
+  },
+  "H34": {
+    "hypothesis_text": "Hartigan’s dip test on GPU_UTILIZATION_AVG will reject unimodality at α = 0.01.",
+    "fields": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": 0.01,
+      "qty.type": "distribution",
+      "qty.root": "GPU_UTILIZATION_AVG",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "p-value",
+      "qty.uncertainty.form": "p-value",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "hartigan_dip",
+          "params": {},
+          "outcome": [
+            "GPU_UTILIZATION_AVG"
+          ],
+          "predictors": [],
+          "spec": []
+        }
+      ],
+      "event.partition": "single",
+      "conditions": []
+    }
+  },
+  "H35": {
+    "hypothesis_text": "In host-hour aggregates derived from HOST and TIMESTAMP, at least 40% of host-hours fall into edge-utilization regimes defined as median GPU_UTILIZATION_AVG ≤ 5 or ≥ 95.",
+    "fields": {
+      "comparator": ">=",
+      "ref.type": "threshold",
+      "ref.value": 0.4,
+      "qty.type": "ratio-contrast",
+      "qty.root": "COUNT(*)",
+      "qty.uncertainty.type": "none",
+      "qty.uncertainty.value": "NA",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "qty.model": [],
+      "event.partition": "single",
+      "conditions": [
+        {
+          "cross": [
+            {
+              "attr": "HOST",
+              "role": "unit-change",
+              "values": "each",
+              "ordered": false
+            },
+            {
+              "attr": "TIMESTAMP",
+              "role": "unit-change",
+              "values": "hour",
+              "ordered": true
+            }
+          ]
+        },
+        {
+          "attr": "GPU_UTILIZATION_AVG",
+          "role": "contrast-arm",
+          "values": "{<= 5 OR >= 95, ALL}",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H36": {
+    "hypothesis_text": "A two-component Gaussian mixture model on standardized GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, and GPU_TEMPERATURE_AVG will have BIC at least 10 lower than a one-component Gaussian model.",
+    "fields": {
+      "comparator": "<=",
+      "ref.type": "threshold",
+      "ref.value": -10,
+      "qty.type": "diff-contrast",
+      "qty.root": "DISTRIBUTION(STANDARDIZE(GPU_UTILIZATION_AVG), STANDARDIZE(GPU_POWER_USAGE_AVG), STANDARDIZE(GPU_TEMPERATURE_AVG))",
+      "qty.uncertainty.type": "modeled",
+      "qty.uncertainty.value": "BIC",
+      "qty.uncertainty.form": "information criterion",
+      "qty.uncertainty.propagation": "captured",
+      "qty.model": [
+        {
+          "family": "mixture",
+          "params": {
+            "k": 2,
+            "component": "gaussian"
+          },
+          "outcome": [
+            "STANDARDIZE(GPU_UTILIZATION_AVG)",
+            "STANDARDIZE(GPU_POWER_USAGE_AVG)",
+            "STANDARDIZE(GPU_TEMPERATURE_AVG)"
+          ],
+          "predictors": [
+            "ᚦ"
+          ],
+          "spec": []
+        },
+        {
+          "family": "mixture",
+          "params": {
+            "k": 1,
+            "component": "gaussian"
+          },
+          "outcome": [
+            "STANDARDIZE(GPU_UTILIZATION_AVG)",
+            "STANDARDIZE(GPU_POWER_USAGE_AVG)",
+            "STANDARDIZE(GPU_TEMPERATURE_AVG)"
+          ],
+          "predictors": [
+            "ᚦ"
+          ],
+          "spec": []
+        }
+      ],
+      "event.partition": "single",
+      "conditions": []
+    }
+  }
+}

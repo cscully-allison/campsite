@@ -1,12 +1,33 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0,
+    "qty.type": "diff-contrast",
+    "qty.root": "MEDIAN(cpu_eff)",
+    "qty.uncertainty.type": "underspecified",
+    "qty.uncertainty.value": "NA",
+    "qty.uncertainty.form": "NA",
+    "qty.uncertainty.propagation": "NA",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "partition",
+        "role": "filter",
+        "values": "contains \"gpu\"",
+        "ordered": false
+      },
+      {
+        "attr": "gpus_requested",
+        "role": "contrast-arm",
+        "values": "{> 1, = 1}",
+        "ordered": true
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

@@ -1,0 +1,636 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.28,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "hypothesis/test title",
+    "title": "Kruskal-Wallis: H = 35899.3, df = 4, p < 1e-300 -> REJECT H0 at alpha=0.01",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "bar",
+      "role": "estimate",
+      "data": "data-d33f94bda2df02b30c3c4b6ecaaca7bd",
+      "n_rows": 5,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "rank_shift",
+        "type": "quantitative",
+        "title": "Mean rank - grand mean rank"
+       },
+       "tooltip": [
+        {
+         "field": "QUEUE_NAME",
+         "title": "Queue",
+         "type": "nominal"
+        },
+        {
+         "field": "n_jobs",
+         "format": ",",
+         "title": "n jobs",
+         "type": "quantitative"
+        },
+        {
+         "field": "median_wait_seconds",
+         "format": ".0f",
+         "title": "Median wait (s)",
+         "type": "quantitative"
+        },
+        {
+         "field": "mean_rank",
+         "format": ".0f",
+         "title": "Mean rank",
+         "type": "quantitative"
+        },
+        {
+         "field": "grand_mean_rank",
+         "format": ".0f",
+         "title": "Grand mean rank",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "mean_rank",
+        "type": "quantitative",
+        "title": "Mean mid-rank of QUEUED_WAIT_SECONDS (all 5 queues pooled)"
+       },
+       "y": {
+        "field": "label",
+        "type": "nominal",
+        "title": "Queue"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "rule",
+      "role": "reference-series",
+      "data": "data-d33f94bda2df02b30c3c4b6ecaaca7bd",
+      "n_rows": 5,
+      "datum": {},
+      "encoding": {
+       "tooltip": {
+        "field": "grand_mean_rank",
+        "type": "quantitative",
+        "title": "Grand mean rank (H0 expectation)"
+       },
+       "x": {
+        "field": "grand_mean_rank",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-d33f94bda2df02b30c3c4b6ecaaca7bd",
+      "n_rows": 5,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "median_wait_seconds",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "mean_rank",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "label",
+        "type": "nominal"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Kruskal-Wallis: H = 35899.3, df = 4, p < 1e-300 -> REJECT H0 at alpha=0.01"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "Mean rank - grand mean rank"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Mean mid-rank of QUEUED_WAIT_SECONDS (all 5 queues pooled)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Queue"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "n jobs"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "Median wait (s)"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[3]",
+    "text": "Mean rank"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[4]",
+    "text": "Grand mean rank"
+   },
+   {
+    "source": "tooltip.title@$.layer[1]",
+    "text": "Grand mean rank (H0 expectation)"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "94.0"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "135.0"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "95.0"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "101.0"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "146.0"
+   }
+  ]
+ },
+ "datasets": {
+  "data-d33f94bda2df02b30c3c4b6ecaaca7bd": {
+   "n_rows": 5,
+   "chart_line": 97,
+   "columns": {
+    "QUEUE_NAME": {
+     "lineage": {
+      "columns": [
+       "QUEUE_NAME"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "QUEUE_NAME"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 97
+    },
+    "n_jobs": {
+     "lineage": {
+      "columns": [
+       "QUEUED_WAIT_SECONDS"
+      ],
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "RANK"
+      ],
+      "kind": "aggregate",
+      "describe": "COUNT(RANK(QUEUED_WAIT_SECONDS)) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+      "detail": {
+       "by": [
+        "QUEUE_NAME"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "line": 16,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ]
+    },
+    "mean_rank": {
+     "lineage": {
+      "columns": [
+       "QUEUED_WAIT_SECONDS"
+      ],
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "agg": "MEAN",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "RANK"
+      ],
+      "kind": "aggregate",
+      "describe": "MEAN(RANK(QUEUED_WAIT_SECONDS)) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+      "detail": {
+       "by": [
+        "QUEUE_NAME"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "line": 16,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ]
+    },
+    "median_wait_seconds": {
+     "lineage": {
+      "columns": [
+       "QUEUED_WAIT_SECONDS"
+      ],
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+      "detail": {
+       "by": [
+        "QUEUE_NAME"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "line": 80,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ]
+    },
+    "grand_mean_rank": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "grand_mean_rank",
+       "line": 82
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": 82
+    },
+    "rank_shift": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "·-315785.5"
+      ],
+      "kind": "derived",
+      "describe": "·-315785.5(?)",
+      "detail": {
+       "name": "mean_rank"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "label": {
+     "lineage": {
+      "columns": [
+       "QUEUE_NAME"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "expr",
+      "describe": "(((((QUEUE_NAME + ?) + ?) + ?) + ?) + ?)",
+      "detail": {
+       "expr": "(((((QUEUE_NAME + ?) + ?) + ?) + ?) + ?)"
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried-expr",
+     "line": 97
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-d33f94bda2df02b30c3c4b6ecaaca7bd",
+   "field": "mean_rank",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "QUEUED_WAIT_SECONDS"
+     ],
+     "filters": [
+      "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+     ],
+     "group": [],
+     "agg": "MEAN",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "RANK"
+     ],
+     "kind": "aggregate",
+     "describe": "MEAN(RANK(QUEUED_WAIT_SECONDS)) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+     "detail": {
+      "by": [
+       "QUEUE_NAME"
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "line": 16,
+    "group_keys": [
+     "QUEUE_NAME"
+    ],
+    "method": "value-match",
+    "group_values": [
+     "debug",
+     "diag",
+     "lustre_scaling",
+     "nre-priority",
+     "tiny"
+    ]
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "reference-series",
+   "channel": "x",
+   "data": "data-d33f94bda2df02b30c3c4b6ecaaca7bd",
+   "field": "grand_mean_rank",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "grand_mean_rank",
+      "line": 82
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": 82
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-d33f94bda2df02b30c3c4b6ecaaca7bd",
+   "field": "mean_rank",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "QUEUED_WAIT_SECONDS"
+     ],
+     "filters": [
+      "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+     ],
+     "group": [],
+     "agg": "MEAN",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "RANK"
+     ],
+     "kind": "aggregate",
+     "describe": "MEAN(RANK(QUEUED_WAIT_SECONDS)) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+     "detail": {
+      "by": [
+       "QUEUE_NAME"
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "line": 16,
+    "group_keys": [
+     "QUEUE_NAME"
+    ],
+    "method": "value-match",
+    "group_values": [
+     "debug",
+     "diag",
+     "lustre_scaling",
+     "nre-priority",
+     "tiny"
+    ]
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "filter",
+   "line": 8,
+   "pred": "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+  },
+  {
+   "kind": "derive_column",
+   "line": 9,
+   "column": "QUEUED_WAIT_SECONDS",
+   "lineage": "QUEUED_WAIT_SECONDS WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+  },
+  {
+   "kind": "derive_column",
+   "line": 14,
+   "column": "rank",
+   "lineage": "RANK(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+  },
+  {
+   "kind": "groupby",
+   "line": 16,
+   "by": [
+    "QUEUE_NAME"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 16,
+   "op": "COUNT,MEAN",
+   "by": [
+    "QUEUE_NAME"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 22,
+   "op": "COUNT",
+   "of": "value_counts(QUEUED_WAIT_SECONDS)"
+  },
+  {
+   "kind": "groupby",
+   "line": 80,
+   "by": [
+    "QUEUE_NAME"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 80,
+   "op": "MEDIAN",
+   "by": [
+    "QUEUE_NAME"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 82,
+   "column": "grand_mean_rank",
+   "lineage": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 83,
+   "column": "rank_shift",
+   "lineage": "·-315785.5(?)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 84,
+   "column": "label",
+   "lineage": "(((((QUEUE_NAME + ?) + ?) + ?) + ?) + ?)"
+  }
+ ],
+ "tests": [],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 12,
+    "text": "---- Kruskal-Wallis H with tie correction (rank-based ANOVA) ----",
+    "tests": [
+     "anova",
+     "kruskal"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 21,
+    "text": "tie correction",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 31,
+    "text": "---- chi-square upper-tail p-value (regularized incomplete gamma, numpy only) ----",
+    "tests": [
+     "chi-square"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 38,
+    "text": "log-gamma via Stirling for large a",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 78,
+    "text": "---- summary table for plotting ----",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 12,
+    "text": "---- Kruskal-Wallis H with tie correction (rank-based ANOVA) ----",
+    "tests": [
+     "anova",
+     "kruskal"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 31,
+    "text": "---- chi-square upper-tail p-value (regularized incomplete gamma, numpy only) ----",
+    "tests": [
+     "chi-square"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 92,
+    "text": "Kruskal-Wallis: H = {:.1f}, df = {}, {} -> {}",
+    "tests": [
+     "kruskal"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

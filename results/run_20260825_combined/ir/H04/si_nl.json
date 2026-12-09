@@ -7,27 +7,24 @@
     "qty.type": "diff-of-ratio-contrast",
     "qty.root": "P(EXIT_CODE != 0)",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "D",
     "qty.uncertainty.form": "probability",
-    "qty.uncertainty.propagation": "push-forward",
+    "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
-        "outcome": "EXIT_CODE",
+        "family": "bayesian_binomial",
+        "params": {},
+        "outcome": [
+          "EXIT_CODE != 0"
+        ],
         "predictors": [
           "ALLOCATION_AWARD_CATEGORY"
         ],
-        "assumptions": [
-          "Baysean binomial"
-        ]
+        "spec": []
       }
     ],
     "event.partition": "omnibus",
     "conditions": [
-      {
-        "attr": "EXIT_CODE",
-        "role": "contrast-arm-inner",
-        "values": "{0, all}",
-        "ordered": false
-      },
       {
         "attr": "ALLOCATION_AWARD_CATEGORY",
         "role": "partition-key",
@@ -37,11 +34,12 @@
       {
         "attr": "ALLOCATION_AWARD_CATEGORY",
         "role": "contrast-arm-outer",
-        "values": "{Discretionary ,$a}",
+        "values": "{Discretionary, $a}",
         "ordered": false
       }
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

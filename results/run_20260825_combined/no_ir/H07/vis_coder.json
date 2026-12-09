@@ -1,0 +1,39 @@
+{
+  "key": "5e10d0733d4fd524bd6ee72164025edcec2b7c7eeb98f303bb7979c551e7e63c",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": "!=",
+        "evidence": [
+          "view 0 title: 'NODE_FAIL rate differs by partition (top 5 partitions)'",
+          "visible text: 'Red dashed line = pooled NODE_FAIL ra...' — bars compared against pooled rate",
+          "line 35: chi-square test of independence (rates not equal across partitions)"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "computed",
+        "evidence": [
+          "rule (reference): y=y [MEAN([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {...} *100]",
+          "line 36: overall = d['is_node_fail'].mean() * 100",
+          "visible text: 'Red dashed line = pooled NODE_FAIL ra'"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "PROPORTION(state_simple = 'NODE_FAIL')",
+        "evidence": [
+          "line 36: overall = d['is_node_fail'].mean() * 100 (pooled NODE_FAIL rate)",
+          "rule (reference): MEAN([state_simple = 'NODE_FAIL'](state_simple)) *100"
+        ]
+      }
+    ]
+  }
+}

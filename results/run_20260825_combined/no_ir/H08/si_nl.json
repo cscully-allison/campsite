@@ -1,12 +1,40 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "NOT BETWEEN",
+    "ref.type": "threshold",
+    "ref.value": 0,
+    "qty.type": "diff-contrast",
+    "qty.root": "LOGIT(P(state_simple = TIMEOUT))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "coefficient",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "logistic_regression",
+        "params": {},
+        "outcome": [
+          "state_simple = TIMEOUT"
+        ],
+        "predictors": [
+          "partition",
+          "hour"
+        ],
+        "spec": []
+      }
+    ],
+    "event.partition": "omnibus",
+    "conditions": [
+      {
+        "attr": "partition",
+        "role": "partition-key",
+        "values": "each",
+        "ordered": false
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

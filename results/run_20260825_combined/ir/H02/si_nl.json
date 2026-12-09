@@ -7,17 +7,18 @@
     "qty.type": "association",
     "qty.root": "MEDIAN(QUEUED_WAIT_SECONDS)",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "p-value",
     "qty.uncertainty.form": "p-value",
-    "qty.uncertainty.propagation": "direct",
+    "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
-        "outcome": "QUEUED_WAIT_SECONDS",
-        "predictors": [
-          "QUEUE_NAME"
+        "family": "kruskal_wallis",
+        "params": {},
+        "outcome": [
+          "QUEUED_WAIT_SECONDS"
         ],
-        "assumptions": [
-          "kruskal-wallis test"
-        ]
+        "predictors": [],
+        "spec": []
       }
     ],
     "event.partition": "omnibus",
@@ -37,5 +38,6 @@
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

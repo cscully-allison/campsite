@@ -1,0 +1,1142 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.22,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Weekly job volume vs. non-zero EXIT_CODE rate (horizontal lines = pooled rate per group, 95% Wilson CI band)",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "rect",
+      "role": "distribution",
+      "data": "data-051d4c50f350ee948845ae259308c24b",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Week Type",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "lo",
+        "type": "quantitative"
+       },
+       "y2": {
+        "field": "hi"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "rule",
+      "role": "reference-series",
+      "data": "data-051d4c50f350ee948845ae259308c24b",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Week Type",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Week Type",
+         "type": "nominal"
+        },
+        {
+         "field": "rate",
+         "format": ".4f",
+         "title": "Pooled failure rate",
+         "type": "quantitative"
+        },
+        {
+         "field": "lo",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "hi",
+         "format": ".4f",
+         "type": "quantitative"
+        }
+       ],
+       "y": {
+        "field": "rate",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "point",
+      "role": "estimate",
+      "data": "data-424d6b77d2c7195721cf027dffb391fe",
+      "n_rows": 53,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Week Type",
+        "type": "nominal",
+        "title": "Week type"
+       },
+       "size": {
+        "field": "n_jobs",
+        "type": "quantitative",
+        "title": "Weekly job count"
+       },
+       "tooltip": [
+        {
+         "field": "WEEK",
+         "title": "Week start",
+         "type": "temporal"
+        },
+        {
+         "field": "n_jobs",
+         "title": "Jobs",
+         "type": "quantitative"
+        },
+        {
+         "field": "fail_rate",
+         "format": ".3f",
+         "title": "Failure rate",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "n_jobs",
+        "type": "quantitative",
+        "title": "Jobs submitted in calendar week"
+       },
+       "y": {
+        "field": "fail_rate",
+        "type": "quantitative",
+        "title": "Share of jobs with EXIT_CODE != 0"
+       }
+      }
+     },
+     {
+      "path": "$.layer[3]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-a82251f1578b994ba4f7ffe50f0dd365",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "t",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[4]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-f7461efd3c4ff4a2a3e2dae3c2034d35",
+      "n_rows": 1,
+      "datum": {
+       "y": 5
+      },
+      "encoding": {
+       "text": {
+        "field": "lab",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "t",
+        "type": "quantitative"
+       },
+       "y": {}
+      }
+     },
+     {
+      "path": "$.layer[5]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-5f67bf43224a35359efe35600e6b3246",
+      "n_rows": 1,
+      "datum": {
+       "x": 5,
+       "y": 5
+      },
+      "encoding": {
+       "text": {
+        "field": "lab",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {}
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Weekly job volume vs. non-zero EXIT_CODE rate (horizontal lines = pooled rate per group, 95% Wilson CI band)"
+   },
+   {
+    "source": "title@$.layer[1].encoding.tooltip[1]",
+    "text": "Pooled failure rate"
+   },
+   {
+    "source": "color.title@$.layer[2]",
+    "text": "Week type"
+   },
+   {
+    "source": "size.title@$.layer[2]",
+    "text": "Weekly job count"
+   },
+   {
+    "source": "x.title@$.layer[2]",
+    "text": "Jobs submitted in calendar week"
+   },
+   {
+    "source": "y.title@$.layer[2]",
+    "text": "Share of jobs with EXIT_CODE != 0"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[0]",
+    "text": "Week start"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[1]",
+    "text": "Jobs"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[2]",
+    "text": "Failure rate"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "75th pct of weekly job counts"
+   },
+   {
+    "source": "text-mark@$.layer[5]",
+    "text": "Logistic regression: high-volume vs other, OR = 0.731, p = 0"
+   }
+  ]
+ },
+ "datasets": {
+  "data-051d4c50f350ee948845ae259308c24b": {
+   "n_rows": 2,
+   "chart_line": 56,
+   "columns": {
+    "n": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)",
+      "detail": {
+       "by": [
+        "Week Type"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 56
+    },
+    "k": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "SUM",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "SUM(?)",
+      "detail": {
+       "by": [
+        "Week Type"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 56
+    },
+    "rate": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)",
+      "detail": {
+       "by": [
+        "Week Type"
+       ]
+      },
+      "arithmetic": "ratio",
+      "operands": [
+       {
+        "columns": [],
+        "filters": [],
+        "group": [
+         [
+          "Week Type",
+          "High-volume weeks (>75th pct)"
+         ]
+        ],
+        "agg": "SUM",
+        "q": null,
+        "resampled": false,
+        "transform": [],
+        "kind": "aggregate",
+        "describe": "SUM(?) BY Week Type=High-volume weeks (>75th pct)",
+        "detail": {
+         "by": [
+          "Week Type"
+         ]
+        }
+       },
+       {
+        "columns": [],
+        "filters": [],
+        "group": [
+         [
+          "Week Type",
+          "High-volume weeks (>75th pct)"
+         ]
+        ],
+        "agg": "COUNT",
+        "q": null,
+        "resampled": false,
+        "transform": [],
+        "kind": "aggregate",
+        "describe": "COUNT(?) BY Week Type=High-volume weeks (>75th pct)",
+        "detail": {
+         "by": [
+          "Week Type"
+         ]
+        }
+       }
+      ]
+     },
+     "coverage": 1.0,
+     "line": 23,
+     "group_keys": [
+      "Week Type"
+     ],
+     "method": "value-match-derived"
+    },
+    "lo": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "proportion_confint[0]",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "test",
+      "describe": "proportion_confint[0](?)",
+      "detail": {
+       "test": "proportion_confint",
+       "groups": []
+      }
+     },
+     "coverage": 1.0,
+     "line": 25,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "hi": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "proportion_confint[1]",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "test",
+      "describe": "proportion_confint[1](?)",
+      "detail": {
+       "test": "proportion_confint",
+       "groups": []
+      }
+     },
+     "coverage": 1.0,
+     "line": 25,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-424d6b77d2c7195721cf027dffb391fe": {
+   "n_rows": 53,
+   "chart_line": 35,
+   "columns": {
+    "n_jobs": {
+     "lineage": {
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[EXIT_CODE != 0]"
+      ],
+      "kind": "aggregate",
+      "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+      "detail": {
+       "by": [
+        "WEEK"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 35
+    },
+    "n_fail": {
+     "lineage": {
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "SUM",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[EXIT_CODE != 0]"
+      ],
+      "kind": "aggregate",
+      "describe": "SUM([EXIT_CODE != 0](EXIT_CODE))",
+      "detail": {
+       "by": [
+        "WEEK"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 35
+    },
+    "fail_rate": {
+     "lineage": {
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "expr",
+      "describe": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+      "detail": {
+       "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+      }
+     },
+     "coverage": 1.0,
+     "line": 17,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-a82251f1578b994ba4f7ffe50f0dd365": {
+   "n_rows": 1,
+   "chart_line": 49,
+   "columns": {
+    "t": {
+     "lineage": {
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "PERCENTILE",
+      "q": 0.75,
+      "resampled": false,
+      "transform": [
+       "[EXIT_CODE != 0]"
+      ],
+      "kind": "aggregate",
+      "describe": "PERCENTILE(COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+      "inner": {
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "filters": [],
+       "group": [],
+       "agg": "COUNT",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[EXIT_CODE != 0]"
+       ],
+       "kind": "aggregate",
+       "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+       "detail": {
+        "by": [
+         "WEEK"
+        ]
+       }
+      }
+     },
+     "coverage": 1.0,
+     "line": 18,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-f7461efd3c4ff4a2a3e2dae3c2034d35": {
+   "n_rows": 1,
+   "chart_line": 52,
+   "columns": {
+    "t": {
+     "lineage": {
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "PERCENTILE",
+      "q": 0.75,
+      "resampled": false,
+      "transform": [
+       "[EXIT_CODE != 0]"
+      ],
+      "kind": "aggregate",
+      "describe": "PERCENTILE(COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+      "inner": {
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "filters": [],
+       "group": [],
+       "agg": "COUNT",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[EXIT_CODE != 0]"
+       ],
+       "kind": "aggregate",
+       "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+       "detail": {
+        "by": [
+         "WEEK"
+        ]
+       }
+      }
+     },
+     "coverage": 1.0,
+     "line": 18,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "lab": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "lab"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-5f67bf43224a35359efe35600e6b3246": {
+   "n_rows": 1,
+   "chart_line": 67,
+   "columns": {
+    "lab": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "lab"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "distribution",
+   "channel": "y",
+   "data": "data-051d4c50f350ee948845ae259308c24b",
+   "field": "lo",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "proportion_confint[0]",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "test",
+     "describe": "proportion_confint[0](?)",
+     "detail": {
+      "test": "proportion_confint",
+      "groups": []
+     }
+    },
+    "coverage": 1.0,
+    "line": 25,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "distribution",
+   "channel": "y2",
+   "data": "data-051d4c50f350ee948845ae259308c24b",
+   "field": "hi",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "proportion_confint[1]",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "test",
+     "describe": "proportion_confint[1](?)",
+     "detail": {
+      "test": "proportion_confint",
+      "groups": []
+     }
+    },
+    "coverage": 1.0,
+    "line": 25,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "reference-series",
+   "channel": "y",
+   "data": "data-051d4c50f350ee948845ae259308c24b",
+   "field": "rate",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "COUNT(?)",
+     "detail": {
+      "by": [
+       "Week Type"
+      ]
+     },
+     "arithmetic": "ratio",
+     "operands": [
+      {
+       "columns": [],
+       "filters": [],
+       "group": [
+        [
+         "Week Type",
+         "High-volume weeks (>75th pct)"
+        ]
+       ],
+       "agg": "SUM",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "SUM(?) BY Week Type=High-volume weeks (>75th pct)",
+       "detail": {
+        "by": [
+         "Week Type"
+        ]
+       }
+      },
+      {
+       "columns": [],
+       "filters": [],
+       "group": [
+        [
+         "Week Type",
+         "High-volume weeks (>75th pct)"
+        ]
+       ],
+       "agg": "COUNT",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "COUNT(?) BY Week Type=High-volume weeks (>75th pct)",
+       "detail": {
+        "by": [
+         "Week Type"
+        ]
+       }
+      }
+     ]
+    },
+    "coverage": 1.0,
+    "line": 23,
+    "group_keys": [
+     "Week Type"
+    ],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-424d6b77d2c7195721cf027dffb391fe",
+   "field": "n_jobs",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "EXIT_CODE"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "[EXIT_CODE != 0]"
+     ],
+     "kind": "aggregate",
+     "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+     "detail": {
+      "by": [
+       "WEEK"
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 35
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-424d6b77d2c7195721cf027dffb391fe",
+   "field": "fail_rate",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "EXIT_CODE"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "expr",
+     "describe": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+     "detail": {
+      "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+     }
+    },
+    "coverage": 1.0,
+    "line": 17,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[3]",
+   "role": "reference",
+   "channel": "x",
+   "data": "data-a82251f1578b994ba4f7ffe50f0dd365",
+   "field": "t",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "EXIT_CODE"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 0.75,
+     "resampled": false,
+     "transform": [
+      "[EXIT_CODE != 0]"
+     ],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+     "inner": {
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[EXIT_CODE != 0]"
+      ],
+      "kind": "aggregate",
+      "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+      "detail": {
+       "by": [
+        "WEEK"
+       ]
+      }
+     }
+    },
+    "coverage": 1.0,
+    "line": 18,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[4]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-f7461efd3c4ff4a2a3e2dae3c2034d35",
+   "field": "t",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "EXIT_CODE"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 0.75,
+     "resampled": false,
+     "transform": [
+      "[EXIT_CODE != 0]"
+     ],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+     "inner": {
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[EXIT_CODE != 0]"
+      ],
+      "kind": "aggregate",
+      "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+      "detail": {
+       "by": [
+        "WEEK"
+       ]
+      }
+     }
+    },
+    "coverage": 1.0,
+    "line": 18,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "derive_column",
+   "line": 11,
+   "column": "QUEUED_TS",
+   "lineage": "QUEUED_TIMESTAMP"
+  },
+  {
+   "kind": "derive_column",
+   "line": 13,
+   "column": "WEEK",
+   "lineage": "QUEUED_TIMESTAMP"
+  },
+  {
+   "kind": "derive_column",
+   "line": 14,
+   "column": "FAIL",
+   "lineage": "EXIT_CODE"
+  },
+  {
+   "kind": "groupby",
+   "line": 16,
+   "by": [
+    "QUEUED_TIMESTAMP"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 16,
+   "op": "COUNT,SUM",
+   "by": [
+    "QUEUED_TIMESTAMP"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 17,
+   "column": "fail_rate",
+   "lineage": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+  },
+  {
+   "kind": "aggregate",
+   "line": 18,
+   "op": "PERCENTILE",
+   "of": "COUNT([EXIT_CODE != 0](EXIT_CODE))"
+  },
+  {
+   "kind": "label",
+   "line": 19,
+   "pred": "[EXIT_CODE != 0](EXIT_CODE) > 17814.0",
+   "true": "High-volume weeks (>75th pct)",
+   "false": "Other weeks"
+  },
+  {
+   "kind": "derive_column",
+   "line": 19,
+   "column": "Week Type",
+   "lineage": "?"
+  },
+  {
+   "kind": "groupby",
+   "line": 23,
+   "by": [
+    "Week Type"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 23,
+   "op": "COUNT,SUM",
+   "by": [
+    "Week Type"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 24,
+   "column": "rate",
+   "lineage": "(SUM(?) / COUNT(?))"
+  },
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    "SUM(?)",
+    "COUNT(?)"
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "outputs": {},
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "derive_column",
+   "line": 26,
+   "column": "lo",
+   "lineage": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 27,
+   "column": "hi",
+   "lineage": "?"
+  },
+  {
+   "kind": "model",
+   "line": 30,
+   "name": "Logit",
+   "module": "statsmodels.discrete.discrete_model",
+   "args": [
+    "?",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [],
+    [
+     "const",
+     "high"
+    ]
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 30,
+   "name": "Logit",
+   "endog": "FAIL",
+   "exog": [
+    "high"
+   ],
+   "formula": "None"
+  }
+ ],
+ "tests": [
+  {
+   "kind": "test",
+   "line": 25,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    "SUM(?)",
+    "COUNT(?)"
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "outputs": {},
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "model",
+   "line": 30,
+   "name": "Logit",
+   "module": "statsmodels.discrete.discrete_model",
+   "args": [
+    "?",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [],
+    [
+     "const",
+     "high"
+    ]
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 30,
+   "name": "Logit",
+   "endog": "FAIL",
+   "exog": [
+    "high"
+   ],
+   "formula": "None"
+  }
+ ],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 21,
+    "text": "Job-level group comparison (pooled rates + Wald CI + logistic regression test)",
+    "tests": [
+     "logistic",
+     "regression"
+    ],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 21,
+    "text": "Job-level group comparison (pooled rates + Wald CI + logistic regression test)",
+    "tests": [
+     "logistic",
+     "regression"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 33,
+    "text": "Logistic regression: high-volume vs other, OR = {:.3f}, p = {:.3g}",
+    "tests": [
+     "logistic",
+     "regression"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

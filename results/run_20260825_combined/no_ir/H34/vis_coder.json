@@ -1,0 +1,31 @@
+{
+  "key": "68bdbf73c35fd1d0405db323d1d1a4c2794ec1fa472b1113362cd5d9ad8bf3e7",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root",
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "DISTRIBUTION(GPU_UTILIZATION_AVG)",
+        "evidence": [
+          "title view 0: \"Hartigan's dip test for GPU_UTILIZATION_AVG: observed dip vs. unimodal null\"",
+          "line 123: dip_obs = dip_statistic(sample_j)",
+          "text panel: 'n = 2000 sampled rows | observed dip = 0.26000 | ... REJECT unimodality at alpha=0.01'"
+        ]
+      },
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"hartigan_dip\", \"params\": {}, \"outcome\": [\"GPU_UTILIZATION_AVG\"], \"predictors\": [], \"spec\": [\"uniform unimodal null, B=500 bootstrap replicates\"]}]",
+        "evidence": [
+          "lines 6-8: Hartigan's dip statistic (exact, from the least-concave-majorant / greatest-convex-minorant algorithm)",
+          "line 123: dip_obs = dip_statistic(sample_j)",
+          "lines 125-127: # ---- Null distribution: uniform reference (Hartigan's recommendation) ----; B = 500; null_dips = np.empty(B)",
+          "visible text: 'p = 0.0020 | REJECT unimodality at alpha=0.01'"
+        ]
+      }
+    ]
+  }
+}

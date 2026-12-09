@@ -1,0 +1,810 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.04,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on y",
+    "title": "Hill plot: is the tail index of REQUESTED_CORE_HOURS below 2? n = 183,887 jobs with REQUESTED_CORE_HOURS > 327.11; 95% of tail cut-offs give a 95% CI entirely below 2",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "area",
+      "role": "interval",
+      "data": "data-6de56c0e9add6fdff6db34b1001fae75",
+      "n_rows": 242,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "k_tail_size",
+        "type": "quantitative",
+        "title": "k = number of largest order statistics used (log scale)"
+       },
+       "y": {
+        "field": "ci_lower",
+        "type": "quantitative",
+        "title": "Hill tail index estimate (with 95% CI)"
+       },
+       "y2": {
+        "field": "ci_upper"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "line",
+      "role": "estimate",
+      "data": "data-6de56c0e9add6fdff6db34b1001fae75",
+      "n_rows": 242,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "k_tail_size",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "hill_index",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "point",
+      "role": "distribution",
+      "data": "data-6de56c0e9add6fdff6db34b1001fae75",
+      "n_rows": 242,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Supports hypothesis",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "k_tail_size",
+         "title": "k (tail size)",
+         "type": "quantitative"
+        },
+        {
+         "field": "tail_fraction_pct",
+         "format": ".2f",
+         "title": "% of tail sample",
+         "type": "quantitative"
+        },
+        {
+         "field": "threshold_value",
+         "format": ",.1f",
+         "title": "cut-off core-hours",
+         "type": "quantitative"
+        },
+        {
+         "field": "hill_index",
+         "format": ".3f",
+         "title": "Hill index",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_lower",
+         "format": ".3f",
+         "title": "CI lower",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_upper",
+         "format": ".3f",
+         "title": "CI upper",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "k_tail_size",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "hill_index",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[3]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-c6edbe51ec2ab94f66da8db459fddcd9",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[4]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-bf42ed97130db31f018eaf2b0f0b2faa",
+      "n_rows": 1,
+      "datum": {
+       "x": 8
+      },
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Hill plot: is the tail index of REQUESTED_CORE_HOURS below 2? n = 183,887 jobs with REQUESTED_CORE_HOURS > 327.11; 95% of tail cut-offs give a 95% CI entirely below 2"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "k = number of largest order statistics used (log scale)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Hill tail index estimate (with 95% CI)"
+   },
+   {
+    "source": "title@$.layer[2].encoding.color.legend",
+    "text": "Decision at 95% confidence"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[0]",
+    "text": "k (tail size)"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[1]",
+    "text": "% of tail sample"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[2]",
+    "text": "cut-off core-hours"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[3]",
+    "text": "Hill index"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[4]",
+    "text": "CI lower"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[5]",
+    "text": "CI upper"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "Hill index = 2 (finite-variance boundary)"
+   }
+  ]
+ },
+ "datasets": {
+  "data-6de56c0e9add6fdff6db34b1001fae75": {
+   "n_rows": 242,
+   "chart_line": 55,
+   "columns": {
+    "k_tail_size": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "k_tail_size"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "tail_fraction_pct": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "tail_fraction_pct"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "threshold_value": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "threshold_value"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "hill_index": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "hill_index"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "ci_lower": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "ci_lower"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "ci_upper": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "ci_upper"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "Supports hypothesis": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Supports hypothesis",
+       "line": 41
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": 41
+    }
+   }
+  },
+  "data-c6edbe51ec2ab94f66da8db459fddcd9": {
+   "n_rows": 1,
+   "chart_line": 86,
+   "columns": {
+    "y": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       2.0
+      ],
+      "describe": "literal [2.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  },
+  "data-bf42ed97130db31f018eaf2b0f0b2faa": {
+   "n_rows": 1,
+   "chart_line": 90,
+   "columns": {
+    "y": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       2.0
+      ],
+      "describe": "literal [2.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "interval",
+   "channel": "x",
+   "data": "data-6de56c0e9add6fdff6db34b1001fae75",
+   "field": "k_tail_size",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "k_tail_size"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "interval",
+   "channel": "y",
+   "data": "data-6de56c0e9add6fdff6db34b1001fae75",
+   "field": "ci_lower",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "ci_lower"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "interval",
+   "channel": "y2",
+   "data": "data-6de56c0e9add6fdff6db34b1001fae75",
+   "field": "ci_upper",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "ci_upper"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-6de56c0e9add6fdff6db34b1001fae75",
+   "field": "k_tail_size",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "k_tail_size"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-6de56c0e9add6fdff6db34b1001fae75",
+   "field": "hill_index",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "hill_index"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "distribution",
+   "channel": "x",
+   "data": "data-6de56c0e9add6fdff6db34b1001fae75",
+   "field": "k_tail_size",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "k_tail_size"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "distribution",
+   "channel": "y",
+   "data": "data-6de56c0e9add6fdff6db34b1001fae75",
+   "field": "hill_index",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "hill_index"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[3]",
+   "role": "reference",
+   "channel": "y",
+   "data": "data-c6edbe51ec2ab94f66da8db459fddcd9",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      2.0
+     ],
+     "describe": "literal [2.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[4]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-bf42ed97130db31f018eaf2b0f0b2faa",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      2.0
+     ],
+     "describe": "literal [2.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "derive_column",
+   "line": 40,
+   "column": "ci_upper_below_2",
+   "lineage": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 41,
+   "column": "Supports hypothesis",
+   "lineage": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 98,
+   "op": "MEAN",
+   "of": "[ci_upper < 2](?)"
+  }
+ ],
+ "tests": [],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 9,
+    "text": "95% normal critical value",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 11,
+    "text": "--- Data: strictly positive requested core hours above the specified threshold ---",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 15,
+    "text": "descending order statistics",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 20,
+    "text": "--- Hill estimator sweep over tail sizes k ---",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 21,
+    "text": "Hill(k) = (1/k) * sum_{i=1..k} log(X_(i)) - log(X_(k+1))",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 22,
+    "text": "use as much of the tail as available",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 28,
+    "text": "asymptotic SE of Hill estimator",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 20,
+    "text": "--- Hill estimator sweep over tail sizes k ---",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 21,
+    "text": "Hill(k) = (1/k) * sum_{i=1..k} log(X_(i)) - log(X_(k+1))",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 28,
+    "text": "asymptotic SE of Hill estimator",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 36,
+    "text": "hill_index",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 61,
+    "text": "Hill tail index estimate (with 95% CI)",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 67,
+    "text": "hill_index:Q",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 72,
+    "text": "hill_index:Q",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 80,
+    "text": "hill_index:Q",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 80,
+    "text": "Hill index",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 90,
+    "text": "Hill index = 2 (finite-variance boundary)",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 108,
+    "text": "Hill plot: is the tail index of REQUESTED_CORE_HOURS below 2?",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

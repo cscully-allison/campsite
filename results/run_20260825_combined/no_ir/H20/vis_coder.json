@@ -1,0 +1,38 @@
+{
+  "key": "78f3b824ba51db66f6b7eae104f9d1fede4e87d003b77e1da481ef572837e490",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": "<",
+        "evidence": [
+          "Visible text: 'Robust (Huber) slope = 0.686  95% CI [0.679, 0.693]  | H: CI upper < 1 -> SUPPORTED  (n=200,000)'",
+          "view 0: dashed reference line y=slope_one, title '(dashed = slope 1)'"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "title: 'dashed = slope 1'",
+          "text: 'H: CI upper < 1 -> SUPPORTED'",
+          "line (estimate): y=slope_one"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "1",
+        "evidence": [
+          "text: 'H: CI upper < 1 -> SUPPORTED'",
+          "title: '(dashed = slope 1)'"
+        ]
+      }
+    ]
+  }
+}

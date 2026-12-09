@@ -1,0 +1,893 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.06,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on y",
+    "title": "Hill estimator of Pareto tail index for REQUESTED_CORE_HOURS (threshold 327.11104), 95% CI vs alpha = 2",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "area",
+      "role": "interval",
+      "data": "data-49d19ed44be5047f921558eb76fd47f1",
+      "n_rows": 250,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "k",
+         "type": "quantitative"
+        },
+        {
+         "field": "threshold",
+         "type": "quantitative"
+        },
+        {
+         "field": "alpha",
+         "type": "quantitative"
+        },
+        {
+         "field": "lo",
+         "type": "quantitative"
+        },
+        {
+         "field": "hi",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "k",
+        "type": "quantitative",
+        "title": "k = number of top order statistics used"
+       },
+       "y": {
+        "field": "lo",
+        "type": "quantitative",
+        "title": "Hill tail index alpha (= 1/gamma)"
+       },
+       "y2": {
+        "field": "hi"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "line",
+      "role": "estimate",
+      "data": "data-49d19ed44be5047f921558eb76fd47f1",
+      "n_rows": 250,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "k",
+         "type": "quantitative"
+        },
+        {
+         "field": "threshold",
+         "type": "quantitative"
+        },
+        {
+         "field": "alpha",
+         "type": "quantitative"
+        },
+        {
+         "field": "lo",
+         "type": "quantitative"
+        },
+        {
+         "field": "hi",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "k",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "alpha",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-c6edbe51ec2ab94f66da8db459fddcd9",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[3]",
+      "mark": "rule",
+      "role": "interval",
+      "data": "data-9f626e5f54ef8ff9b320808ccf557394",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "k",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "lo",
+        "type": "quantitative"
+       },
+       "y2": {
+        "field": "hi"
+       }
+      }
+     },
+     {
+      "path": "$.layer[4]",
+      "mark": "point",
+      "role": "estimate",
+      "data": "data-9f626e5f54ef8ff9b320808ccf557394",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "k",
+         "type": "quantitative"
+        },
+        {
+         "field": "alpha",
+         "type": "quantitative"
+        },
+        {
+         "field": "lo",
+         "type": "quantitative"
+        },
+        {
+         "field": "hi",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "k",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "alpha",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[5]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-9f626e5f54ef8ff9b320808ccf557394",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "k",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "hi",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Hill estimator of Pareto tail index for REQUESTED_CORE_HOURS (threshold 327.11104), 95% CI vs alpha = 2"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "k = number of top order statistics used"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Hill tail index alpha (= 1/gamma)"
+   },
+   {
+    "source": "text-mark@$.layer[5]",
+    "text": "threshold=327.11, k=183887: alpha=0.349 [0.347, 0.351] -> SUPPORTS (CI upper < 2)"
+   }
+  ]
+ },
+ "datasets": {
+  "data-49d19ed44be5047f921558eb76fd47f1": {
+   "n_rows": 250,
+   "chart_line": 46,
+   "columns": {
+    "k": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "k"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "threshold": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "threshold"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "alpha": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "alpha"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "lo": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "lo"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "hi": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "hi"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-c6edbe51ec2ab94f66da8db459fddcd9": {
+   "n_rows": 1,
+   "chart_line": 59,
+   "columns": {
+    "y": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       2.0
+      ],
+      "describe": "literal [2.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  },
+  "data-9f626e5f54ef8ff9b320808ccf557394": {
+   "n_rows": 1,
+   "chart_line": 70,
+   "columns": {
+    "k": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "k"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "alpha": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "alpha"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "lo": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "lo"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "hi": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "hi"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "interval",
+   "channel": "x",
+   "data": "data-49d19ed44be5047f921558eb76fd47f1",
+   "field": "k",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "k"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "interval",
+   "channel": "y",
+   "data": "data-49d19ed44be5047f921558eb76fd47f1",
+   "field": "lo",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "lo"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "interval",
+   "channel": "y2",
+   "data": "data-49d19ed44be5047f921558eb76fd47f1",
+   "field": "hi",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "hi"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-49d19ed44be5047f921558eb76fd47f1",
+   "field": "k",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "k"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-49d19ed44be5047f921558eb76fd47f1",
+   "field": "alpha",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "alpha"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "reference",
+   "channel": "y",
+   "data": "data-c6edbe51ec2ab94f66da8db459fddcd9",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      2.0
+     ],
+     "describe": "literal [2.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[3]",
+   "role": "interval",
+   "channel": "x",
+   "data": "data-9f626e5f54ef8ff9b320808ccf557394",
+   "field": "k",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "k"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[3]",
+   "role": "interval",
+   "channel": "y",
+   "data": "data-9f626e5f54ef8ff9b320808ccf557394",
+   "field": "lo",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "lo"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[3]",
+   "role": "interval",
+   "channel": "y2",
+   "data": "data-9f626e5f54ef8ff9b320808ccf557394",
+   "field": "hi",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "hi"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[4]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-9f626e5f54ef8ff9b320808ccf557394",
+   "field": "k",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "k"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[4]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-9f626e5f54ef8ff9b320808ccf557394",
+   "field": "alpha",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "alpha"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[5]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-9f626e5f54ef8ff9b320808ccf557394",
+   "field": "k",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "k"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[5]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-9f626e5f54ef8ff9b320808ccf557394",
+   "field": "hi",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "hi"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  }
+ ],
+ "events": [],
+ "tests": [],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 14,
+    "text": "---- Hill estimator at the stated threshold ----",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 17,
+    "text": "tail index gamma = 1/alpha",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 19,
+    "text": "Asymptotic SE of gamma is gamma/sqrt(k)  ->  delta-method SE for alpha = alpha/sqrt(k)",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 24,
+    "text": "---- Hill plot: alpha as a function of number of top order statistics k ----",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 25,
+    "text": "descending",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 32,
+    "text": "Hill gamma using k upper order stats",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 14,
+    "text": "---- Hill estimator at the stated threshold ----",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 24,
+    "text": "---- Hill plot: alpha as a function of number of top order statistics k ----",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 32,
+    "text": "Hill gamma using k upper order stats",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 48,
+    "text": "Hill tail index alpha (= 1/gamma)",
+    "tests": [
+     "hill"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 82,
+    "text": "Hill estimator of Pareto tail index for REQUESTED_CORE_HOURS (threshold 327.11104), 95% CI vs alpha = 2",
+    "tests": [
+     "hill",
+     "pareto"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

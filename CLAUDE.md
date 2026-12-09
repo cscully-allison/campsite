@@ -25,6 +25,27 @@ black campsite/
 
 There is no lint step (no mypy/flake8 configured). `watch.sh` provides esbuild watch mode but requires `inotifywait` (Linux only).
 
+### SI extraction v2 (`campsite/campsite_lib/extract/`)
+
+Post-hoc extraction and evaluation, run over a finished pipeline run (the pipeline itself still uses the legacy extractors in-run):
+
+```bash
+# Re-extract a run with the new extractors → new run dir results/<run>_v2_<stamp>
+python -m campsite.campsite_lib.extract.run results/<run> [--comments] [--coder] [--offline] [--retrace]
+# Score extractors against the human codes (dev/test split in extract/gt_split.json)
+python -m campsite.campsite_lib.extract.evaluate results/run_20260825_combined --extractor v2|v2llm|legacy --split test
+# Tests that need the real numpy/pandas/altair stack (tests/conftest.py stubs them)
+pytest tests_real -v
+```
+
+- `codebook.py` / `values.py`: canonical vocabulary (human coding is canonical), lenient parser for the human code syntax, structural normalisation. `compare.py`: codebook-based comparator (also used by `recompare.py`); comparator / ref.value are orientation-aware via `orientation.py` (`a - b >= k` ≡ `b - a <= -k`, operand order from the NL model list, the IR AST and the VIS `delta = a - b`; callers pass `orders_for(...)`).
+- `ir_extractor.py`: deterministic IR rules over the AST with LET bindings resolved; `ir_comments.py`: LLM channel for IR comments.
+- `vis_trace.py` (runtime tracer), `vis_views.py`, `vis_static.py`, `vis_facts.py` → `vis_facts.json`; `vis_fields.py` (deterministic VIS rules); `vis_coder.py` (LLM coder for the residue, limited to `CODER_FIELDS`).
+- Ground truth: `ground_truth.py` (comparisons + `corrections.json` + `gt_overrides.json`); adjudications live in `results/run_20260825_combined/gt_adjudication.md` and are applied by `build_gt_overrides.py` there.
+- NL ground truth is the standardized coding sheet `normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx` (output of `apply_review.py` over the vocabulary review). `python -m campsite.campsite_lib.extract.build_nl_gt` turns it into `extract/nl_ground_truth.json` (read by `ground_truth.py`; the `nl` entries in `corrections.json` are no longer applied) and `normalized_ground_truth_docs/NL_ground_truth_standardized.csv` (pipeline / `recompare` input). Rerun it after editing the sheet, then refresh `si_nl.json` in source runs. Propagation notes and open review items: `normalized_ground_truth_docs/PROPAGATION.md`.
+- Canonical vocabulary follows the review workbook's Codebook/Families sheets (`PROPORTION`, `COUNT(*)`, `QUANTILE(x, q)`, `ASSOCIATION`, `ALL`/`COMPLEMENT`, `{"cross": [...]}`, unit-change = time column + grain, qty.model `{family, params, outcome, predictors, spec}`). `codebook.normalize` maps legacy forms (old IR/VIS codes, current extractor output) onto it; `values.canonicalize` does this for expressions while `parse_expr` keeps the parse-level forms `si_exec` executes. The IR/VIS extractors keep working names internally (CORR, PERCENTILE, cross-product) and convert at their output boundary with `codebook.to_canonical` / `canonical_fields` (display form; invariant `normalize(v) == normalize(to_canonical(v))`); `ir_comments` (`ir-comments-v3`) and `vis_coder` (`vis-coder-v2`) prompts use the standardized vocabulary, and their output and the coder's worked examples go through the same converter. Pre-change LLM caches are archived in `results/<run>/_llm_cache_pre_vocab.tar.gz`.
+- LLM results are cached next to artifacts (`ir_comment_si.json`, `vis_coder.json`); `CAMPSITE_OFFLINE=1` / `--offline` uses caches only. Datasets are cached as parquet in `data/cache/`; GPU Node is traced on a 5M-row sample.
+
 ## Environment Variables
 
 | Variable | Purpose |
@@ -57,7 +78,9 @@ The TypeScript frontend (`src/campsite.ts`) reads those traitlets from the widge
 
 **Direct path** (`/direct_analyze`): skips the conversation manager, runs `hypothesis_node → artifact_gen_node` directly via `direct_analysis()`.
 
-**Validation path** (`/check_pipeline`): runs the direct path then threads the result through `NLExtractor` + `SICheckRunner` to verify semantic invariants across representations.
+**Validation path** (`Campsite.check_pipeline`, server `/parse`): runs the direct path, then `extract.check.check_artifacts` — NL values via `NLExtractor`, the IR extractor, the VIS tracer + rules on the widget's loaded DataFrame, and the structural comparator. These are the same extractors as the post-hoc `extract.run`.
+
+**Experiment pipeline** (`pipeline/`): `PipelineRunner` only generates artifacts (IR, code, Vega-Lite spec) and writes the NL ground truth (`si_nl.json`) and costs. IR / VIS SI extraction, comparisons, violations and `campsite.db` are produced post-hoc by `python -m campsite.campsite_lib.extract.run <run>` into a new run directory. `pipeline/si_comparators.py` only holds the shared comparison record types.
 
 ### LangGraph State Machine (`analysis_graph.py`)
 
@@ -79,9 +102,8 @@ The library validates that a natural-language hypothesis → formal IR → Vega-
 - **`ir_ast.py`**: Dataclass AST for the formal hypothesis language. A `Hypothesis(event, across_partition?, within_partition?)` where `event` is a `Comparison(quantity, comparator, referent)`. Quantities can be raw `Expr`, `Estimand` (`Expectation`/`Contrast`), or `RV` (estimand with uncertainty distribution). The token `ᚦ` (Thorn, U+16A6) represents an intentionally unspecified value.
 - **`ir_parser.py`**: Lark Earley parser that converts formal hypothesis strings to the IR AST. On parse failure, attempts partial recovery by splitting at the top-level comparator and parsing each segment independently.
 - **`nl_extractors.py`**: One `NLFieldExtractor` subclass per canonical field. `NLExtractor.extract_all(nl)` runs all extractors and returns `dict[str, ExtractedValue]`. These use LLM calls to extract structured field values from natural language.
-- **`si_checkers.py`**: One `CanonicalFieldChecker` subclass per canonical field. Each checker receives the NL-extracted value and independently extracts the same field from the IR AST and the Vega-Lite artifact, then runs existence and cross-representation pairwise checks. `SICheckRunner.run_all()` orchestrates all checkers; `run_ir_only()` skips NL extraction for speed.
-- **`contracts.py`**: Allowed Vega-Lite marks and encoding channels (used by checkers).
-- **`vega_utils.py`**: Stateless helpers for traversing Vega-Lite specs.
+- **`extract/`**: IR and VIS extraction, the codebook and the structural comparator (see "SI extraction v2" above).
+- **`contracts.py`**: Allowed Vega-Lite marks and encoding channels (used by `artifact_gen`) and the NL extractors' vocabularies.
 
 ### Frontend (`src/campsite.ts`)
 

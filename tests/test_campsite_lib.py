@@ -1,3 +1,4 @@
+from pathlib import Path
 """Tests for the Campsite Python backend."""
 
 import pytest
@@ -534,875 +535,6 @@ class TestIRParser:
         assert d["body"]["event"]["comparator"] == ">"
 
 
-class TestSICheckers:
-    """Tests for the canonical field semantic invariant checkers."""
-
-    # -- IR Fixtures --
-
-    SIMPLE_EXPECTATION_IR = {
-        "type": "hypothesis",
-        "event": {
-            "type": "comparison",
-            "quantity": {
-                "type": "expectation",
-                "expr": {
-                    "type": "conditioned_expr",
-                    "expr": {"type": "attr", "name": "x"},
-                    "predicate": {"type": "predicate", "kind": "comparison", "attr": "y", "comparator": "=", "value": 1},
-                },
-            },
-            "comparator": ">",
-            "referent": {"type": "const", "value": 0},
-        },
-    }
-
-    CONTRAST_IR = {
-        "type": "hypothesis",
-        "event": {
-            "type": "comparison",
-            "quantity": {
-                "type": "contrast",
-                "lhs": {
-                    "type": "expectation",
-                    "expr": {
-                        "type": "conditioned_expr",
-                        "expr": {"type": "attr", "name": "x"},
-                        "predicate": {"type": "predicate", "kind": "comparison", "attr": "g", "comparator": "=", "value": 1},
-                    },
-                },
-                "op": "-",
-                "rhs": {
-                    "type": "expectation",
-                    "expr": {
-                        "type": "conditioned_expr",
-                        "expr": {"type": "attr", "name": "x"},
-                        "predicate": {"type": "predicate", "kind": "comparison", "attr": "g", "comparator": "=", "value": 0},
-                    },
-                },
-            },
-            "comparator": ">",
-            "referent": {"type": "const", "value": 0},
-        },
-    }
-
-    RV_IR = {
-        "type": "hypothesis",
-        "event": {
-            "type": "comparison",
-            "quantity": {
-                "type": "rv",
-                "distribution": "bootstrap",
-                "estimand": {
-                    "type": "expectation",
-                    "expr": {
-                        "type": "conditioned_expr",
-                        "expr": {"type": "attr", "name": "x"},
-                        "predicate": {"type": "predicate", "kind": "comparison", "attr": "y", "comparator": "=", "value": 1},
-                    },
-                },
-            },
-            "comparator": "BETWEEN",
-            "referent": {"type": "const", "value": [0, 1]},
-        },
-    }
-
-    UNDERSPECIFIED_IR = {
-        "type": "hypothesis",
-        "event": {
-            "type": "comparison",
-            "quantity": {"type": "expectation", "expr": {"type": "attr", "name": "x"}},
-            "comparator": "\u16A6",
-            "referent": {"type": "const", "value": 5},
-        },
-    }
-
-    EMPTY_EVENT_IR = {"type": "hypothesis", "event": {}}
-
-    CONDITIONED_EVENT_IR = {
-        "type": "hypothesis",
-        "event": {
-            "type": "comparison",
-            "quantity": {
-                "type": "expectation",
-                "expr": {
-                    "type": "conditioned_expr",
-                    "expr": {"type": "attr", "name": "x"},
-                    "predicate": {
-                        "type": "predicate",
-                        "kind": "conjunction",
-                        "lhs": {"type": "predicate", "kind": "comparison", "attr": "a", "comparator": "=", "value": 1},
-                        "rhs": {"type": "predicate", "kind": "comparison", "attr": "b", "comparator": "=", "value": 2},
-                    },
-                },
-            },
-            "comparator": ">",
-            "referent": {"type": "const", "value": 5},
-        },
-    }
-
-    QUANTITY_REFERENT_IR = {
-        "type": "hypothesis",
-        "event": {
-            "type": "comparison",
-            "quantity": {
-                "type": "expectation",
-                "expr": {
-                    "type": "conditioned_expr",
-                    "expr": {"type": "attr", "name": "x"},
-                    "predicate": {"type": "predicate", "kind": "comparison", "attr": "a", "comparator": "=", "value": 1},
-                },
-            },
-            "comparator": ">",
-            "referent": {
-                "type": "expectation",
-                "expr": {
-                    "type": "conditioned_expr",
-                    "expr": {"type": "attr", "name": "x"},
-                    "predicate": {"type": "predicate", "kind": "comparison", "attr": "a", "comparator": "=", "value": 0},
-                },
-            },
-        },
-    }
-
-    # -- ComparatorChecker tests --
-
-    def test_comparator_extracts_valid(self):
-        from campsite.campsite_lib.si_checkers import ComparatorChecker
-
-        checker = ComparatorChecker()
-        result = checker.extract_from_ir(self.SIMPLE_EXPECTATION_IR)
-        assert result.value == {"direction": "greater", "strictness": "strict", "polarity": "na", "form": "binary"}
-        assert result.exists is True
-
-    def test_comparator_missing_in_empty_event(self):
-        from campsite.campsite_lib.si_checkers import ComparatorChecker
-
-        checker = ComparatorChecker()
-        result = checker.extract_from_ir(self.EMPTY_EVENT_IR)
-        assert result.exists is False
-
-    def test_comparator_invalid_not_in_valid_set(self):
-        from campsite.campsite_lib.si_checkers import ComparatorChecker
-
-        ir = {
-            "type": "hypothesis",
-            "event": {"type": "comparison", "quantity": {}, "comparator": "~~", "referent": {"value": 0}},
-        }
-        checker = ComparatorChecker()
-        result = checker.extract_from_ir(ir)
-        # Invalid operator gets unspecified decomposition
-        assert result.value == {"direction": "none", "strictness": "na", "polarity": "na", "form": "unspecified"}
-        assert result.exists is False
-
-    def test_comparator_thorn_is_unspecified(self):
-        """Thorn character should be extracted as unspecified decomposition."""
-        from campsite.campsite_lib.si_checkers import ComparatorChecker
-
-        checker = ComparatorChecker()
-        result = checker.extract_from_ir(self.UNDERSPECIFIED_IR)
-        assert result.value == {"direction": "none", "strictness": "na", "polarity": "na", "form": "unspecified"}
-        assert result.exists is True
-
-    def test_comparator_existence_violation_on_missing(self):
-        from campsite.campsite_lib.si_checkers import ComparatorChecker
-
-        checker = ComparatorChecker()
-        violations = checker.check(ir=self.EMPTY_EVENT_IR)
-        ids = [v.invariantID for v in violations]
-        assert "comparator-EX-IR" in ids
-
-    def test_comparator_no_violation_on_valid(self):
-        from campsite.campsite_lib.si_checkers import ComparatorChecker
-
-        checker = ComparatorChecker()
-        violations = checker.check(ir=self.SIMPLE_EXPECTATION_IR)
-        ex_violations = [v for v in violations if "EX-IR" in v.invariantID and "comparator" in v.invariantID]
-        assert len(ex_violations) == 0
-
-    # -- RefTypeChecker tests --
-
-    def test_referent_extracts_constant(self):
-        """Const referent should be categorized as 'threshold'."""
-        from campsite.campsite_lib.si_checkers import RefTypeChecker
-
-        checker = RefTypeChecker()
-        result = checker.extract_from_ir(self.SIMPLE_EXPECTATION_IR)
-        assert result.value == "threshold"
-        assert result.exists is True
-
-    def test_referent_extracts_absent_for_unspecified(self):
-        """Unspecified referent should be categorized as 'absent'."""
-        from campsite.campsite_lib.si_checkers import RefTypeChecker
-
-        ir = {
-            "type": "hypothesis",
-            "event": {
-                "type": "comparison",
-                "quantity": {"type": "attr", "name": "x"},
-                "comparator": ">",
-                "referent": {"type": "unspecified"},
-            },
-        }
-        checker = RefTypeChecker()
-        result = checker.extract_from_ir(ir)
-        assert result.value == "absent"
-        assert result.exists is True
-
-    def test_referent_extracts_absent_for_none(self):
-        """None referent should be categorized as 'absent'."""
-        from campsite.campsite_lib.si_checkers import RefTypeChecker
-
-        ir = {
-            "type": "hypothesis",
-            "event": {
-                "type": "comparison",
-                "quantity": {"type": "attr", "name": "x"},
-                "comparator": ">",
-                "referent": None,
-            },
-        }
-        checker = RefTypeChecker()
-        result = checker.extract_from_ir(ir)
-        assert result.value == "absent"
-        assert result.exists is True
-
-    def test_referent_extracts_computed(self):
-        """Func-call referent should be categorized as 'computed'."""
-        from campsite.campsite_lib.si_checkers import RefTypeChecker
-
-        ir = {
-            "type": "hypothesis",
-            "event": {
-                "type": "comparison",
-                "quantity": {"type": "attr", "name": "x"},
-                "comparator": ">",
-                "referent": {"type": "func", "name": "MEAN", "args": [{"type": "attr", "name": "x"}]},
-            },
-        }
-        checker = RefTypeChecker()
-        result = checker.extract_from_ir(ir)
-        assert result.value == "computed"
-        assert result.exists is True
-
-    # -- QtyTypeChecker tests --
-
-    FUNC_AGG_IR = {
-        "type": "hypothesis",
-        "event": {
-            "type": "comparison",
-            "quantity": {"type": "func", "name": "AVG", "args": [{"type": "attr", "name": "x"}]},
-            "comparator": ">",
-            "referent": {"type": "const", "value": 0},
-        },
-    }
-
-    BINARY_DIFF_IR = {
-        "type": "hypothesis",
-        "event": {
-            "type": "comparison",
-            "quantity": {
-                "type": "binary",
-                "lhs": {"type": "conditioned_expr", "expr": {"type": "attr", "name": "x"}, "predicate": {"type": "predicate", "kind": "comparison", "attr": "g", "comparator": "=", "value": 1, "lhs": None, "rhs": None}},
-                "op": "-",
-                "rhs": {"type": "conditioned_expr", "expr": {"type": "attr", "name": "x"}, "predicate": {"type": "predicate", "kind": "comparison", "attr": "g", "comparator": "=", "value": 0, "lhs": None, "rhs": None}},
-            },
-            "comparator": ">",
-            "referent": {"type": "const", "value": 0},
-        },
-    }
-
-    STDDEV_IR = {
-        "type": "hypothesis",
-        "event": {
-            "type": "comparison",
-            "quantity": {"type": "func", "name": "STDDEV", "args": [{"type": "attr", "name": "x"}]},
-            "comparator": ">",
-            "referent": {"type": "const", "value": 0},
-        },
-    }
-
-    def test_quantity_type_level(self):
-        """AVG func \u2192 'level'."""
-        from campsite.campsite_lib.si_checkers import QtyTypeChecker
-
-        checker = QtyTypeChecker()
-        result = checker.extract_from_ir(self.FUNC_AGG_IR)
-        assert result.value == "level"
-
-    def test_quantity_type_diff_contrast(self):
-        """Binary '-' expression \u2192 'diff-contrast'."""
-        from campsite.campsite_lib.si_checkers import QtyTypeChecker
-
-        checker = QtyTypeChecker()
-        result = checker.extract_from_ir(self.BINARY_DIFF_IR)
-        assert result.value == "diff-contrast"
-
-    def test_quantity_type_distribution(self):
-        """Bare conditioned_expr (no aggregate) \u2192 'distribution'."""
-        from campsite.campsite_lib.si_checkers import QtyTypeChecker
-
-        checker = QtyTypeChecker()
-        result = checker.extract_from_ir(self.SIMPLE_EXPECTATION_IR)
-        assert result.value == "distribution"
-
-    def test_quantity_type_malformed_on_error_node(self):
-        """Error node in quantity \u2192 malformed, exists=False."""
-        from campsite.campsite_lib.si_checkers import QtyTypeChecker
-
-        ir = {
-            "type": "hypothesis",
-            "event": {
-                "type": "comparison",
-                "quantity": {"type": "error", "boundary": "quantity", "message": "bad qty"},
-                "comparator": ">",
-                "referent": {"type": "const", "value": 0},
-            },
-        }
-        checker = QtyTypeChecker()
-        result = checker.extract_from_ir(ir)
-        assert result.exists is False
-        assert result.metadata.get("malformed") is True
-
-    # -- ConditionsChecker tests --
-
-    def test_conditions_extracts_predicates(self):
-        from campsite.campsite_lib.si_checkers import ConditionsChecker
-
-        checker = ConditionsChecker()
-        result = checker.extract_from_ir(self.SIMPLE_EXPECTATION_IR)
-        assert result.exists is True
-        assert len(result.value) == 1
-        assert result.value[0]["attr"] == "y"
-        assert result.value[0]["role"] == "filter"
-
-    def test_conditions_contrast_predicates(self):
-        from campsite.campsite_lib.si_checkers import ConditionsChecker
-
-        checker = ConditionsChecker()
-        result = checker.extract_from_ir(self.CONTRAST_IR)
-        assert result.exists is True
-        assert len(result.value) == 2
-        # g appears on both arms → filter (canonical binding rule)
-        roles = {c["attr"]: c["role"] for c in result.value}
-        assert roles["g"] == "filter"
-
-    def test_conditions_no_predicates(self):
-        from campsite.campsite_lib.si_checkers import ConditionsChecker
-
-        ir = {
-            "type": "hypothesis",
-            "event": {
-                "type": "comparison",
-                "quantity": {"type": "expectation", "expr": {"type": "attr", "name": "x"}},
-                "comparator": ">",
-                "referent": {"type": "const", "value": 0},
-            },
-        }
-        checker = ConditionsChecker()
-        result = checker.extract_from_ir(ir)
-        assert result.exists is False
-        assert result.value == []
-
-    def test_conditions_no_existence_violation(self):
-        """Conditions are optional -- absence should not generate a violation."""
-        from campsite.campsite_lib.si_checkers import ConditionsChecker
-
-        ir = {
-            "type": "hypothesis",
-            "event": {
-                "type": "comparison",
-                "quantity": {"type": "expectation", "expr": {"type": "attr", "name": "x"}},
-                "comparator": ">",
-                "referent": {"type": "const", "value": 0},
-            },
-        }
-        checker = ConditionsChecker()
-        violations = checker.check(ir=ir)
-        ex_violations = [v for v in violations if "EX-" in v.invariantID]
-        assert len(ex_violations) == 0
-
-    def test_conditions_includes_compound_predicates(self):
-        """Compound predicate should produce all constituent conditions."""
-        from campsite.campsite_lib.si_checkers import ConditionsChecker
-
-        checker = ConditionsChecker()
-        result = checker.extract_from_ir(self.CONDITIONED_EVENT_IR)
-        attrs = [c["attr"] for c in result.value]
-        assert "a" in attrs
-        assert "b" in attrs
-
-    def test_conditions_across_partition(self):
-        """ACROSS partition attrs should get partition-key role."""
-        from campsite.campsite_lib.si_checkers import ConditionsChecker
-
-        ir = {
-            "type": "hypothesis",
-            "event": {
-                "type": "comparison",
-                "quantity": {"type": "expectation", "expr": {"type": "attr", "name": "x"}},
-                "comparator": ">",
-                "referent": {"type": "const", "value": 0},
-            },
-            "across_partition": {"type": "partition", "attr": "dept", "pred": None},
-        }
-        checker = ConditionsChecker()
-        result = checker.extract_from_ir(ir)
-        assert result.exists is True
-        roles = {c["attr"]: c["role"] for c in result.value}
-        assert roles["dept"] == "partition-key"
-
-    def test_conditions_within_partition(self):
-        """WITHIN partition attrs should get stratification-key role."""
-        from campsite.campsite_lib.si_checkers import ConditionsChecker
-
-        ir = {
-            "type": "hypothesis",
-            "event": {
-                "type": "comparison",
-                "quantity": {"type": "expectation", "expr": {"type": "attr", "name": "x"}},
-                "comparator": ">",
-                "referent": {"type": "const", "value": 0},
-            },
-            "within_partition": {"type": "partition", "attr": "region", "pred": None},
-        }
-        checker = ConditionsChecker()
-        result = checker.extract_from_ir(ir)
-        assert result.exists is True
-        roles = {c["attr"]: c["role"] for c in result.value}
-        assert roles["region"] == "stratification-key"
-
-    # -- UncertaintyTypeChecker tests --
-
-    def test_uncertainty_type_none(self):
-        """AVG aggregate with no uncertainty → 'none'."""
-        from campsite.campsite_lib.si_checkers import UncertaintyTypeChecker
-
-        checker = UncertaintyTypeChecker()
-        result = checker.extract_from_ir(self.FUNC_AGG_IR)
-        assert result.value == "none"
-
-    def test_uncertainty_type_derived(self):
-        """STDDEV func → 'derived'."""
-        from campsite.campsite_lib.si_checkers import UncertaintyTypeChecker
-
-        checker = UncertaintyTypeChecker()
-        result = checker.extract_from_ir(self.STDDEV_IR)
-        assert result.value == "derived"
-
-    # -- Pairwise check tests (using nl_values dict) --
-
-    def test_pairwise_comparator_match(self):
-        from campsite.campsite_lib.si_checkers import ComparatorChecker, ExtractedValue, decompose_comparator
-
-        checker = ComparatorChecker()
-        nl_values = {"comparator": ExtractedValue(value=decompose_comparator(">"), exists=True)}
-        violations = checker.check(ir=self.SIMPLE_EXPECTATION_IR, nl_values=nl_values)
-        pw_violations = [v for v in violations if "PW-NLIR" in v.invariantID]
-        assert len(pw_violations) == 0
-
-    def test_pairwise_comparator_mismatch(self):
-        from campsite.campsite_lib.si_checkers import ComparatorChecker, ExtractedValue, decompose_comparator
-
-        checker = ComparatorChecker()
-        nl_values = {"comparator": ExtractedValue(value=decompose_comparator("<"), exists=True)}
-        violations = checker.check(ir=self.SIMPLE_EXPECTATION_IR, nl_values=nl_values)
-        pw_violations = [v for v in violations if "PW-NLIR" in v.invariantID]
-        # Direction sub-field mismatch: less vs greater
-        assert len(pw_violations) == 1
-        assert pw_violations[0].invariantID == "comparator.direction-PW-NLIR"
-        assert pw_violations[0].expected == "less"
-        assert pw_violations[0].observed == "greater"
-
-    def test_pairwise_skipped_when_source_missing(self):
-        from campsite.campsite_lib.si_checkers import ComparatorChecker, ExtractedValue
-
-        checker = ComparatorChecker()
-        nl_values = {"comparator": ExtractedValue(value=None, exists=False)}
-        violations = checker.check(ir=self.SIMPLE_EXPECTATION_IR, nl_values=nl_values)
-        pw_violations = [v for v in violations if "PW-" in v.invariantID]
-        assert len(pw_violations) == 0
-
-    # -- Pairwise with nl_values dict --
-
-    def test_pairwise_referent_match(self):
-        """NL 'threshold' should match IR 'threshold'."""
-        from campsite.campsite_lib.si_checkers import RefTypeChecker, ExtractedValue
-
-        checker = RefTypeChecker()
-        nl_values = {"ref.type": ExtractedValue(value="threshold", exists=True)}
-        violations = checker.check(ir=self.SIMPLE_EXPECTATION_IR, nl_values=nl_values)
-        pw_violations = [v for v in violations if "PW-NLIR" in v.invariantID]
-        assert len(pw_violations) == 0
-
-    def test_pairwise_referent_mismatch(self):
-        """NL 'computed' should NOT match IR 'threshold'."""
-        from campsite.campsite_lib.si_checkers import RefTypeChecker, ExtractedValue
-
-        checker = RefTypeChecker()
-        nl_values = {"ref.type": ExtractedValue(value="computed", exists=True)}
-        violations = checker.check(ir=self.SIMPLE_EXPECTATION_IR, nl_values=nl_values)
-        pw_violations = [v for v in violations if "PW-NLIR" in v.invariantID]
-        assert len(pw_violations) >= 1
-
-    def test_pairwise_uncertainty_match(self):
-        """NL 'derived' should match IR 'derived'."""
-        from campsite.campsite_lib.si_checkers import UncertaintyTypeChecker, ExtractedValue
-
-        checker = UncertaintyTypeChecker()
-        nl_values = {"qty.uncertainty.type": ExtractedValue(value="derived", exists=True)}
-        violations = checker.check(ir=self.STDDEV_IR, nl_values=nl_values)
-        pw_violations = [v for v in violations if "PW-NLIR" in v.invariantID]
-        assert len(pw_violations) == 0
-
-    def test_pairwise_uncertainty_mismatch(self):
-        """NL 'derived' should NOT match IR 'none'."""
-        from campsite.campsite_lib.si_checkers import UncertaintyTypeChecker, ExtractedValue
-
-        checker = UncertaintyTypeChecker()
-        nl_values = {"qty.uncertainty.type": ExtractedValue(value="derived", exists=True)}
-        violations = checker.check(ir=self.FUNC_AGG_IR, nl_values=nl_values)
-        pw_violations = [v for v in violations if "PW-NLIR" in v.invariantID]
-        assert len(pw_violations) == 1
-
-    # ConditionsChecker -- pairwise with role-aware records
-
-    def test_pairwise_conditions_both_dicts_match(self):
-        """Two record lists with same attrs and matching roles should match."""
-        from campsite.campsite_lib.si_checkers import ConditionsChecker, ExtractedValue
-
-        checker = ConditionsChecker()
-        nl_values = {"conditions": ExtractedValue(
-            value=[
-                {"attr": "b", "role": "filter", "values": "2", "ordered": False},
-                {"attr": "a", "role": "filter", "values": "1", "ordered": False},
-            ],
-            exists=True,
-        )}
-        violations = checker.check(ir=self.CONDITIONED_EVENT_IR, nl_values=nl_values)
-        pw_violations = [v for v in violations if "PW-NLIR" in v.invariantID]
-        assert len(pw_violations) == 0
-
-    def test_pairwise_conditions_attr_mismatch(self):
-        """Different attrs should produce MISSING violations."""
-        from campsite.campsite_lib.si_checkers import ConditionsChecker, ExtractedValue
-
-        checker = ConditionsChecker()
-        nl_values = {"conditions": ExtractedValue(
-            value=[{"attr": "z", "role": "filter", "values": "9", "ordered": False}],
-            exists=True,
-        )}
-        violations = checker.check(ir=self.SIMPLE_EXPECTATION_IR, nl_values=nl_values)
-        pw_violations = [v for v in violations if "PW-NLIR" in v.invariantID or "MISSING" in v.invariantID]
-        assert len(pw_violations) >= 1
-
-    def test_pairwise_conditions_role_mismatch(self):
-        """Same attr with different roles should produce role violation."""
-        from campsite.campsite_lib.si_checkers import ConditionsChecker, ExtractedValue
-
-        checker = ConditionsChecker()
-        nl_values = {"conditions": ExtractedValue(
-            value=[{"attr": "y", "role": "partition-key", "values": "1", "ordered": False}],
-            exists=True,
-        )}
-        violations = checker.check(ir=self.SIMPLE_EXPECTATION_IR, nl_values=nl_values)
-        role_violations = [v for v in violations if "conditions[y].role" in v.invariantID]
-        assert len(role_violations) == 1
-
-    # -- Confidence threshold tests --
-
-    def test_low_confidence_downgrades_to_warn(self):
-        """Low-confidence NL extraction should produce WARN, not FAIL, on mismatch."""
-        from campsite.campsite_lib.si_checkers import ComparatorChecker, ExtractedValue, Criticality, decompose_comparator
-
-        checker = ComparatorChecker()
-        nl_values = {"comparator": ExtractedValue(value=decompose_comparator("<"), exists=True, confidence=0.2)}
-        violations = checker.check(ir=self.SIMPLE_EXPECTATION_IR, nl_values=nl_values)
-        pw_violations = [v for v in violations if "PW-NLIR" in v.invariantID]
-        assert len(pw_violations) >= 1
-        assert pw_violations[0].criticality == Criticality.WARN
-
-    def test_high_confidence_stays_fail(self):
-        """High-confidence NL extraction should keep FAIL on mismatch."""
-        from campsite.campsite_lib.si_checkers import ComparatorChecker, ExtractedValue, Criticality, decompose_comparator
-
-        checker = ComparatorChecker()
-        nl_values = {"comparator": ExtractedValue(value=decompose_comparator("<"), exists=True, confidence=0.9)}
-        violations = checker.check(ir=self.SIMPLE_EXPECTATION_IR, nl_values=nl_values)
-        pw_violations = [v for v in violations if "PW-NLIR" in v.invariantID]
-        assert len(pw_violations) >= 1
-        assert pw_violations[0].criticality == Criticality.FAIL
-
-    # -- ScopeChecker tests --
-
-    ACROSS_PARTITION_IR = {
-        "type": "hypothesis",
-        "event": {
-            "type": "comparison",
-            "quantity": {"type": "expectation", "expr": {"type": "attr", "name": "x"}},
-            "comparator": ">",
-            "referent": {"type": "const", "value": 0},
-        },
-        "across_partition": {"type": "partition", "attr": "dept"},
-    }
-
-    WITHIN_PARTITION_IR = {
-        "type": "hypothesis",
-        "event": {
-            "type": "comparison",
-            "quantity": {"type": "expectation", "expr": {"type": "attr", "name": "x"}},
-            "comparator": ">",
-            "referent": {"type": "const", "value": 0},
-        },
-        "within_partition": {"type": "partition", "attr": "region"},
-    }
-
-    CROSS_PARTITION_IR = {
-        "type": "hypothesis",
-        "event": {
-            "type": "comparison",
-            "quantity": {"type": "expectation", "expr": {"type": "attr", "name": "x"}},
-            "comparator": ">",
-            "referent": {"type": "const", "value": 0},
-        },
-        "across_partition": {
-            "type": "cross_partition",
-            "lhs": {"type": "partition", "attr": "dept"},
-            "rhs": {"type": "partition", "attr": "region"},
-        },
-    }
-
-    def test_scope_extracts_single_without_partition(self):
-        from campsite.campsite_lib.si_checkers import EventPartitionChecker
-
-        checker = EventPartitionChecker()
-        result = checker.extract_from_ir(self.SIMPLE_EXPECTATION_IR)
-        assert result.value == "single"
-        assert result.exists is True
-
-    def test_scope_extracts_omnibus_with_across(self):
-        from campsite.campsite_lib.si_checkers import EventPartitionChecker
-
-        checker = EventPartitionChecker()
-        result = checker.extract_from_ir(self.ACROSS_PARTITION_IR)
-        assert result.value == "omnibus"
-        assert result.exists is True
-
-    def test_scope_pairwise_violation_on_mismatch(self):
-        from campsite.campsite_lib.si_checkers import EventPartitionChecker, ExtractedValue
-
-        checker = EventPartitionChecker()
-        nl_values = {"event.partition": ExtractedValue(value="omnibus", exists=True)}
-        violations = checker.check(ir=self.SIMPLE_EXPECTATION_IR, nl_values=nl_values)
-        pw = [v for v in violations if "PW-NLIR" in v.invariantID]
-        assert len(pw) == 1
-
-    def test_scope_no_violation_when_matching(self):
-        from campsite.campsite_lib.si_checkers import EventPartitionChecker, ExtractedValue
-
-        checker = EventPartitionChecker()
-        nl_values = {"event.partition": ExtractedValue(value="omnibus", exists=True)}
-        violations = checker.check(ir=self.ACROSS_PARTITION_IR, nl_values=nl_values)
-        pw = [v for v in violations if "PW-NLIR" in v.invariantID]
-        assert len(pw) == 0
-
-    # -- EventPartitionChecker (frame/within) tests --
-
-    def test_frame_extracts_single_without_within(self):
-        from campsite.campsite_lib.si_checkers import EventPartitionChecker
-
-        checker = EventPartitionChecker()
-        result = checker.extract_from_ir(self.SIMPLE_EXPECTATION_IR)
-        assert result.value == "single"
-        assert result.exists is True
-
-    def test_frame_extracts_stratified_with_within(self):
-        from campsite.campsite_lib.si_checkers import EventPartitionChecker
-
-        checker = EventPartitionChecker()
-        result = checker.extract_from_ir(self.WITHIN_PARTITION_IR)
-        assert result.value == "stratified"
-        assert result.exists is True
-
-    def test_frame_pairwise_violation_on_mismatch(self):
-        from campsite.campsite_lib.si_checkers import EventPartitionChecker, ExtractedValue
-
-        checker = EventPartitionChecker()
-        nl_values = {"event.partition": ExtractedValue(value="stratified", exists=True)}
-        violations = checker.check(ir=self.SIMPLE_EXPECTATION_IR, nl_values=nl_values)
-        pw = [v for v in violations if "PW-NLIR" in v.invariantID]
-        assert len(pw) == 1
-
-    def test_frame_no_violation_when_matching(self):
-        from campsite.campsite_lib.si_checkers import EventPartitionChecker, ExtractedValue
-
-        checker = EventPartitionChecker()
-        nl_values = {"event.partition": ExtractedValue(value="stratified", exists=True)}
-        violations = checker.check(ir=self.WITHIN_PARTITION_IR, nl_values=nl_values)
-        pw = [v for v in violations if "PW-NLIR" in v.invariantID]
-        assert len(pw) == 0
-
-    # -- SICheckRunner tests --
-
-    def test_runner_ir_only_no_violations_on_valid(self):
-        from campsite.campsite_lib.si_checkers import SICheckRunner
-
-        runner = SICheckRunner()
-        violations = runner.run_ir_only(ir=self.SIMPLE_EXPECTATION_IR)
-        # Valid IR should have no existence violations for required fields
-        ex_ir_violations = [v for v in violations if "EX-IR" in v.invariantID]
-        assert len(ex_ir_violations) == 0
-
-    def test_runner_ir_only_violations_on_empty(self):
-        from campsite.campsite_lib.si_checkers import SICheckRunner
-
-        runner = SICheckRunner()
-        violations = runner.run_ir_only(ir=self.EMPTY_EVENT_IR)
-        # Should have multiple existence violations
-        assert len(violations) > 0
-        ids = [v.invariantID for v in violations]
-        assert "comparator-EX-IR" in ids
-
-    def test_runner_run_field(self):
-        from campsite.campsite_lib.si_checkers import SICheckRunner
-
-        runner = SICheckRunner()
-        violations = runner.run_field("comparator", ir=self.SIMPLE_EXPECTATION_IR)
-        # Should only return violations for that field
-        for v in violations:
-            assert "comparator" in v.invariantID
-
-    def test_runner_get_checker(self):
-        from campsite.campsite_lib.si_checkers import SICheckRunner, ComparatorChecker
-
-        runner = SICheckRunner()
-        checker = runner.get_checker("comparator")
-        assert isinstance(checker, ComparatorChecker)
-
-    def test_runner_with_nl_values(self):
-        """Runner should accept nl_values dict for pairwise checking."""
-        from campsite.campsite_lib.si_checkers import SICheckRunner, ExtractedValue, decompose_comparator
-
-        runner = SICheckRunner()
-        nl_values = {
-            "comparator": ExtractedValue(value=decompose_comparator("<"), exists=True),
-        }
-        violations = runner.run_all(ir=self.SIMPLE_EXPECTATION_IR, nl_values=nl_values)
-        pw_violations = [v for v in violations if "PW-NLIR" in v.invariantID and "comparator" in v.invariantID]
-        assert len(pw_violations) >= 1
-
-    # -- Violation serialization --
-
-    def test_violation_to_dict(self):
-        from campsite.campsite_lib.si_checkers import Violation, ViolationType, Criticality
-
-        v = Violation(
-            invariantID="comparator-EX-IR",
-            violationType=ViolationType.MISSING_IN_IR,
-            message="test",
-            criticality=Criticality.WARN,
-            expected="present",
-            observed=None,
-        )
-        d = v.to_dict()
-        assert d["invariantID"] == "comparator-EX-IR"
-        assert d["violationType"] == "missing_in_ir"
-        assert d["criticality"] == "warn"
-
-    def test_violation_type_nl_artifact(self):
-        """NL_ARTIFACT_MISMATCH violation type should exist."""
-        from campsite.campsite_lib.si_checkers import ViolationType
-
-        assert ViolationType.NL_ARTIFACT_MISMATCH.value == "nl_artifact_mismatch"
-
-    # -- Integration test: parser + runner --
-
-    def test_parsed_hypothesis_through_runner(self):
-        from campsite.campsite_lib.ir_parser import parse_hypothesis, hypothesis_to_dict
-        from campsite.campsite_lib.si_checkers import SICheckRunner
-
-        parse_result = parse_hypothesis("x WHERE (y = 1) > 0")
-        assert parse_result.errors == []
-        ir_dict = hypothesis_to_dict(parse_result.hypothesis)
-        runner = SICheckRunner()
-        violations = runner.run_ir_only(ir=ir_dict)
-        ex_ir_violations = [v for v in violations if "EX-IR" in v.invariantID]
-        assert len(ex_ir_violations) == 0
-
-    def test_parsed_contrast_through_runner(self):
-        from campsite.campsite_lib.ir_parser import parse_hypothesis, hypothesis_to_dict
-        from campsite.campsite_lib.si_checkers import SICheckRunner
-
-        parse_result = parse_hypothesis("(x WHERE (g = 1)) - (x WHERE (g = 0)) > 0")
-        assert parse_result.errors == []
-        ir_dict = hypothesis_to_dict(parse_result.hypothesis)
-        runner = SICheckRunner()
-        violations = runner.run_ir_only(ir=ir_dict)
-        ex_ir_violations = [v for v in violations if "EX-IR" in v.invariantID]
-        assert len(ex_ir_violations) == 0
-
-    # -- ErrorNode produces MALFORMED violations --
-
-    def test_error_node_event_produces_malformed(self):
-        """ErrorNode at event level should produce MALFORMED violations."""
-        from campsite.campsite_lib.si_checkers import ComparatorChecker, ViolationType
-
-        ir = {
-            "type": "hypothesis",
-            "event": {"type": "error", "boundary": "event", "message": "bad parse"},
-        }
-        checker = ComparatorChecker()
-        violations = checker.check(ir=ir)
-        malformed = [v for v in violations if v.violationType == ViolationType.MALFORMED]
-        assert len(malformed) == 1
-        assert "malformed" in malformed[0].message.lower()
-        assert "event" in malformed[0].message.lower()
-
-    def test_error_node_quantity_only_affects_quantity_checkers(self):
-        """ErrorNode in quantity should not affect ComparatorChecker."""
-        from campsite.campsite_lib.si_checkers import (
-            ComparatorChecker, QtyTypeChecker, ViolationType,
-        )
-
-        ir = {
-            "type": "hypothesis",
-            "event": {
-                "type": "comparison",
-                "quantity": {"type": "error", "boundary": "quantity", "message": "bad qty"},
-                "comparator": ">",
-                "referent": {"type": "const", "value": 0},
-            },
-        }
-        # ComparatorChecker should work fine (event is not an error)
-        comp_checker = ComparatorChecker()
-        comp_violations = comp_checker.check(ir=ir)
-        comp_malformed = [v for v in comp_violations if v.violationType == ViolationType.MALFORMED]
-        assert len(comp_malformed) == 0
-
-        # QtyTypeChecker should report MALFORMED
-        qty_checker = QtyTypeChecker()
-        qty_violations = qty_checker.check(ir=ir)
-        qty_malformed = [v for v in qty_violations if v.violationType == ViolationType.MALFORMED]
-        assert len(qty_malformed) == 1
-
-    def test_error_node_referent_affects_referent_checker(self):
-        """ErrorNode in referent should produce MALFORMED from RefTypeChecker."""
-        from campsite.campsite_lib.si_checkers import RefTypeChecker, ViolationType
-
-        ir = {
-            "type": "hypothesis",
-            "event": {
-                "type": "comparison",
-                "quantity": {"type": "attr", "name": "x"},
-                "comparator": ">",
-                "referent": {"type": "error", "boundary": "referent", "message": "bad ref"},
-            },
-        }
-        checker = RefTypeChecker()
-        violations = checker.check(ir=ir)
-        malformed = [v for v in violations if v.violationType == ViolationType.MALFORMED]
-        assert len(malformed) == 1
-
-
 class TestComparatorScanner:
     """Tests for the bracket-aware comparator scanner."""
 
@@ -1463,6 +595,269 @@ class TestComparatorScanner:
         result = _find_event_comparator("(x WHERE (g = 1)) - (x WHERE (g = 0)) > 0")
         assert result is not None
         assert result[0] == ">"
+
+
+class TestIRComments:
+    """Tests for # line and /* */ block comments in IR strings."""
+
+    def test_trailing_line_comment_ignored(self):
+        from campsite.campsite_lib.ir_parser import parse_hypothesis, hypothesis_to_dict
+
+        plain = parse_hypothesis("AVG(salary) > 50000")
+        commented = parse_hypothesis("AVG(salary) > 50000  # pay floor")
+
+        assert not commented.is_partial
+        assert hypothesis_to_dict(commented.hypothesis) == hypothesis_to_dict(plain.hypothesis)
+        assert len(commented.comments) == 1
+        c = commented.comments[0]
+        assert c.kind == "line"
+        assert c.text == "pay floor"
+        assert (c.start, c.end) == (21, 32)
+
+    def test_multiline_let_with_line_comments(self):
+        from campsite.campsite_lib.ir_parser import parse_hypothesis, hypothesis_to_dict
+
+        text = (
+            "LET EXPR @e.treated := AVG(y) WHERE (g = 1);  # treated mean\n"
+            "    EXPR @e.control := AVG(y) WHERE (g = 0)   # control mean\n"
+            "IN @e.treated - @e.control > 0  # positive effect"
+        )
+        parse_result = parse_hypothesis(text)
+        d = hypothesis_to_dict(parse_result.hypothesis)
+
+        assert not parse_result.is_partial
+        assert d["type"] == "bound_hypothesis"
+        assert len(d["bindings"]) == 2
+        assert [c.text for c in parse_result.comments] == [
+            "treated mean", "control mean", "positive effect",
+        ]
+
+    def test_block_comment_across_lines(self):
+        from campsite.campsite_lib.ir_parser import parse_hypothesis, hypothesis_to_dict
+
+        plain = parse_hypothesis("AVG(salary) > AVG(bonus)")
+        commented = parse_hypothesis("/* H1: salary\n   beats bonus */\nAVG(salary) > /* ref */ AVG(bonus)")
+
+        assert not commented.is_partial
+        assert hypothesis_to_dict(commented.hypothesis) == hypothesis_to_dict(plain.hypothesis)
+        assert [(c.kind, c.text) for c in commented.comments] == [
+            ("block", "H1: salary\n   beats bonus"), ("block", "ref"),
+        ]
+
+    def test_hash_inside_string_is_not_comment(self):
+        from campsite.campsite_lib.ir_parser import parse_hypothesis, hypothesis_to_dict
+
+        parse_result = parse_hypothesis('salary WHERE (dept = "R#D /* x */") > 50000')
+        d = hypothesis_to_dict(parse_result.hypothesis)
+
+        assert not parse_result.is_partial
+        assert parse_result.comments == []
+        assert d["event"]["quantity"]["predicate"]["value"] == "R#D /* x */"
+
+    def test_block_comment_next_to_division(self):
+        from campsite.campsite_lib.ir_parser import parse_hypothesis, hypothesis_to_dict
+
+        plain = parse_hypothesis("AVG(x) / COUNT(*) > 0")
+        commented = parse_hypothesis("AVG(x) /* c */ / COUNT(*) > 0")
+
+        assert not commented.is_partial
+        assert hypothesis_to_dict(commented.hypothesis) == hypothesis_to_dict(plain.hypothesis)
+
+    def test_recovery_ignores_comparator_in_comment(self):
+        from campsite.campsite_lib.ir_parser import parse_hypothesis, hypothesis_to_dict
+
+        # "E[x]" forces recovery; the ">" in the comment must not be the split point
+        parse_result = parse_hypothesis("E[x] # ratio > 1\n<= 5")
+        d = hypothesis_to_dict(parse_result.hypothesis)
+
+        assert parse_result.is_partial
+        assert d["event"]["comparator"] == "<="
+        assert d["event"]["referent"]["type"] == "const"
+        assert parse_result.comments[0].text == "ratio > 1"
+
+    def test_recovery_quantity_ending_in_comment(self):
+        from campsite.campsite_lib.ir_parser import parse_hypothesis, hypothesis_to_dict
+
+        # Quantity segment ends in a comment; recovery must not comment out its " > 0" wrapper
+        parse_result = parse_hypothesis("AVG(x) # mean\n> E[y]")
+        d = hypothesis_to_dict(parse_result.hypothesis)
+
+        assert parse_result.is_partial
+        assert d["event"]["quantity"]["type"] != "error"
+        assert [e.boundary for e in parse_result.errors] == ["referent"]
+
+    def test_parse_result_to_dict_includes_comments(self):
+        from campsite.campsite_lib.ir_parser import parse_hypothesis, parse_result_to_dict
+
+        d = parse_result_to_dict(parse_hypothesis("x > 0 # note"))
+
+        assert d["comments"] == [
+            {"type": "comment", "kind": "line", "text": "note", "start": 6, "end": 12,
+             "scope": "clause", "anchor": 0},
+        ]
+        assert d["clauses"][0]["kind"] == "event"
+
+
+class _StubResponse:
+    def __init__(self, content, stop_reason="end_turn", output_tokens=0):
+        self.content = content
+        self.response_metadata = {"stop_reason": stop_reason}
+        self.usage_metadata = {"input_tokens": 10, "output_tokens": output_tokens}
+
+
+class _StubLLM:
+    """Returns queued responses in order and records each prompt."""
+
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.prompts = []
+
+    async def ainvoke(self, prompt):
+        self.prompts.append(prompt)
+        return self.responses.pop(0)
+
+
+class TestIREmptyResponse:
+    """Tests for handling LLM responses that contain no text during IR generation."""
+
+    @pytest.fixture
+    def ir_mod(self, monkeypatch):
+        from campsite.campsite_lib.pipeline import ir
+
+        self.logged = []
+        monkeypatch.setattr(ir, "log", self.logged.append)
+        return ir
+
+    def _install(self, monkeypatch, ir_mod, responses):
+        stub = _StubLLM(responses)
+        monkeypatch.setattr(ir_mod, "get_llm_instance", lambda: stub)
+        return stub
+
+    def test_thinking_only_response_logs_diagnostic(self, ir_mod):
+        resp = _StubResponse([{"type": "thinking", "thinking": "..."}],
+                             stop_reason="refusal", output_tokens=42)
+
+        assert ir_mod._response_text(resp, "ir_gen") == ""
+        assert len(self.logged) == 1
+        assert "stop_reason=refusal" in self.logged[0]
+        assert "blocks=['thinking']" in self.logged[0]
+        assert "output_tokens=42" in self.logged[0]
+
+    def test_text_response_does_not_log(self, ir_mod):
+        resp = _StubResponse([{"type": "thinking", "thinking": "..."},
+                              {"type": "text", "text": "x > 0"}])
+
+        assert ir_mod._response_text(resp, "ir_gen") == "x > 0"
+        assert self.logged == []
+
+    def test_empty_first_response_regenerates_instead_of_repairing(self, monkeypatch, ir_mod):
+        import asyncio
+
+        stub = self._install(monkeypatch, ir_mod, [
+            _StubResponse([]),
+            _StubResponse([{"type": "text", "text": "AVG(x) > 0  # mean is positive"}]),
+        ])
+        ir_text, parse_result = asyncio.run(
+            ir_mod._generate_ir_with_retry("mean x is positive", {"columns": ["x"]})
+        )
+
+        assert ir_text == "AVG(x) > 0  # mean is positive"
+        assert not parse_result.is_partial
+        assert len(stub.prompts) == 2
+        assert all("Previous (invalid) IR output" not in p for p in stub.prompts)
+
+    def test_unparsable_response_still_uses_repair_prompt(self, monkeypatch, ir_mod):
+        import asyncio
+
+        stub = self._install(monkeypatch, ir_mod, [
+            _StubResponse([{"type": "text", "text": "E[x] >"}]),
+            _StubResponse([{"type": "text", "text": "AVG(x) > 0"}]),
+        ])
+        ir_text, _ = asyncio.run(
+            ir_mod._generate_ir_with_retry("mean x is positive", {"columns": ["x"]})
+        )
+
+        assert ir_text == "AVG(x) > 0"
+        assert "Previous (invalid) IR output" in stub.prompts[1]
+
+    def test_prompts_share_guidance_without_thinking_request(self, ir_mod):
+        # Asking the model to write its "thinking" into comments triggers stop_reason=refusal
+        fmt = dict(grammar="G", hypothesis="H", columns="C", previous_ir="P", errors="E")
+        gen = ir_mod._IR_GEN_PROMPT.format(**fmt)
+        retry = ir_mod._IR_RETRY_PROMPT.format(**fmt)
+
+        assert ir_mod._COMMENT_GUIDANCE in gen
+        assert ir_mod._COMMENT_GUIDANCE in retry
+        assert "thinking" not in ir_mod._COMMENT_GUIDANCE.lower()
+
+    def test_run_ir_stops_when_every_attempt_is_empty(self, monkeypatch, ir_mod):
+        import asyncio
+
+        self._install(monkeypatch, ir_mod, [_StubResponse([]) for _ in range(3)])
+
+        async def _no_artifact(*args, **kwargs):
+            raise AssertionError("artifact generation must not run on empty IR")
+
+        monkeypatch.setattr(ir_mod, "generate_artifact_ir", _no_artifact)
+        result = asyncio.run(ir_mod.run_ir("H_EMPTY", "mean x is positive", {"columns": ["x"]}))
+
+        assert result.ir_text == ""
+        assert "empty output" in result.error
+
+
+class TestIRFenceStripping:
+    """Tests for stripping a Markdown code fence that wraps the whole IR response."""
+
+    @pytest.fixture
+    def ir_mod(self, monkeypatch):
+        from campsite.campsite_lib.pipeline import ir
+
+        self.logged = []
+        monkeypatch.setattr(ir, "log", self.logged.append)
+        return ir
+
+    def _text(self, ir_mod, text):
+        return ir_mod._response_text(_StubResponse([{"type": "text", "text": text}]), "ir_gen")
+
+    def test_strips_plain_fence(self, ir_mod):
+        from campsite.campsite_lib.ir_parser import parse_hypothesis
+
+        text = self._text(ir_mod, "```\n# mean is positive\nAVG(x) > 0\n```")
+
+        assert text == "# mean is positive\nAVG(x) > 0"
+        assert not parse_hypothesis(text).is_partial
+        assert any("Stripped wrapping code fence" in m for m in self.logged)
+
+    def test_strips_fence_with_language_tag(self, ir_mod):
+        assert self._text(ir_mod, "```ir\nAVG(x) > 0\n```") == "AVG(x) > 0"
+
+    def test_unfenced_output_unchanged(self, ir_mod):
+        assert self._text(ir_mod, "/* note */\nAVG(x) > 0") == "/* note */\nAVG(x) > 0"
+        assert self.logged == []
+
+    def test_fence_with_trailing_prose_left_for_retry(self, ir_mod):
+        # Only a fence wrapping the entire response is stripped
+        raw = "```\nAVG(x) > 0\n```\nThis encodes the mean."
+        assert self._text(ir_mod, raw) == raw
+
+
+class TestActiveModel:
+    """The configured model drives cost rates and the cost summary's model field."""
+
+    def test_cost_summary_records_active_model(self, monkeypatch, tmp_path):
+        import json
+        from campsite.campsite_lib import utils
+        from campsite.campsite_lib.pipeline.disk_io import write_cost_summary
+
+        monkeypatch.delenv("LLM_PROVIDER", raising=False)
+        monkeypatch.setattr(utils, "ANTHROPIC_MODEL", "claude-opus-5")
+        write_cost_summary(tmp_path, [])
+
+        assert json.loads((tmp_path / "cost_summary.json").read_text())["model"] == "claude-opus-5"
+        assert utils.compute_cost(1_000_000, 0) == 5.0
+
+        monkeypatch.setattr(utils, "ANTHROPIC_MODEL", "claude-sonnet-5")
+        assert utils.compute_cost(1_000_000, 0) == 2.0
 
 
 class TestPartialRecovery:
@@ -1794,158 +1189,6 @@ class TestNLExtractors:
         assert extractor.get_extractor("nonexistent") is None
 
 
-class TestVegaUtils:
-    """Tests for vega-lite spec traversal utilities."""
-
-    def test_walk_units_flat_spec(self):
-        """Single unit spec returns itself."""
-        from campsite.campsite_lib.vega_utils import walk_units
-
-        spec = {"mark": "point", "encoding": {"x": {"field": "a"}}}
-        units = walk_units(spec)
-        assert len(units) == 1
-        assert units[0] is spec
-
-    def test_walk_units_layered(self):
-        """Layered spec returns all layer children."""
-        from campsite.campsite_lib.vega_utils import walk_units
-
-        spec = {
-            "layer": [
-                {"mark": "point", "encoding": {}},
-                {"mark": "rule", "encoding": {}},
-            ]
-        }
-        units = walk_units(spec)
-        assert len(units) == 2
-
-    def test_walk_units_hconcat(self):
-        """hconcat spec returns all children."""
-        from campsite.campsite_lib.vega_utils import walk_units
-
-        spec = {
-            "hconcat": [
-                {"mark": "point", "encoding": {}},
-                {"mark": "point", "encoding": {}},
-            ]
-        }
-        units = walk_units(spec)
-        assert len(units) == 2
-
-    def test_walk_units_nested(self):
-        """Nested composition (layer inside hconcat) returns all leaf units."""
-        from campsite.campsite_lib.vega_utils import walk_units
-
-        spec = {
-            "hconcat": [
-                {"layer": [{"mark": "point", "encoding": {}}, {"mark": "rule", "encoding": {}}]},
-                {"mark": "line", "encoding": {}},
-            ]
-        }
-        units = walk_units(spec)
-        assert len(units) == 3
-
-    def test_walk_units_empty(self):
-        """Empty dict returns empty list."""
-        from campsite.campsite_lib.vega_utils import walk_units
-
-        assert walk_units({}) == []
-
-    def test_get_mark_type_string(self):
-        """String mark shorthand."""
-        from campsite.campsite_lib.vega_utils import get_mark_type
-
-        assert get_mark_type({"mark": "point"}) == "point"
-
-    def test_get_mark_type_object(self):
-        """Object mark form."""
-        from campsite.campsite_lib.vega_utils import get_mark_type
-
-        assert get_mark_type({"mark": {"type": "area", "opacity": 0.5}}) == "area"
-
-    def test_get_mark_type_missing(self):
-        """No mark key returns None."""
-        from campsite.campsite_lib.vega_utils import get_mark_type
-
-        assert get_mark_type({"encoding": {}}) is None
-
-    def test_get_transforms_walks_tree(self):
-        """Transforms at different composition levels are all collected."""
-        from campsite.campsite_lib.vega_utils import get_transforms
-
-        spec = {
-            "transform": [{"filter": "datum.x > 0"}],
-            "layer": [
-                {"mark": "point", "encoding": {}, "transform": [{"calculate": "datum.a + 1", "as": "b"}]},
-                {"mark": "line", "encoding": {}},
-            ],
-        }
-        transforms = get_transforms(spec)
-        assert len(transforms) == 2
-        assert transforms[0].get("filter") == "datum.x > 0"
-        assert transforms[1].get("calculate") == "datum.a + 1"
-
-    def test_has_uncertainty_encoding(self):
-        """Area with y+y2 is detected as uncertainty."""
-        from campsite.campsite_lib.vega_utils import has_uncertainty_encoding
-
-        spec = {
-            "layer": [
-                {"mark": "line", "encoding": {"y": {"field": "mean"}}},
-                {"mark": "area", "encoding": {"y": {"field": "lo"}, "y2": {"field": "hi"}}},
-            ]
-        }
-        assert has_uncertainty_encoding(spec) is True
-
-    def test_has_uncertainty_encoding_none(self):
-        """Simple spec has no uncertainty encoding."""
-        from campsite.campsite_lib.vega_utils import has_uncertainty_encoding
-
-        spec = {"mark": "point", "encoding": {"y": {"field": "val"}}}
-        assert has_uncertainty_encoding(spec) is False
-
-    def test_get_aggregate_groupby_fields(self):
-        """Groupby fields are extracted from aggregate transforms."""
-        from campsite.campsite_lib.vega_utils import get_aggregate_groupby_fields
-
-        spec = {
-            "transform": [
-                {"aggregate": [{"op": "mean", "field": "val", "as": "mean_val"}], "groupby": ["cat", "grp"]}
-            ],
-            "mark": "point",
-            "encoding": {},
-        }
-        fields = get_aggregate_groupby_fields(spec)
-        assert fields == ["cat", "grp"]
-
-    def test_has_division_calculate(self):
-        """Calculate transform with / is detected."""
-        from campsite.campsite_lib.vega_utils import has_division_calculate
-
-        spec = {"transform": [{"calculate": "datum.a / datum.b", "as": "ratio"}], "mark": "point"}
-        assert has_division_calculate(spec) is True
-
-    def test_has_division_calculate_none(self):
-        """Spec without calculate transform returns False."""
-        from campsite.campsite_lib.vega_utils import has_division_calculate
-
-        spec = {"mark": "point", "encoding": {}}
-        assert has_division_calculate(spec) is False
-
-    def test_get_facet_fields(self):
-        """Row and column encoding fields are detected."""
-        from campsite.campsite_lib.vega_utils import get_facet_fields
-
-        spec = {
-            "mark": "point",
-            "encoding": {
-                "x": {"field": "x"},
-                "row": {"field": "region", "type": "nominal"},
-            },
-        }
-        assert get_facet_fields(spec) == ["region"]
-
-
 class TestEncodingValidation:
     """Tests for encoding channel validation in artifact_gen."""
 
@@ -2098,128 +1341,6 @@ class TestExpandedChannels:
         assert ag_channels == set(ct_channels)
 
 
-class TestSIComparators:
-    """Tests for deterministic SI comparison logic."""
-
-    def test_exact_match_pass(self):
-        from campsite.campsite_lib.pipeline.si_comparators import SIComparatorRunner
-        from campsite.campsite_lib.pipeline.records import SIBundle
-        runner = SIComparatorRunner()
-        nl_b = SIBundle("nl", {"comparator": "!="})
-        ir_b = SIBundle("ir", {"comparator": "!="})
-        vis_b = SIBundle("vis", {"comparator": None})
-        comps = runner.compare_ir(nl_b, ir_b, vis_b)
-        comp = next(c for c in comps if c.field_id == "comparator")
-        assert comp.nl_ir_pass is True
-        assert comp.nl_ir_similarity == 1.0
-        assert comp.violations == []
-
-    def test_exact_match_fail(self):
-        from campsite.campsite_lib.pipeline.si_comparators import SIComparatorRunner
-        from campsite.campsite_lib.pipeline.records import SIBundle
-        runner = SIComparatorRunner()
-        nl_b = SIBundle("nl", {"comparator": ">"})
-        ir_b = SIBundle("ir", {"comparator": "!="})
-        vis_b = SIBundle("vis", {"comparator": None})
-        comps = runner.compare_ir(nl_b, ir_b, vis_b)
-        comp = next(c for c in comps if c.field_id == "comparator")
-        assert comp.nl_ir_pass is False
-        assert len(comp.violations) == 1
-
-    def test_bow_scalar_high_similarity_passes(self):
-        from campsite.campsite_lib.pipeline.si_comparators import SIComparatorRunner, _bow_cosine
-        from campsite.campsite_lib.pipeline.records import SIBundle
-        # Identical strings → cosine 1.0
-        sim = _bow_cosine("median wait seconds", "median wait seconds")
-        assert sim == 1.0
-
-    def test_bow_scalar_low_similarity_fails(self):
-        from campsite.campsite_lib.pipeline.si_comparators import _bow_cosine
-        sim = _bow_cosine("median wait seconds", "total revenue")
-        assert sim < 0.5
-
-    def test_greedy_list_match_perfect(self):
-        from campsite.campsite_lib.pipeline.si_comparators import _greedy_match_lists
-        src = ["filter on queue_name", "partition by department"]
-        tgt = ["filter on queue_name", "partition by department"]
-        matched, unm_s, unm_t = _greedy_match_lists(src, tgt)
-        assert len(matched) == 2
-        assert unm_s == []
-        assert unm_t == []
-
-    def test_greedy_list_unmatched_source(self):
-        from campsite.campsite_lib.pipeline.si_comparators import _greedy_match_lists
-        src = ["filter on queue_name", "partition by department"]
-        tgt = ["filter on queue_name"]
-        matched, unm_s, unm_t = _greedy_match_lists(src, tgt)
-        assert len(unm_s) == 1   # "partition by department" has no match
-
-    def test_no_ir_compares_nl_vis(self):
-        from campsite.campsite_lib.pipeline.si_comparators import SIComparatorRunner
-        from campsite.campsite_lib.pipeline.records import SIBundle
-        runner = SIComparatorRunner()
-        nl_b = SIBundle("nl", {"event.partition": "omnibus"})
-        vis_b = SIBundle("vis", {"event.partition": "single"})
-        comps = runner.compare_no_ir(nl_b, vis_b)
-        comp = next(c for c in comps if c.field_id == "event.partition")
-        assert comp.nl_vis_pass is False
-        assert comp.ir_value is None   # no IR in No IR condition
-
-
-class TestCodeAnalysis:
-    """Tests for Python AST-based code analysis."""
-
-    def test_extract_ols_model(self):
-        from campsite.campsite_lib.code_analysis import extract_model_from_code
-        code = """
-import statsmodels.formula.api as smf
-model = smf.ols("y ~ x + z", data=df)
-result = model.fit()
-"""
-        models = extract_model_from_code(code)
-        # ols() is not in the direct class list, but 'ols' lowercase is a common wrapper
-        # The test verifies no crash; direct class hits depend on capitalization
-        assert isinstance(models, list)
-
-    def test_extract_linear_regression(self):
-        from campsite.campsite_lib.code_analysis import extract_model_from_code
-        code = """
-from sklearn.linear_model import LinearRegression
-lr = LinearRegression()
-lr.fit(X_train, y_train)
-"""
-        models = extract_model_from_code(code)
-        assert any(m["model_class"] == "LinearRegression" for m in models)
-
-    def test_trace_provenance_simple(self):
-        from campsite.campsite_lib.code_analysis import trace_quantity_provenance
-        code = """
-median_wait = df['QUEUED_WAIT_SECONDS'].median()
-"""
-        chain = trace_quantity_provenance(code, "median_wait")
-        assert len(chain) >= 1
-
-    def test_detect_collapsing_aggregates(self):
-        from campsite.campsite_lib.code_analysis import (
-            trace_quantity_provenance, detect_collapsing_aggregates
-        )
-        code = "result = values.mean()"
-        chain = trace_quantity_provenance(code, "result")
-        aggs = detect_collapsing_aggregates(code, chain)
-        assert "mean" in aggs
-
-    def test_detect_uncertainty_std(self):
-        from campsite.campsite_lib.code_analysis import detect_uncertainty_operations
-        code = "err = df['x'].std()"
-        ops = detect_uncertainty_operations(code)
-        assert any("std" in op for op in ops)
-
-    def test_syntax_error_returns_empty(self):
-        from campsite.campsite_lib.code_analysis import extract_model_from_code
-        models = extract_model_from_code("def broken(")
-        assert models == []
-
-
 class TestNewIRProductions:
     """Tests for the new grammar productions: EACH, PAIRS, MEDIAN, BY, etc."""
 
@@ -2246,1146 +1367,829 @@ class TestNewIRProductions:
         pr = parse_hypothesis("AVG(VALUE) != 0 ACROSS EACH(GROUP) WITHIN EACH(REGION)")
         assert not pr.is_partial, f"Parse error: {pr.errors}"
 
-    def test_si_checker_runner_smoke(self):
-        """SICheckRunner.run_ir_only runs without crashing on valid IR.
+    def test_ir_check_smoke(self):
+        """The IR-only check path (server /parse) runs on valid IR without an LLM."""
+        from campsite.campsite_lib.extract.check import check_artifacts
+        res = check_artifacts(ir_text="MEDIAN(QUEUED_WAIT_SECONDS) != 0 ACROSS EACH(QUEUE_NAME)")
+        assert res["ir"]["fields"]["event.partition"] == "omnibus"
+        assert isinstance(res["failures"], list)
 
-        run_ir_only returns Violation objects (checking invariants), not
-        extractions. An empty list means no violations — that's fine.
-        """
+class TestGroundTruth:
+    """Ground-truth loading for the extractor evaluation harness."""
+
+    RUN_DIR = __import__("pathlib").Path(__file__).parent.parent / "results" / "run_20260825_combined"
+
+    def _gt(self):
+        if not self.RUN_DIR.exists():
+            pytest.skip("human-coded run not available")
+        from campsite.campsite_lib.extract.ground_truth import load_ground_truth
+        return load_ground_truth(self.RUN_DIR)
+
+    def test_correction_overrides_displayed(self):
+        gt = self._gt()
+        e = gt["H01"]["vis_c1"]["event.partition"]
+        assert e.corrected and e.value == "omnibus"
+        # corrections stored as JSON text are decoded
+        conds = gt["H01"]["vis_c1"]["conditions"].value
+        assert isinstance(conds, list) and conds[0]["attr"] == "QUEUE_NAME"
+
+    def test_uncorrected_keeps_displayed(self):
+        gt = self._gt()
+        e = gt["H01"]["ir"]["comparator"]
+        assert not e.corrected and e.value == e.displayed == "!="
+
+    def test_stale_uncorrected_unverified(self):
+        gt = self._gt()
+        e = gt["H29"]["ir"]["conditions"]
+        assert not e.corrected and not e.verified
+
+    def test_split_partitions_all_hypotheses(self):
+        from campsite.campsite_lib.extract.ground_truth import load_split
+        split = load_split()
+        ids = [f"H{i:02d}" for i in range(1, 37)]
+        assert sorted(split["dev"] + split["test"]) == ids
+        assert not set(split["dev"]) & set(split["test"])
+
+
+class TestCodebook:
+    """Codebook normalisation: vocabulary aliases and structured values."""
+
+    def _n(self, field, value, columns=None):
+        from campsite.campsite_lib.extract.codebook import normalize
+        return normalize(field, value, columns)
+
+    def test_categorical_aliases(self):
+        assert self._n("qty.uncertainty.propagation", "direct") == "captured"
+        assert self._n("qty.uncertainty.propagation", "push-forward") == "captured"
+        assert self._n("ref.type", "threhsold") == "threshold"
+        assert self._n("comparator", "NOT BETEEN") == "NOT BETWEEN"
+        assert self._n("comparator", "< ") == "<"
+        assert self._n("qty.type", "diff-in-diff-contrast") == "diff-of-diff-contrast"
+        assert self._n("event.partition", "none") == "single"
+
+    def test_set_valued_fields_are_order_insensitive(self):
+        a = self._n("qty.uncertainty.form", "p-value, interval")
+        b = self._n("qty.uncertainty.form", "interval, p-value ")
+        assert a == b == ["interval", "p-value"]
+        assert self._n("qty.uncertainty.form", "NA") == []
+        assert self._n("qty.uncertainty.form", "information-criterion") == ["information criterion"]
+        assert self._n("qty.uncertainty.type", "modeled, dervied") == ["derived", "modeled"]
+
+    def test_none_is_not_na(self):
+        assert self._n("qty.uncertainty.form", None) is None
+        assert self._n("comparator", None) is None
+
+    def test_root_equivalences(self):
+        cols = ["COBALT_JOBID", "EXIT_CODE"]
+        a = self._n("qty.root", "COUNT(*) WHERE EXIT_CODE != 0 / COUNT(*)", cols)
+        b = self._n("qty.root", "(COUNT(COBALT_JOBID) WHERE EXIT_CODE != 0) / COUNT(COBALT_JOBID)", cols)
+        c = self._n("qty.root", "SUM(EXIT_CODE != 0) / n()", cols)
+        assert a == b == c
+
+    def test_root_column_snapping_and_thorn(self):
+        cols = ["GPU_UTILIZATION_AVG", "GPU_POWER_USAGE_AVG"]
+        assert (self._n("qty.root", "CORR(GPU_UTLILIZATION_AVG, GPU_POWER_USAGE_AVG)", cols)
+                == self._n("qty.root", "CORR(GPU_POWER_USAGE_AVG, GPU_UTILIZATION_AVG)", cols))
+        assert self._n("ref.value", "Þ") == self._n("ref.value", "ᚦ") == "ᚦ"
+
+    def test_prose_templates(self):
+        assert (self._n("qty.root", "slope of cpu_used over processors_req")
+                == self._n("qty.root", "SLOPE(cpu_used ~ processors_req)"))
+        assert (self._n("qty.root", "correlation between A and B")
+                == self._n("qty.root", "CORR(B, A)"))
+        assert self._n("qty.root", "association between x monthly").startswith("text:")
+
+    def test_ref_value_numbers(self):
+        assert self._n("ref.value", "10000.0") == self._n("ref.value", 10000) == "10000"
+        assert self._n("ref.value", "2, -2") == self._n("ref.value", "-2, 2")
+
+    def test_conditions(self):
+        a = self._n("conditions", '[{"attr":"cpu_eff","role":"contrast-arm","values":"{<= 0.030006, any}","ordered":true}]')
+        b = self._n("conditions", [{"attr": "cpu_eff", "role": "contrast-arm", "values": "{all, <=0.030006}", "ordered": True}])
+        assert a == b
+        assert self._n("conditions", "NA") == []
+
+    def test_models(self):
+        a = self._n("qty.model", [{"assumptions": ["Kruskal-Wallis test"], "outcomes": ["QUEUED_WAIT_SECONDS"], "predictors": ["QUEUE_NAME"]}])
+        b = self._n("qty.model", [{"model": "kruscal_wallis", "characteristic": "p_value", "outcome": "QUEUED_WAIT_SECONDS",
+                                   "predictors": ["QUEUE_NAME"], "assumptions": []}])
+        assert a == b
+        assert self._n("qty.model", "NA") == self._n("qty.model", []) == []
+        u = self._n("qty.model", [{"assumptions": ["x"], "outcomes": "Þ", "predictors": "underspecified"}])
+        assert '"ᚦ"' in u[0]
+
+
+class TestStandardizedVocabulary:
+    """Standardized NL codebook (normalized_ground_truth_docs): canonical forms, legacy aliases."""
+
+    def _n(self, field, value, columns=None):
+        from campsite.campsite_lib.extract.codebook import normalize
+        return normalize(field, value, columns)
+
+    def test_proportion_and_count(self):                         # CB-04, CB-05
+        p = self._n("qty.root", "PROPORTION(EXIT_CODE != 0)")
+        assert p == "PROPORTION(EXIT_CODE != 0)"
+        assert p == self._n("qty.root", "SUM(EXIT_CODE != 0) / n()") == self._n("qty.root", "COUNT(*) WHERE EXIT_CODE != 0 / COUNT(*)")
+        assert p != self._n("qty.root", "P(EXIT_CODE != 0)")       # observed share vs modeled probability
+        assert self._n("qty.root", "COUNT(host-hours)") == self._n("qty.root", "COUNT(jobs)") == "COUNT(*)"
+        assert self._n("qty.root", "COUNT(SLOPE(y ~ x))") == "COUNT(SLOPE(y ~ x))"
+
+    def test_association_quantile(self):                         # CB-06, CB-15, CB-18
+        assert self._n("qty.root", "ASSOCIATION(B, A)") == self._n("qty.root", "CORR(A, B)") == "ASSOCIATION(A, B)"
+        assert self._n("qty.root", "ASSOCIATION(y, x)") != self._n("qty.root", "SLOPE(y ~ x)")
+        q = self._n("ref.value", "QUANTILE(x, 0.75)")
+        assert q == self._n("ref.value", "PERCENTILE(x, 75)") == self._n("ref.value", "QUARTILE(x, 3)") == "QUANTILE(x, 0.75)"
+
+    def test_cross_and_time_grain(self):                         # CB-09, CB-13
+        new = [{"cross": [{"attr": "HOST", "role": "unit-change", "values": "each", "ordered": False},
+                          {"attr": "TIMESTAMP", "role": "unit-change", "values": "hour", "ordered": True}]}]
+        old = [{"attr": ["HOST", "TIMESTAMP"], "role": "cross-product", "values": "each", "ordered": False},
+               {"attr": "HOST", "role": "unit-change", "values": "each", "ordered": False},
+               {"attr": "TIMESTAMP", "role": "unit-change", "values": "hour", "ordered": True}]
+        assert self._n("conditions", new) == self._n("conditions", old)
+        a = self._n("conditions", [{"attr": "week(timestamp)", "role": "unit-change", "values": "each week", "ordered": True}])
+        b = self._n("conditions", [{"attr": "timestamp", "role": "unit-change", "values": "week", "ordered": True}])
+        assert a == b == ["timestamp|unit-change|week|true"]
+
+    def test_arm_tokens(self):                                   # CB-08
+        f = lambda v: self._n("conditions", [{"attr": "x", "role": "filter", "values": v}])
+        assert f("{a, all}") == f("{a, ALL}") == f("{a, any}")
+        assert f("{a, all_other_hosts}") == f("{a, COMPLEMENT}") != f("{a, ALL}")
+
+    def test_model_schema(self):                                 # CB-07
+        new = [{"family": "kruskal_wallis", "params": {}, "outcome": ["W"], "predictors": [], "spec": []}]
+        old = [{"assumptions": ["Kruskal-Wallis test"], "outcomes": ["W"], "predictors": ["Q"]}]
+        assert self._n("qty.model", new) == self._n("qty.model", old)       # test: groupings are conditions
+        sp_new = [{"family": "spearman_rank", "params": {}, "outcome": ["a", "b"], "predictors": [], "spec": []}]
+        sp_old = [{"assumptions": ["Spearman Rank Test"], "outcome": "", "predictors": ["b", "a"]}]
+        assert self._n("qty.model", sp_new) == self._n("qty.model", sp_old)
+        mix = lambda k, a: self._n("qty.model", [{"family": "mixture", "params": {"k": k}, "outcome": ["y"],
+                                                 "predictors": ["ᚦ"], "spec": []}]) == \
+            self._n("qty.model", [{"assumptions": [a], "outcomes": "y", "predictors": "Þ"}])
+        assert mix(2, "two-component mixture") and mix(1, "one component logramithic")
+        assert not mix(2, "one component logramithic")
+        reg = lambda preds: self._n("qty.model", [{"family": "robust_regression", "params": {}, "outcome": ["y"],
+                                                  "predictors": preds, "spec": ["Huber"]}])
+        assert reg(["x"]) == self._n("qty.model", [{"assumptions": ["robust regression", "Huber RLM"],
+                                                    "outcome": "y", "predictors": ["x"]}])
+        assert reg([]) != reg(["ᚦ"])                                          # CB-19: ruled out vs open
+
+    def test_to_canonical_display_forms(self):
+        from campsite.campsite_lib.extract.codebook import to_canonical as t
+        assert t("qty.root", "COUNT(*) WHERE s = 'F' / COUNT(*)") == 'PROPORTION(s = "F")'
+        assert t("qty.root", "COUNT(host-hours)") == "COUNT(*)"
+        assert t("qty.root", "CORR(b, a)") == "ASSOCIATION(a, b)"
+        assert t("ref.value", "PERCENTILE(x, 75)") == "QUANTILE(x, 0.75)"
+        assert t("qty.root", "SLOPE(y ~ part_gpu-h100, hour)") == "SLOPE(y ~ part_gpu-h100, hour)"   # untouched
+        assert t("ref.value", "Þ") == "ᚦ" and t("qty.root", "slope ? unknown") == "slope ? unknown"
+        conds = t("conditions", [
+            {"attr": "HOST", "role": "unit-change", "values": "each", "ordered": False},
+            {"attr": "TS", "role": "unit-change", "values": "hour", "ordered": True},
+            {"attr": ["HOST", "TS"], "role": "cross-product", "values": "each", "ordered": False},
+            {"attr": "x", "role": "contrast-arm", "values": "{<= 3, all}", "ordered": True},
+            {"attr": "WEEK(ts)", "role": "unit-change", "values": "each", "ordered": True}])
+        assert conds[0] == {"cross": [{"attr": "HOST", "role": "unit-change", "values": "each", "ordered": False},
+                                      {"attr": "TS", "role": "unit-change", "values": "hour", "ordered": True}]}
+        assert conds[1]["values"] == "{<= 3, ALL}"
+        assert (conds[2]["attr"], conds[2]["values"]) == ("ts", "week")
+        models = t("qty.model", [{"assumptions": ["two-regime Hidden Markov model", "gaussian emissions"],
+                                  "outcomes": "y", "predictors": "Þ"}])
+        assert models == [{"family": "hidden_markov_model", "params": {"states": 2}, "outcome": ["y"],
+                           "predictors": ["ᚦ"], "spec": ["gaussian emissions"]}]
+        sym = t("qty.model", [{"assumptions": ["spearman rank test"], "outcomes": [], "predictors": ["a", "b"]}])
+        assert sym[0]["outcome"] == ["a", "b"] and sym[0]["predictors"] == []
+
+    def test_to_canonical_preserves_normalized_value_and_is_idempotent(self):
+        from campsite.campsite_lib.extract.codebook import normalize as n, to_canonical as t
+        samples = {
+            "qty.root": ["SUM(EXIT_CODE != 0) / n()", "MAX(q) / PERCENTILE(q, 75)", "CORR(x, y)", "MEDIAN(w)"],
+            "ref.value": ["QUARTILE(x, 3)", "0.01", "MEDIAN(*)"],
+            "conditions": [[{"attr": ["A", "B"], "role": "cross-product", "values": "each", "ordered": False},
+                            {"attr": "A", "role": "unit-change", "values": "each", "ordered": False},
+                            {"attr": "B", "role": "unit-change", "values": "hour", "ordered": True}],
+                           [{"attr": "week(t)", "role": "unit-change", "values": "each week", "ordered": True}]],
+            "qty.model": [[{"assumptions": ["Kruskal-Wallis test"], "outcomes": ["W"], "predictors": ["Q"]}],
+                          [{"assumptions": ["robust regression", "Huber RLM"], "outcome": "y", "predictors": ["x"]}]],
+        }
+        for f, vals in samples.items():
+            for v in vals:
+                c = t(f, v)
+                assert n(f, c) == n(f, v) and t(f, c) == c, (f, v, c)
+
+    def test_nl_ground_truth_is_standardized_sheet(self):
+        from campsite.campsite_lib.extract.ground_truth import load_ground_truth, load_nl_ground_truth
+        run = Path(__file__).resolve().parents[1] / "results" / "run_20260825_combined"
+        if not run.exists():
+            pytest.skip("human-coded run not available")
+        nl = load_nl_ground_truth()
+        assert sorted(nl) == [f"H{i:02d}" for i in range(1, 37)]
+        gt = load_ground_truth(run)
+        e = gt["H32"]["nl"]["conditions"]                 # nl correction ([]) is superseded by the sheet
+        assert e.value == nl["H32"]["conditions"] and not e.corrected and e.verified
+        assert gt["H01"]["nl"]["ref.value"].value == "ᚦ"
+        assert gt["H02"]["nl"]["qty.model"].value[0]["family"] == "kruskal_wallis"
+
+    def test_nl_extractor_model_schema(self):
+        from campsite.campsite_lib.nl_extractors import QtyModelNLExtractor
+        out = QtyModelNLExtractor().normalize([{"family": "Kruskal-Wallis", "outcome": "x"},
+                                               {"assumptions": ["two-component Gaussian mixture"]}])
+        assert [m["family"] for m in out] == ["kruskal_wallis", "mixture"]
+        assert set(out[0]) == {"family", "params", "outcome", "predictors", "spec"}
+
+
+class TestGrammarParity:
+    """The Lark grammar accepts every production of grammar.peg."""
+
+    PEG_EXAMPLES = [
+        # event forms
+        "MEDIAN(x) > 0", "MEDIAN(x) BETWEEN (1, 2)", "MEDIAN(x) IN {1, 2}",
+        "MEDIAN(x) ᚦ 3", "MEDIAN(x) > ᚦ", "MEDIAN(x) BETWEEN ᚦ", "MEDIAN(x) IN ᚦ", "MEDIAN(x) ᚦ ᚦ",
+        # referents
+        "MEDIAN(x) > MEDIAN(y)", "MEDIAN(x) > {1, MEDIAN(y)}",
+        # quantity / expressions
+        "NORMAL(x) > 0", "(MEDIAN(x) - MEDIAN(y)) > 0", "MEDIAN(x) WHERE y = 1 > 0",
+        "COUNT(*) > 0", "ᚦ(x) > 0", "LOG1P(x) > 0", "MEDIAN(x) BY EACH(WEEK(t)) > 0",
+        "COUNT(*) BY EACH(a) X EACH(HOUR(t)) > 0",
+        "p_value(kruscal_wallis([g], [MEDIAN(y)])) < 0.01", "expectation(ols([ᚦ], [y])) > 0",
+        # predicates
+        "MEDIAN(x) WHERE NOT (a = 1 AND b < 2) OR c IN {\"u\", \"v\"} > 0",
+        "MEDIAN(x) WHERE a BETWEEN (1, 2) > 0", "MEDIAN(x) WHERE a = 1 ^ b = 2 v c = 3 > 0",
+        "MEDIAN(x) WHERE ᚦ(COUNT(id)) <= 5 > 0", "MEDIAN(x) WHERE (a + b) > 1 > 0",
+        # scopes and partitions
+        "MEDIAN(x) > 0 ACROSS EACH(g)", "MEDIAN(x) > 0 WITHIN EACH(g)",
+        "MEDIAN(x) > 0 ACROSS EACH(g) WITHIN EACH(h)", "MEDIAN(x) > 0 ACROSS EACH(g) X EACH(h)",
+        "MEDIAN(x) > 0 ACROSS EACH(g) AS $a WHERE g IN {\"u\", \"v\"}",
+        "MEDIAN(x) > 0 ACROSS PAIRS(g) AS ($a, $b)",
+        # bindings
+        "LET SUBJECT @s.m := MEDIAN(x); EXPR @e.d := @s.m - 1; PREDICATE @p.ok := y > 0 "
+        "IN @e.d WHERE @p.ok > 0",
+        "LET PREDICATE @p.q := g IN {\"a\", \"b\"} IN MEDIAN(x) > 0 ACROSS EACH(g) WHERE @p.q",
+        "LET EXPR @e.f := x IN MEDIAN(x) WHERE @e.f > 0 > 0",
+    ]
+
+    def test_peg_productions_parse(self):
         from campsite.campsite_lib.ir_parser import parse_hypothesis
-        from campsite.campsite_lib.si_checkers import SICheckRunner
-        pr = parse_hypothesis("MEDIAN(QUEUED_WAIT_SECONDS) != 0 ACROSS EACH(QUEUE_NAME)")
-        if pr.is_partial:
-            pytest.skip(f"Parse failed: {pr.errors}")
-        runner = SICheckRunner()
-        violations = runner.run_ir_only(pr.hypothesis)
-        assert isinstance(violations, list)
+
+        failures = [(t, [e.message for e in r.errors])
+                    for t in self.PEG_EXAMPLES for r in [parse_hypothesis(t)] if r.errors]
+        assert failures == []
+
+    def test_all_pipeline_irs_parse(self):
+        import glob
+        from pathlib import Path
+        from campsite.campsite_lib.ir_parser import parse_hypothesis
+
+        root = Path(__file__).parent.parent / "results"
+        paths = glob.glob(str(root / "run_20260825_combined/ir/*/ir.txt")) + \
+            glob.glob(str(root / "run_20261016_combined/ir/*/ir.txt"))
+        if not paths:
+            pytest.skip("pipeline runs not available")
+        failures = [p for p in paths if parse_hypothesis(Path(p).read_text()).errors]
+        assert failures == []
 
 
-class TestVegaTransformAliasMap:
-    """Tests for build_transform_alias_map and resolve_field_to_roots."""
+class TestClausesAndAnchoring:
+    """Clause segmentation, clause-wise recovery and comment anchoring."""
 
-    def _import(self):
-        from campsite.campsite_lib.vega_utils import (
-            build_transform_alias_map,
-            resolve_field_to_roots,
-        )
-        return build_transform_alias_map, resolve_field_to_roots
-
-    def test_calculate_alias(self):
-        build, _ = self._import()
-        spec = {"transform": [{"calculate": "datum.QUEUE_NAME", "as": "q1"}]}
-        m = build(spec)
-        assert m["q1"] == "datum.QUEUE_NAME"
-
-    def test_aggregate_alias(self):
-        build, _ = self._import()
-        spec = {"transform": [
-            {"aggregate": [{"op": "median", "field": "QUEUED_WAIT_SECONDS", "as": "median_wait"}],
-             "groupby": ["QUEUE_NAME"]}
-        ]}
-        m = build(spec)
-        assert m["median_wait"] == "MEDIAN(QUEUED_WAIT_SECONDS)"
-
-    def test_lookup_key_alias(self):
-        build, _ = self._import()
-        spec = {"transform": [{
-            "lookup": "q1",
-            "from": {"data": {"url": "x.csv"}, "key": "QUEUE_NAME", "fields": ["QUEUE_NAME"]},
-            "as": ["q2"]
-        }]}
-        m = build(spec)
-        assert m["q2"] == "QUEUE_NAME"
-
-    def test_lookup_nested_aggregate_alias(self):
-        """Nested aggregates inside from.data.transform should be resolved."""
-        build, _ = self._import()
-        spec = {"transform": [{
-            "lookup": "q1",
-            "from": {
-                "data": {
-                    "url": "x.csv",
-                    "transform": [
-                        {"aggregate": [{"op": "median", "field": "QUEUED_WAIT_SECONDS", "as": "median_wait_q2"}],
-                         "groupby": ["QUEUE_NAME"]}
-                    ]
-                },
-                "key": "QUEUE_NAME",
-                "fields": ["median_wait_q2", "QUEUE_NAME"]
-            },
-            "as": ["median_wait_q2", "q2"]
-        }]}
-        m = build(spec)
-        # Nested aggregate takes precedence over self-referential lookup alias
-        assert m["median_wait_q2"] == "MEDIAN(QUEUED_WAIT_SECONDS)"
-        assert m["q2"] == "QUEUE_NAME"
-
-    def test_layer_transforms_collected(self):
-        build, _ = self._import()
-        spec = {
-            "layer": [
-                {"mark": "bar", "transform": [{"calculate": "datum.X", "as": "a"}]},
-                {"mark": "text", "transform": [{"calculate": "datum.Y", "as": "b"}]},
-            ]
-        }
-        m = build(spec)
-        assert m["a"] == "datum.X"
-        assert m["b"] == "datum.Y"
-
-    def test_resolve_leaf_field_not_in_map(self):
-        _, resolve = self._import()
-        assert resolve("RAW_COL", {}) == ["RAW_COL"]
-
-    def test_resolve_calculate_chain(self):
-        _, resolve = self._import()
-        alias_map = {
-            "diff": "datum.median_wait - datum.median_wait_q2",
-            "median_wait": "MEDIAN(QUEUED_WAIT_SECONDS)",
-            "median_wait_q2": "MEDIAN(QUEUED_WAIT_SECONDS)",
-        }
-        roots = resolve("diff", alias_map)
-        assert roots == ["MEDIAN(QUEUED_WAIT_SECONDS)"]
-
-    def test_resolve_cycle_guard(self):
-        _, resolve = self._import()
-        # If an alias somehow points to itself, should not infinite-loop
-        alias_map = {"a": "datum.a"}
-        result = resolve("a", alias_map)
-        assert result == ["a"]
-
-    def test_resolve_single_datum_ref(self):
-        _, resolve = self._import()
-        alias_map = {"q1": "datum.QUEUE_NAME"}
-        assert resolve("q1", alias_map) == ["QUEUE_NAME"]
-
-
-class TestVegaQtyRootExtractor:
-    """Tests for extract_qty_root_fields with alias resolution."""
-
-    def _fn(self):
-        from campsite.campsite_lib.vega_utils import extract_qty_root_fields
-        return extract_qty_root_fields
-
-    def _bar_spec(self, field="QUEUED_WAIT_SECONDS", agg="median"):
-        return {
-            "mark": "bar",
-            "encoding": {
-                "x": {"field": "QUEUE_NAME", "type": "nominal"},
-                "y": {"field": field, "aggregate": agg, "type": "quantitative"},
-            }
-        }
-
-    def test_simple_bar_returns_aggregated_field(self):
-        fn = self._fn()
-        result = fn(self._bar_spec())
-        assert result == ["MEDIAN(QUEUED_WAIT_SECONDS)"]
-
-    def test_nominal_channels_skipped(self):
-        fn = self._fn()
-        # x is nominal, y is quantitative — only y should appear
-        result = fn(self._bar_spec())
-        assert "QUEUE_NAME" not in result
-
-    def test_pairwise_heatmap_resolves_diff_to_root(self):
-        """Core regression: color=diff:Q where diff is a calculate alias."""
-        fn = self._fn()
-        spec = {
-            "transform": [
-                {"aggregate": [{"op": "median", "field": "QUEUED_WAIT_SECONDS", "as": "median_wait"}],
-                 "groupby": ["QUEUE_NAME"]},
-                {"calculate": "datum.QUEUE_NAME", "as": "q1"},
-                {"lookup": "q1",
-                 "from": {
-                     "data": {
-                         "url": "x.csv",
-                         "transform": [
-                             {"aggregate": [{"op": "median", "field": "QUEUED_WAIT_SECONDS", "as": "median_wait_q2"}],
-                              "groupby": ["QUEUE_NAME"]}
-                         ]
-                     },
-                     "key": "QUEUE_NAME",
-                     "fields": ["median_wait_q2", "QUEUE_NAME"]
-                 },
-                 "as": ["median_wait_q2", "q2"]},
-                {"calculate": "datum.median_wait - datum.median_wait_q2", "as": "diff"},
-            ],
-            "layer": [
-                {
-                    "mark": "rect",
-                    "encoding": {
-                        "x": {"field": "q2", "type": "nominal"},
-                        "y": {"field": "q1", "type": "nominal"},
-                        "color": {"field": "diff", "type": "quantitative"},
-                    }
-                }
-            ]
-        }
-        result = fn(spec)
-        assert result == ["MEDIAN(QUEUED_WAIT_SECONDS)"], f"Got: {result}"
-
-    def test_color_quantitative_included(self):
-        fn = self._fn()
-        spec = {
-            "mark": "rect",
-            "encoding": {
-                "x": {"field": "a", "type": "nominal"},
-                "y": {"field": "b", "type": "nominal"},
-                "color": {"field": "val", "type": "quantitative"},
-            }
-        }
-        result = fn(spec)
-        assert "val" in result
-        assert "a" not in result
-        assert "b" not in result
-
-    def test_code_fallback_for_pandas_derived_column(self):
-        fn = self._fn()
-        spec = {
-            "mark": "bar",
-            "encoding": {
-                "y": {"field": "residuals", "type": "quantitative"},
-            }
-        }
-        code = "residuals = model.resid\n"
-        result = fn(spec, code=code)
-        assert "model.resid" in result
-
-    def test_rule_and_text_marks_skipped(self):
-        fn = self._fn()
-        spec = {
-            "layer": [
-                {"mark": "rule", "encoding": {"y": {"field": "threshold", "type": "quantitative"}}},
-                {"mark": "text", "encoding": {"y": {"field": "label", "type": "quantitative"}}},
-                {"mark": "bar",  "encoding": {"y": {"field": "VALUE", "type": "quantitative"}}},
-            ]
-        }
-        result = fn(spec)
-        assert result == ["VALUE"]
-
-
-class TestBuildCodeAliasMap:
-    """Tests for build_code_alias_map from code_analysis."""
-
-    def _fn(self):
-        from campsite.campsite_lib.code_analysis import build_code_alias_map
-        return build_code_alias_map
-
-    def test_plain_variable_assignment(self):
-        fn = self._fn()
-        code = "x = some_df['col'].median()\n"
-        m = fn(code)
-        assert "x" in m
-        assert "median" in m["x"]
-
-    def test_dataframe_subscript_assignment(self):
-        fn = self._fn()
-        code = "df['residuals'] = model.resid\n"
-        m = fn(code)
-        assert "residuals" in m
-        assert m["residuals"] == "model.resid"
-
-    def test_attribute_assignment(self):
-        fn = self._fn()
-        code = "df.score = df.value / df.total\n"
-        m = fn(code)
-        assert "score" in m
-
-    def test_syntax_error_returns_empty(self):
-        fn = self._fn()
-        assert fn("def (broken") == {}
-
-    def test_last_assignment_wins(self):
-        fn = self._fn()
-        code = "x = 1\nx = 2\n"
-        m = fn(code)
-        assert m["x"] == "2"
-
-
-class TestTraceQuantityProvenance:
-    """Tests for trace_quantity_provenance from code_analysis."""
-
-    def _fn(self):
-        from campsite.campsite_lib.code_analysis import trace_quantity_provenance
-        return trace_quantity_provenance
-
-    def test_traces_simple_variable_chain(self):
-        fn = self._fn()
-        code = "a = df['X'].mean()\nb = a + 1\n"
-        chain = fn(code, "b")
-        # chain should contain the expression for b and recurse into a
-        assert any("a" in item or "mean" in item for item in chain)
-
-    def test_returns_empty_for_unknown_field(self):
-        fn = self._fn()
-        chain = fn("x = 1\n", "unknown_var")
-        assert chain == []
-
-    def test_pairwise_heatmap_altair_code(self):
-        """Altair transform keyword args are not Python variable assignments;
-        trace_quantity_provenance returns empty/short chain for them.
-        This confirms the spec-based path is needed for such cases."""
-        fn = self._fn()
-        code = (
-            "chart = alt.Chart(data).mark_rect().encode(\n"
-            "    color=alt.Color('diff:Q')\n"
-            ").transform_calculate(\n"
-            "    diff='datum.median_wait - datum.median_wait_q2'\n"
-            ")\n"
-        )
-        chain = fn(code, "diff")
-        # diff is not a Python variable assignment — chain should be empty
-        assert chain == []
-
-
-_SPEC_EXAMPLE_CODE = """
-import pandas as pd
-import numpy as np
-import altair as alt
-from scipy import stats
-
-queues_of_interest = {"tiny", "nre-priority", "diag", "debug", "lustre_scaling"}
-df_filtered = df[df["QUEUE_NAME"].isin(queues_of_interest)].copy()
-df_filtered = df_filtered.dropna(subset=["QUEUE_NAME", "QUEUED_WAIT_SECONDS"])
-
-groups = [
-    grp["QUEUED_WAIT_SECONDS"].values
-    for _, grp in df_filtered.groupby("QUEUE_NAME")
-    if len(grp) > 0
-]
-stat, p_value = stats.kruskal(*groups)
-
-summary = (
-    df_filtered.groupby("QUEUE_NAME")["QUEUED_WAIT_SECONDS"]
-    .agg(
-        median="median",
-        q25=lambda x: np.percentile(x, 25),
-        q75=lambda x: np.percentile(x, 75),
-        q5=lambda x: np.percentile(x, 5),
-        q95=lambda x: np.percentile(x, 95),
-        count="count",
+    TEXT = (
+        "/* Translator's notes: overall */\n"
+        "LET\n"
+        "  # the rate\n"
+        "  EXPR @e.r := (COUNT(*) WHERE s = \"F\") / COUNT(*);\n"
+        "  # target groups\n"
+        "  PREDICATE @p.g := g IN {\"a\", \"b\"}\n"
+        "IN\n"
+        "  # the claim\n"
+        "  STDDEV(@e.r)\n"
+        "  # ... is positive\n"
+        "  > 0\n"
+        "  # by group\n"
+        "  ACROSS EACH(g) WHERE @p.g\n"
     )
-    .reset_index()
-)
-summary.columns = ["QUEUE_NAME", "median", "q25", "q75", "q5", "q95", "count"]
-
-hypothesis_met = p_value < 0.01
-result_label = f"Kruskal-Wallis H={stat:.2f}, p={p_value:.4g}"
-p_color = "green" if hypothesis_met else "red"
-
-sample_size = min(2000, len(df_filtered))
-df_sample = df_filtered.sample(n=sample_size, random_state=42).copy()
-df_sample["log_wait"] = np.log1p(df_sample["QUEUED_WAIT_SECONDS"])
-summary["log_median"] = np.log1p(summary["median"])
-summary["log_q25"] = np.log1p(summary["q25"])
-summary["log_q75"] = np.log1p(summary["q75"])
-summary["log_q5"] = np.log1p(summary["q5"])
-summary["log_q95"] = np.log1p(summary["q95"])
-
-strip = (
-    alt.Chart(df_sample)
-    .mark_point(opacity=0.25, size=18, filled=True)
-    .encode(
-        x=alt.X("QUEUE_NAME:N", title="Queue Name"),
-        y=alt.Y("log_wait:Q", title="log(1 + Queued Wait Seconds)"),
-        color=alt.Color("QUEUE_NAME:N", legend=None),
-    )
-)
-
-iqr_bar = (
-    alt.Chart(summary)
-    .mark_bar(opacity=0.5, width=30)
-    .encode(
-        x=alt.X("QUEUE_NAME:N"),
-        y=alt.Y("log_q25:Q"),
-        y2=alt.Y2("log_q75:Q"),
-        color=alt.Color("QUEUE_NAME:N", legend=None),
-    )
-)
-
-median_tick = (
-    alt.Chart(summary)
-    .mark_tick(color="white", thickness=2, size=30)
-    .encode(
-        x=alt.X("QUEUE_NAME:N"),
-        y=alt.Y("log_median:Q"),
-    )
-)
-
-main_chart = alt.layer(strip, iqr_bar, median_tick).properties(
-    width=500, height=380,
-    title=alt.TitleParams(
-        text="QUEUED_WAIT_SECONDS Distribution by Queue",
-        subtitle=result_label,
-        subtitleColor=p_color,
-    ),
-)
-chart = main_chart
-"""
-
-
-class TestCodeProvenance:
-    """Tests for the scoped provenance backtracer (Stage 2)."""
-
-    # ── build_scoped_alias_map ────────────────────────────────────────────────
-
-    def test_scoped_map_subscript_assignment(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = "summary['log_q25'] = np.log1p(summary['q25'])\n"
-        m = build_scoped_alias_map(code)
-        assert ("summary", "log_q25") in m
-        entry = m[("summary", "log_q25")]
-        assert entry["src_col"] == "q25"
-        assert entry["transform"] is not None
-        assert "_" in entry["transform"]
-
-    def test_scoped_map_agg_lambda(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = (
-            "summary = df.groupby('QUEUE_NAME')['QUEUED_WAIT_SECONDS']"
-            ".agg(q25=lambda x: np.percentile(x, 25)).reset_index()\n"
-        )
-        m = build_scoped_alias_map(code)
-        assert ("summary", "q25") in m
-        entry = m[("summary", "q25")]
-        assert entry["src_col"] == "QUEUED_WAIT_SECONDS"
-        assert "QUEUED_WAIT_SECONDS" in entry["raw_expr"]
-        assert "_" in entry["transform"]
-        assert "QUEUED_WAIT_SECONDS" not in entry["transform"]
-
-    def test_scoped_map_agg_string_shorthand(self):
-        """median='median' string shorthand is normalized to MEDIAN(src_col)."""
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = (
-            "summary = df.groupby('QUEUE_NAME')['QUEUED_WAIT_SECONDS']"
-            ".agg(median='median').reset_index()\n"
-        )
-        m = build_scoped_alias_map(code)
-        assert ("summary", "median") in m
-        entry = m[("summary", "median")]
-        assert entry["src_col"] == "QUEUED_WAIT_SECONDS"
-        assert entry["raw_expr"] == "MEDIAN(QUEUED_WAIT_SECONDS)"
-        assert entry["transform"] == "MEDIAN(_)"
-
-    # ── trace_field_provenance ────────────────────────────────────────────────
-
-    def test_trace_log_q25_reaches_queued_wait(self):
-        """log_q25 → q25 → QUEUED_WAIT_SECONDS trace using the spec example."""
-        from campsite.campsite_lib.code_analysis import trace_field_provenance
-        stack, root_col = trace_field_provenance(
-            _SPEC_EXAMPLE_CODE, "log_q25", "summary", channel="y"
-        )
-        assert root_col == "QUEUED_WAIT_SECONDS"
-        assert stack.derived_field == "log_q25"
-        assert len(stack.transforms) == 2
-        assert "QUEUED_WAIT_SECONDS" in stack.full_expr
-
-    def test_trace_log_q75_diverges_from_log_q25(self):
-        """log_q75 and log_q25 share the same root but have different transforms."""
-        from campsite.campsite_lib.code_analysis import trace_field_provenance
-        stack_q25, root_q25 = trace_field_provenance(
-            _SPEC_EXAMPLE_CODE, "log_q25", "summary"
-        )
-        stack_q75, root_q75 = trace_field_provenance(
-            _SPEC_EXAMPLE_CODE, "log_q75", "summary"
-        )
-        assert root_q25 == root_q75 == "QUEUED_WAIT_SECONDS"
-        assert stack_q25.transforms != stack_q75.transforms
-        assert "25" in " ".join(stack_q25.transforms)
-        assert "75" in " ".join(stack_q75.transforms)
-
-    def test_trace_log_median_string_shorthand(self):
-        """log_median → median (via string shorthand 'median') → QUEUED_WAIT_SECONDS."""
-        from campsite.campsite_lib.code_analysis import trace_field_provenance
-        stack, root_col = trace_field_provenance(
-            _SPEC_EXAMPLE_CODE, "log_median", "summary", channel="y"
-        )
-        assert root_col == "QUEUED_WAIT_SECONDS"
-        assert any("MEDIAN" in t.upper() for t in stack.transforms)
-
-    def test_trace_unknown_field_returns_self_as_root(self):
-        from campsite.campsite_lib.code_analysis import trace_field_provenance
-        stack, root_col = trace_field_provenance("x = 1\n", "QUEUE_NAME", "df")
-        assert root_col == "QUEUE_NAME"
-        assert stack.transforms == []
-
-    # ── extract_statistical_model_provenance ──────────────────────────────────
-
-    def test_kruskal_wallis_detected(self):
-        from campsite.campsite_lib.code_analysis import extract_statistical_model_provenance
-        models = extract_statistical_model_provenance(_SPEC_EXAMPLE_CODE)
-        assert len(models) >= 1
-        kruskal = next((m for m in models if m["model"] == "kruskal"), None)
-        assert kruskal is not None
-
-    def test_kruskal_predictors_include_source_columns(self):
-        from campsite.campsite_lib.code_analysis import extract_statistical_model_provenance
-        models = extract_statistical_model_provenance(_SPEC_EXAMPLE_CODE)
-        kruskal = next(m for m in models if m["model"] == "kruskal")
-        predictors = kruskal["predictors"]
-        assert "QUEUED_WAIT_SECONDS" in predictors
-        assert "QUEUE_NAME" in predictors
-
-    def test_kruskal_outputs_include_p_value(self):
-        from campsite.campsite_lib.code_analysis import extract_statistical_model_provenance
-        models = extract_statistical_model_provenance(_SPEC_EXAMPLE_CODE)
-        kruskal = next(m for m in models if m["model"] == "kruskal")
-        outputs = kruskal["outputs"]
-        assert "p_value" in outputs
-        assert "stat" in outputs
-
-    def test_p_value_is_chart_referenced(self):
-        """p_value must appear in outputs because it's used in result_label (chart subtitle)."""
-        from campsite.campsite_lib.code_analysis import extract_statistical_model_provenance
-        models = extract_statistical_model_provenance(_SPEC_EXAMPLE_CODE)
-        kruskal = next(m for m in models if m["model"] == "kruskal")
-        assert "p_value" in kruskal["outputs"]
-
-    # ── extract_all_provenance ────────────────────────────────────────────────
-
-    def test_extract_all_provenance_spec_example(self):
-        """Full integration test using the exact spec example code."""
-        from campsite.campsite_lib.code_analysis import extract_all_provenance
-        result = extract_all_provenance(_SPEC_EXAMPLE_CODE)
-
-        root_provenances = result["root_provenances"]
-        stat_models = result["statistical_models"]
-
-        # Should have at least QUEUED_WAIT_SECONDS and QUEUE_NAME as roots
-        root_cols = {rp.root_col for rp in root_provenances}
-        assert "QUEUED_WAIT_SECONDS" in root_cols
-
-        # QUEUED_WAIT_SECONDS root should have multiple divergent stacks
-        qw_prov = next(rp for rp in root_provenances if rp.root_col == "QUEUED_WAIT_SECONDS")
-        derived = {s.derived_field for s in qw_prov.stacks}
-        assert "log_q25" in derived
-        assert "log_q75" in derived
-
-        # Statistical model present
-        assert len(stat_models) >= 1
-        assert any(m["model"] == "kruskal" for m in stat_models)
-
-    def test_root_provenance_groups_divergent_stacks(self):
-        """q25 and q75 must appear as distinct stacks under the same root."""
-        from campsite.campsite_lib.code_analysis import extract_all_provenance
-        result = extract_all_provenance(_SPEC_EXAMPLE_CODE)
-        qw = next(
-            rp for rp in result["root_provenances"]
-            if rp.root_col == "QUEUED_WAIT_SECONDS"
-        )
-        q25_stack = next((s for s in qw.stacks if s.derived_field == "log_q25"), None)
-        q75_stack = next((s for s in qw.stacks if s.derived_field == "log_q75"), None)
-        assert q25_stack is not None
-        assert q75_stack is not None
-        assert q25_stack.transforms != q75_stack.transforms
-
-
-_PAIRWISE_EXAMPLE_CODE = """
-import pandas as pd
-import numpy as np
-import altair as alt
-from itertools import combinations
-
-queues_of_interest = {"tiny", "nre-priority", "diag", "debug", "lustre_scaling"}
-df_filtered = df[df["QUEUE_NAME"].isin(queues_of_interest)].copy()
-
-median_per_queue = (
-    df_filtered.groupby("QUEUE_NAME")["QUEUED_WAIT_SECONDS"]
-    .median()
-    .reset_index()
-    .rename(columns={"QUEUED_WAIT_SECONDS": "median_wait"})
-)
-
-queue_names = sorted(median_per_queue["QUEUE_NAME"].tolist())
-pairs = list(combinations(queue_names, 2))
-
-rows = []
-for q1, q2 in pairs:
-    m1 = median_per_queue.loc[median_per_queue["QUEUE_NAME"] == q1, "median_wait"].values[0]
-    m2 = median_per_queue.loc[median_per_queue["QUEUE_NAME"] == q2, "median_wait"].values[0]
-    diff = m1 - m2
-    rows.append({
-        "q1": q1,
-        "q2": q2,
-        "median_q1": m1,
-        "median_q2": m2,
-        "diff": diff,
-        "abs_diff": abs(diff),
-        "pair_key": f"{q1} vs {q2}",
-    })
-pairs_df = pd.DataFrame(rows)
-
-bar = alt.Chart(median_per_queue).mark_bar().encode(
-    x=alt.X("QUEUE_NAME:N", title="Queue Name", sort="-y"),
-    y=alt.Y("median_wait:Q", title="Median Wait (seconds)"),
-    color=alt.Color("QUEUE_NAME:N", legend=None),
-)
-
-dot = alt.Chart(pairs_df).mark_point(filled=True, size=120).encode(
-    x=alt.X("abs_diff:Q", title="Absolute Difference in Median Wait (s)"),
-    y=alt.Y("pair_key:N", title="Queue Pair", sort="-x"),
-    color=alt.Color("diff:Q", scale=alt.Scale(scheme="redblue", domainMid=0)),
-)
-
-chart = bar | dot
-"""
-
-
-class TestCodeProvenanceChains:
-    """Tests for Stage 2b: extended scoped alias map with pandas method chains."""
-
-    # ── Phase 3: direct groupby method chain ──────────────────────────────────
-
-    def test_groupby_direct_median(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = """
-result = df.groupby("G")["C"].median().reset_index()
-chart = alt.Chart(result).mark_bar().encode(y="C:Q")
-"""
-        m = build_scoped_alias_map(code)
-        assert ("result", "C") in m
-        assert m[("result", "C")]["transform"] == "MEDIAN(_)"
-        assert m[("result", "C")]["src_col"] == "C"
-
-    def test_groupby_direct_with_rename(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = """
-result = df.groupby("G")["C"].median().reset_index().rename(columns={"C": "median_wait"})
-chart = alt.Chart(result).mark_bar().encode(y="median_wait:Q")
-"""
-        m = build_scoped_alias_map(code)
-        assert ("result", "median_wait") in m
-        assert m[("result", "median_wait")]["src_col"] == "C"
-        assert m[("result", "median_wait")]["transform"] == "MEDIAN(_)"
-        # The original column name must not appear (rename consumed it)
-        assert ("result", "C") not in m
-
-    def test_groupby_direct_multiple_keys(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = """
-result = df.groupby(["G1", "G2"])["C"].sum().reset_index()
-chart = alt.Chart(result).mark_bar().encode(y="C:Q")
-"""
-        m = build_scoped_alias_map(code)
-        assert m[("result", "C")]["transform"] == "SUM(_)"
-        assert ("result", "G1") in m
-        assert m[("result", "G1")]["transform"] is None
-        assert ("result", "G2") in m
-        assert m[("result", "G2")]["transform"] is None
-
-    def test_groupby_direct_std(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = "result = df.groupby('G')['C'].std().reset_index()\n"
-        m = build_scoped_alias_map(code)
-        assert m[("result", "C")]["transform"] == "STD(_)"
-
-    def test_groupby_direct_count(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = "result = df.groupby('G')['C'].count().reset_index()\n"
-        m = build_scoped_alias_map(code)
-        assert m[("result", "C")]["transform"] == "COUNT(_)"
-
-    def test_groupby_keys_passthrough(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = """
-result = df.groupby("QUEUE_NAME")["QUEUED_WAIT_SECONDS"].median().reset_index()
-"""
-        m = build_scoped_alias_map(code)
-        assert ("result", "QUEUE_NAME") in m
-        assert m[("result", "QUEUE_NAME")]["transform"] is None
-        assert m[("result", "QUEUE_NAME")]["src_col"] == "QUEUE_NAME"
-
-    # ── Phase 2 extension: dict-positional .agg() ─────────────────────────────
-
-    def test_agg_dict_positional_string(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = "result = df.groupby('G').agg({'C': 'median'})\n"
-        m = build_scoped_alias_map(code)
-        assert ("result", "C") in m
-        assert m[("result", "C")]["transform"] == "MEDIAN(_)"
-
-    def test_agg_dict_positional_multi_col(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = "result = df.groupby('G').agg({'C': 'median', 'D': 'sum'})\n"
-        m = build_scoped_alias_map(code)
-        assert m[("result", "C")]["transform"] == "MEDIAN(_)"
-        assert m[("result", "D")]["transform"] == "SUM(_)"
-
-    # ── Phase 4: standalone rename ────────────────────────────────────────────
-
-    def test_standalone_rename(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = "df2 = df.rename(columns={'old_name': 'new_name'})\n"
-        m = build_scoped_alias_map(code)
-        assert ("df2", "new_name") in m
-        assert m[("df2", "new_name")]["src_col"] == "old_name"
-        assert m[("df2", "new_name")]["transform"] is None
-
-    def test_standalone_rename_does_not_overwrite_phase3(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = """
-result = df.groupby("G")["C"].median().reset_index().rename(columns={"C": "median_wait"})
-other = result.rename(columns={"median_wait": "renamed_again"})
-"""
-        m = build_scoped_alias_map(code)
-        # Phase 3 entry must be intact
-        assert m[("result", "median_wait")]["transform"] == "MEDIAN(_)"
-        # Phase 4 rename of `other` should not affect `result`
-        assert ("result", "renamed_again") not in m
-        assert ("other", "renamed_again") in m
-        assert m[("other", "renamed_again")]["src_col"] == "median_wait"
-
-    # ── End-to-end trace ──────────────────────────────────────────────────────
-
-    def test_trace_groupby_direct_median(self):
-        from campsite.campsite_lib.code_analysis import trace_field_provenance
-        code = """
-median_per_queue = (
-    df_filtered.groupby("QUEUE_NAME")["QUEUED_WAIT_SECONDS"]
-    .median()
-    .reset_index()
-    .rename(columns={"QUEUED_WAIT_SECONDS": "median_wait"})
-)
-chart = alt.Chart(median_per_queue).mark_bar().encode(y="median_wait:Q")
-"""
-        ts, root_col = trace_field_provenance(code, "median_wait", "median_per_queue", channel="y")
-        assert root_col == "QUEUED_WAIT_SECONDS"
-        assert ts.transforms == ["MEDIAN(_)"]
-        assert ts.full_expr == "MEDIAN(QUEUED_WAIT_SECONDS)"
-
-    def test_extract_all_provenance_pairwise_example(self):
-        from campsite.campsite_lib.code_analysis import extract_all_provenance
-        result = extract_all_provenance(_PAIRWISE_EXAMPLE_CODE)
-        root_cols = [rp.root_col for rp in result["root_provenances"]]
-
-        # median_wait must trace back to QUEUED_WAIT_SECONDS
-        qw = next(
-            (rp for rp in result["root_provenances"] if rp.root_col == "QUEUED_WAIT_SECONDS"),
-            None,
-        )
-        assert qw is not None, f"Expected QUEUED_WAIT_SECONDS root, got: {root_cols}"
-        mw_stack = next((s for s in qw.stacks if s.derived_field == "median_wait"), None)
-        assert mw_stack is not None, f"median_wait stack not found under QUEUED_WAIT_SECONDS"
-        assert mw_stack.transforms == ["MEDIAN(_)"]
-
-        # QUEUE_NAME must appear (groupby key passthrough)
-        assert "QUEUE_NAME" in root_cols
-
-        # No scipy.stats calls in this example
-        assert result["statistical_models"] == []
-
-
-_SPEARMAN_EXAMPLE_CODE = """
-import pandas as pd
-import numpy as np
-import altair as alt
-
-df_filtered = df[df['NODES_REQUESTED'] > 0].copy()
-
-df_filtered['log1p_nodes'] = np.log1p(df_filtered['NODES_REQUESTED'])
-df_filtered['log1p_runtime'] = np.log1p(df_filtered['RUNTIME_SECONDS'])
-
-df_filtered = df_filtered.dropna(subset=['log1p_nodes', 'log1p_runtime'])
-
-n = len(df_filtered)
-
-sample_size = min(3000, len(df_filtered))
-df_sample = df_filtered.sample(n=sample_size, random_state=42).copy()
-
-n_bins = 20
-df_filtered['nodes_bin'] = pd.qcut(df_filtered['log1p_nodes'], q=n_bins, duplicates='drop')
-bin_summary = (
-    df_filtered.groupby('nodes_bin', observed=True)
-    .agg(
-        x_mid=('log1p_nodes', 'median'),
-        y_med=('log1p_runtime', 'median'),
-        y_q25=('log1p_runtime', lambda s: s.quantile(0.25)),
-        y_q75=('log1p_runtime', lambda s: s.quantile(0.75)),
-    )
-    .reset_index(drop=True)
-    .sort_values('x_mid')
-)
-
-scatter = alt.Chart(df_sample).mark_point(opacity=0.25, size=20).encode(
-    x=alt.X('log1p_nodes:Q', title='log1p(NODES_REQUESTED)'),
-    y=alt.Y('log1p_runtime:Q', title='log1p(RUNTIME_SECONDS)'),
-)
-
-trend_line = alt.Chart(bin_summary).mark_line(color='firebrick').encode(
-    x=alt.X('x_mid:Q'),
-    y=alt.Y('y_med:Q'),
-)
-
-trend_band = alt.Chart(bin_summary).mark_area(color='firebrick', opacity=0.15).encode(
-    x=alt.X('x_mid:Q'),
-    y=alt.Y('y_q25:Q'),
-    y2=alt.Y2('y_q75:Q'),
-)
-
-chart = alt.vconcat(scatter + trend_band + trend_line)
-"""
-
-
-class TestCodeProvenanceCrossDF:
-    """Tests for Stage 2c: (col, lambda) tuple in .agg() and cross-DataFrame fallback."""
-
-    def test_agg_named_tuple_with_lambda(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = """
-bin_summary = df.groupby('bin', observed=True).agg(
-    y_q25=('log1p_runtime', lambda s: s.quantile(0.25)),
-)
-"""
-        m = build_scoped_alias_map(code)
-        assert ("bin_summary", "y_q25") in m
-        entry = m[("bin_summary", "y_q25")]
-        assert entry["src_col"] == "log1p_runtime"
-        assert entry["transform"] is not None
-
-    def test_global_fallback_single_hop(self):
-        from campsite.campsite_lib.code_analysis import trace_field_provenance
-        code = """
-df_filtered['log1p_nodes'] = np.log1p(df_filtered['NODES_REQUESTED'])
-df_sample = df_filtered.sample(n=100, random_state=42).copy()
-chart = alt.Chart(df_sample).mark_point().encode(x='log1p_nodes:Q')
-"""
-        ts, root_col = trace_field_provenance(code, "log1p_nodes", "df_sample", channel="x")
-        assert root_col == "NODES_REQUESTED"
-        assert "np.log1p(_)" in ts.transforms
-
-    def test_global_fallback_multi_hop(self):
-        from campsite.campsite_lib.code_analysis import trace_field_provenance
-        code = """
-df_filtered['log1p_nodes'] = np.log1p(df_filtered['NODES_REQUESTED'])
-bin_summary = df_filtered.groupby('bin').agg(
-    x_mid=('log1p_nodes', 'median'),
-).reset_index(drop=True)
-chart = alt.Chart(bin_summary).mark_line().encode(x='x_mid:Q')
-"""
-        ts, root_col = trace_field_provenance(code, "x_mid", "bin_summary", channel="x")
-        assert root_col == "NODES_REQUESTED"
-        assert "MEDIAN(_)" in ts.transforms
-        assert "np.log1p(_)" in ts.transforms
-
-    def test_global_fallback_ambiguous_col_does_not_resolve(self):
-        from campsite.campsite_lib.code_analysis import trace_field_provenance
-        code = """
-df_a['count'] = df_a['X'].str.len()
-df_b['count'] = df_b['Y'].str.upper()
-chart = alt.Chart(df_c).mark_bar().encode(y='count:Q')
-"""
-        ts, root_col = trace_field_provenance(code, "count", "df_c", channel="y")
-        # Two candidates — fallback must not fire; column stays as its own root
-        assert root_col == "count"
-        assert ts.transforms == []
-
-    def test_extract_all_provenance_spearman_example(self):
-        from campsite.campsite_lib.code_analysis import extract_all_provenance
-        result = extract_all_provenance(_SPEARMAN_EXAMPLE_CODE)
-        root_cols = [rp.root_col for rp in result["root_provenances"]]
-
-        # log1p_nodes must trace back to NODES_REQUESTED (via cross-DataFrame fallback)
-        nodes_rp = next(
-            (rp for rp in result["root_provenances"] if rp.root_col == "NODES_REQUESTED"),
-            None,
-        )
-        assert nodes_rp is not None, f"Expected NODES_REQUESTED root, got: {root_cols}"
-        log_stack = next((s for s in nodes_rp.stacks if s.derived_field == "log1p_nodes"), None)
-        assert log_stack is not None, "log1p_nodes stack not found under NODES_REQUESTED"
-
-        # log1p_runtime must trace back to RUNTIME_SECONDS
-        rt_rp = next(
-            (rp for rp in result["root_provenances"] if rp.root_col == "RUNTIME_SECONDS"),
-            None,
-        )
-        assert rt_rp is not None, f"Expected RUNTIME_SECONDS root, got: {root_cols}"
-        rt_stack = next((s for s in rt_rp.stacks if s.derived_field == "log1p_runtime"), None)
-        assert rt_stack is not None, "log1p_runtime stack not found under RUNTIME_SECONDS"
-
-        # No scipy.stats calls in this example
-        assert result["statistical_models"] == []
-
-
-_SPEARMAN_SCIPY_EXAMPLE_CODE = """
-import pandas as pd
-import numpy as np
-import altair as alt
-from scipy import stats
-
-df_filtered = df[df['NODES_REQUESTED'] > 0].copy()
-df_filtered['log1p_nodes'] = np.log1p(df_filtered['NODES_REQUESTED'])
-df_filtered['log1p_runtime'] = np.log1p(df_filtered['RUNTIME_SECONDS'])
-df_filtered['nodes_bin'] = pd.qcut(df_filtered['log1p_nodes'], q=20, duplicates='drop')
-
-bin_summary = (
-    df_filtered.groupby('nodes_bin', observed=True)
-    .agg(x_mid=('log1p_nodes', 'median'), y_med=('log1p_runtime', 'median'))
-    .reset_index(drop=True)
-)
-
-spearman_corr, spearman_pvalue = stats.spearmanr(
-    df_filtered['log1p_nodes'], df_filtered['log1p_runtime']
-)
-
-chart = alt.Chart(bin_summary).mark_line().encode(
-    x='x_mid:Q',
-    y='y_med:Q',
-).properties(title=f"r={spearman_corr:.3f}, p={spearman_pvalue:.4g}")
-"""
-
-
-class TestStatisticalModelProvenance:
-    """Tests for predictor extraction in extract_statistical_model_provenance."""
-
-    def test_spearmanr_uses_direct_arg_columns(self):
-        """spearmanr with direct column args must not pick up unrelated groupby keys."""
-        from campsite.campsite_lib.code_analysis import extract_statistical_model_provenance
-        models = extract_statistical_model_provenance(_SPEARMAN_SCIPY_EXAMPLE_CODE)
-        spearman = next((m for m in models if m["model"] == "spearmanr"), None)
-        assert spearman is not None
-        predictors = spearman["predictors"]
-        assert "nodes_bin" not in predictors, (
-            f"nodes_bin (unrelated groupby key) must not appear in predictors: {predictors}"
-        )
-
-    def test_spearmanr_traces_predictors_to_root(self):
-        """spearmanr predictor columns must be traced to root dataset attributes."""
-        from campsite.campsite_lib.code_analysis import extract_statistical_model_provenance
-        models = extract_statistical_model_provenance(_SPEARMAN_SCIPY_EXAMPLE_CODE)
-        spearman = next(m for m in models if m["model"] == "spearmanr")
-        predictors = spearman["predictors"]
-        assert "NODES_REQUESTED" in predictors, f"Expected NODES_REQUESTED in {predictors}"
-        assert "RUNTIME_SECONDS" in predictors, f"Expected RUNTIME_SECONDS in {predictors}"
-
-    def test_spearmanr_outputs_include_referenced_result_vars(self):
-        """Result variables referenced in chart (e.g. f-string title) appear in outputs."""
-        from campsite.campsite_lib.code_analysis import extract_statistical_model_provenance
-        models = extract_statistical_model_provenance(_SPEARMAN_SCIPY_EXAMPLE_CODE)
-        spearman = next(m for m in models if m["model"] == "spearmanr")
-        outputs = spearman["outputs"]
-        assert "spearman_corr" in outputs or "spearman_pvalue" in outputs
-
-    def test_kruskal_still_uses_groupby_fallback(self):
-        """kruskal(*groups) has no direct column args — groupby fallback must activate."""
-        from campsite.campsite_lib.code_analysis import extract_statistical_model_provenance
-        models = extract_statistical_model_provenance(_SPEC_EXAMPLE_CODE)
-        kruskal = next(m for m in models if m["model"] == "kruskal")
-        predictors = kruskal["predictors"]
-        assert "QUEUED_WAIT_SECONDS" in predictors
-        assert "QUEUE_NAME" in predictors
-
-    def test_direct_col_extraction_minimal(self):
-        """Minimal case: stats.func(df['a'], df['b']) → predictors ['a', 'b']."""
-        from campsite.campsite_lib.code_analysis import _extract_call_arg_columns
-        import ast
-        code = "stat, pval = stats.spearmanr(df['col_a'], df['col_b'])"
-        tree = ast.parse(code)
-        calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
-        spearman_call = next(c for c in calls if hasattr(c.func, 'attr') and c.func.attr == 'spearmanr')
-        cols = _extract_call_arg_columns(spearman_call)
-        assert cols == ["col_a", "col_b"]
-
-    def test_starred_args_skipped(self):
-        """Starred *groups args must not be treated as direct column subscripts."""
-        from campsite.campsite_lib.code_analysis import _extract_call_arg_columns
-        import ast
-        code = "stat, p = stats.kruskal(*groups)"
-        tree = ast.parse(code)
-        calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
-        kruskal_call = next(c for c in calls if hasattr(c.func, 'attr') and c.func.attr == 'kruskal')
-        cols = _extract_call_arg_columns(kruskal_call)
-        assert cols == []
-
-
-_OLS_SPEARMAN_CODE = """
-import pandas as pd
-import numpy as np
-import altair as alt
-from scipy import stats
-import statsmodels.api as sm
-
-df_filtered = df[df['NODES_REQUESTED'] > 0].copy()
-df_filtered['log1p_nodes'] = np.log1p(df_filtered['NODES_REQUESTED'])
-df_filtered['log1p_runtime'] = np.log1p(df_filtered['RUNTIME_SECONDS'])
-df_filtered['nodes_bin'] = pd.qcut(df_filtered['log1p_nodes'], q=10, duplicates='drop')
-
-bin_summary = (
-    df_filtered.groupby('nodes_bin', observed=True)
-    .agg(median_log1p_nodes=('log1p_nodes', 'median'), median_log1p_runtime=('log1p_runtime', 'median'))
-    .reset_index(drop=True)
-)
-
-corr_val, p_val = stats.spearmanr(df_filtered['log1p_nodes'], df_filtered['log1p_runtime'])
-
-X = sm.add_constant(df_filtered['log1p_nodes'])
-model = sm.OLS(df_filtered['log1p_runtime'], X).fit()
-
-x_range = np.linspace(df_filtered['log1p_nodes'].min(), df_filtered['log1p_nodes'].max(), 100)
-pred_ci = model.get_prediction(sm.add_constant(x_range))
-pred_df = pred_ci.summary_frame(alpha=0.05)
-
-reg_df = pd.DataFrame({
-    'log1p_nodes': x_range,
-    'ci_lower': pred_df['mean_ci_lower'].values,
-    'ci_upper': pred_df['mean_ci_upper'].values,
-})
-
-sample_size = min(3000, len(df_filtered))
-df_sample = df_filtered.sample(n=sample_size, random_state=42).copy()
-
-scatter = alt.Chart(df_sample).mark_point(opacity=0.3).encode(
-    x=alt.X('log1p_nodes:Q', title='log1p(NODES_REQUESTED)'),
-    y=alt.Y('log1p_runtime:Q', title='log1p(RUNTIME_SECONDS)'),
-)
-
-ci_band = alt.Chart(reg_df).mark_area(opacity=0.2).encode(
-    x=alt.X('log1p_nodes:Q'),
-    y=alt.Y('ci_lower:Q'),
-    y2=alt.Y2('ci_upper:Q'),
-)
-
-bin_dots = alt.Chart(bin_summary).mark_point(color='red', size=80).encode(
-    x=alt.X('median_log1p_nodes:Q'),
-    y=alt.Y('median_log1p_runtime:Q'),
-)
-
-chart = scatter + ci_band + bin_dots
-"""
-
-
-class TestModelOutputProvenance:
-    """Tests for Stage 2d: model-output provenance (CI bands from OLS)."""
-
-    # ── Phase 5: pd.DataFrame({...}) constructor ──────────────────────────────
-
-    def test_phase5_pd_dataframe_basic(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = "reg_df = pd.DataFrame({'ci_lower': pred_df['mean_ci_lower'].values})\n"
-        m = build_scoped_alias_map(code)
-        assert ("reg_df", "ci_lower") in m
-        entry = m[("reg_df", "ci_lower")]
-        assert entry["src_col"] == "mean_ci_lower"
-        assert entry["_src_var"] == "pred_df"
-        assert entry["transform"] is None
-
-    def test_phase5_pd_dataframe_multi_source(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = """
-reg_df = pd.DataFrame({
-    'ci_lower': pred_df['mean_ci_lower'].values,
-    'ci_upper': pred_df['mean_ci_upper'].values,
-    'log1p_nodes': x_range,
-})
-"""
-        m = build_scoped_alias_map(code)
-        assert m[("reg_df", "ci_lower")]["src_col"] == "mean_ci_lower"
-        assert m[("reg_df", "ci_upper")]["src_col"] == "mean_ci_upper"
-        # x_range is not a subscript — no entry
-        assert ("reg_df", "log1p_nodes") not in m
-
-    def test_phase5_non_subscript_value_skipped(self):
-        from campsite.campsite_lib.code_analysis import build_scoped_alias_map
-        code = "df2 = pd.DataFrame({'x': x_range, 'y': y_vals})\n"
-        m = build_scoped_alias_map(code)
-        assert ("df2", "x") not in m
-        assert ("df2", "y") not in m
-
-    # ── _find_model_fit_vars ──────────────────────────────────────────────────
-
-    def test_find_model_fit_vars_ols_inline(self):
-        from campsite.campsite_lib.code_analysis import _find_model_fit_vars
-        import ast
-        code = "model = sm.OLS(y, X).fit()\n"
-        tree = ast.parse(code)
-        result = _find_model_fit_vars(tree)
-        assert result.get("model") == "OLS"
-
-    def test_find_model_fit_vars_sklearn(self):
-        from campsite.campsite_lib.code_analysis import _find_model_fit_vars
-        import ast
-        code = "clf = LinearRegression().fit(X_train, y_train)\n"
-        tree = ast.parse(code)
-        result = _find_model_fit_vars(tree)
-        assert result.get("clf") == "LinearRegression"
-
-    def test_find_model_fit_vars_two_step(self):
-        from campsite.campsite_lib.code_analysis import _find_model_fit_vars
-        import ast
-        code = "m = sm.OLS(y, X)\nfitted = m.fit()\n"
-        tree = ast.parse(code)
-        result = _find_model_fit_vars(tree)
-        assert result.get("fitted") == "OLS"
-
-    # ── _resolve_var_to_subscript_cols ────────────────────────────────────────
-
-    def test_resolve_var_to_subscript_cols(self):
-        from campsite.campsite_lib.code_analysis import _resolve_var_to_subscript_cols
-        import ast
-        code = "X = sm.add_constant(df_filtered['log1p_nodes'])\n"
-        tree = ast.parse(code)
-        cols = _resolve_var_to_subscript_cols(tree, "X")
-        assert "log1p_nodes" in cols
-
-    # ── _build_model_output_chain ─────────────────────────────────────────────
-
-    def test_build_model_output_chain_direct(self):
-        from campsite.campsite_lib.code_analysis import _build_model_output_chain
-        import ast
-        code = "pred_ci = model.get_prediction(sm.add_constant(x_range))\n"
-        tree = ast.parse(code)
-        chain = _build_model_output_chain(tree, {"model"})
-        assert chain.get("pred_ci") == "model"
-
-    def test_build_model_output_chain_transitive(self):
-        from campsite.campsite_lib.code_analysis import _build_model_output_chain
-        import ast
-        code = """
-pred_ci = model.get_prediction(sm.add_constant(x_range))
-pred_df = pred_ci.summary_frame(alpha=0.05)
-"""
-        tree = ast.parse(code)
-        chain = _build_model_output_chain(tree, {"model"})
-        assert chain.get("pred_ci") == "model"
-        assert chain.get("pred_df") == "model"
-
-    # ── Integration ───────────────────────────────────────────────────────────
-
-    def test_ci_columns_in_model_derived(self):
-        from campsite.campsite_lib.code_analysis import extract_all_provenance
-        result = extract_all_provenance(_OLS_SPEARMAN_CODE)
-        derived = result["model_derived_columns"]
-        derived_fields = {d.derived_field for d in derived}
-        assert "ci_lower" in derived_fields, f"ci_lower not in model_derived_columns: {derived_fields}"
-        assert "ci_upper" in derived_fields, f"ci_upper not in model_derived_columns: {derived_fields}"
-
-    def test_ci_root_inputs_traced_to_data_attrs(self):
-        from campsite.campsite_lib.code_analysis import extract_all_provenance
-        result = extract_all_provenance(_OLS_SPEARMAN_CODE)
-        derived = result["model_derived_columns"]
-        ci_lower = next(d for d in derived if d.derived_field == "ci_lower")
-        assert "NODES_REQUESTED" in ci_lower.all_root_inputs, (
-            f"Expected NODES_REQUESTED in root inputs, got: {ci_lower.all_root_inputs}"
-        )
-        assert "RUNTIME_SECONDS" in ci_lower.all_root_inputs, (
-            f"Expected RUNTIME_SECONDS in root inputs, got: {ci_lower.all_root_inputs}"
-        )
-
-    def test_model_class_correct(self):
-        from campsite.campsite_lib.code_analysis import extract_all_provenance
-        result = extract_all_provenance(_OLS_SPEARMAN_CODE)
-        derived = result["model_derived_columns"]
-        ci_lower = next(d for d in derived if d.derived_field == "ci_lower")
-        assert ci_lower.model_class == "OLS"
-
-    def test_model_derived_not_in_root_provenances(self):
-        from campsite.campsite_lib.code_analysis import extract_all_provenance
-        result = extract_all_provenance(_OLS_SPEARMAN_CODE)
-        root_cols = {rp.root_col for rp in result["root_provenances"]}
-        all_derived_fields = {s.derived_field for rp in result["root_provenances"] for s in rp.stacks}
-        assert "ci_lower" not in root_cols
-        assert "ci_upper" not in root_cols
-        assert "ci_lower" not in all_derived_fields
-        assert "ci_upper" not in all_derived_fields
-
-
-if __name__ == "__main__":
-    pytest.main([__file__, "-v"])
+
+    def test_segments(self):
+        from campsite.campsite_lib.ir_parser import parse_hypothesis
+
+        r = parse_hypothesis(self.TEXT)
+        assert not r.errors
+        assert [(c.kind, c.name) for c in r.clauses] == [
+            ("binding", "@e.r"), ("binding", "@p.g"), ("event", None), ("across", None)]
+
+    def test_anchors(self):
+        from campsite.campsite_lib.ir_parser import parse_hypothesis
+
+        r = parse_hypothesis(self.TEXT)
+        anchors = {c.text: (c.scope, r.clauses[c.anchor].kind if c.anchor is not None else None)
+                   for c in r.comments}
+        assert anchors["Translator's notes: overall"] == ("hypothesis", None)
+        assert anchors["the rate"] == ("clause", "binding")
+        assert anchors["the claim"] == ("clause", "event")
+        assert anchors["... is positive"] == ("clause", "event")   # inside a multi-line event
+        assert anchors["by group"] == ("clause", "across")
+
+    def test_recovery_keeps_bindings_and_scope(self):
+        from campsite.campsite_lib.ir_parser import parse_hypothesis
+
+        # the event's quantity is unparseable; bindings and the partition must survive
+        r = parse_hypothesis("LET EXPR @e.r := MEDIAN(x) IN E[@e.r] > 0 ACROSS EACH(g)")
+        assert r.is_partial
+        assert [e.boundary for e in r.errors] == ["quantity"]
+        assert r.hypothesis.bindings[0].name == "@e.r"
+        assert r.hypothesis.body.across_partition.grouping_key.attr == "g"
+        assert r.hypothesis.body.event.referent.value == 0.0
+
+
+class TestIRExtractor:
+    """Deterministic IR field rules (one test per convention in the extractor plan)."""
+
+    def _x(self, ir):
+        from campsite.campsite_lib.extract.ir_extractor import extract_ir_text
+        return extract_ir_text(ir).fields
+
+    def _n(self, field, value):
+        from campsite.campsite_lib.extract.codebook import normalize
+        return normalize(field, value)
+
+    def _conds(self, f):
+        return self._n("conditions", f["conditions"])
+
+    def test_bindings_are_resolved(self):
+        f = self._x("LET EXPR @e.r := MEDIAN(x) IN @e.r > 1")
+        assert f["qty.root"] == "MEDIAN(x)"
+        assert "@e" not in str(f)
+
+    def test_contrast_by_operator_and_peeling(self):            # rules 1, 4, 11
+        f = self._x("(MEDIAN(w) WHERE n >= 16) - (MEDIAN(w) WHERE n = 1) < 0")
+        assert f["qty.type"] == "diff-contrast"
+        assert f["qty.root"] == "MEDIAN(w)"
+        assert self._conds(f) == self._n("conditions", [
+            {"attr": "n", "role": "contrast-arm", "values": "{>= 16, = 1}", "ordered": True}])
+
+    def test_order_statistic_ratio(self):                       # rule 1, A5
+        f = self._x("MAX(q) / PERCENTILE(q, 75) > 100")
+        assert (f["qty.type"], f["qty.root"]) == ("ratio-contrast", "q")
+        assert self._conds(f) == self._n("conditions", [
+            {"attr": "q", "role": "contrast-arm", "values": "{max, Q3}", "ordered": True}])
+        assert f["qty.uncertainty.type"] == "none"                # A4
+
+    def test_iqr_is_level_with_interval(self):                  # rule 1 exception, H33
+        f = self._x("PERCENTILE(u, 0.75) - PERCENTILE(u, 0.25) >= 90")
+        assert (f["qty.type"], f["qty.root"]) == ("level", "u")
+        assert (f["qty.uncertainty.form"], f["qty.uncertainty.propagation"]) == ("interval", "captured")
+
+    def test_rate_under_diff(self):                             # rule 2, A2, H03
+        f = self._x('LET EXPR @e.r := (COUNT(*) WHERE e != 0) / COUNT(*) IN '
+                    '(@e.r WHERE g = 1) - (@e.r WHERE g = 0) > 0')
+        assert f["qty.type"] == "diff-of-ratio-contrast"
+        assert self._n("qty.root", f["qty.root"]) == self._n("qty.root", "COUNT(*) WHERE e != 0 / COUNT(*)")
+        assert not any(c["attr"] == "e" for c in f["conditions"])   # rate definition, not a filter
+
+    def test_test_family_type_and_root(self):                   # rule 3, A1, A7
+        f = self._x("p_value(kruscal_wallis([g], [w])) < 0.01")
+        assert (f["qty.type"], f["qty.root"]) == ("association", "MEDIAN(w)")
+        assert (f["qty.uncertainty.type"], f["qty.uncertainty.form"]) == ("modeled", "p-value")
+        f = self._x("p_value(mann_whitney_u([a], [w])) < 0.01")
+        assert (f["qty.type"], f["qty.root"]) == ("diff-contrast", "MEDIAN(w)")
+        f = self._x("p_value(wilcoxon_signed_rank([ᚦ], [t])) < 0.01")
+        assert (f["qty.type"], f["qty.root"]) == ("level", "MEDIAN(t)")
+
+    def test_one_sample_shape_test(self):                       # rule 4, A13
+        f = self._x("p_value(dip_test([u], [])) < 0.01")
+        assert (f["qty.type"], f["qty.root"]) == ("distribution", "u")
+        assert f["qty.model"][0]["outcome"] == ["u"] and f["qty.model"][0]["predictors"] == []
+
+    def test_dispersion_and_unit_series(self):                  # rule 4, 8
+        f = self._x("LET EXPR @e.d := COUNT(*) BY EACH(day) IN VARIANCE(@e.d) / AVG(@e.d) > 5")
+        assert self._n("qty.root", f["qty.root"]) == "COUNT(*)"
+        assert {"attr": "day", "role": "unit-change", "values": "each", "ordered": True} in f["conditions"]
+
+    def test_regression_slope_and_bound_accessor(self):         # rules 6, 7, A8
+        f = self._x("LET EXPR @e.ci := confidence_interval(segmented_regression([LOG1P(n)], [LOG1P(r)])) "
+                    "IN MAX(@e.ci) < 0")
+        assert f["qty.root"] == "SLOPE(LOG1P(r) ~ LOG1P(n))"
+        assert (f["qty.uncertainty.form"], f["qty.uncertainty.propagation"]) == ("interval", "captured")
+
+    def test_collapsed_propagation(self):                       # rule 7, H12
+        f = self._x("LET SUBJECT @s.m := prediction(logistic_regression([h], [t])) IN "
+                    "MEDIAN(@s.m) - AVG(@s.m) >= 0.1")
+        assert f["qty.uncertainty.propagation"] == "collapsed"
+        assert f["qty.uncertainty.form"] == "probability"           # rule 5
+
+    def test_cross_unit_series(self):                           # rule 8, H23
+        f = self._x("LET EXPR @e.hh := MEDIAN(p) BY EACH(HOST) X EACH(HOUR(TS)) IN MEDIAN(@e.hh) > 0")
+        cross = [c["cross"] for c in f["conditions"] if "cross" in c]      # CB-13
+        assert len(cross) == 1
+        roles = {(c["attr"], c["role"], c["values"]) for c in cross[0]}
+        assert roles == {("HOST", "unit-change", "each"), ("TS", "unit-change", "hour")}
+        assert f["qty.root"] == "MEDIAN(p)"
+
+    def test_pairs_partition(self):                             # rule 9, H05
+        f = self._x("((MEDIAN(w) WHERE p = $a) - (MEDIAN(w) WHERE p = $b)) != 0 "
+                    "ACROSS PAIRS(p) AS ($a, $b)")
+        assert f["event.partition"] == "pairwise"
+        assert self._conds(f) == self._n("conditions", [
+            {"attr": "p", "role": "pairwise-key", "values": "{$a,$b}", "ordered": False},
+            {"attr": "p", "role": "contrast-arm", "values": "pairs", "ordered": False}])
+
+    def test_part_of_whole(self):                               # rule 10, A11, H17
+        f = self._x("(SUM(e) WHERE c <= 0.03) / SUM(e) > 0.25")
+        assert (f["qty.type"], f["qty.root"]) == ("ratio-contrast", "SUM(e)")
+        assert self._conds(f) == self._n("conditions", [
+            {"attr": "c", "role": "contrast-arm", "values": "{<= 0.03, all}", "ordered": True}])
+
+    def test_within_single_value_is_stratified(self):          # A3
+        f = self._x('MEDIAN(t) > 38.5 WITHIN EACH(HOST) WHERE HOST = "x1"')
+        assert f["event.partition"] == "stratified"
+        roles = {c["role"] for c in f["conditions"]}
+        assert roles == {"stratification-key", "filter"}
+
+    def test_thorn_referent_and_filters(self):                  # rules 13, 14, 15
+        f = self._x('MEDIAN(w) != ᚦ ACROSS EACH(q) WHERE q IN {"a", "b"}')
+        assert (f["ref.type"], f["ref.value"], f["event.partition"]) == ("absent", "ᚦ", "omnibus")
+        f = self._x("p_value(mann_whitney_u([c], [w])) WHERE c <= 0.03 v c >= 0.92 < 0.01")
+        assert self._conds(f) == self._n("conditions", [
+            {"attr": "c", "role": "filter", "values": "<= 0.03 OR >= 0.92", "ordered": True}])
+
+    def test_no_partition_is_single(self):                      # rule 16
+        assert self._x("MEDIAN(x) < 0.5")["event.partition"] == "single"
+        assert self._x("MEDIAN(x) < 0.5")["qty.uncertainty.type"] == "none"   # rule 17
+
+    def test_low_confidence_marks(self):
+        from campsite.campsite_lib.extract.ir_extractor import extract_ir_text
+        x = extract_ir_text("posterior_probability(bayes_model([a], [e])) > 0.8")
+        assert x.provenance["qty.root"]["confidence"] == "low"
+        assert extract_ir_text("MEDIAN(x) > 1").provenance["qty.root"]["confidence"] == "high"
+
+
+class TestIRCommentChannel:
+    """Comment-derived updates: validation, merge, caching (stub LLM, no network)."""
+
+    IR = ("/* Translator's notes: ᚦ stands for log1p. */\n"
+          "LET\n"
+          "  # transformed runtime\n"
+          "  EXPR @e.t := ᚦ(RUNTIME_SECONDS)\n"
+          "IN\n"
+          "  MEDIAN(@e.t) WHERE NODES > 0 > 1\n")
+
+    def _stub(self, updates, calls):
+        from campsite.campsite_lib.extract.ir_comments import CommentCoding, CommentUpdate
+
+        def call(prompt):
+            calls.append(prompt)
+            return CommentCoding(updates=[CommentUpdate(**u) for u in updates])
+        return call
+
+    def test_prompt_has_clauses_comments_and_flags_but_no_nl(self):
+        from campsite.campsite_lib.extract.ir_comments import extract_ir_with_comments
+        calls = []
+        extract_ir_with_comments(self.IR, llm=self._stub([], calls))
+        prompt = calls[0]
+        assert "(0) on hypothesis: Translator's notes" in prompt
+        assert "on clause [0]: transformed runtime" in prompt
+        assert "confidence=low" in prompt                 # root contains ᚦ
+        assert "hypothesis_text" not in prompt
+
+    def test_updates_merge_with_evidence(self):
+        from campsite.campsite_lib.extract.ir_comments import extract_ir_with_comments
+        calls = []
+        x = extract_ir_with_comments(self.IR, llm=self._stub([
+            {"field_id": "qty.root", "op": "replace", "value": "MEDIAN(LOG1P(RUNTIME_SECONDS))",
+             "comment_ids": [0], "rationale": "ᚦ is log1p"},
+            {"field_id": "qty.uncertainty.form", "op": "add", "value": "interval",
+             "comment_ids": [1], "rationale": "x"},
+            {"field_id": "conditions", "op": "remove",
+             "value": '{"attr": "NODES", "role": "filter", "values": "> 0", "ordered": true}',
+             "comment_ids": [1], "rationale": "x"},
+        ], calls))
+        assert x.formal["qty.root"] == "MEDIAN(RUNTIME_SECONDS)"     # formal strips the ᚦ() wrapper
+        assert x.fields["qty.root"] == "MEDIAN(LOG1P(RUNTIME_SECONDS))"
+        assert x.fields["qty.uncertainty.form"] == "interval"
+        assert x.fields["conditions"] == []
+        assert x.provenance["qty.root"]["source"] == "formal+comment"
+        assert x.provenance["qty.root"]["comment_ids"] == [0]
+
+    def test_invalid_updates_reprompt_then_drop(self):
+        from campsite.campsite_lib.extract.ir_comments import extract_ir_with_comments
+        calls = []
+        bad = [{"field_id": "qty.type", "op": "replace", "value": "sideways", "comment_ids": [0], "rationale": "x"},
+               {"field_id": "comparator", "op": "replace", "value": ">=", "comment_ids": [9], "rationale": "x"}]
+        x = extract_ir_with_comments(self.IR, llm=self._stub(bad, calls))
+        assert len(calls) == 2 and "invalid updates" in calls[1]
+        assert len(x.dropped) == 2
+        assert x.fields == x.formal
+
+    def test_cache_and_offline(self, tmp_path):
+        from campsite.campsite_lib.extract.ir_comments import extract_ir_with_comments
+        calls = []
+        upd = [{"field_id": "ref.value", "op": "replace", "value": "2", "comment_ids": [0], "rationale": "x"}]
+        a = extract_ir_with_comments(self.IR, cache_dir=tmp_path, llm=self._stub(upd, calls))
+        b = extract_ir_with_comments(self.IR, cache_dir=tmp_path, llm=self._stub(upd, calls))
+        assert len(calls) == 1 and b.cached and b.fields == a.fields
+        c = extract_ir_with_comments(self.IR + " ", offline=True)       # no cache entry: formal only
+        assert not c.called_llm and c.fields == c.formal
+
+    def test_no_comments_no_call(self):
+        from campsite.campsite_lib.extract.ir_comments import extract_ir_with_comments
+        calls = []
+        x = extract_ir_with_comments("MEDIAN(x) > 1", llm=self._stub([], calls))
+        assert calls == [] and x.fields == x.formal
+
+
+class TestIRExtractorNewerConstructs:
+    """Formal-extractor fixes for constructs first seen in run_20261016 (H08, H12, H16, H20)."""
+
+    def _x(self, ir):
+        from campsite.campsite_lib.extract.ir_extractor import extract_ir_text
+        return extract_ir_text(ir).fields
+
+    def test_contrast_fallback_keeps_operand_filters(self):          # H12
+        f = self._x("LET PREDICATE @p.hot := t >= 54 IN (MEDIAN(x) - (COUNT(*) WHERE @p.hot / COUNT(*))) >= 0.1")
+        assert f["qty.root"] == "MEDIAN(x) - PROPORTION(t >= 54)"         # CB-04
+
+    def test_labelled_slopes_and_ci(self):                            # H16
+        f = self._x('LET SUBJECT @s.m := expectation(segmented_regression([LOG1P(n)], [LOG1P(r)])); '
+                    'EXPR @e.d := (SLOPE(@s.m, "post") - SLOPE(@s.m, "pre")) '
+                    'IN MAX(CI(@e.d, 0.95)) < 0')
+        assert f["qty.root"] == "SLOPE(LOG1P(r) ~ LOG1P(n))"
+        assert f["qty.type"] == "diff-of-diff-contrast"
+
+    def test_suffixed_extract_forms(self):                            # H20
+        f = self._x("LET SUBJECT @s.u := confidence_interval_upper_95(robust_regression([p], [c])) "
+                    "IN @s.u < 1")
+        assert f["qty.uncertainty.form"] == "interval"
+
+    def test_count_of_partition_levels_over_model(self):             # H08
+        f = self._x("LET SUBJECT @s.ci := confidence_interval(logistic_regression([partition, hour], [s])); "
+                    "PREDICATE @p.ex := MIN(@s.ci) > 0 v MAX(@s.ci) < 0 "
+                    "IN COUNT($p) WHERE @p.ex >= 1 ACROSS EACH(partition) AS $p")
+        assert f["qty.root"] == "COUNT(SLOPE(s ~ hour, partition))"
+
+
+class TestVisViews:
+    """View tree and roles from Vega-Lite specs."""
+
+    def test_layered_answer_view_and_text_panel(self):
+        from campsite.campsite_lib.extract.vis_views import build_view_tree
+        spec = {"datasets": {"d": [{"q": "a", "m": 1.0, "lo": 0.5, "hi": 1.5}], "r": [{"ref": 1.2}]},
+                "hconcat": [
+                    {"data": {"name": "d"}, "layer": [
+                        {"mark": "point", "encoding": {"x": {"field": "m", "type": "quantitative"},
+                                                       "y": {"field": "q", "type": "nominal"}}},
+                        {"mark": "rule", "encoding": {"x": {"field": "lo", "type": "quantitative"},
+                                                      "x2": {"field": "hi"}, "y": {"field": "q", "type": "nominal"}}},
+                        {"data": {"name": "r"}, "mark": "rule",
+                         "encoding": {"x": {"field": "ref", "type": "quantitative"}}}]},
+                    {"mark": "text", "encoding": {"text": {"value": "p < 0.01"}}}]}
+        t = build_view_tree(spec)
+        assert [v.role for v in t.views] == ["A", "T"]
+        assert [u.role for u in t.views[0].units] == ["estimate", "interval", "reference"]
+        assert any(x["text"] == "p < 0.01" for x in t.texts)
+
+
+class TestVisRules:
+    """Deterministic VIS field rules over synthetic vis_facts."""
+
+    @staticmethod
+    def _facts(plotted, views=None, texts=(), tests=(), datasets=None, resampling=False, mentions=()):
+        views = views or [{"index": 0, "role": "A", "units": [], "facet": [], "title": ""}]
+        return {"render_failed": False, "views": {"views": views, "texts": [{"source": "t", "text": t} for t in texts]},
+                "plotted": plotted, "tests": list(tests), "datasets": datasets or {"d": {"n_rows": 5}},
+                "resampling": resampling, "static": {"test_mentions": list(mentions)}}
+
+    @staticmethod
+    def _p(field, role, lineage, data="d", view=0, group_keys=()):
+        return {"view": view, "unit": "u", "role": role, "channel": "x", "data": data, "field": field,
+                "lineage": {"lineage": lineage, "group_keys": list(group_keys)} if lineage else None}
+
+    MED = {"kind": "aggregate", "agg": "MEDIAN", "columns": ["W"], "filters": ["Q IN {a, b, c}"],
+           "transform": [], "group": []}
+
+    def test_bootstrap_ci_with_literal_reference(self):
+        from campsite.campsite_lib.extract.vis_fields import extract_vis
+        ci = {"kind": "aggregate", "agg": "PERCENTILE", "q": 2.5, "columns": ["W"], "resampled": True,
+              "inner": self.MED, "filters": [], "transform": []}
+        f, prov = extract_vis(self._facts(
+            [self._p("med", "estimate", self.MED, group_keys=["Q"]), self._p("lo", "interval", ci),
+             self._p("z", "reference", {"kind": "literal", "values": [0.0], "columns": []})],
+            texts=["Hypothesis: median > 0"], resampling=True))
+        assert f["qty.root"] == "MEDIAN(W)"
+        assert (f["comparator"], f["ref.type"], f["ref.value"]) == (">", "threshold", "0")
+        assert (f["qty.uncertainty.type"], f["qty.uncertainty.form"]) == ("derived", "interval")
+        conds = {(c["attr"], c["role"]) for c in f["conditions"]}
+        assert ("Q", "filter") in conds and ("Q", "partition-key") in conds
+        assert f["event.partition"] == "omnibus"
+
+    def test_difference_of_filtered_medians_is_contrast_with_arms(self):
+        from campsite.campsite_lib.extract.vis_fields import extract_vis
+        a = {**self.MED, "filters": ["N >= 16"]}
+        b = {**self.MED, "filters": ["N = 1"]}
+        diff = {**self.MED, "filters": ["N >= 16"], "arithmetic": "difference", "operands": [a, b]}
+        f, _ = extract_vis(self._facts([self._p("diff", "estimate", diff)], datasets={"d": {"n_rows": 1}}))
+        assert (f["qty.type"], f["qty.root"]) == ("diff-contrast", "MEDIAN(W)")
+        assert f["conditions"][0]["role"] == "contrast-arm" and f["conditions"][0]["values"] == "{>= 16, = 1}"
+        assert f["event.partition"] == "single"
+
+    def test_tests_pvalue_text_and_alpha(self):
+        from campsite.campsite_lib.extract.vis_fields import extract_vis
+        f, _ = extract_vis(self._facts(
+            [self._p("med", "estimate", self.MED)],
+            texts=["Kruskal-Wallis H = 12.1, p = 0.002 (alpha = 0.01)"],
+            tests=[{"kind": "test", "name": "kruskal", "columns": ["W"], "groups": ["Q"], "kwargs": {}}]))
+        assert f["qty.model"] == [{"family": "kruskal_wallis", "params": {}, "outcome": ["W"],
+                                   "predictors": [], "spec": []}]                  # CB-07: groups are conditions
+        assert f["qty.type"] == "association" and f["event.partition"] == "omnibus"
+        assert "p-value" in f["qty.uncertainty.form"]
+        assert (f["comparator"], f["ref.value"]) == ("<", "0.01")
+
+    def test_no_criterion_is_absent_thorn(self):
+        from campsite.campsite_lib.extract.vis_fields import extract_vis
+        f, _ = extract_vis(self._facts([self._p("med", "estimate", self.MED)]))
+        assert (f["comparator"], f["ref.type"], f["ref.value"]) == ("NA", "absent", "ᚦ")
+        assert f["qty.uncertainty.type"] == "none"
+
+    def test_rate_rendering(self):
+        from campsite.campsite_lib.extract.vis_fields import render
+        lin = {"kind": "aggregate", "agg": "MEAN", "columns": ["E"], "transform": ["[E != 0]"]}
+        assert render(lin) == "COUNT(*) WHERE E != 0 / COUNT(*)"
+
+
+class TestVisCoder:
+    """VIS residue coder: requested fields, validation, guard, cache (stub LLM)."""
+
+    FACTS = {"render_failed": False, "resampling": False, "datasets": {"d": {"n_rows": 2}},
+             "views": {"views": [{"index": 0, "role": "A", "title": "Hill tail index", "facet": [],
+                                  "units": [{"path": "$", "mark": "point", "role": "estimate", "data": "d",
+                                             "encoding": {"y": {"field": "alpha", "type": "quantitative"}}}]}],
+                       "texts": [{"source": "t", "text": "ACROSS EACH(x) leaked"}, {"source": "t", "text": "tail index"}]},
+             "plotted": [{"view": 0, "unit": "$", "role": "estimate", "channel": "y", "data": "d", "field": "alpha",
+                          "lineage": None}],
+             "tests": [], "static": {"test_mentions": [], "leaked_lines": []}}
+
+    def _stub(self, values, calls):
+        from campsite.campsite_lib.extract.vis_coder import Coding, CodedValue
+
+        def call(prompt):
+            calls.append(prompt)
+            return Coding(values=[CodedValue(**v) for v in values])
+        return call
+
+    def test_requests_unresolved_root_and_hides_leaked_text(self, tmp_path):
+        from campsite.campsite_lib.extract.vis_coder import code_vis
+        calls = []
+        f, prov, dropped = code_vis(self.FACTS, "x = 1\nd = {'alpha': 2}\n", cache_dir=tmp_path,
+                                    llm=self._stub([{"field_id": "qty.root", "value": "REQUESTED_CORE_HOURS",
+                                                     "evidence": ["line 2"]}], calls))
+        assert "qty.root" in calls[0].split("REQUESTED FIELDS:")[1]
+        assert "leaked" not in calls[0] and "tail index" in calls[0]
+        assert f["qty.root"] == "REQUESTED_CORE_HOURS" and prov["qty.root"]["method"] == "llm"
+
+    def test_unrequested_and_invalid_values_dropped_then_cached(self, tmp_path):
+        from campsite.campsite_lib.extract.vis_coder import code_vis
+        calls = []
+        bad = [{"field_id": "event.partition", "value": "omnibus", "evidence": ["view 0"]},
+               {"field_id": "qty.root", "value": "X", "evidence": []}]
+        f, prov, dropped = code_vis(self.FACTS, "", cache_dir=tmp_path, llm=self._stub(bad, calls))
+        assert len(calls) == 2 and len(dropped) == 2
+        assert f["event.partition"] == "single"
+        code_vis(self.FACTS, "", cache_dir=tmp_path, llm=self._stub(bad, calls))
+        assert len(calls) == 2                       # served from the cache
+
+
+class TestVisAdjudication:
+    """VIS conventions from the 2026-10-20 adjudication (V2–V9)."""
+
+    def _n(self, f, v):
+        from campsite.campsite_lib.extract.codebook import normalize
+        return normalize(f, v)
+
+    def test_v5_arms_compare_on_attr_and_role(self):
+        a = self._n("conditions", [{"attr": "HOST", "role": "contrast-arm", "values": "{top_decile, rest}", "ordered": True}])
+        b = self._n("conditions", [{"attr": "HOST", "role": "contrast-arm", "values": "{>= 90th, < 90th}", "ordered": True}])
+        assert a == b
+        f1 = self._n("conditions", [{"attr": "HOST", "role": "filter", "values": "= a", "ordered": False}])
+        f2 = self._n("conditions", [{"attr": "HOST", "role": "filter", "values": "= b", "ordered": False}])
+        assert f1 != f2                                  # filters still compare values
+
+    def test_v8_fuzzy_model_names(self):
+        from campsite.campsite_lib.extract.values import model_name_key as k
+        assert k("two-component mixture") == k("2-component Gaussian mixture via EM") == "mixture:2"
+        assert k("two-regime Hidden Markov model") == k("hidden markov model two regime") == "hmm:2"
+        assert k("one component logramithic") == k("single lognormal") == "mixture:1"
+        assert k("Spearman Rank Test") == k("spearman correlation")
+
+    def _facts(self, title="", units=(), plotted=()):
+        return {"render_failed": False, "resampling": False, "datasets": {"d": {"n_rows": 2, "columns": {}}},
+                "views": {"views": [{"index": 0, "role": "A", "title": title, "facet": [], "units": list(units)}],
+                          "texts": []},
+                "plotted": list(plotted), "tests": [], "static": {"test_mentions": []}}
+
+    def test_v2_v3_types(self):
+        from campsite.campsite_lib.extract.vis_fields import extract_vis
+        unit = {"path": "$", "mark": "bar", "role": "estimate", "data": "d",
+                "encoding": {"y": {"field": "delta_BIC", "type": "quantitative"}}}
+        f, _ = extract_vis(self._facts("ΔBIC (1 − 2 components)", [unit]))
+        assert f["qty.type"] == "diff-contrast"
+        unit["encoding"]["y"]["field"] = "vmr"
+        f, _ = extract_vis(self._facts("Variance-to-mean ratio of daily counts", [unit]))
+        assert f["qty.type"] == "ratio-contrast"
+
+    def test_v4_histogram_with_estimate_is_level(self):
+        from campsite.campsite_lib.extract.vis_fields import extract_vis
+        hist = {"path": "$.l0", "mark": "bar", "role": "distribution", "data": "d", "encoding": {}}
+        rule = {"path": "$.l1", "mark": "rule", "role": "reference-series", "data": "d", "encoding": {}}
+        assert extract_vis(self._facts("Temperatures", [hist, rule]))[0]["qty.type"] == "level"
+        assert extract_vis(self._facts("Temperatures", [hist]))[0]["qty.type"] == "distribution"
+
+
+class TestStructuralComparator:
+    """Codebook-normalised SI comparison (replaces bag-of-words cosine)."""
+
+    class B:
+        def __init__(self, **fields):
+            self.fields = fields
+
+    def test_vocabulary_and_structure_equivalences_pass(self):
+        from campsite.campsite_lib.extract.compare import StructuralComparator
+        nl = self.B(**{"qty.uncertainty.propagation": "direct", "ref.value": "Þ",
+                       "qty.root": "COUNT(*) WHERE EXIT_CODE != 0 / COUNT(*)"})
+        ir = self.B(**{"qty.uncertainty.propagation": "captured", "ref.value": "ᚦ",
+                       "qty.root": "((COUNT(*) WHERE EXIT_CODE != 0) / COUNT(*))"})
+        vis = self.B(**{"qty.uncertainty.propagation": "captured", "ref.value": "ᚦ",
+                        "qty.root": "MEDIAN(x)"})
+        comps = {c.field_id: c for c in StructuralComparator(["EXIT_CODE"]).compare_ir(nl, ir, vis)}
+        assert comps["qty.uncertainty.propagation"].nl_ir_pass and comps["ref.value"].nl_ir_pass
+        assert comps["qty.root"].nl_ir_pass and not comps["qty.root"].ir_vis_pass
+        assert comps["qty.root"].violations[0].violation_type.value == "ir_vis_mismatch"
+
+    def test_missing_side_is_a_missing_violation(self):
+        from campsite.campsite_lib.extract.compare import StructuralComparator
+        comps = {c.field_id: c for c in StructuralComparator().compare_no_ir(self.B(comparator=">"), self.B())}
+        v = comps["comparator"].violations
+        assert comps["comparator"].nl_vis_pass is False and v[0].violation_type.value == "missing_in_vis"
+
+
+class TestDifferenceOrientation:
+    """a - b >= k and b - a <= -k are the same claim (H28, H32, H36)."""
+
+    NL = {"qty.model": [{"family": "mixture", "params": {"k": 2}, "outcome": ["x"], "predictors": [], "spec": []},
+                        {"family": "mixture", "params": {"k": 1}, "outcome": ["x"], "predictors": [], "spec": []}],
+          "comparator": "<=", "ref.value": -10}
+
+    class B:
+        def __init__(self, **fields):
+            self.fields = fields
+
+    def test_name_counts(self):
+        from campsite.campsite_lib.extract.orientation import _name_count
+        for name, k in [("bic1", 1), ("@e.hmm2", 2), ("waic_two", 2), ("waic_one_regime", 1),
+                        ("one_component_lognormal", 1), ("two_component_mixture_model", 2),
+                        ("bic_lognormal", 1), ("bic_mixture", 2), ("@s.bic_one_component", 1),
+                        ("hidden_markov_model_two_regime", 2), ("queue_wait", None)]:
+            assert _name_count(name) == k, name
+
+    def test_nl_order_follows_model_list(self):
+        from campsite.campsite_lib.extract.orientation import nl_order
+        assert nl_order(self.NL) == (("count", 2), ("count", 1))
+        assert nl_order({"qty.model": self.NL["qty.model"][:1]}) is None
+
+    def test_ir_order_resolves_bindings(self):
+        from campsite.campsite_lib.extract.orientation import ir_order
+        ast = {"hypothesis": {"bindings": [
+            {"name": "@e.a", "expr": {"type": "extract", "model": {"ident": "lognormal_model"}}},
+            {"name": "@e.b", "expr": {"type": "extract", "model": {"ident": "two_component_mixture_model"}}}],
+            "body": {"event": {"quantity": {"type": "binary", "op": "-", "lhs": {"type": "expr_ref", "name": "@e.a"},
+                                            "rhs": {"type": "expr_ref", "name": "@e.b"}}}}}}
+        assert ir_order(ast) == (("count", 1), ("count", 2))
+
+    def test_vis_order_uses_thresholded_difference(self):
+        from campsite.campsite_lib.extract.orientation import vis_order
+        code = ("Z = X - mu\ndelta = bic1 - bic2  # positive => mixture preferred\n"
+                "verdict = 'SUPPORTED' if delta >= 10 else 'NO'\n")
+        assert vis_order(code, "10") == (("count", 1), ("count", 2))
+        assert vis_order("d = a - b\nok = d > 0\n", "0") is None          # operands without counts
+
+    def test_reflect(self):
+        from campsite.campsite_lib.extract.orientation import reflect
+        assert reflect("comparator", "<=") == ">=" and reflect("comparator", "!=") == "!="
+        assert reflect("ref.value", "10") == -10.0 and reflect("ref.value", -10) == 10
+        assert reflect("ref.value", "ᚦ") == "ᚦ"
+
+    def test_reversed_orientation_passes(self):
+        from campsite.campsite_lib.extract.compare import StructuralComparator
+        orders = {"nl": (("count", 2), ("count", 1)), "vis": (("count", 1), ("count", 2))}
+        comps = {c.field_id: c for c in StructuralComparator().compare_no_ir(
+            self.B(**self.NL), self.B(comparator=">=", **{"ref.value": "10"}), orders)}
+        assert comps["comparator"].nl_vis_pass and comps["ref.value"].nl_vis_pass
+
+    def test_same_orientation_opposite_claim_fails(self):
+        from campsite.campsite_lib.extract.compare import StructuralComparator
+        orders = {"nl": (("count", 2), ("count", 1)), "vis": (("count", 2), ("count", 1))}
+        comps = {c.field_id: c for c in StructuralComparator().compare_no_ir(
+            self.B(**self.NL), self.B(comparator=">=", **{"ref.value": "10"}), orders)}
+        assert comps["comparator"].nl_vis_pass is False and comps["ref.value"].nl_vis_pass is False
+
+    def test_unknown_orientation_is_strict(self):
+        from campsite.campsite_lib.extract.compare import StructuralComparator
+        comps = {c.field_id: c for c in StructuralComparator().compare_no_ir(
+            self.B(**self.NL), self.B(comparator=">=", **{"ref.value": "10"}))}
+        assert comps["comparator"].nl_vis_pass is False

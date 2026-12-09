@@ -1,0 +1,38 @@
+{
+  "key": "805d7c93101664b1fa0f9d324f4ac2f510a5de213911c03687a7dc0a2a17aafd",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": "<",
+        "evidence": [
+          "title: 'Difference in medians (>=16 minus 1 node) = -175.2 s/node; bootstrap 95% CI [-175.6, -174.8]; P(diff...'",
+          "line 41: p_lower = float(np.mean(diff >= 0))  # prob. that >=16 group is NOT lower",
+          "line 40: diff = boot_diff['16_nodes'] - boot_diff['1_node']"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "line 41 compares bootstrap difference distribution against 0 (np.mean(diff >= 0))",
+          "title reports difference and its bootstrap CI relative to zero"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "0",
+        "evidence": [
+          "line 41: np.mean(diff >= 0) — probability that the >=16 group is NOT lower, i.e. diff vs 0",
+          "title: 'Difference in medians (>=16 minus 1 node) = -175.2 s/node; bootstrap 95% CI [-175.6, -174.8]'"
+        ]
+      }
+    ]
+  }
+}

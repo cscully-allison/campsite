@@ -1,12 +1,39 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0,
+    "qty.type": "diff-of-diff-contrast",
+    "qty.root": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "pre- and post-breakpoint slopes",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "segmented_regression",
+        "params": {},
+        "outcome": [
+          "log1p(RUNTIME_SECONDS)"
+        ],
+        "predictors": [
+          "log1p(NODES_REQUESTED)"
+        ],
+        "spec": []
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "log1p(NODES_REQUESTED)",
+        "role": "contrast-arm",
+        "values": "{< ᚦ, >= ᚦ}",
+        "ordered": true
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

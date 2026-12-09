@@ -81,7 +81,8 @@ model_item: FUNC_NAME  "(" IDENTIFIER ")" -> model_item_func
 disjunction: conjunction (OR_OP conjunction)* -> disjunction_node
 conjunction: negation (AND_OP negation)* -> conjunction_node
 ?negation: "NOT" negation -> negation_node | predicate_atom
-?predicate_atom: predicate_comparison | "(" predicate ")" -> paren_predicate | PRED_NAME -> predicate_ref_node
+// PEG predicate-atom :- predicate-ref | expr-ref | predicate-comparison | "(" predicate ")"
+?predicate_atom: predicate_comparison | "(" predicate ")" -> paren_predicate | PRED_NAME -> predicate_ref_node | EXPR_NAME -> expr_ref_node
 
 ?predicate_comparison: pred_expr comparator_or_error "{" scalar_ref ("," scalar_ref)* "}" -> predicate_set_comparison
                      | pred_expr "BETWEEN" "(" scalar_ref "," scalar_ref ")" -> predicate_between
@@ -92,12 +93,17 @@ AND_OP: "AND" | "^"
 
 ?pred_ref: pred_expr
 pred_expr: pred_atom (fop pred_atom)* -> pred_expr_chain
+// PEG predicate-comparison operands are full exprs: ᚦ(...) calls, subject refs and
+// parenthesised arithmetic are allowed alongside attributes, constants and calls.
 pred_atom: extract_expr
          | FUNC_NAME "(" func_arg_list? ")" -> pred_func_node
          | IDENTIFIER "(" func_arg_list? ")" -> pred_func_node
+         | THORN "(" func_arg_list? ")" -> pred_func_node
+         | "(" pred_expr ")" -> paren_group
          | const_value
          | partition_var
          | EXPR_NAME    -> expr_ref_node
+         | SUBJECT_NAME -> subject_ref_node
          | IDENTIFIER -> pred_attr_var
 
 // Expressions
@@ -156,5 +162,11 @@ IDENTIFIER: /[a-zA-Z_][a-zA-Z0-9_]*/
 NUMBER: /-?[0-9]+(\.[0-9]+)?/
 STRING: /"[^"]*"/
 
+// Comments — ignored like whitespace (see grammar.peg "Comments")
+%import common.SH_COMMENT   // # ... to end of line
+%import common.C_COMMENT    // /* ... */ (may span lines)
+
 %import common.WS
 %ignore WS
+%ignore SH_COMMENT
+%ignore C_COMMENT

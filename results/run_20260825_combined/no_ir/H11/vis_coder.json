@@ -1,0 +1,48 @@
+{
+  "key": "073841df961868a6351200d0d8da1ffb5e5d927329b6c940474b3bb84b367291",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value",
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">",
+        "evidence": [
+          "text: 'Difference (top decile - others) = +0.54 pp [95% CI +0.45, +0.64]   |   z = 11.60, one-sided p = 2.17e-31'",
+          "one-sided z-test implies directional comparison against zero difference",
+          "line 31 comment: 'Two-proportion z-test (top decile vs others)'"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "text: one-sided p-value with difference compared to 0 pp",
+          "CI reported for difference, implying zero-difference reference"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "0",
+        "evidence": [
+          "text: 'Difference (top decile - others) = +0.54 pp [95% CI +0.45, +0.64]'",
+          "one-sided test of difference against zero"
+        ]
+      },
+      {
+        "field_id": "qty.root",
+        "value": "PROPORTION(GPU_TEMPERATURE_AVG >= 54.25)",
+        "evidence": [
+          "axis title: 'Proportion of hot readings (GPU_TEMPERATURE_AVG >= 54.25 C)'",
+          "visible text: 'Hot readings', 'Proportion hot', '12.81%', '13.35%'",
+          "bar y=proportion"
+        ]
+      }
+    ]
+  }
+}

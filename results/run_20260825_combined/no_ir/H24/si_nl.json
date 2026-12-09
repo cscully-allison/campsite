@@ -1,12 +1,54 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": "<",
+    "ref.type": "threshold",
+    "ref.value": 0.01,
+    "qty.type": "ratio-contrast",
+    "qty.root": "FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "likelihood",
+    "qty.uncertainty.form": "p-value",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "gam",
+        "params": {},
+        "outcome": [
+          "GPU_POWER_USAGE_AVG"
+        ],
+        "predictors": [
+          "GPU_UTILIZATION_AVG"
+        ],
+        "spec": []
+      },
+      {
+        "family": "linear_model",
+        "params": {},
+        "outcome": [
+          "GPU_POWER_USAGE_AVG"
+        ],
+        "predictors": [
+          "GPU_UTILIZATION_AVG"
+        ],
+        "spec": []
+      },
+      {
+        "family": "likelihood_ratio_test",
+        "params": {},
+        "outcome": [
+          "GPU_POWER_USAGE_AVG"
+        ],
+        "predictors": [],
+        "spec": [
+          "compares: gam vs linear_model"
+        ]
+      }
+    ],
+    "event.partition": "single",
+    "conditions": []
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

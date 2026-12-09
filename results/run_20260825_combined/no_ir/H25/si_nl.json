@@ -1,12 +1,27 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": ">",
+    "ref.type": "threshold",
+    "ref.value": 10000,
+    "qty.type": "ratio-contrast",
+    "qty.root": "REQUESTED_CORE_HOURS",
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.value": "REQUESTED_CORE_HOURS",
+    "qty.uncertainty.form": "variance",
+    "qty.uncertainty.propagation": "collapsed",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "REQUESTED_CORE_HOURS",
+        "role": "contrast-arm",
+        "values": "{MAX(REQUESTED_CORE_HOURS), QUANTILE(REQUESTED_CORE_HOURS, 0.75)}",
+        "ordered": true
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

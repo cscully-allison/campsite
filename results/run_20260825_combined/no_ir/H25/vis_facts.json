@@ -1,0 +1,1284 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.07,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "A",
+    "role_reason": "hypothesis/test title",
+    "title": "Tail behavior of REQUESTED_CORE_HOURS: empirical survival vs. exponential reference",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[0].layer[0].layer[0]",
+      "mark": "line",
+      "role": "estimate",
+      "data": "data-9d7cafad5ec38271c8cd4f4c009c8b20",
+      "n_rows": 213,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "curve",
+        "type": "nominal",
+        "title": ""
+       },
+       "tooltip": [
+        {
+         "field": "threshold",
+         "format": ".4g",
+         "type": "quantitative"
+        },
+        {
+         "field": "prob",
+         "format": ".3e",
+         "type": "quantitative"
+        },
+        {
+         "field": "curve",
+         "type": "nominal"
+        }
+       ],
+       "x": {
+        "field": "threshold",
+        "type": "quantitative",
+        "title": "Threshold t  (REQUESTED_CORE_HOURS, log scale)"
+       },
+       "y": {
+        "field": "prob",
+        "type": "quantitative",
+        "title": "P(X > t)  (log scale)"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[0].layer[1]",
+      "mark": "rule",
+      "role": "reference-series",
+      "data": "data-1895ea8a605576f26314447f0e5d58c1",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "label",
+         "type": "nominal"
+        }
+       ],
+       "x": {
+        "field": "value",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[0].layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-1895ea8a605576f26314447f0e5d58c1",
+      "n_rows": 2,
+      "datum": {
+       "y": 20
+      },
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "value",
+        "type": "quantitative"
+       },
+       "y": {}
+      }
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "T",
+    "role_reason": "text marks only",
+    "title": "",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[1]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-6f8ac593a415da8985a1b6240f855d3c",
+      "n_rows": 2,
+      "datum": {
+       "x": 5
+      },
+      "encoding": {
+       "text": {
+        "field": "txt",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {
+        "field": "y_pos",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$.vconcat[0]",
+    "text": "Tail behavior of REQUESTED_CORE_HOURS: empirical survival vs. exponential reference"
+   },
+   {
+    "source": "color.title@$.vconcat[0].layer[0].layer[0]",
+    "text": ""
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0].layer[0]",
+    "text": "Threshold t  (REQUESTED_CORE_HOURS, log scale)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0].layer[0]",
+    "text": "P(X > t)  (log scale)"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].layer[0].layer[2]",
+    "text": "Q3 = 327.11"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].layer[0].layer[2]",
+    "text": "max = 12,617,428"
+   },
+   {
+    "source": "text-mark@$.vconcat[1]",
+    "text": "max / Q3 = 12,617,428 / 327.11 = 38,572  ->  HEAVY-TAILED (criterion: > 10,000)"
+   },
+   {
+    "source": "text-mark@$.vconcat[1]",
+    "text": "median = 15.93   IQR = 319.68   n(>0) = 735,408"
+   }
+  ]
+ },
+ "datasets": {
+  "data-9d7cafad5ec38271c8cd4f4c009c8b20": {
+   "n_rows": 213,
+   "chart_line": 39,
+   "columns": {
+    "threshold": {
+     "lineage": {
+      "columns": [
+       "REQUESTED_CORE_HOURS"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "MIN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MIN(REQUESTED_CORE_HOURS)"
+     },
+     "coverage": 0.009,
+     "line": 20,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "curve": {
+     "lineage": {
+      "columns": [],
+      "filters": [
+       "prob > 1e-07"
+      ],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "MAP"
+      ],
+      "kind": "derived",
+      "describe": "MAP(?) WHERE prob > 1e-07",
+      "detail": {
+       "name": "curve"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "prob": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEAN(?)"
+     },
+     "coverage": 0.559,
+     "line": 21,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-1895ea8a605576f26314447f0e5d58c1": {
+   "n_rows": 2,
+   "chart_line": 54,
+   "columns": {
+    "value": {
+     "lineage": {
+      "columns": [
+       "REQUESTED_CORE_HOURS"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "PERCENTILE",
+      "q": 0.75,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "PERCENTILE(REQUESTED_CORE_HOURS, 0.75)"
+     },
+     "coverage": 0.5,
+     "line": 13,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-6f8ac593a415da8985a1b6240f855d3c": {
+   "n_rows": 2,
+   "chart_line": 72,
+   "columns": {
+    "txt": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "txt"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "y_pos": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       0.85,
+       1.0
+      ],
+      "describe": "literal [0.85, 1.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0].layer[0]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-9d7cafad5ec38271c8cd4f4c009c8b20",
+   "field": "threshold",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "REQUESTED_CORE_HOURS"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "MIN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MIN(REQUESTED_CORE_HOURS)"
+    },
+    "coverage": 0.009,
+    "line": 20,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0].layer[0]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-9d7cafad5ec38271c8cd4f4c009c8b20",
+   "field": "prob",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MEAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEAN(?)"
+    },
+    "coverage": 0.559,
+    "line": 21,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0].layer[1]",
+   "role": "reference-series",
+   "channel": "x",
+   "data": "data-1895ea8a605576f26314447f0e5d58c1",
+   "field": "value",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "REQUESTED_CORE_HOURS"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 0.75,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(REQUESTED_CORE_HOURS, 0.75)"
+    },
+    "coverage": 0.5,
+    "line": 13,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0].layer[2]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-1895ea8a605576f26314447f0e5d58c1",
+   "field": "value",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "REQUESTED_CORE_HOURS"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 0.75,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(REQUESTED_CORE_HOURS, 0.75)"
+    },
+    "coverage": 0.5,
+    "line": 13,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[1]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-6f8ac593a415da8985a1b6240f855d3c",
+   "field": "y_pos",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      0.85,
+      1.0
+     ],
+     "describe": "literal [0.85, 1.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "aggregate",
+   "line": 11,
+   "op": "PERCENTILE",
+   "of": "REQUESTED_CORE_HOURS"
+  },
+  {
+   "kind": "aggregate",
+   "line": 12,
+   "op": "PERCENTILE",
+   "of": "REQUESTED_CORE_HOURS"
+  },
+  {
+   "kind": "aggregate",
+   "line": 13,
+   "op": "PERCENTILE",
+   "of": "REQUESTED_CORE_HOURS"
+  },
+  {
+   "kind": "aggregate",
+   "line": 14,
+   "op": "MAX",
+   "of": "REQUESTED_CORE_HOURS"
+  },
+  {
+   "kind": "aggregate",
+   "line": 20,
+   "op": "MIN",
+   "of": "REQUESTED_CORE_HOURS"
+  },
+  {
+   "kind": "aggregate",
+   "line": 20,
+   "op": "MAX",
+   "of": "REQUESTED_CORE_HOURS"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 21,
+   "op": "MEAN",
+   "of": "?"
+  },
+  {
+   "kind": "filter",
+   "line": 23,
+   "pred": "survival > 0"
+  },
+  {
+   "kind": "aggregate",
+   "line": 26,
+   "op": "MEAN",
+   "of": "REQUESTED_CORE_HOURS"
+  },
+  {
+   "kind": "derive_column",
+   "line": 27,
+   "column": "exponential_reference",
+   "lineage": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 34,
+   "column": "curve",
+   "lineage": "MAP(?)"
+  },
+  {
+   "kind": "filter",
+   "line": 37,
+   "pred": "prob > 1e-07"
+  },
+  {
+   "kind": "derive_column",
+   "line": 71,
+   "column": "y_pos",
+   "lineage": "?"
+  }
+ ],
+ "tests": [],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 10,
+    "text": "--- Key summary statistics of the distribution ---",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 17,
+    "text": "--- Empirical tail: fraction of jobs exceeding a grid of thresholds (log-log survival) ---",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 25,
+    "text": "--- Reference: exponential (light-tailed) distribution with same mean, survival curve ---",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 49,
+    "text": "--- Rules marking Q3 and max, which define the heavy-tail criterion ---",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [],
+  "leaked_lines": []
+ }
+}

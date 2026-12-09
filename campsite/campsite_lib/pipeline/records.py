@@ -28,28 +28,25 @@ class SIBundle:
 
 @dataclass
 class IRResult:
-    """All artifacts and SI bundles produced by the IR condition (grammar-guided)."""
+    """Artifacts produced by the IR condition (grammar-guided)."""
 
     hypothesis_id: str
     ir_text: str                   # raw LLM IR output
     ir_ast: Optional[dict]         # parsed AST dict, None if parse failed
     vega_lite_spec: dict           # Vega-Lite JSON spec
     python_code: str               # Altair Python code
-    nl_bundle: SIBundle
-    ir_bundle: SIBundle
-    vis_bundle: SIBundle
+    nl_bundle: SIBundle            # NL ground truth (CSV); IR / VIS SI are extracted post-hoc
     error: Optional[str] = None    # set if a stage failed
 
 
 @dataclass
 class NoIRResult:
-    """All artifacts and SI bundles produced by the No IR condition (flat NL→VIS)."""
+    """Artifacts produced by the No IR condition (flat NL→VIS)."""
 
     hypothesis_id: str
     vega_lite_spec: dict
     python_code: str
-    nl_bundle: SIBundle
-    vis_bundle: SIBundle
+    nl_bundle: SIBundle            # NL ground truth (CSV); VIS SI is extracted post-hoc
     error: Optional[str] = None
 
 

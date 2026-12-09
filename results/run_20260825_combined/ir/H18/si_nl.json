@@ -5,19 +5,20 @@
     "ref.type": "threshold",
     "ref.value": 0.01,
     "qty.type": "diff-contrast",
-    "qty.root": "queue_wait",
+    "qty.root": "MEDIAN(queue_wait)",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "p-value",
     "qty.uncertainty.form": "p-value",
-    "qty.uncertainty.propagation": "direct",
+    "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
-        "outcome": "queue_wait",
-        "predictors": [
-          "cpu_eff \u2264 0.030006 vs cpu_eff \u2265 0.922936"
+        "family": "mann_whitney_u",
+        "params": {},
+        "outcome": [
+          "queue_wait"
         ],
-        "assumptions": [
-          "Mann-Whitney U test"
-        ]
+        "predictors": [],
+        "spec": []
       }
     ],
     "event.partition": "single",
@@ -37,5 +38,6 @@
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

@@ -106,14 +106,33 @@ body {
   overflow: hidden;
 }
 
-/* ── IR Panel ── */
-#ir-panel {
-  flex: 1;
+/* ── Collapsible left-column sections (IR, AST, Code) ── */
+/* Open sections split the column evenly; collapsed ones shrink to their header. */
+.lc-section {
+  flex: 1 1 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   min-height: 0;
 }
+.lc-section + .lc-section { border-top: 1px solid #ccc; }
+.lc-section.collapsed { flex: 0 0 auto; }
+.lc-section.collapsed > .lc-body { display: none; }
+.lc-section > .panel-label { display: flex; align-items: center; }
+.lc-section > .panel-label:hover { background: #ebebf5; }
+.section-toggle {
+  flex: 1;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.section-toggle:hover { color: #1a1a2e; }
 .panel-label {
   flex: 0 0 auto;
   padding: 5px 10px;
@@ -126,11 +145,11 @@ body {
   border-bottom: 1px solid #e0e0ea;
 }
 #ir-raw-wrap {
-  flex: 0 0 auto;
-  overflow-x: auto;
+  flex: 1 1 0;
+  overflow: auto;
+  min-height: 0;
   padding: 8px 10px;
   background: #1e1e2e;
-  max-height: 80px;
 }
 #ir-raw {
   font-family: "JetBrains Mono", "Fira Mono", monospace;
@@ -146,10 +165,10 @@ body {
   border-radius: 2px;
   padding: 0 1px;
 }
-.ast-divider { height: 1px; background: #ccc; flex: 0 0 auto; }
 #ir-ast-wrap {
-  flex: 1;
+  flex: 1 1 0;
   overflow-y: auto;
+  min-height: 0;
   padding: 8px;
   background: #fff;
 }
@@ -294,14 +313,6 @@ body {
 }
 
 /* ── Code (left column, lower portion) ── */
-#code-area {
-  flex: 0 0 50%;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  min-height: 0;
-  border-top: 1px solid #ccc;
-}
 #code-scroll {
   flex: 1;
   overflow: auto;
@@ -588,22 +599,28 @@ body {
 <div id="main-area">
   <!-- Left column: IR + Code -->
   <div id="left-col">
-    <div id="ir-panel">
-      <div class="panel-label">IR Hypothesis</div>
-      <div id="ir-raw-wrap"><pre id="ir-raw"></pre></div>
-      <div class="ast-divider"></div>
-      <div id="ir-ast-wrap"><span class="ast-loading">No IR loaded.</span></div>
+    <div id="ir-panel" class="lc-section">
+      <div class="panel-label">
+        <button class="section-toggle" aria-expanded="true" aria-controls="ir-raw-wrap"><span class="caret">▾</span> IR Hypothesis</button>
+      </div>
+      <div id="ir-raw-wrap" class="lc-body"><pre id="ir-raw"></pre></div>
     </div>
-    <div id="code-area">
-      <div class="panel-label" style="display:flex;align-items:center;justify-content:space-between;padding-right:6px">
-        <span>Python Code</span>
+    <div id="ast-panel" class="lc-section collapsed">
+      <div class="panel-label">
+        <button class="section-toggle" aria-expanded="false" aria-controls="ir-ast-wrap"><span class="caret">▸</span> AST</button>
+      </div>
+      <div id="ir-ast-wrap" class="lc-body"><span class="ast-loading">No IR loaded.</span></div>
+    </div>
+    <div id="code-area" class="lc-section collapsed">
+      <div class="panel-label" style="padding-right:6px">
+        <button class="section-toggle" aria-expanded="false" aria-controls="code-scroll"><span class="caret">▸</span> Python Code</button>
         <div id="code-edit-controls">
           <button id="code-edit-btn"    class="code-ctrl-btn">Edit</button>
           <button id="code-save-btn"    class="code-ctrl-btn primary" style="display:none">Save</button>
           <button id="code-discard-btn" class="code-ctrl-btn"         style="display:none">Discard</button>
         </div>
       </div>
-      <div id="code-scroll">
+      <div id="code-scroll" class="lc-body">
         <pre><code id="code-block" class="language-python"></code></pre>
       </div>
     </div>
@@ -839,6 +856,16 @@ function renderIR(c1) {
   } else {
     irAst.innerHTML = '<span class="ast-loading">No IR AST available.</span>'
   }
+}
+
+// ── Collapsible left-column sections ──────────────────────────────────────
+
+function setSectionOpen(id, open) {
+  const section = $(id)
+  section.classList.toggle('collapsed', !open)
+  const btn = section.querySelector('.section-toggle')
+  btn.setAttribute('aria-expanded', String(open))
+  btn.querySelector('.caret').textContent = open ? '▾' : '▸'
 }
 
 function renderASTNode(node) {
@@ -1396,6 +1423,7 @@ function syncCodeLinesToCorrections() {
 
 function enterCodeEditMode() {
   if (S.codeEditMode) return
+  setSectionOpen('code-area', true)
   // Disable cell line-selection interactions
   S.activeEditCell = null
   S.activeEditInput = null
@@ -1484,6 +1512,7 @@ function _codeEditGuard(e) {
 
 function showCodeEditPrompt() {
   if ($('code-edit-prompt')) return
+  setSectionOpen('code-area', true)
   const bar = document.createElement('div')
   bar.id = 'code-edit-prompt'
   bar.style.cssText = 'position:absolute;bottom:0;left:0;right:0;background:#fef3c7;border-top:1px solid #d97706;padding:6px 10px;display:flex;align-items:center;gap:8px;font-size:12px;z-index:10'
@@ -1628,6 +1657,10 @@ function saveJSONModal() {
   closeJSONModal()
 }
 
+document.querySelectorAll('.section-toggle').forEach(btn => btn.addEventListener('click', () => {
+  const section = btn.closest('.lc-section')
+  setSectionOpen(section.id, section.classList.contains('collapsed'))
+}))
 $('export-all-btn').addEventListener('click', downloadAllVisualizations)
 $('fs-btn').addEventListener('click', openVisModal)
 $('dl-png-btn').addEventListener('click', downloadPNG)

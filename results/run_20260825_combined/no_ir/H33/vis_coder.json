@@ -1,0 +1,36 @@
+{
+  "key": "dd5fdb3b77b588db32ffb725c508d1b181737d43d14a96d2904a0de3ca690f88",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">=",
+        "evidence": [
+          "title: 'is the IQR at least 90 percentage points?'",
+          "text: 'claim (IQR >= 90 pp): NOT SUPPORTED'"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "text: 'IQR >= 90 pp' — fixed numeric criterion of 90 percentage points"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "90",
+        "evidence": [
+          "title: 'at least 90 percentage points'",
+          "text: 'claim (IQR >= 90 pp): NOT SUPPORTED'"
+        ]
+      }
+    ]
+  }
+}

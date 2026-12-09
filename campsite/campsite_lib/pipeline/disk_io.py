@@ -4,17 +4,14 @@ Directory layout:
   results/
     run_{YYYYMMDD_HHMMSS}/
       ir/{hypothesis_id}/
-        ir.txt, ir_ast.json, visualization.py, vega_lite.json,
-        si_nl.json, si_ir.json, si_vis.json, warnings.json
+        ir.txt, ir_ast.json, visualization.py, vega_lite.json, si_nl.json, warnings.json
       no_ir/{hypothesis_id}/
-        visualization.py, vega_lite.json, si_nl.json, si_vis.json,
-        warnings.json
-      comparisons/
-        {hypothesis_id}_c1.json
-        {hypothesis_id}_c2.json
-      hypotheses.json
-      violations.json
-      summary.json
+        visualization.py, vega_lite.json, si_nl.json, warnings.json
+      hypotheses.json, summary.json, cost_summary.json
+
+  Post-hoc (python -m campsite.campsite_lib.extract.run) writes a new run directory
+  adding si_ir.json / si_vis.json / vis_facts.json, comparisons/{hypothesis_id}_c{1,2}.json,
+  violations.json and campsite.db.
 """
 
 import json
@@ -103,12 +100,10 @@ def write_hypothesis_metadata(run_dir: Path, records: list[HypothesisRecord]) ->
 
 
 # ── Per-condition writers ─────────────────────────────────────────────────────
+# Runs write artifacts and the NL ground truth only; IR / VIS SI bundles, comparisons,
+# violations and the SQLite sidecar are written post-hoc by extract.run.
 
-def write_ir(
-    run_dir: Path,
-    result: IRResult,
-    comparisons: Optional[list[SIComparison]] = None,
-) -> None:
+def write_ir(run_dir: Path, result: IRResult) -> None:
     base = run_dir / "ir" / result.hypothesis_id
     base.mkdir(parents=True, exist_ok=True)
 
@@ -117,49 +112,17 @@ def write_ir(
     (base / "visualization.py").write_text(result.python_code, encoding="utf-8")
     _write_json(base / "vega_lite.json", result.vega_lite_spec)
     _write_json(base / "si_nl.json", _bundle_to_dict(result.nl_bundle))
-    _write_json(base / "si_ir.json", _bundle_to_dict(result.ir_bundle))
-    _write_json(base / "si_vis.json", _bundle_to_dict(result.vis_bundle))
-
-    # Provenance: combine warnings from all bundles
-    all_warnings = (
-        result.nl_bundle.warnings
-        + result.ir_bundle.warnings
-        + result.vis_bundle.warnings
-    )
-    _write_json(base / "warnings.json", all_warnings)
-
-    if comparisons:
-        comp_dir = run_dir / "comparisons"
-        comp_dir.mkdir(exist_ok=True)
-        _write_json(
-            comp_dir / f"{result.hypothesis_id}_c1.json",
-            [_comparison_to_dict(c) for c in comparisons],
-        )
+    _write_json(base / "warnings.json", result.nl_bundle.warnings)
 
 
-def write_no_ir(
-    run_dir: Path,
-    result: NoIRResult,
-    comparisons: Optional[list[SIComparison]] = None,
-) -> None:
+def write_no_ir(run_dir: Path, result: NoIRResult) -> None:
     base = run_dir / "no_ir" / result.hypothesis_id
     base.mkdir(parents=True, exist_ok=True)
 
     (base / "visualization.py").write_text(result.python_code, encoding="utf-8")
     _write_json(base / "vega_lite.json", result.vega_lite_spec)
     _write_json(base / "si_nl.json", _bundle_to_dict(result.nl_bundle))
-    _write_json(base / "si_vis.json", _bundle_to_dict(result.vis_bundle))
-
-    all_warnings = result.nl_bundle.warnings + result.vis_bundle.warnings
-    _write_json(base / "warnings.json", all_warnings)
-
-    if comparisons:
-        comp_dir = run_dir / "comparisons"
-        comp_dir.mkdir(exist_ok=True)
-        _write_json(
-            comp_dir / f"{result.hypothesis_id}_c2.json",
-            [_comparison_to_dict(c) for c in comparisons],
-        )
+    _write_json(base / "warnings.json", result.nl_bundle.warnings)
 
 
 # ── Run-level aggregates ──────────────────────────────────────────────────────
@@ -189,9 +152,9 @@ def write_violations_log(
 
 def write_cost_summary(run_dir: Path, hyp_costs: list[dict]) -> None:
     """Write per-hypothesis token usage and run-level cost statistics to cost_summary.json."""
-    import os
-    provider = os.environ.get("LLM_PROVIDER", "anthropic").strip().lower()
-    model = "claude-opus-5" if provider == "anthropic" else "gpt-5-nano"
+    from ..utils import active_model
+
+    model = active_model()
 
     def _stats(values: list) -> dict:
         if not values:

@@ -1,0 +1,995 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.3,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$.vconcat[0].hconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[0].hconcat[0].layer[0]",
+      "mark": "bar",
+      "role": "interval",
+      "data": "data-accb26622d18ef1b46991a092ef5ddf7",
+      "n_rows": 80,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "log1p_runtime_lo",
+         "format": ".2f",
+         "type": "quantitative"
+        },
+        {
+         "field": "density",
+         "format": ".4f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "log1p_runtime_lo",
+        "type": "quantitative",
+        "title": "log1p(RUNTIME_SECONDS)"
+       },
+       "x2": {
+        "field": "log1p_runtime_hi"
+       },
+       "y": {
+        "field": "density",
+        "type": "quantitative",
+        "title": "Density"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].hconcat[0].layer[1]",
+      "mark": "line",
+      "role": "estimate",
+      "data": "data-bfadebc07ac07cb814625144953d199c",
+      "n_rows": 1600,
+      "datum": {
+       "opacity": 0.9
+      },
+      "encoding": {
+       "color": {
+        "field": "model",
+        "type": "nominal",
+        "title": "Fitted model"
+       },
+       "detail": {
+        "field": "model",
+        "type": "nominal"
+       },
+       "opacity": {},
+       "tooltip": [
+        {
+         "field": "model",
+         "type": "nominal"
+        },
+        {
+         "field": "density",
+         "format": ".4f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "log1p_runtime",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "density",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "path": "$.vconcat[0].hconcat[1]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on y",
+    "title": "Model selection by BIC",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[0].hconcat[1].layer[0]",
+      "mark": "bar",
+      "role": "estimate",
+      "data": "data-1c85ac1945953c906480872d853924bd",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "model",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "model",
+         "type": "nominal"
+        },
+        {
+         "field": "BIC",
+         "format": ".1f",
+         "type": "quantitative"
+        },
+        {
+         "field": "BIC_minus_best",
+         "format": ".1f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "model",
+        "type": "nominal",
+        "title": null
+       },
+       "y": {
+        "field": "BIC_minus_best",
+        "type": "quantitative",
+        "title": "BIC - min(BIC)  (lower is better)"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].hconcat[1].layer[1]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-9af15a0887eaefbad3c053226c52a4dd",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].hconcat[1].layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-b3ed0b4393c196c070871fe658581bad",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "path": "$.vconcat[1]",
+    "role": "T",
+    "role_reason": "text marks only",
+    "title": "",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[1]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-942c1268fc31e5b786fa6b0599009301",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "t",
+        "type": "nominal"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Is job runtime bimodal? n = 200,000 jobs used for fitting"
+   },
+   {
+    "source": "title@$.vconcat[0].hconcat[0]",
+    "text": "RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture"
+   },
+   {
+    "source": "x.title@$.vconcat[0].hconcat[0].layer[0]",
+    "text": "log1p(RUNTIME_SECONDS)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].hconcat[0].layer[0]",
+    "text": "Density"
+   },
+   {
+    "source": "color.title@$.vconcat[0].hconcat[0].layer[1]",
+    "text": "Fitted model"
+   },
+   {
+    "source": "title@$.vconcat[0].hconcat[1]",
+    "text": "Model selection by BIC"
+   },
+   {
+    "source": "y.title@$.vconcat[0].hconcat[1].layer[0]",
+    "text": "BIC - min(BIC)  (lower is better)"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].hconcat[1].layer[2]",
+    "text": "ΔBIC = 10 (strong-evidence threshold)"
+   },
+   {
+    "source": "text-mark@$.vconcat[1]",
+    "text": "ΔBIC = BIC(lognormal) - BIC(mixture) = 9,256.1  →  SUPPORTED (need ≥ 10)"
+   }
+  ]
+ },
+ "datasets": {
+  "data-accb26622d18ef1b46991a092ef5ddf7": {
+   "n_rows": 80,
+   "chart_line": 96,
+   "columns": {
+    "log1p_runtime_lo": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "BIN_EDGE",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "BIN_EDGE(?)"
+     },
+     "coverage": 0.988,
+     "line": 74,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "log1p_runtime_hi": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "BIN_EDGE",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "BIN_EDGE(?)"
+     },
+     "coverage": 0.988,
+     "line": 74,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "density": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MIN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MIN(?)"
+     },
+     "coverage": 0.075,
+     "line": 72,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-bfadebc07ac07cb814625144953d199c": {
+   "n_rows": 1600,
+   "chart_line": 104,
+   "columns": {
+    "log1p_runtime": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MIN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MIN(?)"
+     },
+     "coverage": 0.004,
+     "line": 72,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "density": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "density"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "model": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "model"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-1c85ac1945953c906480872d853924bd": {
+   "n_rows": 2,
+   "chart_line": 132,
+   "columns": {
+    "model": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "model"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "BIC": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MIN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MIN(?)"
+     },
+     "coverage": 0.5,
+     "line": 130,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "BIC_minus_best": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MIN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MIN(?)"
+     },
+     "coverage": 0.5,
+     "line": 72,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-9af15a0887eaefbad3c053226c52a4dd": {
+   "n_rows": 1,
+   "chart_line": 143,
+   "columns": {
+    "y": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       10.0
+      ],
+      "describe": "literal [10.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  },
+  "data-b3ed0b4393c196c070871fe658581bad": {
+   "n_rows": 1,
+   "chart_line": 146,
+   "columns": {
+    "y": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       10.0
+      ],
+      "describe": "literal [10.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-942c1268fc31e5b786fa6b0599009301": {
+   "n_rows": 1,
+   "chart_line": 155,
+   "columns": {
+    "t": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "t"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].hconcat[0].layer[0]",
+   "role": "interval",
+   "channel": "x",
+   "data": "data-accb26622d18ef1b46991a092ef5ddf7",
+   "field": "log1p_runtime_lo",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "BIN_EDGE",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "BIN_EDGE(?)"
+    },
+    "coverage": 0.988,
+    "line": 74,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].hconcat[0].layer[0]",
+   "role": "interval",
+   "channel": "y",
+   "data": "data-accb26622d18ef1b46991a092ef5ddf7",
+   "field": "density",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MIN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MIN(?)"
+    },
+    "coverage": 0.075,
+    "line": 72,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].hconcat[0].layer[0]",
+   "role": "interval",
+   "channel": "x2",
+   "data": "data-accb26622d18ef1b46991a092ef5ddf7",
+   "field": "log1p_runtime_hi",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "BIN_EDGE",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "BIN_EDGE(?)"
+    },
+    "coverage": 0.988,
+    "line": 74,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].hconcat[0].layer[1]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-bfadebc07ac07cb814625144953d199c",
+   "field": "log1p_runtime",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MIN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MIN(?)"
+    },
+    "coverage": 0.004,
+    "line": 72,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].hconcat[0].layer[1]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-bfadebc07ac07cb814625144953d199c",
+   "field": "density",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "density"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[0].hconcat[1].layer[0]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-1c85ac1945953c906480872d853924bd",
+   "field": "BIC_minus_best",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MIN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MIN(?)"
+    },
+    "coverage": 0.5,
+    "line": 72,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[0].hconcat[1].layer[1]",
+   "role": "reference",
+   "channel": "y",
+   "data": "data-9af15a0887eaefbad3c053226c52a4dd",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      10.0
+     ],
+     "describe": "literal [10.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[0].hconcat[1].layer[2]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-b3ed0b4393c196c070871fe658581bad",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      10.0
+     ],
+     "describe": "literal [10.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "random",
+   "line": 20,
+   "op": "choice",
+   "of": null
+  },
+  {
+   "kind": "histogram",
+   "line": 74,
+   "of": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 130,
+   "op": "MIN",
+   "of": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 130,
+   "column": "BIC_minus_best",
+   "lineage": "·-834668.6043706115(?)"
+  }
+ ],
+ "tests": [],
+ "resampling": true,
+ "static": {
+  "comments": [
+   {
+    "line": 8,
+    "text": "------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 9,
+    "text": "Data: log1p(RUNTIME_SECONDS) for jobs with a valid runtime",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 10,
+    "text": "------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 16,
+    "text": "subsample for speed/stability of EM if extremely large (keep it deterministic)",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 31,
+    "text": "------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 32,
+    "text": "Model 1: one-component lognormal  ==  single Normal on log1p scale",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 33,
+    "text": "------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 40,
+    "text": "------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 41,
+    "text": "Model 2: two-component Normal mixture on log1p scale (EM)",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 42,
+    "text": "------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 63,
+    "text": "2 means + 2 sds + 1 mixing weight",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 69,
+    "text": "------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 70,
+    "text": "Empirical density (histogram) + fitted model densities",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 71,
+    "text": "------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 123,
+    "text": "------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 124,
+    "text": "BIC comparison panel with the ΔBIC >= 10 decision threshold",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 125,
+    "text": "------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 41,
+    "text": "Model 2: two-component Normal mixture on log1p scale (EM)",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 124,
+    "text": "BIC comparison panel with the ΔBIC >= 10 decision threshold",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 89,
+    "text": "2-component mixture",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 91,
+    "text": "mixture component 1",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 93,
+    "text": "mixture component 2",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 109,
+    "text": "2-component mixture",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 110,
+    "text": "mixture component 1",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 110,
+    "text": "mixture component 2",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 120,
+    "text": "RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 127,
+    "text": "2-component mixture",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 128,
+    "text": "BIC",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 130,
+    "text": "BIC",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 130,
+    "text": "BIC",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 134,
+    "text": "BIC - min(BIC)  (lower is better)",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 137,
+    "text": "2-component mixture",
+    "tests": [
+     "mixture"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 139,
+    "text": "BIC:Q",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 161,
+    "text": "Model selection by BIC",
+    "tests": [
+     "bic"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

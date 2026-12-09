@@ -1,0 +1,32 @@
+{
+  "key": "a0ddad385fd63a8c0cd5b9b74423418e5c15af3baf66dcf3305bfa4a3f6ecc93",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root",
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "REQUESTED_CORE_HOURS",
+        "evidence": [
+          "title: 'Hill estimator of Pareto tail index for REQUESTED_CORE_HOURS (threshold 327.11104), 95% CI vs alpha = 2'",
+          "line 12: exc = np.sort(x[x > THRESH].values) — x is REQUESTED_CORE_HOURS",
+          "line 32: Hill gamma using k upper order stats of the sorted REQUESTED_CORE_HOURS values",
+          "axis title 'Hill tail index alpha (= 1/gamma)' — tail-shape claim about the bare column"
+        ]
+      },
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"hill_estimator\", \"params\": {}, \"outcome\": [\"REQUESTED_CORE_HOURS\"], \"predictors\": [], \"spec\": [\"threshold=327.11104\", \"alpha = 1/gamma\", \"95% CI = alpha_hat +/- 1.96*se_alpha\", \"alpha as function of k top order statistics\"]}]",
+        "evidence": [
+          "lines 14-16: '# ---- Hill estimator at the stated threshold ----', logs = np.log(exc / THRESH)",
+          "line 22: ci_hi = alpha_hat + 1.96 * se_alpha",
+          "line 32: g = cs[kk-1]/kk - logx[kk]  # Hill gamma using k upper order stats",
+          "text: 'threshold=327.11, k=183887: alpha=0.349 [0.347, 0.351] -> SUPPORTS (CI upper < 2)'"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "key": "35e62ec028e7c9fd7417f92ef73e1928281b00c1c5f2c852eafb7d17b8d2859c",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "MEDIAN(GPU_TEMPERATURE_AVG)",
+        "evidence": [
+          "view 0 title: 'Paired differences of GPU_TEMPERATURE_AVG on x3001c0s1b0n0: is the signed-rank p < 0.01?'",
+          "line 19: diffs = after - before",
+          "lines 21-23: Wilcoxon signed-rank test on signed ranks of nonzero diffs",
+          "x axis label: 'Paired difference in GPU_TEMPERATURE_AVG (later - earlier), degC'",
+          "rule (reference): x=median_diff",
+          "text: 'sign-test p = 0.65', 'W = 6,160,009   z = 0.384   p = 0.701'"
+        ]
+      }
+    ]
+  }
+}

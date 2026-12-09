@@ -5,19 +5,21 @@
     "ref.type": "threshold",
     "ref.value": 0.01,
     "qty.type": "association",
-    "qty.root": "monthly state_simple proportions",
+    "qty.root": "DISTRIBUTION(state_simple)",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "p-value",
     "qty.uncertainty.form": "p-value",
-    "qty.uncertainty.propagation": "direct",
+    "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
-        "outcome": "state_simple",
-        "predictors": [
-          "month"
+        "family": "chi_square_gof",
+        "params": {},
+        "outcome": [
+          "state_simple"
         ],
-        "assumptions": [
-          "chi-square goodness-of-fit test",
-          "stationary state distribution"
+        "predictors": [],
+        "spec": [
+          "H0: stationary state distribution"
         ]
       }
     ],
@@ -32,5 +34,6 @@
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

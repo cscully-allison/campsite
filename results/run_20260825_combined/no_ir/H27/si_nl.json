@@ -1,12 +1,27 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": ">",
+    "ref.type": "computed",
+    "ref.value": "5 * MEAN(COUNT(*))",
+    "qty.type": "level",
+    "qty.root": "COUNT(*)",
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.value": "COUNT(*)",
+    "qty.uncertainty.form": "variance",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "QUEUED_DATE_ID",
+        "role": "unit-change",
+        "values": "each",
+        "ordered": true
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

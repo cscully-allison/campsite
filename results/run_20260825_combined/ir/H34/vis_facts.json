@@ -1,0 +1,3845 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 15.83,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[0].layer[0]",
+      "mark": "bar",
+      "role": "distribution",
+      "data": "data-8b34867547b8576a3b1cfd232cef9a5c",
+      "n_rows": 40,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "bin_start",
+         "title": "Bin start",
+         "type": "quantitative"
+        },
+        {
+         "field": "bin_end",
+         "title": "Bin end",
+         "type": "quantitative"
+        },
+        {
+         "field": "count",
+         "format": ",",
+         "title": "Count",
+         "type": "quantitative"
+        },
+        {
+         "field": "proportion",
+         "format": ".4f",
+         "title": "Proportion",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "bin_start",
+        "type": "quantitative",
+        "title": "GPU_UTILIZATION_AVG (%)"
+       },
+       "x2": {
+        "field": "bin_end"
+       },
+       "y": {
+        "field": "proportion",
+        "type": "quantitative",
+        "title": "Proportion of samples"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[1]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-2fb6f136ec554f091274e1129d52820a",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[1].layer[0]",
+      "mark": "bar",
+      "role": "distribution",
+      "data": "data-749bce02271c14d0d8213ab819be426f",
+      "n_rows": 500,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "aggregate": "count",
+         "title": "Replicates",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "dip",
+        "type": "quantitative",
+        "bin": {
+         "maxbins": 40
+        },
+        "title": "Dip statistic (Monte-Carlo null: 500 uniform samples, n=20000)"
+       },
+       "y": {
+        "type": "quantitative",
+        "aggregate": "count",
+        "title": "Null replicates"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[1].layer[1]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-cd936eb6c54e3da546382c382a693ee8",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "dip",
+         "format": ".5f",
+         "title": "Observed dip",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "dip",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[1].layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-cd936eb6c54e3da546382c382a693ee8",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "dip",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Hypothesis: p_value(dip_test([GPU_UTILIZATION_AVG])) < 0.01 Hartigan's dip test for unimodality — small p means the distribution is NOT unimodal"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0]",
+    "text": "A. Distribution of GPU_UTILIZATION_AVG (full data) — visual check for multimodality"
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0]",
+    "text": "GPU_UTILIZATION_AVG (%)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "Proportion of samples"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[0]",
+    "text": "Bin start"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[1]",
+    "text": "Bin end"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[2]",
+    "text": "Count"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[3]",
+    "text": "Proportion"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0]",
+    "text": "B. Observed dip vs. null distribution (p-value evidence)"
+   },
+   {
+    "source": "x.title@$.vconcat[1].layer[0]",
+    "text": "Dip statistic (Monte-Carlo null: 500 uniform samples, n=20000)"
+   },
+   {
+    "source": "y.title@$.vconcat[1].layer[0]",
+    "text": "Null replicates"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0].encoding.tooltip[0]",
+    "text": "Replicates"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[1].encoding.tooltip[0]",
+    "text": "Observed dip"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].layer[1]",
+    "text": "Hartigan dip = 0.25870   |   p = < 0.0020   |   REJECT H0 of unimodality at alpha = 0.01"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[2]",
+    "text": "observed dip = 0.25870"
+   }
+  ]
+ },
+ "datasets": {
+  "data-8b34867547b8576a3b1cfd232cef9a5c": {
+   "n_rows": 40,
+   "chart_line": 91,
+   "columns": {
+    "bin_start": {
+     "lineage": {
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "BIN_EDGE",
+      "q": null,
+      "resampled": true,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "BIN_EDGE(GPU_UTILIZATION_AVG) [resampled]"
+     },
+     "coverage": 0.975,
+     "line": 82,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "bin_end": {
+     "lineage": {
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "BIN_EDGE",
+      "q": null,
+      "resampled": true,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "BIN_EDGE(GPU_UTILIZATION_AVG) [resampled]"
+     },
+     "coverage": 1.0,
+     "line": 82,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "count": {
+     "lineage": {
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "HISTOGRAM_COUNT",
+      "q": null,
+      "resampled": true,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "HISTOGRAM_COUNT(GPU_UTILIZATION_AVG) [resampled]"
+     },
+     "coverage": 1.0,
+     "line": 82,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "proportion": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MAX",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MAX(?)"
+     },
+     "coverage": 0.025,
+     "line": 112,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-2fb6f136ec554f091274e1129d52820a": {
+   "n_rows": 1,
+   "chart_line": 121,
+   "columns": {
+    "x": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       50.0
+      ],
+      "describe": "literal [50.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "y": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MAX",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MAX(?)",
+      "arithmetic": "*0.95"
+     },
+     "coverage": 1.0,
+     "line": 112,
+     "group_keys": [],
+     "method": "value-match-derived"
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-749bce02271c14d0d8213ab819be426f": {
+   "n_rows": 500,
+   "chart_line": 132,
+   "columns": {
+    "dip": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "dip"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-cd936eb6c54e3da546382c382a693ee8": {
+   "n_rows": 1,
+   "chart_line": 147,
+   "columns": {
+    "dip": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "dip"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "distribution",
+   "channel": "x",
+   "data": "data-8b34867547b8576a3b1cfd232cef9a5c",
+   "field": "bin_start",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_UTILIZATION_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "BIN_EDGE",
+     "q": null,
+     "resampled": true,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "BIN_EDGE(GPU_UTILIZATION_AVG) [resampled]"
+    },
+    "coverage": 0.975,
+    "line": 82,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "distribution",
+   "channel": "y",
+   "data": "data-8b34867547b8576a3b1cfd232cef9a5c",
+   "field": "proportion",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MAX",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MAX(?)"
+    },
+    "coverage": 0.025,
+    "line": 112,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "distribution",
+   "channel": "x2",
+   "data": "data-8b34867547b8576a3b1cfd232cef9a5c",
+   "field": "bin_end",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_UTILIZATION_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "BIN_EDGE",
+     "q": null,
+     "resampled": true,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "BIN_EDGE(GPU_UTILIZATION_AVG) [resampled]"
+    },
+    "coverage": 1.0,
+    "line": 82,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[1]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-2fb6f136ec554f091274e1129d52820a",
+   "field": "x",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      50.0
+     ],
+     "describe": "literal [50.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[1]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-2fb6f136ec554f091274e1129d52820a",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MAX",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MAX(?)",
+     "arithmetic": "*0.95"
+    },
+    "coverage": 1.0,
+    "line": 112,
+    "group_keys": [],
+    "method": "value-match-derived"
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[1].layer[0]",
+   "role": "distribution",
+   "channel": "x",
+   "data": "data-749bce02271c14d0d8213ab819be426f",
+   "field": "dip",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "dip"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[1].layer[1]",
+   "role": "reference",
+   "channel": "x",
+   "data": "data-cd936eb6c54e3da546382c382a693ee8",
+   "field": "dip",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "dip"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  },
+  {
+   "view": 1,
+   "unit": "$.vconcat[1].layer[2]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-cd936eb6c54e3da546382c382a693ee8",
+   "field": "dip",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "derived",
+     "describe": "?",
+     "detail": {
+      "name": "dip"
+     }
+    },
+    "coverage": 0.0,
+    "method": "derived",
+    "line": null
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "random",
+   "line": 20,
+   "op": "choice",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "random",
+   "line": 75,
+   "op": "random",
+   "of": null
+  },
+  {
+   "kind": "histogram",
+   "line": 82,
+   "of": "GPU_UTILIZATION_AVG [resampled]"
+  },
+  {
+   "kind": "aggregate",
+   "line": 112,
+   "op": "MAX",
+   "of": "?"
+  }
+ ],
+ "tests": [],
+ "resampling": true,
+ "static": {
+  "comments": [
+   {
+    "line": 8,
+    "text": "----------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 9,
+    "text": "Hypothesis: p_value(dip_test([GPU_UTILIZATION_AVG], [])) < 0.01",
+    "tests": [],
+    "leaked": true
+   },
+   {
+    "line": 10,
+    "text": "i.e. the distribution of GPU_UTILIZATION_AVG is significantly",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 11,
+    "text": "NON-unimodal (multimodal) by Hartigan's dip test.",
+    "tests": [
+     "dip test",
+     "hartigan"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 12,
+    "text": "----------------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 16,
+    "text": "--- subsample for tractability (dip test is O(n log n) but data is ~10M rows)",
+    "tests": [
+     "dip test"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 26,
+    "text": "---------------------- Hartigan's dip statistic ----------------------",
+    "tests": [
+     "hartigan"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 36,
+    "text": "ECDF bounds (lower and upper step values)",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 41,
+    "text": "greatest convex minorant via lower convex hull (slopes increasing)",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 56,
+    "text": "convex minorant of the lower ECDF, concave majorant of the upper ECDF",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 59,
+    "text": "LCM = reflect",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 70,
+    "text": "------- Monte-Carlo null: dip of Uniform samples (Hartigan's reference) -----",
+    "tests": [
+     "hartigan"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 80,
+    "text": "------------------------------ panel A: histogram --------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 129,
+    "text": "------------------- panel B: null distribution of the dip ------------------",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 11,
+    "text": "NON-unimodal (multimodal) by Hartigan's dip test.",
+    "tests": [
+     "dip test",
+     "hartigan"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 16,
+    "text": "--- subsample for tractability (dip test is O(n log n) but data is ~10M rows)",
+    "tests": [
+     "dip test"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 26,
+    "text": "---------------------- Hartigan's dip statistic ----------------------",
+    "tests": [
+     "hartigan"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 70,
+    "text": "------- Monte-Carlo null: dip of Uniform samples (Hartigan's reference) -----",
+    "tests": [
+     "hartigan"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 28,
+    "text": "Hartigan & Hartigan (1985) dip statistic: sup-distance between the\n    ECDF and the closest unimodal (greatest convex minorant / least concave\n    majorant) distribution function.  Implemented via convex-hull based\n    GCM/LCM computed on the ECDF.",
+    "tests": [
+     "hartigan"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 114,
+    "text": "Hartigan dip = %.5f   |   p = %s   |   %s H0 of unimodality at alpha = 0.01",
+    "tests": [
+     "hartigan"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 164,
+    "text": "Hartigan's dip test for unimodality — small p means the distribution is NOT unimodal",
+    "tests": [
+     "dip test",
+     "hartigan"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": [
+   9,
+   163
+  ]
+ }
+}

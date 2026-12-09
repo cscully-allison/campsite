@@ -1,0 +1,38 @@
+{
+  "key": "41de98dd3f2bf79aa603e5d9a8983f15f0f92197cbd832e0c0c9d81ba35aa8a6",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": "<",
+        "evidence": [
+          "view 3 title: 'D. Hypothesis test: p < 0.01 ?  ->  SUPPORTED'",
+          "visible text: 'Kruskal-Wallis: queue_wait ~ partition | H = 7,017.3, df = 3, p < 1e-300 -> hypothesis (p < 0.01) SUPPORTED'",
+          "view 3 bar x=value [literal [1e-300, 0.01]]"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "view 3 bar x=value [literal [1e-300, 0.01]] — fixed alpha 0.01",
+          "text: 'hypothesis (p < 0.01) SUPPORTED'"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "0.01",
+        "evidence": [
+          "view 3 title 'p < 0.01 ?'",
+          "view 3 bar literal values [1e-300, 0.01]"
+        ]
+      }
+    ]
+  }
+}

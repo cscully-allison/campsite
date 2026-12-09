@@ -1,0 +1,2601 @@
+{
+  "hypotheses": [
+    "H01",
+    "H05",
+    "H08",
+    "H09",
+    "H12",
+    "H14",
+    "H19",
+    "H21",
+    "H23",
+    "H31"
+  ],
+  "skipped_unverified": 4,
+  "table": {
+    "ir": {
+      "comparator": {
+        "correct": 9,
+        "total": 9
+      },
+      "ref.type": {
+        "correct": 9,
+        "total": 9
+      },
+      "ref.value": {
+        "correct": 8,
+        "total": 9
+      },
+      "qty.type": {
+        "correct": 9,
+        "total": 9
+      },
+      "qty.root": {
+        "correct": 3,
+        "total": 10
+      },
+      "qty.uncertainty.type": {
+        "correct": 7,
+        "total": 10
+      },
+      "qty.uncertainty.form": {
+        "correct": 7,
+        "total": 10
+      },
+      "qty.uncertainty.propagation": {
+        "correct": 7,
+        "total": 10
+      },
+      "qty.model": {
+        "correct": 7,
+        "total": 10
+      },
+      "event.partition": {
+        "correct": 10,
+        "total": 10
+      },
+      "conditions": {
+        "correct": 2,
+        "total": 10
+      },
+      "_overall": {
+        "correct": 78,
+        "total": 106
+      }
+    },
+    "vis_c1": {
+      "comparator": {
+        "correct": 0,
+        "total": 10
+      },
+      "ref.type": {
+        "correct": 0,
+        "total": 10
+      },
+      "ref.value": {
+        "correct": 0,
+        "total": 10
+      },
+      "qty.type": {
+        "correct": 0,
+        "total": 10
+      },
+      "qty.root": {
+        "correct": 1,
+        "total": 10
+      },
+      "qty.uncertainty.type": {
+        "correct": 0,
+        "total": 10
+      },
+      "qty.uncertainty.form": {
+        "correct": 0,
+        "total": 10
+      },
+      "qty.uncertainty.propagation": {
+        "correct": 0,
+        "total": 10
+      },
+      "qty.model": {
+        "correct": 6,
+        "total": 10
+      },
+      "event.partition": {
+        "correct": 1,
+        "total": 10
+      },
+      "conditions": {
+        "correct": 0,
+        "total": 10
+      },
+      "_overall": {
+        "correct": 8,
+        "total": 110
+      }
+    },
+    "vis_c2": {
+      "comparator": {
+        "correct": 0,
+        "total": 10
+      },
+      "ref.type": {
+        "correct": 0,
+        "total": 10
+      },
+      "ref.value": {
+        "correct": 0,
+        "total": 10
+      },
+      "qty.type": {
+        "correct": 0,
+        "total": 10
+      },
+      "qty.root": {
+        "correct": 0,
+        "total": 10
+      },
+      "qty.uncertainty.type": {
+        "correct": 0,
+        "total": 10
+      },
+      "qty.uncertainty.form": {
+        "correct": 0,
+        "total": 10
+      },
+      "qty.uncertainty.propagation": {
+        "correct": 0,
+        "total": 10
+      },
+      "qty.model": {
+        "correct": 1,
+        "total": 10
+      },
+      "event.partition": {
+        "correct": 1,
+        "total": 10
+      },
+      "conditions": {
+        "correct": 0,
+        "total": 10
+      },
+      "_overall": {
+        "correct": 2,
+        "total": 110
+      }
+    }
+  },
+  "errors": [],
+  "mismatches": [
+    {
+      "hypothesis_id": "H01",
+      "rep": "ir",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "Þ"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c1",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": "!="
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c1",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "computed"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c1",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "MEDIAN(*)"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c1",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "level"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c1",
+      "field_id": "qty.root",
+      "predicted": "median_wait",
+      "ground_truth": "MEDIAN(QUEUED_WAIT_SECONDS)"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "derived"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "interval"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c1",
+      "field_id": "event.partition",
+      "predicted": null,
+      "ground_truth": "omnibus"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c1",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "differs_from_reference",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "QUEUE_NAME",
+          "ordered": false,
+          "role": "partition-key",
+          "values": "each"
+        },
+        {
+          "attr": "QUEUE_NAME",
+          "ordered": false,
+          "role": "filter",
+          "values": "{tiny, nre-priority, diag, debug, lustre_scaling}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c2",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": "NA"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c2",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "absent"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c2",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "Þ"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c2",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "association"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c2",
+      "field_id": "qty.root",
+      "predicted": "median_wait",
+      "ground_truth": "MEDIAN(QUEUED_WAIT_SECONDS)"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "modeled"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "p-value"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c2",
+      "field_id": "qty.model",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "rank-based ANOVA"
+          ],
+          "outcomes": [
+            "QUEUED_WAIT_SECONDS"
+          ],
+          "predictors": [
+            "QUEUE_NAME"
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c2",
+      "field_id": "event.partition",
+      "predicted": null,
+      "ground_truth": "omnibus"
+    },
+    {
+      "hypothesis_id": "H01",
+      "rep": "vis_c2",
+      "field_id": "conditions",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "attr": "QUEUE_NAME",
+          "ordered": false,
+          "role": "partition-key",
+          "values": "each"
+        },
+        {
+          "attr": "QUEUE_NAME",
+          "ordered": false,
+          "role": "filter",
+          "values": "{tiny, nre-priority, diag, debug, lustre_scaling}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "ir",
+      "field_id": "qty.root",
+      "predicted": "(MEDIAN(queue_wait) - MEDIAN(queue_wait))",
+      "ground_truth": "MEDIAN(queue_wait)"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "ir",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "partition",
+          "role": "filter",
+          "values": "= $a",
+          "ordered": false
+        },
+        {
+          "attr": "partition",
+          "role": "filter",
+          "values": "= $b",
+          "ordered": false
+        },
+        {
+          "attr": "partition",
+          "role": "contrast-arm",
+          "values": "pairs",
+          "ordered": false
+        },
+        {
+          "attr": "partition",
+          "role": "filter",
+          "values": "{standard, short, shared, gpu-h100}",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "pairwise-key",
+          "values": "{$a,$b}"
+        },
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "contrast-arm",
+          "values": "pairs"
+        },
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "filter",
+          "values": "{standard, short, shared, gpu-h100}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c1",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": "!="
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c1",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c1",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "0.0"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c1",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "diff-contrast"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c1",
+      "field_id": "qty.root",
+      "predicted": "median diff hours",
+      "ground_truth": "MEDIAN(queue_wait)"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "derived"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "interval"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c1",
+      "field_id": "event.partition",
+      "predicted": null,
+      "ground_truth": "pairwise"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c1",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "differs from zero",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "pairwise-key",
+          "values": "{$a,$b}"
+        },
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "contrast-arm",
+          "values": "pairs"
+        },
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "filter",
+          "values": "{standard, short, shared, gpu-h100}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c2",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": "!="
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c2",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "absent"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c2",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "Þ"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c2",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "diff-contrast"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c2",
+      "field_id": "qty.root",
+      "predicted": "median_wait_hours",
+      "ground_truth": "MEDIAN(queue_wait)"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "derived, modeled"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "interval, p-value"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c2",
+      "field_id": "qty.model",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "chi squared test"
+          ],
+          "predictors": [
+            "partition"
+          ],
+          "outcomes": [
+            "queue_wait"
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c2",
+      "field_id": "event.partition",
+      "predicted": null,
+      "ground_truth": "omnibus"
+    },
+    {
+      "hypothesis_id": "H05",
+      "rep": "vis_c2",
+      "field_id": "conditions",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "filter",
+          "values": "{standard, short, shared, gpu-h100}"
+        },
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "partition-key",
+          "values": "each"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "ir",
+      "field_id": "qty.root",
+      "predicted": "COUNT(SubjectRef(type='subject_ref', name='@s.ci'))",
+      "ground_truth": "COUNT(SLOPE(state_simple ~ partition, hour))"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "ir",
+      "field_id": "qty.uncertainty.type",
+      "predicted": "none",
+      "ground_truth": "modeled"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "ir",
+      "field_id": "qty.uncertainty.form",
+      "predicted": "NA",
+      "ground_truth": "interval"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "ir",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": "NA",
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "ir",
+      "field_id": "qty.model",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "logistic regression"
+          ],
+          "outcome": "state_simple",
+          "predictors": [
+            "partition",
+            "hour"
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "ir",
+      "field_id": "conditions",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "attr": "confidence interval",
+          "ordered": true,
+          "role": "filter",
+          "values": "MIN > 0 v MAX < 0 "
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c1",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": "NOT BETWEEN"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c1",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c1",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "0"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c1",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "diff-contrast"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c1",
+      "field_id": "qty.root",
+      "predicted": "coef",
+      "ground_truth": "SLOPE(state_simple ~ partition, hour)"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "modeled"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "interval"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c1",
+      "field_id": "qty.model",
+      "predicted": [
+        {
+          "model_class": "Logit",
+          "outcome": null,
+          "predictors": [],
+          "assumptions": [
+            "linearity in log-odds",
+            "independence",
+            "no multicollinearity"
+          ]
+        }
+      ],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "logistic regression"
+          ],
+          "outcome": "state_simple=COMPLETED",
+          "predictors": [
+            "partition",
+            "hour"
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c1",
+      "field_id": "event.partition",
+      "predicted": null,
+      "ground_truth": "omnibus"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c1",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "CI excludes zero",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "predictor-term",
+          "ordered": false,
+          "role": "partition-key",
+          "values": "each"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c2",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": "NOT BETWEEN"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c2",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c2",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "0"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c2",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "diff-contrast"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c2",
+      "field_id": "qty.root",
+      "predicted": "coef",
+      "ground_truth": "SLOPE(state_simple ~ partition, hour)"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "modeled"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "interval"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c2",
+      "field_id": "qty.model",
+      "predicted": [
+        {
+          "model_class": "Logit",
+          "outcome": null,
+          "predictors": [],
+          "assumptions": [
+            "linearity in log-odds",
+            "independence",
+            "no multicollinearity"
+          ]
+        }
+      ],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "logistic regression"
+          ],
+          "outcome": "state_simple = TIMEOUT",
+          "predictors": [
+            "partition",
+            "hour"
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c2",
+      "field_id": "event.partition",
+      "predicted": null,
+      "ground_truth": "omnibus"
+    },
+    {
+      "hypothesis_id": "H08",
+      "rep": "vis_c2",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "significant",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "partition-key",
+          "values": "each"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c1",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": ">"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c1",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c1",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "38.5"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c1",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "level"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c1",
+      "field_id": "qty.root",
+      "predicted": "count temp_start",
+      "ground_truth": "MEDIAN(GPU_TEMPERATURE_AVG)"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "derived"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "distribution, interval"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c1",
+      "field_id": "event.partition",
+      "predicted": "omnibus",
+      "ground_truth": "single"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c1",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "side",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "HOST",
+          "ordered": false,
+          "role": "filter",
+          "values": "= x3001c0s1b0n0"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c2",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": ">"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c2",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c2",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "38.5"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c2",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "level"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c2",
+      "field_id": "qty.root",
+      "predicted": "100 * hist['count'] / hist['count'].sum() temp_lo lo",
+      "ground_truth": "MEDIAN(GPU_TEMPERATURE_AVG)"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "derived, modeled"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "distribution, interval, p-value"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c2",
+      "field_id": "qty.model",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "sign test"
+          ],
+          "outcomes": [
+            "GPU_TEMPERATURE_AVG"
+          ],
+          "predictors": []
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c2",
+      "field_id": "event.partition",
+      "predicted": "omnibus",
+      "ground_truth": "single"
+    },
+    {
+      "hypothesis_id": "H09",
+      "rep": "vis_c2",
+      "field_id": "conditions",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "attr": "HOST",
+          "ordered": false,
+          "role": "filter",
+          "values": "= x3001c0s1b0n0"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "ir",
+      "field_id": "qty.root",
+      "predicted": "(ExprRef(type='expr_ref', name='@e.max_host_prob') - ExprRef(type='expr_ref', name='@e.fleet_prob'))",
+      "ground_truth": "MEDIAN(P(GPU_TEMPERATURE_AVG ≥ 54.25))"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "ir",
+      "field_id": "qty.uncertainty.type",
+      "predicted": "none",
+      "ground_truth": "modeled"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "ir",
+      "field_id": "qty.uncertainty.form",
+      "predicted": "NA",
+      "ground_truth": "probability"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "ir",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": "NA",
+      "ground_truth": "collapsed"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "ir",
+      "field_id": "qty.model",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "logistic regression"
+          ],
+          "outcome": "GPU_TEMPERATURE_AVG",
+          "predictors": [
+            "HOST"
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "ir",
+      "field_id": "conditions",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "attr": "HOST",
+          "ordered": false,
+          "role": "contrast-arm",
+          "values": "{highest-risk host, fleet-average}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c1",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": ">="
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c1",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "computed"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c1",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "AVERAGE(P(GPU_TEMPERATURE_AVG >= 54.25))"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c1",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "diff-contrast"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c1",
+      "field_id": "qty.root",
+      "predicted": "lo host_median_prob np.arange(1, len(host_prob) + 1)",
+      "ground_truth": "MEDIAN(P(GPU_TEMPERATURE_AVG ≥ 54.25))"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "modeled"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "distribution, interval"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c1",
+      "field_id": "qty.model",
+      "predicted": [
+        {
+          "model_class": "Logit",
+          "outcome": null,
+          "predictors": [],
+          "assumptions": [
+            "linearity in log-odds",
+            "independence",
+            "no multicollinearity"
+          ]
+        }
+      ],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "logistic regression"
+          ],
+          "outcome": "GPU_TEMPERATURE_AVG",
+          "predictors": [
+            "HOST"
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c1",
+      "field_id": "event.partition",
+      "predicted": "omnibus",
+      "ground_truth": "single"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c1",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "is_max_host",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        },
+        {
+          "attr": "label",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "HOST",
+          "ordered": false,
+          "role": "contrast-arm",
+          "values": "{highest-risk host, fleet-average}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c2",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": ">="
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c2",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "computed"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c2",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "AVERAGE(P(GPU_TEMPERATURE_AVG >= 54.25))"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c2",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "diff-contrast"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c2",
+      "field_id": "qty.root",
+      "predicted": "MEDIAN(rank) MEDIAN(p_median) MEDIAN(x2) MEDIAN(y2)",
+      "ground_truth": "MEDIAN(P(GPU_TEMPERATURE_AVG ≥ 54.25))"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "modeled"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "distribution, interval"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c2",
+      "field_id": "qty.model",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "mixed-effects logistic regression",
+            "random intercept for HOST"
+          ],
+          "outcome": "GPU_TEMPERATURE_AVG >= 54.25",
+          "predictors": [
+            "HOST"
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c2",
+      "field_id": "event.partition",
+      "predicted": "omnibus",
+      "ground_truth": "single"
+    },
+    {
+      "hypothesis_id": "H12",
+      "rep": "vis_c2",
+      "field_id": "conditions",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "attr": "HOST",
+          "ordered": false,
+          "role": "contrast-arm",
+          "values": "{highest-risk host, fleet-average}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "ir",
+      "field_id": "qty.root",
+      "predicted": "CORR(ExprRef(type='expr_ref', name='@e.log_nodes'), ExprRef(type='expr_ref', name='@e.log_runtime'))",
+      "ground_truth": "positive association between log1p(NODES_REQUESTED) and log1p(RUNTIME_SECONDS)"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "ir",
+      "field_id": "qty.uncertainty.type",
+      "predicted": "none",
+      "ground_truth": "modeled"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "ir",
+      "field_id": "qty.uncertainty.form",
+      "predicted": "NA",
+      "ground_truth": "p-value"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "ir",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": "NA",
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "ir",
+      "field_id": "qty.model",
+      "predicted": [],
+      "ground_truth": {
+        "assumptions": [
+          "Spearman Rank Test"
+        ],
+        "outcome": "log1p(RUNTIME_SECONDS)",
+        "predictors": [
+          "log1p(NODES_REQUESTED)"
+        ]
+      }
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "ir",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "NODES_REQUESTED",
+          "role": "filter",
+          "values": "> 0.0",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "NODES_REQUESTED",
+          "role": "filter",
+          "values": "> 0",
+          "ordered": true
+        },
+        {
+          "attr": "expectation(spearman_test([log1p(NODES_REQUESTED)], [log1p(RUNTIME_SECONDS)]))",
+          "role": "filter",
+          "values": "> 0",
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c1",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": ">"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c1",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c1",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "0.0"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c1",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "association"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c1",
+      "field_id": "qty.root",
+      "predicted": "y_edges[grid['yi'].values] MEDIAN(log_nodes) np.log10(grid['n_jobs']) MEDIAN(log_runtime)",
+      "ground_truth": "psotive association between log1p(RUNTIME_SECONDS) and log1p(NODES_REQUESTED)"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "modeled, derived"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "p-value, distribution, interval"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c1",
+      "field_id": "qty.model",
+      "predicted": [
+        {
+          "model_class": "OLS",
+          "outcome": null,
+          "predictors": [],
+          "assumptions": [
+            "linearity",
+            "independence",
+            "homoscedasticity",
+            "normality"
+          ]
+        },
+        {
+          "model_class": "OLS",
+          "outcome": null,
+          "predictors": [],
+          "assumptions": [
+            "linearity",
+            "independence",
+            "homoscedasticity",
+            "normality"
+          ]
+        },
+        {
+          "model_class": "OLS",
+          "outcome": null,
+          "predictors": [],
+          "assumptions": [
+            "linearity",
+            "independence",
+            "homoscedasticity",
+            "normality"
+          ]
+        }
+      ],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "Spearman Rank Test"
+          ],
+          "outcome": "",
+          "predictors": [
+            "log1p(NODES_REQUESTED)",
+            "log1p(RUNTIME_SECONDS)"
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c1",
+      "field_id": "event.partition",
+      "predicted": "omnibus",
+      "ground_truth": "none"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c1",
+      "field_id": "conditions",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "attr": "NODES_REQUESTED",
+          "ordered": true,
+          "role": "filter",
+          "values": "> 0.0"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c2",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": "<"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c2",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c2",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "0.01"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c2",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "association"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c2",
+      "field_id": "qty.root",
+      "predicted": "runtime_rank_pct nodes_rank_pct 100.0 * heat['n_jobs'] / n y x mean_runtime_rank_pct",
+      "ground_truth": "positive association between log1p(NODES_REQUESTED) and log1p(RUNTIME_SECONDS)"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "modeled, derived"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "p-value, distribution, interval"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c2",
+      "field_id": "qty.model",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "Spearman Rank Test"
+          ],
+          "outcome": "",
+          "predictors": [
+            "log1p(NODES_REQUESTED)",
+            "log1p(RUNTIME_SECONDS)"
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c2",
+      "field_id": "event.partition",
+      "predicted": "omnibus",
+      "ground_truth": "none"
+    },
+    {
+      "hypothesis_id": "H14",
+      "rep": "vis_c2",
+      "field_id": "conditions",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "attr": "NODES_REQUESTED",
+          "ordered": true,
+          "role": "filter",
+          "values": "> 0.0"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "ir",
+      "field_id": "qty.root",
+      "predicted": "(MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_multi')) - MEDIAN(ExprRef(type='expr_ref', name='@e.gpu_single')))",
+      "ground_truth": "MEDIAN(cpu_eff)"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "ir",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "partition",
+          "role": "stratification-key",
+          "values": "each",
+          "ordered": false
+        },
+        {
+          "attr": "CONTAINS(partition, gpu)",
+          "role": "filter",
+          "values": "= True",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "stratification-key",
+          "values": "each"
+        },
+        {
+          "attr": "CONTAINS(partition, gpu)",
+          "ordered": false,
+          "role": "filter",
+          "values": "= True"
+        },
+        {
+          "attr": "gpus_requested",
+          "ordered": true,
+          "role": "contrast-arm",
+          "values": "{> 1, = 1}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c1",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": "<"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c1",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c1",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "0.0"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c1",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "diff-contrast"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c1",
+      "field_id": "qty.root",
+      "predicted": "median_diff",
+      "ground_truth": "MEDIAN(cpu_eff)"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "dervied"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "interval"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c1",
+      "field_id": "event.partition",
+      "predicted": null,
+      "ground_truth": "stratified"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c1",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "supports_hypothesis",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "stratification-key",
+          "values": "each"
+        },
+        {
+          "attr": "CONTAINS(partition, gpu)",
+          "ordered": false,
+          "role": "filter",
+          "values": "= True"
+        },
+        {
+          "attr": "gpus_requested",
+          "ordered": true,
+          "role": "contrast-arm",
+          "values": "{> 1, = 1}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c2",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": "NA"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c2",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "NA"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c2",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "NA"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c2",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "diff-contrast"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c2",
+      "field_id": "qty.root",
+      "predicted": "median_cpu_eff",
+      "ground_truth": "MEDIAN(cpu_eff)"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "modeled, derived"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "interval, p-value"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c2",
+      "field_id": "qty.model",
+      "predicted": [
+        {
+          "model_class": "OLS",
+          "outcome": null,
+          "predictors": [],
+          "assumptions": [
+            "linearity",
+            "independence",
+            "homoscedasticity",
+            "normality"
+          ]
+        }
+      ],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "rank-based test"
+          ],
+          "outcome": "underspecified",
+          "predictors": "underspecified"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c2",
+      "field_id": "event.partition",
+      "predicted": null,
+      "ground_truth": "single"
+    },
+    {
+      "hypothesis_id": "H19",
+      "rep": "vis_c2",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "gpu_group",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "filter",
+          "values": "contains \"gpu\""
+        },
+        {
+          "attr": "gpus_requested",
+          "ordered": true,
+          "role": "contrast-arm",
+          "values": "{> 1, = 1}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "ir",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "GPU_UTILIZATION_AVG",
+          "role": "filter",
+          "values": ">= 98.5",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "GPU_UTILIZATION_AVG",
+          "role": "filter",
+          "values": ">= 98.5",
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c1",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": ">"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c1",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c1",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "221.9125"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c1",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "level"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c1",
+      "field_id": "qty.root",
+      "predicted": "100.0 * hist['count'] / hist['count'].sum() bin_start median",
+      "ground_truth": "MEDIAN(GPU_POWER_USAGE_AVG)"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "derived"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "interval, distirbution"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c1",
+      "field_id": "event.partition",
+      "predicted": "omnibus",
+      "ground_truth": "single"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c1",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "side",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "GPU_UTILIZATION_AVG",
+          "ordered": true,
+          "role": "filter",
+          "values": ">= 98.5"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c2",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": ">"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c2",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c2",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "221.9125"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c2",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "level"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c2",
+      "field_id": "qty.root",
+      "predicted": "frac bin_start median_power",
+      "ground_truth": "MEDIAN(GPU_POWER_USAGE_AVG)"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "derived, modeled"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "interval, distribution, p-value"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c2",
+      "field_id": "qty.model",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "sign test"
+          ],
+          "outcomes": [
+            "GPU_POWER_USAGE_AVG"
+          ],
+          "predictors": []
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c2",
+      "field_id": "event.partition",
+      "predicted": "omnibus",
+      "ground_truth": "single"
+    },
+    {
+      "hypothesis_id": "H21",
+      "rep": "vis_c2",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "Group",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "GPU_UTILIZATION_AVG",
+          "ordered": true,
+          "role": "contrast-arm",
+          "values": "{>= 98.5, < 98.5}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "ir",
+      "field_id": "qty.root",
+      "predicted": "(MEDIAN(ExprRef(type='expr_ref', name='@e.high')) - MEDIAN(ExprRef(type='expr_ref', name='@e.low')))",
+      "ground_truth": "MEDIAN(GPU_POWER_USAGE_AVG)"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "ir",
+      "field_id": "conditions",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "attr": [
+            "HOST",
+            "TIMESTAMP"
+          ],
+          "role": "cross-product",
+          "values": "each",
+          "ordered": false
+        },
+        {
+          "attr": "HOST",
+          "role": "unit-change",
+          "values": "each",
+          "ordered": false
+        },
+        {
+          "attr": "TIMESTAMP",
+          "role": "unit-change",
+          "values": "hour",
+          "ordered": true
+        },
+        {
+          "attr": "GPU_MEMORY_UTILIZATION_AVG",
+          "role": "contrast-arm",
+          "values": "{>= 24, < 24}",
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c1",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": ">"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c1",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c1",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "0"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c1",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "diff-contrast"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "derived, modeled"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "distribution, p-value"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c1",
+      "field_id": "qty.model",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "z-test"
+          ],
+          "outcomes": [
+            "MEDIAN(GPU_POWER_USAGE_AVG)"
+          ],
+          "predictors": [
+            "GPU_MEMORY_UTILIZATION_AVG"
+          ]
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c1",
+      "field_id": "event.partition",
+      "predicted": "omnibus",
+      "ground_truth": "single"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c1",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "Memory Group",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": [
+            "HOST",
+            "TIMESTAMP"
+          ],
+          "role": "cross-product",
+          "values": "each",
+          "ordered": false
+        },
+        {
+          "attr": "HOST",
+          "role": "unit-change",
+          "values": "each",
+          "ordered": false
+        },
+        {
+          "attr": "TIMESTAMP",
+          "role": "unit-change",
+          "values": "hour",
+          "ordered": true
+        },
+        {
+          "attr": "GPU_MEMORY_UTILIZATION_AVG",
+          "role": "contrast-arm",
+          "values": "{>= 24, < 24}",
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c2",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": "<"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c2",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c2",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "0.001"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c2",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "diff-contrast"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c2",
+      "field_id": "qty.root",
+      "predicted": "base.transform_density('med_pow', groupby=['Group'], as_=['med_pow', 'density'], extent=[0, 500], steps=200).mark_area(opacity=0.45).encode(x=alt.X('med_pow:Q', title='Host-hour median GPU_POWER_USAGE_AVG (W)'), y=alt.Y('density:Q', title='Density'), color=alt.Color('Group:N', title='Host-hour group', scale=alt.Scale(domain=['median mem util < 24', 'median mem util >= 24'], range=['#4c78a8', '#e45756'])), tooltip=['Group:N']) MEDIAN(GPU_POWER_USAGE_AVG) ci_low",
+      "ground_truth": "MEDIAN(GPU_POWER_USAGE_AVG)"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "derived, modeled"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "distribution, p-value"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c2",
+      "field_id": "qty.model",
+      "predicted": [
+        {
+          "model_class": "OLS",
+          "outcome": null,
+          "predictors": [],
+          "assumptions": [
+            "linearity",
+            "independence",
+            "homoscedasticity",
+            "normality"
+          ]
+        }
+      ],
+      "ground_truth": [
+        {
+          "assumptions": [
+            "rank-regression"
+          ],
+          "outcome": [],
+          "predictors": []
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c2",
+      "field_id": "event.partition",
+      "predicted": "omnibus",
+      "ground_truth": "single"
+    },
+    {
+      "hypothesis_id": "H23",
+      "rep": "vis_c2",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "Group",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": [
+            "HOST",
+            "TIMESTAMP"
+          ],
+          "role": "cross-product",
+          "values": "each",
+          "ordered": false
+        },
+        {
+          "attr": "HOST",
+          "role": "unit-change",
+          "values": "each",
+          "ordered": false
+        },
+        {
+          "attr": "TIMESTAMP",
+          "role": "unit-change",
+          "values": "hour",
+          "ordered": true
+        },
+        {
+          "attr": "GPU_MEMORY_UTILIZATION_AVG",
+          "role": "contrast-arm",
+          "values": "{>= 24, < 24}",
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "ir",
+      "field_id": "qty.root",
+      "predicted": "(MAX(queue_wait) / PERCENTILE(queue_wait, 0.75))",
+      "ground_truth": "queue_wait"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "ir",
+      "field_id": "conditions",
+      "predicted": [],
+      "ground_truth": [
+        {
+          "attr": "queue_wait",
+          "ordered": true,
+          "role": "contrast-arm",
+          "values": "{max, Q3}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c1",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": ">"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c1",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c1",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "100"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c1",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "ratio-contrast"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c1",
+      "field_id": "qty.root",
+      "predicted": "n_jobs wait_low max_qw / p75_qw if p75_qw > 0 else np.nan",
+      "ground_truth": "queue_wait"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "derived"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "distribution, interval"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c1",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c1",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "statistic",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        },
+        {
+          "attr": "supports_hypothesis",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "queue_wait",
+          "ordered": true,
+          "role": "contrast-arm",
+          "values": "{max, Q3}"
+        }
+      ]
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c2",
+      "field_id": "comparator",
+      "predicted": null,
+      "ground_truth": ">"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c2",
+      "field_id": "ref.type",
+      "predicted": null,
+      "ground_truth": "threshold"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c2",
+      "field_id": "ref.value",
+      "predicted": null,
+      "ground_truth": "100"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c2",
+      "field_id": "qty.type",
+      "predicted": null,
+      "ground_truth": "ratio-contrast"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c2",
+      "field_id": "qty.root",
+      "predicted": "survival queue wait seconds",
+      "ground_truth": "queue_wait"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.type",
+      "predicted": null,
+      "ground_truth": "derived"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.form",
+      "predicted": null,
+      "ground_truth": "probability"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c2",
+      "field_id": "qty.uncertainty.propagation",
+      "predicted": null,
+      "ground_truth": "captured"
+    },
+    {
+      "hypothesis_id": "H31",
+      "rep": "vis_c2",
+      "field_id": "conditions",
+      "predicted": [
+        {
+          "attr": "kind",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        }
+      ],
+      "ground_truth": [
+        {
+          "attr": "queue_wait",
+          "ordered": true,
+          "role": "contrast-arm",
+          "values": "{max, Q3}"
+        },
+        {
+          "attr": "queue_wait",
+          "ordered": true,
+          "role": "contrast-arm",
+          "values": "quantile"
+        }
+      ]
+    }
+  ],
+  "extractor": "displayed",
+  "scorer": "codebook",
+  "split": "dev"
+}

@@ -1,16 +1,21 @@
 """Single source of truth for SI field constants, valid value sets, and thresholds.
 
-Used by si_checkers.py, nl_extractors.py, vega_utils.py, and si_comparators.py.
+Used by nl_extractors.py (NL vocabularies), ir_parser.py (VALID_COMPARATORS) and
+artifact_gen.py (allowed marks / channels). The canonical SI vocabulary for extraction and
+comparison is extract/codebook.py; the NL vocabularies below follow the standardized NL
+coding (normalized_ground_truth_docs/NL_Extractions_Vocabulary_Review_v3.xlsx, Codebook
+and Families sheets).
 """
 
 # ── BoW cosine similarity threshold ──────────────────────────────────────────
-BOW_COSINE_THRESHOLD: float = 0.90
 
 # ── Comparator ───────────────────────────────────────────────────────────────
 VALID_COMPARATORS: frozenset[str] = frozenset([
     "=", "!=", ">", "<", ">=", "<=", "BETWEEN", "IN",
     "ᚦ",   # unspecified
 ])
+# NL coding also uses NOT BETWEEN (H08); the IR grammar does not.
+NL_COMPARATORS: frozenset[str] = VALID_COMPARATORS | {"NOT BETWEEN"}
 
 # ── ref.type ─────────────────────────────────────────────────────────────────
 REF_TYPES: frozenset[str] = frozenset([
@@ -21,14 +26,14 @@ REF_TYPES: frozenset[str] = frozenset([
 
 # ── qty.type ─────────────────────────────────────────────────────────────────
 QTY_TYPES: frozenset[str] = frozenset([
-    "level",                         # scalar + collapsing aggregate (AVG, MEDIAN, …)
-    "distribution",                  # DistributionQuantity wrapper or no collapsing aggregate
-    "association",                   # CORR or equivalent
+    "level",                         # scalar + collapsing aggregate (MEDIAN, PROPORTION, …)
+    "distribution",                  # shape of a (joint) distribution, no collapsing aggregate
+    "association",                   # ASSOCIATION / SLOPE / test of association
     "diff-contrast",                 # a - b
     "ratio-contrast",                # a / b
-    "diff-in-diff-contrast",         # (a - b) - (c - d)
+    "diff-of-diff-contrast",         # (a - b) - (c - d)
     "ratio-of-diff-contrast",        # (a - b) / (c - d)
-    "diff-in-ratio-contrast",        # (a / b) - (c / d)
+    "diff-of-ratio-contrast",        # (a / b) - (c / d)
     "ratio-of-ratio-contrast",       # (a / b) / (c / d)
 ])
 
@@ -46,9 +51,8 @@ UNCERTAINTY_FORMS: frozenset[str] = frozenset([
     "variance",              # STDDEV / VARIANCE
     "interval",              # CI
     "probability",           # probability expression
-    "distribution",          # DistributionQuantity
-    "p-value",               # p-value from model
-    "information-criterion", # BIC / WAIC / AIC / LOO
+    "p-value",               # p-value from a test or model
+    "information criterion", # BIC / WAIC / AIC / LOO
 ])
 
 # ── qty.uncertainty.propagation ───────────────────────────────────────────────
@@ -74,7 +78,27 @@ CONDITIONS_ROLES: frozenset[str] = frozenset([
     "contrast-arm",        # one side of a comparison
     "contrast-arm-inner",  # inner factor in a nested contrast
     "contrast-arm-outer",  # outer factor in a nested contrast
-    "unit-change",         # change unit (BY EACH grouping key)
+    "unit-change",         # change unit (BY EACH grouping key); time column + grain
+])
+# Crossed units are a list element {"cross": [condition, condition]} (CB-13).
+ARM_TOKENS: frozenset[str] = frozenset(["ALL", "COMPLEMENT"])          # CB-08
+TIME_GRAINS: frozenset[str] = frozenset(["hour", "day", "week", "month"])  # CB-09
+
+# ── qty.root functions (CB-06 closed list) ────────────────────────────────────
+ROOT_FUNCTIONS: frozenset[str] = frozenset([
+    "MEDIAN", "MEAN", "SUM", "MAX", "MIN", "COUNT", "PROPORTION", "P", "QUANTILE",
+    "ASSOCIATION", "SLOPE", "LOGIT", "FUNCTION", "DISTRIBUTION", "STANDARDIZE", "log1p",
+])
+
+# ── qty.model families (CB-07, Families sheet) ────────────────────────────────
+MODEL_KEYS: tuple[str, ...] = ("family", "params", "outcome", "predictors", "spec")
+TEST_FAMILIES: frozenset[str] = frozenset([
+    "kruskal_wallis", "mann_whitney_u", "chi_square_gof", "spearman_rank",
+    "wilcoxon_signed_rank", "hartigan_dip", "hill_estimator", "likelihood_ratio_test",
+])
+MODEL_FAMILIES: frozenset[str] = TEST_FAMILIES | frozenset([
+    "logistic_regression", "bayesian_binomial", "robust_regression", "segmented_regression",
+    "linear_model", "gam", "mixture", "hidden_markov_model",
 ])
 
 # ── Artifact generation channels ──────────────────────────────────────────────

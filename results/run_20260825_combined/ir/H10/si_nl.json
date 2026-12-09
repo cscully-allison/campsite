@@ -7,15 +7,20 @@
     "qty.type": "level",
     "qty.root": "MEDIAN(GPU_TEMPERATURE_AVG)",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "p-value",
     "qty.uncertainty.form": "p-value",
-    "qty.uncertainty.propagation": "direct",
+    "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
-        "outcome": "GPU_TEMPERATURE_AVG",
+        "family": "wilcoxon_signed_rank",
+        "params": {
+          "samples": 1
+        },
+        "outcome": [
+          "GPU_TEMPERATURE_AVG"
+        ],
         "predictors": [],
-        "assumptions": [
-          "one-sample Wilcoxon signed-rank test"
-        ]
+        "spec": []
       }
     ],
     "event.partition": "single",
@@ -29,5 +34,6 @@
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

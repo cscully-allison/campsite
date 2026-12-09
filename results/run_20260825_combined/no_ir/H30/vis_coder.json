@@ -1,0 +1,21 @@
+{
+  "key": "e12dc8176220782cd7d03bc559751dc1005ee84a48d731e7b5b683b5a88f5a9e",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "ASSOCIATION(month, state_simple)",
+        "evidence": [
+          "view 0: rect heatmap x=month, y=state_simple, color=std_residual",
+          "line 30-31: Table(ct.values).test_nominal_association() — chi-square of the month x state_simple contingency table",
+          "line 40: resid = (ct - expected) / sqrt(expected) over month x state cells",
+          "title: 'Monthly job-state composition vs. a stationary state distribution Chi-square = 2,393, df = 6, p < 1e-300 -> REJECT stationarity'"
+        ]
+      }
+    ]
+  }
+}

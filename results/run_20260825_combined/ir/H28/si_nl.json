@@ -3,16 +3,49 @@
   "fields": {
     "comparator": "<=",
     "ref.type": "threshold",
-    "ref.value": 10,
+    "ref.value": -10,
     "qty.type": "diff-contrast",
-    "qty.root": "log1p(RUNTIME SECONDS)",
+    "qty.root": "log1p(RUNTIME_SECONDS)",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "BIC",
     "qty.uncertainty.form": "information criterion",
-    "qty.uncertainty.propagation": "direct",
-    "qty.model": "[{\"outcoumes\": log1p(RUNTIME_SECONDS)\",\"predictors\":[\u00de]\n,\"assumptions\": [\"two-component mixture\"]},{\"outcoumes\":log1p(RUNTIME_SECONDS),\"predictors\":[\u00de]\n,\"assumptions\": [\"one component logramithic\"}]]",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [
+      {
+        "family": "mixture",
+        "params": {
+          "k": 2,
+          "component": "ᚦ"
+        },
+        "outcome": [
+          "log1p(RUNTIME_SECONDS)"
+        ],
+        "predictors": [
+          "ᚦ"
+        ],
+        "spec": []
+      },
+      {
+        "family": "mixture",
+        "params": {
+          "k": 1,
+          "component": "gaussian"
+        },
+        "outcome": [
+          "log1p(RUNTIME_SECONDS)"
+        ],
+        "predictors": [
+          "ᚦ"
+        ],
+        "spec": [
+          "equivalent to lognormal on RUNTIME_SECONDS + 1"
+        ]
+      }
+    ],
     "event.partition": "single",
     "conditions": []
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

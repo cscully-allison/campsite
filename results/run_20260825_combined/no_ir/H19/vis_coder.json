@@ -1,0 +1,38 @@
+{
+  "key": "999b1a8c6bd5fe1a4b6fb31f3bbede691f2aafdba0b2009c917de6ebd21d54cf",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": "!=",
+        "evidence": [
+          "title: 'Median difference (multi - single) = +0.166 [95% bootstrap CI +0.165, +0.168]; rank-based t...'",
+          "line 54-58: Mann-Whitney / rank-sum test on the two groups (OLS on ranks), tests difference against zero",
+          "RESAMPLING: True — bootstrap CI for the difference excludes 0"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "bootstrap CI of the median difference (+0.165, +0.168) is implicitly compared to no-difference",
+          "line 54: 'Formal test: Mann-Whitney / rank-sum on the two groups' — null of zero difference"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "0",
+        "evidence": [
+          "title: 'Median difference (multi - single) = +0.166 [95% bootstrap CI +0.165, +0.168]'",
+          "line 19: 'Bootstrap CI for the median of each group + for the difference'"
+        ]
+      }
+    ]
+  }
+}

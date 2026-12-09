@@ -1,24 +1,27 @@
 {
   "representation": "nl",
   "fields": {
-    "comparator": "NOT BETEEN",
+    "comparator": "NOT BETWEEN",
     "ref.type": "threshold",
     "ref.value": 0,
     "qty.type": "diff-contrast",
-    "qty.root": "logistic regression coefficient (difference on log odds scale)",
+    "qty.root": "LOGIT(P(state_simple = TIMEOUT))",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "coefficient",
     "qty.uncertainty.form": "interval",
-    "qty.uncertainty.propagation": "direct",
+    "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
-        "outcome": "state_simple = TIMEOUT",
+        "family": "logistic_regression",
+        "params": {},
+        "outcome": [
+          "state_simple = TIMEOUT"
+        ],
         "predictors": [
           "partition",
           "hour"
         ],
-        "assumptions": [
-          "logistic regression"
-        ]
+        "spec": []
       }
     ],
     "event.partition": "omnibus",
@@ -32,5 +35,6 @@
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

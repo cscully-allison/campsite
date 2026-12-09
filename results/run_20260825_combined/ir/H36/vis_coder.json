@@ -1,0 +1,23 @@
+{
+  "key": "659a67e69fcd124777ab1221fdde14731faeb9616c14d7fa865f4e27a0eed282",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"mixture\", \"params\": {\"k\": 2}, \"outcome\": [\"GPU_UTILIZATION_AVG\", \"GPU_POWER_USAGE_AVG\", \"GPU_TEMPERATURE_AVG\"], \"predictors\": [], \"spec\": [\"full-covariance Gaussian mixture fit by EM\", \"BIC comparison vs k=1\"]}, {\"family\": \"mixture\", \"params\": {\"k\": 1}, \"outcome\": [\"GPU_UTILIZATION_AVG\", \"GPU_POWER_USAGE_AVG\", \"GPU_TEMPERATURE_AVG\"], \"predictors\": [], \"spec\": [\"single Gaussian (unimodal) baseline\"]}]",
+        "evidence": [
+          "line 50-51: def fit_gmm(Z, K, ...) 'EM for a full-covariance Gaussian mixture. Returns (loglik, resp, means)'",
+          "lines 7-13: 'BIC(1-component Gaussian model) - BIC(2-component Gaussian mixture) >= 10 ... over the joint feature space'",
+          "line 102: delta = bic1 - bic2  # hypothesis: >= 10",
+          "lines 105-109: bic_df Model = ['1 component (unimodal)', '2 components (mixture)'], BIC = [bic1, bic2]",
+          "visible text: 'Features: GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG, GPU_TEMPERATURE_AVG | n = 20,000 sa'",
+          "view 2 point (distribution): color=Component, x=GPU_UTILIZATION_AVG, y=GPU_POWER_USAGE_AVG, size=GPU_TEMPERATURE_AVG; 'Observed telemetry with 2-component assignment (X = component means)'"
+        ]
+      }
+    ]
+  }
+}

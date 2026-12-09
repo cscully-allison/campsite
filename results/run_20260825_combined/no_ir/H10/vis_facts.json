@@ -1,0 +1,493 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.12,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Wilcoxon signed-rank test: GPU_TEMPERATURE_AVG at HOST x3001c0s1b0n0 vs 38.5 °C n (nonzero deviations) = 8,837   |   zeros dropped = 39   |   observed median = 32.25 °C W+ = 17,158,485.0   W− = 21,892,218.0   W = 17,158,485.0   z = -9.876   two-sided p = 0 Decision at α = 0.01: REJECT H0",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "bar",
+      "role": "distribution",
+      "data": "data-8da7839e8239b1e79a9baa71fabb688c",
+      "n_rows": 8876,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "aggregate": "count",
+         "title": "samples",
+         "type": "quantitative"
+        },
+        {
+         "bin": {
+          "maxbins": 80
+         },
+         "field": "deviation_C",
+         "title": "deviation bin (°C)",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "deviation_C",
+        "type": "quantitative",
+        "bin": {
+         "maxbins": 80
+        },
+        "title": "GPU_TEMPERATURE_AVG − 38.5 °C (deviation from null median)"
+       },
+       "y": {
+        "type": "quantitative",
+        "aggregate": "count",
+        "title": "Number of samples"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-7dc099a33a070c1e4b29e515ffe61966",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "tooltip": {
+        "field": "lbl",
+        "type": "nominal",
+        "title": "reference"
+       },
+       "x": {
+        "field": "v",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-1f9b97c01028805b059b23ca9926829e",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "tooltip": {
+        "field": "lbl",
+        "type": "nominal",
+        "title": "observed"
+       },
+       "x": {
+        "field": "v",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[3]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-a0df6b01ec3aca529066f36666344bf9",
+      "n_rows": 1,
+      "datum": {
+       "y": 0
+      },
+      "encoding": {
+       "text": {
+        "field": "t",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "v",
+        "type": "quantitative"
+       },
+       "y": {}
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Wilcoxon signed-rank test: GPU_TEMPERATURE_AVG at HOST x3001c0s1b0n0 vs 38.5 °C n (nonzero deviations) = 8,837   |   zeros dropped = 39   |   observed median = 32.25 °C W+ = 17,158,485.0   W− = 21,892,218.0   W = 17,158,485.0   z = -9.876   two-sided p = 0 Decision at α = 0.01: REJECT H0"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "GPU_TEMPERATURE_AVG − 38.5 °C (deviation from null median)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Number of samples"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[0]",
+    "text": "samples"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "deviation bin (°C)"
+   },
+   {
+    "source": "tooltip.title@$.layer[1]",
+    "text": "reference"
+   },
+   {
+    "source": "tooltip.title@$.layer[2]",
+    "text": "observed"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "median dev = -6.25 °C"
+   }
+  ]
+ },
+ "datasets": {
+  "data-8da7839e8239b1e79a9baa71fabb688c": {
+   "n_rows": 8876,
+   "chart_line": 51,
+   "columns": {
+    "deviation_C": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(?)"
+     },
+     "coverage": 0.017,
+     "line": 45,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-7dc099a33a070c1e4b29e515ffe61966": {
+   "n_rows": 1,
+   "chart_line": 62,
+   "columns": {
+    "v": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       0.0
+      ],
+      "describe": "literal [0.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "lbl": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "lbl"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-1f9b97c01028805b059b23ca9926829e": {
+   "n_rows": 1,
+   "chart_line": 62,
+   "columns": {
+    "v": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(?)"
+     },
+     "coverage": 1.0,
+     "line": 45,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "lbl": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "lbl"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-a0df6b01ec3aca529066f36666344bf9": {
+   "n_rows": 1,
+   "chart_line": 70,
+   "columns": {
+    "v": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(?)"
+     },
+     "coverage": 1.0,
+     "line": 45,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "t": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "t"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "distribution",
+   "channel": "x",
+   "data": "data-8da7839e8239b1e79a9baa71fabb688c",
+   "field": "deviation_C",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(?)"
+    },
+    "coverage": 0.017,
+    "line": 45,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "reference",
+   "channel": "x",
+   "data": "data-7dc099a33a070c1e4b29e515ffe61966",
+   "field": "v",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      0.0
+     ],
+     "describe": "literal [0.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "reference",
+   "channel": "x",
+   "data": "data-1f9b97c01028805b059b23ca9926829e",
+   "field": "v",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(?)"
+    },
+    "coverage": 1.0,
+    "line": 45,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[3]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-a0df6b01ec3aca529066f36666344bf9",
+   "field": "v",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(?)"
+    },
+    "coverage": 1.0,
+    "line": 45,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "filter",
+   "line": 13,
+   "pred": "HOST = 'x3001c0s1b0n0'"
+  }
+ ],
+ "tests": [],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 12,
+    "text": "--- Data for the target host ---",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 16,
+    "text": "--- Wilcoxon signed-rank test (two-sided, normal approximation w/ tie & zero handling) ---",
+    "tests": [
+     "signed-rank",
+     "wilcoxon"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 17,
+    "text": "drop zeros (Wilcoxon convention)",
+    "tests": [
+     "wilcoxon"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 20,
+    "text": "average ranks for ties",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 27,
+    "text": "tie correction",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 33,
+    "text": "continuity-corrected z",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 37,
+    "text": "two-sided p-value from the standard normal CDF (erf-based, no scipy)",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 48,
+    "text": "--- Histogram data of deviations ---",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 16,
+    "text": "--- Wilcoxon signed-rank test (two-sided, normal approximation w/ tie & zero handling) ---",
+    "tests": [
+     "signed-rank",
+     "wilcoxon"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 17,
+    "text": "drop zeros (Wilcoxon convention)",
+    "tests": [
+     "wilcoxon"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

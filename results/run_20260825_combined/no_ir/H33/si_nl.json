@@ -1,12 +1,20 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": ">=",
+    "ref.type": "threshold",
+    "ref.value": 90,
+    "qty.type": "level",
+    "qty.root": "GPU_UTILIZATION_AVG",
+    "qty.uncertainty.type": "derived",
+    "qty.uncertainty.value": "IQR",
+    "qty.uncertainty.form": "interval",
+    "qty.uncertainty.propagation": "captured",
+    "qty.model": [],
+    "event.partition": "single",
+    "conditions": []
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

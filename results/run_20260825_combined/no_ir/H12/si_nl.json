@@ -1,12 +1,43 @@
 {
   "representation": "nl",
-  "fields": {},
+  "fields": {
+    "comparator": ">=",
+    "ref.type": "threshold",
+    "ref.value": 0.1,
+    "qty.type": "diff-of-ratio-contrast",
+    "qty.root": "MEDIAN(P(GPU_TEMPERATURE_AVG >= 54.25))",
+    "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "P(GPU_TEMPERATURE_AVG >= 54.25)",
+    "qty.uncertainty.form": "probability",
+    "qty.uncertainty.propagation": "collapsed",
+    "qty.model": [
+      {
+        "family": "logistic_regression",
+        "params": {
+          "mixed_effects": true
+        },
+        "outcome": [
+          "GPU_TEMPERATURE_AVG >= 54.25"
+        ],
+        "predictors": [
+          "HOST"
+        ],
+        "spec": [
+          "random intercept: HOST"
+        ]
+      }
+    ],
+    "event.partition": "single",
+    "conditions": [
+      {
+        "attr": "HOST",
+        "role": "contrast-arm",
+        "values": "{highest-risk host, fleet-average}",
+        "ordered": false
+      }
+    ]
+  },
   "source_locations": {},
-  "warnings": [
-    {
-      "field_id": "all",
-      "representation": "nl",
-      "message": "NL extraction error: 'a, b'"
-    }
-  ]
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

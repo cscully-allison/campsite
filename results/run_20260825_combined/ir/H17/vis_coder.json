@@ -1,0 +1,37 @@
+{
+  "key": "4cf4d136c859e57bb641ff3933d906099da45d967dff7573eb6fd8e5442b5501",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">",
+        "evidence": [
+          "title: 'Do low-CPU-efficiency COMPLETED jobs account for >25% of estimated max CPU energy?'",
+          "text: 'Low-cpu_eff share = 8.4%  (95% bootstrap CI 7.9%-8.9%)  vs 25% threshold -> NOT SUPPORTED'"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "rule (reference): x=t [literal [0.25]]",
+          "text: 'hypothesized threshold = 25%'"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "0.25",
+        "evidence": [
+          "rule (reference): x=t [literal [0.25]]",
+          "text: 'hypothesized threshold = 25%'"
+        ]
+      }
+    ]
+  }
+}

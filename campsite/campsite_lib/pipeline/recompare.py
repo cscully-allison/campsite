@@ -7,18 +7,21 @@ Usage::
 
     out = recompare_with_corrections(
         run_dir=Path("results/run_20260825_combined"),
-        csv_path=Path(".claude/docs/Natural Language Extractions - NL Input Coding 4 - 07_27_26.csv"),
+        csv_path=Path("normalized_ground_truth_docs/NL_ground_truth_standardized.csv"),
     )
     print(f"Written to: {out}")
 
 The function is entirely deterministic — no LLM calls are made.  For each
 hypothesis it:
 
-  1. Reads the NL ground-truth from the updated CSV.
-  2. Applies ``corrections.json`` ``nl`` overrides on top (corrections win).
+  1. Reads the NL ground-truth from the updated CSV (the standardized NL codes, built
+     by ``extract.build_nl_gt``).
+  2. Applies ``corrections.json`` ``nl`` overrides on top only if
+     ``apply_nl_corrections=True``: the standardized CSV already folds in (or
+     supersedes) the review-time NL corrections.
   3. Reads the on-disk IR and VIS bundles, applies ``ir`` / ``vis_c1`` /
      ``vis_c2`` overrides from ``corrections.json``.
-  4. Re-runs ``SIComparatorRunner`` for both conditions.
+  4. Re-runs the structural comparison (``extract.compare``) for both conditions.
   5. Writes a new run directory with updated comparisons, si_*.json files,
      violations.json, summary.json, and campsite.db.
 """
@@ -40,7 +43,7 @@ from .disk_io import (
 )
 from .pipeline_runner import load_hypotheses_csv
 from .records import HypothesisRecord, RunSummary, SIBundle
-from .si_comparators import SIComparatorRunner, SIComparison
+from .si_comparators import SIComparison
 
 
 # ── Bundle helpers ─────────────────────────────────────────────────────────────
@@ -106,6 +109,7 @@ def recompare_with_corrections(
     csv_path: Path | str,
     output_dir: Optional[Path | str] = None,
     hypothesis_ids: Optional[list[str]] = None,
+    apply_nl_corrections: bool = False,
 ) -> Path:
     """Re-run SI comparisons using corrected bundles; write to a new directory.
 
@@ -117,6 +121,9 @@ def recompare_with_corrections(
                         ``results/`` if ``None``.
         hypothesis_ids: Restrict to a subset.  ``None`` processes all
                         hypotheses found in ``run_dir/hypotheses.json``.
+        apply_nl_corrections: Layer ``corrections.json`` ``nl`` entries over the
+                        CSV (only for pre-standardization CSVs).
+
 
     Returns:
         The path to the newly written run directory.
@@ -161,13 +168,17 @@ def recompare_with_corrections(
 
     # ── Per-hypothesis recompare ──────────────────────────────────────────────
 
-    comparator = SIComparatorRunner()
+    from ..extract.compare import StructuralComparator
+    from ..extract.orientation import orders_for
+    from ..extract.ground_truth import dataset_columns
+    cols = dataset_columns(run_dir)
     all_comparisons: dict[str, dict[int, list[SIComparison]]] = {}
     ir_success = 0
     no_ir_success = 0
     errors: list[dict] = []
 
     for hyp_id in target_ids:
+        comparator = StructuralComparator(cols.get(hyp_id))
         corrections_path = run_dir / hyp_id / "corrections.json"
         corrections: dict = {}
         if corrections_path.exists():
@@ -182,7 +193,8 @@ def recompare_with_corrections(
             continue
 
         nl_bundle_base = _nl_bundle_from_record(csv_rec)
-        nl_overrides = {k: v for k, v in corrections.get("nl", {}).items() if not k.startswith("_")}
+        nl_overrides = {k: v for k, v in corrections.get("nl", {}).items()
+                        if not k.startswith("_")} if apply_nl_corrections else {}
         nl_bundle = _apply_overrides(nl_bundle_base, nl_overrides) if nl_overrides else nl_bundle_base
 
         # ── Condition 1 (IR) ─────────────────────────────────────────────────
@@ -199,7 +211,8 @@ def recompare_with_corrections(
                 k: v for k, v in corrections.get("vis_c1", {}).items() if not k.startswith("_")
             })
 
-            c1_comps = comparator.compare_ir(nl_bundle, ir_bundle, vis_c1_bundle)
+            c1_comps = comparator.compare_ir(nl_bundle, ir_bundle, vis_c1_bundle,
+                                             orders_for(nl_bundle.fields, ir_dir, vis_c1_bundle.fields))
 
             # Write corrected bundles
             c1_out = out_path / "ir" / hyp_id
@@ -234,7 +247,9 @@ def recompare_with_corrections(
                 k: v for k, v in corrections.get("vis_c2", {}).items() if not k.startswith("_")
             })
 
-            c2_comps = comparator.compare_no_ir(nl_bundle, vis_c2_bundle)
+            c2_comps = comparator.compare_no_ir(nl_bundle, vis_c2_bundle,
+                                                orders_for(nl_bundle.fields, no_ir_dir, vis_c2_bundle.fields,
+                                                           with_ir=False))
 
             # Write corrected bundles
             c2_out = out_path / "no_ir" / hyp_id

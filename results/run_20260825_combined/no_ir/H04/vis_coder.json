@@ -1,0 +1,21 @@
+{
+  "key": "d030aa604621468c4b807c28988b3600b2ebbc56652f7011625786a7c7d6aef3",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "PROPORTION(EXIT_CODE != 0)",
+        "evidence": [
+          "title: 'Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary'",
+          "line 17: 'Beta(1,1) prior -> Beta(1+y, 1+n-y) posterior'",
+          "axis: 'Posterior difference in failure rate vs Discretionary (percentage points)'",
+          "text: 'P(|diff|>=2pp) = 1.000  (n=160,245)'"
+        ]
+      }
+    ]
+  }
+}

@@ -5,14 +5,29 @@
     "ref.type": "threshold",
     "ref.value": 0,
     "qty.type": "diff-of-ratio-contrast",
-    "qty.root": "SUM(EXIT_CODE != 0) / n()",
-    "qty.uncertainty.type": "none",
+    "qty.root": "PROPORTION(EXIT_CODE != 0)",
+    "qty.uncertainty.type": "underspecified",
+    "qty.uncertainty.value": "NA",
     "qty.uncertainty.form": "NA",
     "qty.uncertainty.propagation": "NA",
-    "qty.model": "NA",
+    "qty.model": [],
     "event.partition": "single",
-    "conditions": "[{\"attr\":\"COUNT(jobs)\", \"role\": \"contrast-arm\", \"values\": \"{above_75th_percentile, below_75th_percentile}\", \"ordered\": true}, {\"attr\":week(timestamp), \"role\": \"unit-change\", \"values\":\"each week\", \"ordered\":true}]"
+    "conditions": [
+      {
+        "attr": "COUNT(*)",
+        "role": "contrast-arm",
+        "values": "{above_75th_percentile, COMPLEMENT}",
+        "ordered": true
+      },
+      {
+        "attr": "timestamp",
+        "role": "unit-change",
+        "values": "week",
+        "ordered": true
+      }
+    ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

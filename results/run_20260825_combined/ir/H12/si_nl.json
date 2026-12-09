@@ -3,21 +3,27 @@
   "fields": {
     "comparator": ">=",
     "ref.type": "threshold",
-    "ref.value": 10,
+    "ref.value": 0.1,
     "qty.type": "diff-of-ratio-contrast",
-    "qty.root": "MEDIAN(P(GPU_TEMPERATURE_AVG \u2265 54.25))",
+    "qty.root": "MEDIAN(P(GPU_TEMPERATURE_AVG >= 54.25))",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "P(GPU_TEMPERATURE_AVG >= 54.25)",
     "qty.uncertainty.form": "probability",
     "qty.uncertainty.propagation": "collapsed",
     "qty.model": [
       {
-        "outcome": "GPU_TEMPERATURE_AVG >= 54.25",
+        "family": "logistic_regression",
+        "params": {
+          "mixed_effects": true
+        },
+        "outcome": [
+          "GPU_TEMPERATURE_AVG >= 54.25"
+        ],
         "predictors": [
           "HOST"
         ],
-        "assumptions": [
-          "mixed-effects logistic regression",
-          "random intercept for HOST"
+        "spec": [
+          "random intercept: HOST"
         ]
       }
     ],
@@ -32,5 +38,6 @@
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

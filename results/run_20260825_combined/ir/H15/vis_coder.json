@@ -1,0 +1,21 @@
+{
+  "key": "cbaf73e25f3cdb24d818b21fb848d9418ecd98f196aecd72a4159824add94c1e",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS))",
+        "evidence": [
+          "view 0 rule (reference): x=median_frac [MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE WALLTIME_SECONDS > 0 AND WALLTIME_SECONDS >= 5400]",
+          "title: 'Hypothesis: MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS) < 0.50'",
+          "visible text: 'median = 0.212  (95% CI 0.208-0.216), n = 184,041'",
+          "axis: 'Used fraction of requested walltime  (RUNTIME_SECONDS / WALLTIME_SECONDS)'"
+        ]
+      }
+    ]
+  }
+}

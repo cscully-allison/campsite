@@ -1,0 +1,21 @@
+{
+  "key": "d5dda98806dbdc0f9ca7e8af30eea0361e3e22317e736a87367ccce6d4262b48",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "ASSOCIATION(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG)",
+        "evidence": [
+          "lines 19-20: rx = d[\"GPU_UTILIZATION_AVG\"].rank(); ry = d[\"GPU_POWER_USAGE_AVG\"].rank()",
+          "title: 'Spearman rho = 0.877 (95% CI 0.875 to 0.878), n = 200,000, p = 0'",
+          "view 0 axes: 'GPU_UTILIZATION_AVG percentile rank' vs 'GPU_POWER_USAGE_AVG percentile rank'",
+          "text: 'rho = 0.877, p = 0'"
+        ]
+      }
+    ]
+  }
+}

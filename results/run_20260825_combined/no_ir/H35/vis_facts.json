@@ -1,0 +1,746 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 4.02,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Do ≥40% of host-hours fall in edge-utilization regimes (median GPU util ≤5 or ≥95)?",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "bar",
+      "role": "estimate",
+      "data": "data-38b1b8b86263a62a8ea0581b30bdcb99",
+      "n_rows": 3,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "regime",
+        "type": "nominal",
+        "title": "Host-hour regime (median GPU_UTILIZATION_AVG)"
+       },
+       "order": {
+        "field": "sort_order",
+        "type": "quantitative"
+       },
+       "tooltip": [
+        {
+         "field": "regime",
+         "title": "Regime",
+         "type": "nominal"
+        },
+        {
+         "field": "n_host_hours",
+         "format": ",",
+         "title": "Host-hours",
+         "type": "quantitative"
+        },
+        {
+         "field": "share",
+         "format": ".2%",
+         "title": "Share",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "share",
+        "type": "quantitative",
+        "aggregate": "sum",
+        "title": "Share of host-hours"
+       },
+       "y": {
+        "field": "category",
+        "type": "nominal",
+        "title": null
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "rule",
+      "role": "reference",
+      "data": "data-6340bf68fef172bb6b287c375352a333",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "tooltip": {
+        "field": "lab",
+        "type": "nominal",
+        "title": "Hypothesis threshold"
+       },
+       "x": {
+        "field": "thr",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-6340bf68fef172bb6b287c375352a333",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "lab",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "thr",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[3]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-406503c9e87e2c68bf6013076b44f80b",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "share",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "category",
+        "type": "nominal"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Do ≥40% of host-hours fall in edge-utilization regimes (median GPU util ≤5 or ≥95)?"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "Host-hour regime (median GPU_UTILIZATION_AVG)"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Share of host-hours"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[0]",
+    "text": "Regime"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "Host-hours"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "Share"
+   },
+   {
+    "source": "tooltip.title@$.layer[1]",
+    "text": "Hypothesis threshold"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "40% threshold"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "Edge share = 61.1%  (95% CI 61.1%–61.2%);  n = 1,306,212 host-hours;  one-sided binomial p vs 40% = 0"
+   }
+  ]
+ },
+ "datasets": {
+  "data-38b1b8b86263a62a8ea0581b30bdcb99": {
+   "n_rows": 3,
+   "chart_line": 74,
+   "columns": {
+    "category": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "category"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "regime": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "regime"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "group": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "group"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "share": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "·/1306212.0"
+      ],
+      "kind": "aggregate",
+      "describe": "COUNT(·/1306212.0(?))",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "line": 46,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "n_host_hours": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(?)",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "line": 43,
+     "group_keys": [
+      "None"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "0"
+     ]
+    },
+    "sort_order": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       0.0,
+       1.0,
+       2.0
+      ],
+      "describe": "literal [0.0, 1.0, 2.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    }
+   }
+  },
+  "data-6340bf68fef172bb6b287c375352a333": {
+   "n_rows": 1,
+   "chart_line": 91,
+   "columns": {
+    "thr": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       0.4
+      ],
+      "describe": "literal [0.4]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "lab": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "lab"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-406503c9e87e2c68bf6013076b44f80b": {
+   "n_rows": 1,
+   "chart_line": 100,
+   "columns": {
+    "category": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "category"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "share": {
+     "lineage": {
+      "columns": [],
+      "filters": [
+       "NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')"
+      ],
+      "group": [],
+      "agg": "SUM",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "·/1306212.0"
+      ],
+      "kind": "aggregate",
+      "describe": "SUM(COUNT(·/1306212.0(?)) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')",
+      "inner": {
+       "columns": [],
+       "filters": [
+        "NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')"
+       ],
+       "group": [],
+       "agg": "COUNT",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "·/1306212.0"
+       ],
+       "kind": "aggregate",
+       "describe": "COUNT(·/1306212.0(?)) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')",
+       "detail": {
+        "by": [
+         null
+        ]
+       }
+      }
+     },
+     "coverage": 1.0,
+     "line": 58,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-38b1b8b86263a62a8ea0581b30bdcb99",
+   "field": "share",
+   "aggregate": "sum",
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "COUNT",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "·/1306212.0"
+     ],
+     "kind": "aggregate",
+     "describe": "COUNT(·/1306212.0(?))",
+     "detail": {
+      "by": [
+       null
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "line": 46,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "reference",
+   "channel": "x",
+   "data": "data-6340bf68fef172bb6b287c375352a333",
+   "field": "thr",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      0.4
+     ],
+     "describe": "literal [0.4]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-6340bf68fef172bb6b287c375352a333",
+   "field": "thr",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      0.4
+     ],
+     "describe": "literal [0.4]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[3]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-406503c9e87e2c68bf6013076b44f80b",
+   "field": "share",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [
+      "NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')"
+     ],
+     "group": [],
+     "agg": "SUM",
+     "q": null,
+     "resampled": false,
+     "transform": [
+      "·/1306212.0"
+     ],
+     "kind": "aggregate",
+     "describe": "SUM(COUNT(·/1306212.0(?)) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')",
+     "inner": {
+      "columns": [],
+      "filters": [
+       "NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "·/1306212.0"
+      ],
+      "kind": "aggregate",
+      "describe": "COUNT(·/1306212.0(?)) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     }
+    },
+    "coverage": 1.0,
+    "line": 58,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "derive_column",
+   "line": 11,
+   "column": "TIMESTAMP",
+   "lineage": "TIMESTAMP"
+  },
+  {
+   "kind": "derive_column",
+   "line": 13,
+   "column": "HOUR",
+   "lineage": "TIMESTAMP"
+  },
+  {
+   "kind": "groupby",
+   "line": 16,
+   "by": [
+    "HOST",
+    "TIMESTAMP"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 17,
+   "op": "MEDIAN",
+   "by": [
+    "HOST",
+    "TIMESTAMP"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 29,
+   "column": "regime",
+   "lineage": "MEDIAN(APPLY(GPU_UTILIZATION_AVG))"
+  },
+  {
+   "kind": "derive_column",
+   "line": 30,
+   "column": "is_edge",
+   "lineage": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 33,
+   "op": "SUM",
+   "of": "[(GPU_UTILIZATION_AVG <= 5) OR (GPU_UTILIZATION_AVG >= 95)](?)"
+  },
+  {
+   "kind": "test",
+   "line": 37,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.api",
+   "args": [
+    798745,
+    1306212
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "outputs": {
+    "out0": 0.610661024214121,
+    "out1": 0.6123327496744977
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "groupby",
+   "line": 42,
+   "by": [
+    "GPU_UTILIZATION_AVG"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 43,
+   "op": "COUNT",
+   "by": [
+    "GPU_UTILIZATION_AVG"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 46,
+   "column": "share",
+   "lineage": "COUNT(·/1306212.0(?))"
+  },
+  {
+   "kind": "label",
+   "line": 47,
+   "pred": "APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)'",
+   "true": "Non-edge",
+   "false": "Edge"
+  },
+  {
+   "kind": "derive_column",
+   "line": 47,
+   "column": "group",
+   "lineage": "?"
+  },
+  {
+   "kind": "filter",
+   "line": 58,
+   "pred": "NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')"
+  },
+  {
+   "kind": "aggregate",
+   "line": 58,
+   "op": "SUM",
+   "of": "COUNT(·/1306212.0(?)) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')"
+  },
+  {
+   "kind": "derive_column",
+   "line": 72,
+   "column": "sort_order",
+   "lineage": "MAP(?)"
+  }
+ ],
+ "tests": [
+  {
+   "kind": "test",
+   "line": 37,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.api",
+   "args": [
+    798745,
+    1306212
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "outputs": {
+    "out0": 0.610661024214121,
+    "out1": 0.6123327496744977
+   },
+   "columns": [],
+   "groups": []
+  }
+ ],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 9,
+    "text": "---- Build host-hour aggregates ----",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 21,
+    "text": "---- Classify into regimes ----",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 36,
+    "text": "Exact binomial one-sided test: H0 p <= 0.40 vs H1 p > 0.40",
+    "tests": [
+     "binomial"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 40,
+    "text": "---- Summary table for plotting ----",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 49,
+    "text": "stacked-bar summary rows",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 36,
+    "text": "Exact binomial one-sided test: H0 p <= 0.40 vs H1 p > 0.40",
+    "tests": [
+     "binomial"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

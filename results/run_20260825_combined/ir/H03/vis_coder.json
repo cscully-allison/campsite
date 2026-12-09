@@ -1,0 +1,38 @@
+{
+  "key": "980e8611f1f74dd810831ad5e415bfd22f8e747bc837edc0212bdcd3c2f9b7c4",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">",
+        "evidence": [
+          "view 0 title: 'Do busy weeks (top-quartile job volume) have higher job failure rates?'",
+          "text: 'Diff (busy - not busy) = -0.0691   |   Welch t = -0.95, p = 0.3573'",
+          "line 36-37: ttest_ind(busy_weeks fail_rate, calm_weeks fail_rate, usevar='unequal')"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "Difference of busy vs not-busy mean fail rates is compared against zero: text 'Diff (busy - not busy) = -0.0691 | Welch t = -0.95, p = 0.3573'",
+          "two-sample t-test at line 36 tests difference = 0"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "0",
+        "evidence": [
+          "text: 'Diff (busy - not busy) = -0.0691   |   Welch t = -0.95, p = 0.3573'",
+          "line 36: sm.stats.ttest_ind(... usevar='unequal') — null difference of 0"
+        ]
+      }
+    ]
+  }
+}

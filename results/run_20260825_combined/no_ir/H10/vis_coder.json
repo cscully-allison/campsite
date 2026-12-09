@@ -1,0 +1,60 @@
+{
+  "key": "d5fc9c1e802060e028724c5e25ca410792c5bedcf5f92bb6679e78ce52ca2a54",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value",
+    "qty.root",
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": "!=",
+        "evidence": [
+          "title: 'Wilcoxon signed-rank test: GPU_TEMPERATURE_AVG at HOST x3001c0s1b0n0 vs 38.5 °C'",
+          "line 16: '# --- Wilcoxon signed-rank test (two-sided, normal approximation w/ tie & zero handling) ---'",
+          "rule (reference): x=v [literal [0.0]] on deviation axis"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "line 14: d_all = x - MU0 (MU0 = 38.5 fixed null median)",
+          "axis title: 'GPU_TEMPERATURE_AVG − 38.5 °C (deviation from null median)'",
+          "rule (reference): x=v [literal [0.0]]"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "38.5",
+        "evidence": [
+          "title: 'vs 38.5 °C'",
+          "axis: 'GPU_TEMPERATURE_AVG − 38.5 °C (deviation from null median)'",
+          "line 14: d_all = x - MU0"
+        ]
+      },
+      {
+        "field_id": "qty.root",
+        "value": "MEDIAN(GPU_TEMPERATURE_AVG)",
+        "evidence": [
+          "title: 'Wilcoxon signed-rank test: GPU_TEMPERATURE_AVG ... vs 38.5 °C ... observed median ='",
+          "text: 'median dev = -6.25 °C'",
+          "bar (distribution): x=deviation_C [MEDIAN(?)]"
+        ]
+      },
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"wilcoxon_signed_rank\", \"params\": {}, \"outcome\": [\"GPU_TEMPERATURE_AVG\"], \"predictors\": [], \"spec\": [\"two-sided\", \"normal approximation with tie and zero handling\", \"zeros dropped\"]}]",
+        "evidence": [
+          "line 16: '# --- Wilcoxon signed-rank test (two-sided, normal approximation w/ tie & zero handling) ---'",
+          "line 17: d = d_all[d_all != 0]  # drop zeros (Wilcoxon convention)",
+          "title text: 'Wilcoxon signed-rank test: GPU_TEMPERATURE_AVG at HOST x3001c0s1b0n0 vs 38.5 °C', 'zeros dropped = 39'"
+        ]
+      }
+    ]
+  }
+}

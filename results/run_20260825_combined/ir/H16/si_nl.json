@@ -5,31 +5,35 @@
     "ref.type": "threshold",
     "ref.value": 0,
     "qty.type": "diff-of-diff-contrast",
-    "qty.root": "association of log1p(RUNTIME_SECONDS) with log1p(NODES_REQUESTED)",
+    "qty.root": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "pre- and post-breakpoint slopes",
     "qty.uncertainty.form": "interval",
-    "qty.uncertainty.propagation": "push-forward",
+    "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
-        "outcome": "log1p(RUNTIME_SECONDS)",
+        "family": "segmented_regression",
+        "params": {},
+        "outcome": [
+          "log1p(RUNTIME_SECONDS)"
+        ],
         "predictors": [
           "log1p(NODES_REQUESTED)"
         ],
-        "assumptions": [
-          "segmented regression"
-        ]
+        "spec": []
       }
     ],
-    "event.partition": "none",
+    "event.partition": "single",
     "conditions": [
       {
         "attr": "log1p(NODES_REQUESTED)",
         "role": "contrast-arm",
-        "values": "{< \u00de, >= \u00de}",
+        "values": "{< ᚦ, >= ᚦ}",
         "ordered": true
       }
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

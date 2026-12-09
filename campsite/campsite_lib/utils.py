@@ -10,6 +10,10 @@ LLMClient = Union[ChatOpenAI, ChatAnthropic]
 # Log file path
 LOGFILE = "./log.txt"
 
+# Active model per provider — change the model here; everything else reads it
+ANTHROPIC_MODEL = "claude-opus-5"
+OPENAI_MODEL = "gpt-5-nano"
+
 # Models that do not accept the temperature parameter
 _NO_TEMPERATURE_MODELS: frozenset[str] = frozenset({
     "claude-sonnet-5",
@@ -26,11 +30,15 @@ _COST_PER_1M: dict[str, dict[str, float]] = {
 }
 
 
+def active_model() -> str:
+    """Return the model ID that get_llm() uses for the current LLM_PROVIDER."""
+    provider = os.environ.get("LLM_PROVIDER", "anthropic").strip().lower()
+    return ANTHROPIC_MODEL if provider == "anthropic" else OPENAI_MODEL
+
+
 def compute_cost(input_tokens: int, output_tokens: int) -> float:
     """Return USD cost for the given token counts using the active model's pricing."""
-    provider = os.environ.get("LLM_PROVIDER", "anthropic").strip().lower()
-    model = "claude-opus-5" if provider == "anthropic" else "gpt-5-nano"
-    rates = _COST_PER_1M.get(model, {"input": 3.0, "output": 15.0})
+    rates = _COST_PER_1M.get(active_model(), {"input": 3.0, "output": 15.0})
     return (input_tokens * rates["input"] + output_tokens * rates["output"]) / 1_000_000
 
 
@@ -50,7 +58,7 @@ def get_llm() -> LLMClient:
                 "ANTHROPIC_API_KEY environment variable not set. "
                 "Please set it to use the Campsite analysis features."
             )
-        model_id = "claude-opus-5"
+        model_id = ANTHROPIC_MODEL
         kwargs: dict = {"model": model_id, "api_key": api_key, "timeout": 300}
         if model_id not in _NO_TEMPERATURE_MODELS:
             kwargs["temperature"] = 0.7
@@ -64,7 +72,7 @@ def get_llm() -> LLMClient:
                 "Please set it to use the Campsite analysis features."
             )
         return ChatOpenAI(
-            model="gpt-5-nano",
+            model=OPENAI_MODEL,
             temperature=0.7,
             api_key=api_key,
         )

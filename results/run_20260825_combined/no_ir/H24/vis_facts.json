@@ -1,0 +1,911 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.04,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Nonlinearity of GPU power vs. GPU utilization: penalized spline GAM vs. linear fit",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "point",
+      "role": "estimate",
+      "data": "data-104d993b12ad4f689ccf3a6ca79b6cda",
+      "n_rows": 41,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "GPU_UTILIZATION_AVG",
+         "type": "quantitative"
+        },
+        {
+         "field": "Mean_Power",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "GPU_UTILIZATION_AVG",
+        "type": "quantitative",
+        "title": "GPU Utilization Avg (%)"
+       },
+       "y": {
+        "field": "Mean_Power",
+        "type": "quantitative",
+        "title": "GPU Power Usage Avg (W)"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "line",
+      "role": "estimate",
+      "data": "data-a5448e5ad7f6b75dc7ff87322554c694",
+      "n_rows": 400,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Model",
+        "type": "nominal",
+        "title": "Model"
+       },
+       "tooltip": [
+        {
+         "field": "Model",
+         "type": "nominal"
+        },
+        {
+         "field": "GPU_UTILIZATION_AVG",
+         "type": "quantitative"
+        },
+        {
+         "field": "Predicted_Power",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "GPU_UTILIZATION_AVG",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "Predicted_Power",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-3a424a2d23a3a729e7549efd1af47a84",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "txt",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Nonlinearity of GPU power vs. GPU utilization: penalized spline GAM vs. linear fit"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "GPU Utilization Avg (%)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "GPU Power Usage Avg (W)"
+   },
+   {
+    "source": "color.title@$.layer[1]",
+    "text": "Model"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "LR test (GAM vs linear): chi2 = 3,120,858,698,820,355.0, df = 8, p = 0  ->  NONLINEAR (reject linearity) at alpha = 0.01"
+   }
+  ]
+ },
+ "datasets": {
+  "data-104d993b12ad4f689ccf3a6ca79b6cda": {
+   "n_rows": 41,
+   "chart_line": 74,
+   "columns": {
+    "GPU_UTILIZATION_AVG": {
+     "lineage": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "MEAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEAN(GPU_POWER_USAGE_AVG)",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 74
+    },
+    "Mean_Power": {
+     "lineage": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "MEAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEAN(GPU_POWER_USAGE_AVG)",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 74
+    }
+   }
+  },
+  "data-a5448e5ad7f6b75dc7ff87322554c694": {
+   "n_rows": 400,
+   "chart_line": 80,
+   "columns": {
+    "GPU_UTILIZATION_AVG": {
+     "lineage": {
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "GPU_UTILIZATION_AVG"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 80
+    },
+    "Predicted_Power": {
+     "lineage": {
+      "columns": [
+       "y",
+       "x1"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "predict",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "model",
+      "describe": "predict(y,x1)",
+      "detail": {
+       "model": "OLS"
+      }
+     },
+     "coverage": 0.495,
+     "line": 53,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "Model": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Model"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  },
+  "data-3a424a2d23a3a729e7549efd1af47a84": {
+   "n_rows": 1,
+   "chart_line": 89,
+   "columns": {
+    "x": {
+     "lineage": {
+      "kind": "literal",
+      "values": [
+       0.0
+      ],
+      "describe": "literal [0.0]",
+      "columns": [],
+      "agg": null
+     },
+     "coverage": 1.0,
+     "method": "literal",
+     "line": null
+    },
+    "y": {
+     "lineage": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "MAX",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MAX(MEAN(GPU_POWER_USAGE_AVG))",
+      "inner": {
+       "columns": [
+        "GPU_POWER_USAGE_AVG"
+       ],
+       "filters": [],
+       "group": [],
+       "agg": "MEAN",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "MEAN(GPU_POWER_USAGE_AVG)",
+       "detail": {
+        "by": [
+         null
+        ]
+       }
+      }
+     },
+     "coverage": 1.0,
+     "line": 91,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "txt": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "txt"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-104d993b12ad4f689ccf3a6ca79b6cda",
+   "field": "GPU_UTILIZATION_AVG",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_POWER_USAGE_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "MEAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEAN(GPU_POWER_USAGE_AVG)",
+     "detail": {
+      "by": [
+       null
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 74
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-104d993b12ad4f689ccf3a6ca79b6cda",
+   "field": "Mean_Power",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_POWER_USAGE_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "MEAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEAN(GPU_POWER_USAGE_AVG)",
+     "detail": {
+      "by": [
+       null
+      ]
+     }
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 74
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "estimate",
+   "channel": "x",
+   "data": "data-a5448e5ad7f6b75dc7ff87322554c694",
+   "field": "GPU_UTILIZATION_AVG",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_UTILIZATION_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "data",
+     "describe": "GPU_UTILIZATION_AVG"
+    },
+    "coverage": 1.0,
+    "method": "carried",
+    "line": 80
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-a5448e5ad7f6b75dc7ff87322554c694",
+   "field": "Predicted_Power",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "y",
+      "x1"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "predict",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "model",
+     "describe": "predict(y,x1)",
+     "detail": {
+      "model": "OLS"
+     }
+    },
+    "coverage": 0.495,
+    "line": 53,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "text",
+   "channel": "x",
+   "data": "data-3a424a2d23a3a729e7549efd1af47a84",
+   "field": "x",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "kind": "literal",
+     "values": [
+      0.0
+     ],
+     "describe": "literal [0.0]",
+     "columns": [],
+     "agg": null
+    },
+    "coverage": 1.0,
+    "method": "literal",
+    "line": null
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-3a424a2d23a3a729e7549efd1af47a84",
+   "field": "y",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_POWER_USAGE_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "MAX",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MAX(MEAN(GPU_POWER_USAGE_AVG))",
+     "inner": {
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "MEAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEAN(GPU_POWER_USAGE_AVG)",
+      "detail": {
+       "by": [
+        null
+       ]
+      }
+     }
+    },
+    "coverage": 1.0,
+    "line": 91,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "random",
+   "line": 17,
+   "op": "choice",
+   "of": null
+  },
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "GPU_POWER_USAGE_AVG",
+    "GPU_UTILIZATION_AVG [resampled]"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    [
+     "GPU_UTILIZATION_AVG"
+    ]
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "GPU_POWER_USAGE_AVG",
+   "exog": [
+    "GPU_UTILIZATION_AVG"
+   ],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 33,
+   "name": "GLMGam",
+   "module": "statsmodels.gam.generalized_additive_model",
+   "args": [
+    "GPU_POWER_USAGE_AVG"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    [
+     "GPU_UTILIZATION_AVG"
+    ]
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 34,
+   "name": "GLMGam",
+   "endog": "y",
+   "exog": [
+    "x0_s0",
+    "x0_s1",
+    "x0_s2",
+    "x0_s3",
+    "x0_s4",
+    "x0_s5",
+    "x0_s6",
+    "x0_s7",
+    "x0_s8"
+   ],
+   "formula": "None"
+  },
+  {
+   "kind": "test",
+   "line": 53,
+   "name": "add_constant",
+   "module": "statsmodels.api",
+   "args": [
+    "?"
+   ],
+   "kwargs": {},
+   "outputs": {},
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "model_output",
+   "line": 53,
+   "name": "OLS",
+   "method": "predict"
+  },
+  {
+   "kind": "derive_column",
+   "line": 65,
+   "column": "util_bin",
+   "lineage": "GPU_UTILIZATION_AVG"
+  },
+  {
+   "kind": "groupby",
+   "line": 66,
+   "by": [
+    "GPU_UTILIZATION_AVG"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 67,
+   "op": "MEAN",
+   "by": [
+    "GPU_UTILIZATION_AVG"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 91,
+   "op": "MAX",
+   "of": "MEAN(GPU_POWER_USAGE_AVG)"
+  },
+  {
+   "kind": "aggregate",
+   "line": 91,
+   "op": "MAX",
+   "of": "?"
+  }
+ ],
+ "tests": [
+  {
+   "kind": "model",
+   "line": 29,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "GPU_POWER_USAGE_AVG",
+    "GPU_UTILIZATION_AVG [resampled]"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    [
+     "GPU_UTILIZATION_AVG"
+    ]
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 29,
+   "name": "OLS",
+   "endog": "GPU_POWER_USAGE_AVG",
+   "exog": [
+    "GPU_UTILIZATION_AVG"
+   ],
+   "formula": "None"
+  },
+  {
+   "kind": "model",
+   "line": 33,
+   "name": "GLMGam",
+   "module": "statsmodels.gam.generalized_additive_model",
+   "args": [
+    "GPU_POWER_USAGE_AVG"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    [
+     "GPU_UTILIZATION_AVG"
+    ]
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 34,
+   "name": "GLMGam",
+   "endog": "y",
+   "exog": [
+    "x0_s0",
+    "x0_s1",
+    "x0_s2",
+    "x0_s3",
+    "x0_s4",
+    "x0_s5",
+    "x0_s6",
+    "x0_s7",
+    "x0_s8"
+   ],
+   "formula": "None"
+  },
+  {
+   "kind": "test",
+   "line": 53,
+   "name": "add_constant",
+   "module": "statsmodels.api",
+   "args": [
+    "?"
+   ],
+   "kwargs": {},
+   "outputs": {},
+   "columns": [],
+   "groups": []
+  }
+ ],
+ "resampling": true,
+ "static": {
+  "comments": [
+   {
+    "line": 6,
+    "text": "noqa: F401  (not used; chi2 computed via statsmodels distributions)",
+    "tests": [
+     "chi2"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 8,
+    "text": "---------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 9,
+    "text": "1. Sample the data (dataset is very large) and clean",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 10,
+    "text": "---------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 25,
+    "text": "---------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 26,
+    "text": "2. Linear model (null) vs. GAM / spline model (alternative)",
+    "tests": [
+     "gam"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 27,
+    "text": "---------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 31,
+    "text": "Penalized B-spline GAM (additive smooth of utilization)",
+    "tests": [
+     "gam"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 36,
+    "text": "Likelihood-ratio test: GAM vs linear",
+    "tests": [
+     "gam",
+     "likelihood-ratio"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 49,
+    "text": "---------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 50,
+    "text": "3. Prediction grid for both fits",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 51,
+    "text": "---------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 64,
+    "text": "Binned observed means for reference",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 71,
+    "text": "---------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 72,
+    "text": "4. Visualization",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 73,
+    "text": "---------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 6,
+    "text": "noqa: F401  (not used; chi2 computed via statsmodels distributions)",
+    "tests": [
+     "chi2"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 26,
+    "text": "2. Linear model (null) vs. GAM / spline model (alternative)",
+    "tests": [
+     "gam"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 31,
+    "text": "Penalized B-spline GAM (additive smooth of utilization)",
+    "tests": [
+     "gam"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 36,
+    "text": "Likelihood-ratio test: GAM vs linear",
+    "tests": [
+     "gam",
+     "likelihood-ratio"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 44,
+    "text": "chi2",
+    "tests": [
+     "chi2"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 61,
+    "text": "GAM spline",
+    "tests": [
+     "gam"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 84,
+    "text": "GAM spline",
+    "tests": [
+     "gam"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 100,
+    "text": "Nonlinearity of GPU power vs. GPU utilization: penalized spline GAM vs. linear fit",
+    "tests": [
+     "gam"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

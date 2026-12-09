@@ -1,0 +1,22 @@
+{
+  "key": "0f7667b6925bfda497418e99c10d8a0c43273d0affea5d304a991531ca157342",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"spearman_rank\", \"params\": {}, \"outcome\": [\"NODES_REQUESTED\", \"RUNTIME_SECONDS\"], \"predictors\": [], \"spec\": [\"rho via Pearson on ranks\", \"asymptotic t-based two-sided p-value\", \"95% CI\"]}]",
+        "evidence": [
+          "title: 'Do larger jobs run longer? Spearman test of log1p(NODES_REQUESTED) vs log1p(RUNTIME_SECONDS)'",
+          "line 16 comment: '# ---- Spearman correlation via ranks (Pearson on ranks) + asymptotic test ----'",
+          "lines 17-19: rank_x/rank_y = rank(); rho = np.corrcoef(rank_x, rank_y)[0,1]",
+          "lines 21-23: asymptotic t-based p-value for Spearman's rho (two-sided)",
+          "text: 'Spearman rho = 0.243  (95% CI 0.241, 0.245)   p = < 1e-300   n = 735,559'"
+        ]
+      }
+    ]
+  }
+}

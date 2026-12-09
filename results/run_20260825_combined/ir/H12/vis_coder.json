@@ -1,0 +1,37 @@
+{
+  "key": "e1ed25047c4906256be01bb440e537deac1267c173750a21981d2d813209c5c5",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">=",
+        "evidence": [
+          "view 0 title: \"Does the hottest host's median predicted P(hot) exceed the fleet average by >= 0.10?\"",
+          "visible text: 'max host median (x3016c0s13b0n0) = 0.286   |   fleet avg = 0.144   |   gap = 0.142   ->  SUPPORTED (gap >= 0.10)'"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "title: 'exceed the fleet average by >= 0.10'",
+          "verdict text: 'SUPPORTED (gap >= 0.10)' — fixed numeric criterion on the gap"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "0.10",
+        "evidence": [
+          "title: '... by >= 0.10?'",
+          "visible text: 'gap = 0.142 -> SUPPORTED (gap >= 0.10)'"
+        ]
+      }
+    ]
+  }
+}

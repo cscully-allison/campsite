@@ -1,0 +1,21 @@
+{
+  "key": "0a6b18fc193666bb3b042f35ee1c220986431e07fd8b211dd2026718b9bd88c1",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "MAX(queue_wait)",
+        "evidence": [
+          "view 1 title: 'Hypothesis test: MAX(queue_wait) / P75(queue_wait) > 100 (bootstrap 95% band)'",
+          "visible text: 'Ratio  MAX(queue_wait) / PERCENTILE(queue_wait, 0.75)  (log scale)'",
+          "view 0: rule (reference-series) x=value [PERCENTILE(?, 75)], bar x2=wait_high [MAX(queue_wait)]",
+          "tooltips line 124-125: MAX, P75 of queue_wait"
+        ]
+      }
+    ]
+  }
+}

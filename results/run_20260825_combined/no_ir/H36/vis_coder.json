@@ -1,0 +1,55 @@
+{
+  "key": "816bc7da09c7b58609cfc706824d20eebe370ae5118316ece28af3324ad6f6c9",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value",
+    "qty.root",
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">=",
+        "evidence": [
+          "Visible text: 'ΔBIC (1-comp − 2-comp) = 1,892,304  →  SUPPORTED (threshold ≥ 10)'"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "threshold",
+        "evidence": [
+          "Visible text: 'SUPPORTED (threshold ≥ 10)'"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "10",
+        "evidence": [
+          "Visible text: 'ΔBIC (1-comp − 2-comp) = 1,892,304  →  SUPPORTED (threshold ≥ 10)'"
+        ]
+      },
+      {
+        "field_id": "qty.root",
+        "value": "DISTRIBUTION(gpu_utilization, power, temperature)",
+        "evidence": [
+          "title: 'Two-component Gaussian mixture vs. single Gaussian on standardized GPU utilization, power, and temperature'",
+          "line 47 '# --- 2-component Gaussian mixture via EM (full covariances) ---'",
+          "line 95-100 res_df with BIC, LogLikelihood for 1- and 2-component models"
+        ]
+      },
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"mixture\", \"params\": {\"k\": 2}, \"outcome\": [\"gpu_utilization\", \"power\", \"temperature\"], \"predictors\": [], \"spec\": [\"EM full covariances\", \"BIC\"]}, {\"family\": \"mixture\", \"params\": {\"k\": 1}, \"outcome\": [\"gpu_utilization\", \"power\", \"temperature\"], \"predictors\": [], \"spec\": [\"single Gaussian\", \"BIC\"]}]",
+        "evidence": [
+          "line 48 'def fit_gmm(X, K, n_iter=300, tol=1e-7, seed=0):'",
+          "line 96 'Model: [\"1-component Gaussian\", \"2-component Gaussian mixture\"]'",
+          "line 97 'BIC: [bic1, bic2]'",
+          "title mentions standardized GPU utilization, power, and temperature"
+        ]
+      }
+    ]
+  }
+}

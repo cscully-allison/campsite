@@ -178,6 +178,7 @@ class Campsite(anywidget.AnyWidget):
         o_df, report = validate_and_clean_dataframe(
             in_df, self.suppress_warnings
         )
+        self._df = o_df                     # kept so check_pipeline can trace generated code
         self._summary_stats = extract_summary_statistics(o_df)
 
         return self._summary_stats
@@ -303,14 +304,13 @@ class Campsite(anywidget.AnyWidget):
                 ir: dict — the parsed IR AST
                 code: str — generated Python visualization code
                 vega_lite_spec: dict — the vega-lite specification
-                failures: list[dict] — all semantic invariant violations,
-                    each with invariantID, violationType, message,
+                failures: list[dict] — IR parse errors and semantic invariant
+                    violations, each with invariantID, violationType, message,
                     criticality, expected, observed
         """
         import requests
         from .campsite_lib.ir_parser import parse_hypothesis, hypothesis_to_dict
-        from .campsite_lib.nl_extractors import NLExtractor
-        from .campsite_lib.si_checkers import SICheckRunner
+        from .campsite_lib.extract.check import check_artifacts, nl_fields_from_text
 
         # Step 1: Translate NL → formal hypothesis → visualization artifact
         response = requests.post(
@@ -331,35 +331,18 @@ class Campsite(anywidget.AnyWidget):
         code = result.get("code", "")
 
         # Step 2: Parse the formal hypothesis into IR
-        parse_result = parse_hypothesis(formal_hypothesis)
-        ir_dict = hypothesis_to_dict(parse_result.hypothesis)
+        ir_dict = hypothesis_to_dict(parse_hypothesis(formal_hypothesis).hypothesis)
 
-        # Collect parse errors as failures
-        failures = [
-            {
-                "invariantID": "ir.parse",
-                "violationType": "malformed",
-                "message": f"IR parse error in {e.get('boundary', 'unknown')}: {e.get('message', '')}",
-                "criticality": "fail",
-                "expected": None,
-                "observed": e.get("text", ""),
-            }
-            for e in (hypothesis_to_dict(err) for err in parse_result.errors)
-        ]
-
-        # Step 3: Extract NL canonical field values from the original hypothesis
-        nl_extractor = NLExtractor()
-        nl_values = nl_extractor.extract_all(hypothesis)
-
-        # Step 4: Run NL->IR and IR->VIS semantic invariant checks
-        runner = SICheckRunner()
-        violations = runner.run_all(
-            ir=ir_dict,
-            nl_values=nl_values,
-            artifact=vega_spec,
+        # Steps 3–4: NL values (LLM NL extractors), IR extraction, VIS facts + rules on the
+        # loaded data, structural NL→IR→VIS comparison (same extractors as extract.run)
+        checked = check_artifacts(
+            nl_fields=nl_fields_from_text(hypothesis),
+            ir_text=formal_hypothesis,
+            code=code,
+            df=getattr(self, "_df", None),
+            disk_spec=vega_spec,
         )
-
-        failures.extend(v.to_dict() for v in violations)
+        failures = checked["failures"]
 
         return {
             "ir": ir_dict,

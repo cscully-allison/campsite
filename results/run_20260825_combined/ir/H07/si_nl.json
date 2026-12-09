@@ -1,31 +1,33 @@
 {
   "representation": "nl",
   "fields": {
-    "comparator": "missing",
+    "comparator": "!=",
     "ref.type": "absent",
-    "ref.value": "\u00de",
+    "ref.value": "ᚦ",
     "qty.type": "level",
-    "qty.root": "COUNT(state_simple = NODE_FAIL) / n()",
+    "qty.root": "PROPORTION(state_simple = NODE_FAIL)",
     "qty.uncertainty.type": "underspecified",
+    "qty.uncertainty.value": "NA",
     "qty.uncertainty.form": "NA",
     "qty.uncertainty.propagation": "NA",
-    "qty.model": "NA",
+    "qty.model": [],
     "event.partition": "omnibus",
     "conditions": [
       {
         "attr": "partition",
         "role": "filter",
         "values": "top_5_by_record_count",
-        "ordered": true
+        "ordered": false
       },
       {
         "attr": "partition",
         "role": "partition-key",
         "values": "each",
-        "ordered": true
+        "ordered": false
       }
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

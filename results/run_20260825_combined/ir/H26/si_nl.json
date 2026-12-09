@@ -7,15 +7,18 @@
     "qty.type": "level",
     "qty.root": "REQUESTED_CORE_HOURS",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "Pareto tail index",
     "qty.uncertainty.form": "interval",
-    "qty.uncertainty.propagation": "direct",
+    "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
-        "outcome": "REQUESTED_CORE_HOURS",
+        "family": "hill_estimator",
+        "params": {},
+        "outcome": [
+          "REQUESTED_CORE_HOURS"
+        ],
         "predictors": [],
-        "assumptions": [
-          "Hill-tail estimator"
-        ]
+        "spec": []
       }
     ],
     "event.partition": "single",
@@ -29,5 +32,6 @@
     ]
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

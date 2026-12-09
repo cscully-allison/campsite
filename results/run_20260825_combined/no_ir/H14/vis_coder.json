@@ -1,0 +1,21 @@
+{
+  "key": "8bfd391688b6549de8e589c22e082d0c825042c9dc3801e0734cef8eff9f68ac",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"spearman_rank\", \"params\": {}, \"outcome\": [\"NODES_REQUESTED\", \"RUNTIME_SECONDS\"], \"predictors\": [], \"spec\": [\"rank + Pearson formula\", \"t-approximation for p-value\", \"99% CI\"]}]",
+        "evidence": [
+          "line 13 comment: '# ---- Spearman rank correlation (computed via ranks + Pearson formula) ----'",
+          "lines 14-17: rx = d['log_nodes'].rank(); ry = d['log_runtime'].rank(); rho = np.corrcoef(rx, ry)[0,1]",
+          "lines 19-20: t-approximation for the significance of Spearman's rho (large-sample)",
+          "title/text: 'Spearman rank association: nodes requested vs. runtime'; 'Spearman rho = 0.243   99% CI [0.240, 0.246]   n = 735,559   p < 1e-300'"
+        ]
+      }
+    ]
+  }
+}

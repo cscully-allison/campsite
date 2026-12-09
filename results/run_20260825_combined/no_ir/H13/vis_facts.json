@@ -1,0 +1,618 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.82,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Median runtime per requested node: 1-node vs >=16-node jobs Difference in medians (>=16 minus 1 node) = -175.2 s/node; bootstrap 95% CI [-175.6, -174.8]; P(diff >= 0) = 0.000",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "bar",
+      "role": "estimate",
+      "data": "data-f06edb78a3e458a23a52475890133a9d",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Group",
+         "type": "nominal"
+        },
+        {
+         "field": "median_runtime_per_node",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_jobs",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "Group",
+        "type": "nominal",
+        "title": "Requested node count group"
+       },
+       "y": {
+        "field": "median_runtime_per_node",
+        "type": "quantitative",
+        "title": "Median RUNTIME_SECONDS / NODES_REQUESTED (s per node)"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "rule",
+      "role": "interval",
+      "data": "data-f06edb78a3e458a23a52475890133a9d",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "Group",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "y2": {
+        "field": "ci_high"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-f06edb78a3e458a23a52475890133a9d",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "Group",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "ci_high",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Median runtime per requested node: 1-node vs >=16-node jobs Difference in medians (>=16 minus 1 node) = -175.2 s/node; bootstrap 95% CI [-175.6, -174.8]; P(diff >= 0) = 0.000"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Requested node count group"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Median RUNTIME_SECONDS / NODES_REQUESTED (s per node)"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "median=8.8s  (n=191,741)"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "median=184.0s  (n=454,278)"
+   }
+  ]
+ },
+ "datasets": {
+  "data-f06edb78a3e458a23a52475890133a9d": {
+   "n_rows": 2,
+   "chart_line": 53,
+   "columns": {
+    "Group": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "Group"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "median_runtime_per_node": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS",
+       "NODES_REQUESTED"
+      ],
+      "filters": [
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+       "(NODES_REQUESTED = 1) OR (NODES_REQUESTED >= 16)"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN((RUNTIME_SECONDS / NODES_REQUESTED)) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0) AND (NODES_REQUESTED = 1) OR (NODES_REQUESTED >= 16)",
+      "detail": {
+       "expr": "(RUNTIME_SECONDS / NODES_REQUESTED)"
+      }
+     },
+     "coverage": 1.0,
+     "line": 31,
+     "group_keys": [
+      "Group"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "16_nodes",
+      "1_node"
+     ]
+    },
+    "ci_low": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "PERCENTILE",
+      "q": 2.5,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "PERCENTILE(MEDIAN(?))",
+      "inner": {
+       "columns": [],
+       "filters": [],
+       "group": [],
+       "agg": "MEDIAN",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "MEDIAN(?)"
+      }
+     },
+     "coverage": 0.5,
+     "line": 32,
+     "group_keys": [
+      "Group"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "16_nodes"
+     ]
+    },
+    "ci_high": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "PERCENTILE",
+      "q": 97.5,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "PERCENTILE(MEDIAN(?))",
+      "inner": {
+       "columns": [],
+       "filters": [],
+       "group": [],
+       "agg": "MEDIAN",
+       "q": null,
+       "resampled": false,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "MEDIAN(?)"
+      }
+     },
+     "coverage": 0.5,
+     "line": 33,
+     "group_keys": [
+      "Group"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "16_nodes"
+     ]
+    },
+    "n_jobs": {
+     "lineage": {
+      "columns": [
+       "RUNTIME_SECONDS",
+       "NODES_REQUESTED"
+      ],
+      "filters": [
+       "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+       "(NODES_REQUESTED = 1) OR (NODES_REQUESTED >= 16)"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(RUNTIME_SECONDS,NODES_REQUESTED) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0) AND (NODES_REQUESTED = 1) OR (NODES_REQUESTED >= 16)"
+     },
+     "coverage": 1.0,
+     "line": 25,
+     "group_keys": [
+      "Group"
+     ],
+     "method": "value-match",
+     "group_values": [
+      "16_nodes",
+      "1_node"
+     ]
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label",
+       "line": 45
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": 45
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-f06edb78a3e458a23a52475890133a9d",
+   "field": "median_runtime_per_node",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "RUNTIME_SECONDS",
+      "NODES_REQUESTED"
+     ],
+     "filters": [
+      "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)",
+      "(NODES_REQUESTED = 1) OR (NODES_REQUESTED >= 16)"
+     ],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN((RUNTIME_SECONDS / NODES_REQUESTED)) WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0) AND (NODES_REQUESTED = 1) OR (NODES_REQUESTED >= 16)",
+     "detail": {
+      "expr": "(RUNTIME_SECONDS / NODES_REQUESTED)"
+     }
+    },
+    "coverage": 1.0,
+    "line": 31,
+    "group_keys": [
+     "Group"
+    ],
+    "method": "value-match",
+    "group_values": [
+     "16_nodes",
+     "1_node"
+    ]
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "interval",
+   "channel": "y",
+   "data": "data-f06edb78a3e458a23a52475890133a9d",
+   "field": "ci_low",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 2.5,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(MEDIAN(?))",
+     "inner": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(?)"
+     }
+    },
+    "coverage": 0.5,
+    "line": 32,
+    "group_keys": [
+     "Group"
+    ],
+    "method": "value-match",
+    "group_values": [
+     "16_nodes"
+    ]
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "interval",
+   "channel": "y2",
+   "data": "data-f06edb78a3e458a23a52475890133a9d",
+   "field": "ci_high",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 97.5,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(MEDIAN(?))",
+     "inner": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(?)"
+     }
+    },
+    "coverage": 0.5,
+    "line": 33,
+    "group_keys": [
+     "Group"
+    ],
+    "method": "value-match",
+    "group_values": [
+     "16_nodes"
+    ]
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-f06edb78a3e458a23a52475890133a9d",
+   "field": "ci_high",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [],
+     "filters": [],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 97.5,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(MEDIAN(?))",
+     "inner": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(?)"
+     }
+    },
+    "coverage": 0.5,
+    "line": 33,
+    "group_keys": [
+     "Group"
+    ],
+    "method": "value-match",
+    "group_values": [
+     "16_nodes"
+    ]
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "filter",
+   "line": 10,
+   "pred": "(NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 13,
+   "column": "RUNTIME_PER_NODE",
+   "lineage": "(RUNTIME_SECONDS / NODES_REQUESTED)"
+  },
+  {
+   "kind": "filter",
+   "line": 15,
+   "pred": "(NODES_REQUESTED = 1) OR (NODES_REQUESTED >= 16)"
+  },
+  {
+   "kind": "label",
+   "line": 16,
+   "pred": "NODES_REQUESTED = 1",
+   "true": "1_node",
+   "false": "16_nodes"
+  },
+  {
+   "kind": "derive_column",
+   "line": 16,
+   "column": "Group",
+   "lineage": "?"
+  },
+  {
+   "kind": "groupby",
+   "line": 23,
+   "by": [
+    "Group"
+   ]
+  },
+  {
+   "kind": "random",
+   "line": 26,
+   "op": "integers",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 27,
+   "op": "MEDIAN",
+   "of": "? BY Group=16_nodes",
+   "resampled": false
+  },
+  {
+   "kind": "random",
+   "line": 26,
+   "op": "integers",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 27,
+   "op": "MEDIAN",
+   "of": "RUNTIME_SECONDS WHERE (NODES_REQUESTED > 0) AND (RUNTIME_SECONDS > 0) [resampled]",
+   "resampled": true
+  },
+  {
+   "kind": "filter",
+   "line": 42,
+   "pred": "Group = '16_nodes'"
+  },
+  {
+   "kind": "filter",
+   "line": 43,
+   "pred": "Group = '1_node'"
+  },
+  {
+   "kind": "derive_column",
+   "line": 45,
+   "column": "label",
+   "lineage": "?"
+  }
+ ],
+ "tests": [],
+ "resampling": true,
+ "static": {
+  "comments": [
+   {
+    "line": 8,
+    "text": "---- Prepare data -------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 12,
+    "text": "Efficiency-style metric: runtime seconds per requested node",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 18,
+    "text": "---- Bootstrap CIs for the median of each group --------------------------",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 39,
+    "text": "Bootstrap distribution of the difference (>=16 minus 1 node)",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 41,
+    "text": "prob. that >=16 group is NOT lower",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 52,
+    "text": "---- Chart --------------------------------------------------------------",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 18,
+    "text": "---- Bootstrap CIs for the median of each group --------------------------",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 39,
+    "text": "Bootstrap distribution of the difference (>=16 minus 1 node)",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

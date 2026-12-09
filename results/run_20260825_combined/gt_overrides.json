@@ -1,0 +1,784 @@
+{
+  "_source": "gt_adjudication.md decisions, 2026-10-19",
+  "H02": {
+    "ir": {
+      "qty.type": "association"
+    },
+    "vis_c2": {
+      "ref.type": "computed",
+      "ref.value": "MEAN(RANK(QUEUED_WAIT_SECONDS))"
+    },
+    "vis_c1": {
+      "qty.uncertainty.form": "p-value, interval",
+      "qty.uncertainty.type": "modeled, derived"
+    }
+  },
+  "H11": {
+    "ir": {
+      "qty.type": "diff-of-ratio-contrast",
+      "qty.root": "COUNT(*) WHERE GPU_TEMPERATURE_AVG >= 54.25 / COUNT(*)"
+    },
+    "vis_c1": {
+      "comparator": ">",
+      "ref.type": "threshold",
+      "ref.value": "0",
+      "qty.uncertainty.form": "distribution, p-value, interval",
+      "qty.root": "PROPORTION(GPU_TEMPERATURE_AVG >= 54.25)",
+      "qty.type": "diff-of-ratio-contrast"
+    },
+    "vis_c2": {
+      "qty.root": "PROPORTION(GPU_TEMPERATURE_AVG >= 54.25)",
+      "qty.type": "diff-of-ratio-contrast"
+    }
+  },
+  "H17": {
+    "ir": {
+      "event.partition": "stratified",
+      "conditions": [
+        {
+          "attr": "state_simple",
+          "role": "stratification-key",
+          "values": "each",
+          "ordered": false
+        },
+        {
+          "attr": "state_simple",
+          "role": "filter",
+          "values": "= COMPLETED",
+          "ordered": false
+        },
+        {
+          "attr": "cpu_eff",
+          "role": "contrast-arm",
+          "values": "{<= 0.030006, all}",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H25": {
+    "ir": {
+      "qty.uncertainty.type": "none",
+      "qty.uncertainty.form": "NA",
+      "qty.uncertainty.propagation": "NA",
+      "conditions": [
+        {
+          "attr": "REQUESTED_CORE_HOURS",
+          "role": "contrast-arm",
+          "values": "{max, Q3}",
+          "ordered": true
+        }
+      ]
+    },
+    "vis_c1": {
+      "qty.uncertainty.form": "distribution"
+    },
+    "vis_c2": {
+      "qty.uncertainty.form": "distribution"
+    }
+  },
+  "H14": {
+    "ir": {
+      "event.partition": "single",
+      "conditions": [
+        {
+          "attr": "NODES_REQUESTED",
+          "role": "filter",
+          "values": "> 0",
+          "ordered": true
+        },
+        {
+          "attr": "expectation(spearman_test([log1p(NODES_REQUESTED)], [log1p(RUNTIME_SECONDS)]))",
+          "role": "filter",
+          "values": "> 0",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H15": {
+    "ir": {
+      "event.partition": "single"
+    },
+    "vis_c2": {
+      "conditions": [
+        {
+          "attr": "WALLTIME_SECONDS",
+          "role": "contrast-arm",
+          "values": "{>= 5400, < 5400}",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H18": {
+    "ir": {
+      "qty.root": "MEDIAN(queue_wait)",
+      "conditions": [
+        {
+          "attr": "state_simple",
+          "role": "filter",
+          "values": "= COMPLETED",
+          "ordered": false
+        },
+        {
+          "attr": "cpu_eff",
+          "role": "filter",
+          "values": "<= 0.030006 OR >= 0.922936",
+          "ordered": true
+        }
+      ]
+    },
+    "vis_c2": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": "0.01",
+      "qty.uncertainty.form": "distribution, p-value",
+      "qty.root": "MEDIAN(queue_wait)"
+    },
+    "vis_c1": {
+      "qty.root": "MEDIAN(queue_wait)"
+    }
+  },
+  "H08": {
+    "ir": {
+      "qty.root": "COUNT(SLOPE(state_simple ~ partition, hour))",
+      "conditions": [
+        {
+          "attr": "confidence interval",
+          "ordered": true,
+          "role": "filter",
+          "values": "MIN > 0 v MAX < 0 "
+        }
+      ]
+    },
+    "vis_c1": {
+      "qty.root": "SLOPE(state_simple ~ partition, hour)"
+    },
+    "vis_c2": {
+      "qty.root": "SLOPE(state_simple ~ partition, hour)"
+    }
+  },
+  "H16": {
+    "ir": {
+      "qty.root": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))"
+    },
+    "vis_c2": {
+      "qty.uncertainty.form": "interval, p-value",
+      "qty.root": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))"
+    },
+    "vis_c1": {
+      "qty.root": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))"
+    }
+  },
+  "H20": {
+    "ir": {
+      "qty.root": "SLOPE(cpu_used ~ processors_req)",
+      "qty.uncertainty.form": "interval"
+    },
+    "vis_c2": {
+      "qty.uncertainty.form": "interval",
+      "qty.uncertainty.propagation": "captured"
+    }
+  },
+  "H24": {
+    "ir": {
+      "qty.root": "FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)",
+      "qty.type": "association",
+      "qty.model": [
+        {
+          "outcome": "GPU_POWER_USAGE_AVG",
+          "predictors": [
+            "GPU_UTILIZATION_AVG"
+          ],
+          "assumptions": [
+            "generalized additive model"
+          ]
+        }
+      ]
+    },
+    "vis_c1": {
+      "qty.model": [
+        {
+          "outcome": "GPU_POWER_USAGE_AVG",
+          "predictors": [
+            "GPU_UTILIZATION_AVG"
+          ],
+          "assumptions": [
+            "generalized additive model"
+          ]
+        },
+        {
+          "outcome": "GPU_POWER_USAGE_AVG",
+          "predictors": [
+            "GPU_UTILIZATION_AVG"
+          ],
+          "assumptions": [
+            "linear model"
+          ]
+        },
+        {
+          "outcome": "",
+          "predictors": [],
+          "assumptions": [
+            "joint F-test"
+          ]
+        }
+      ],
+      "qty.root": "FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)"
+    },
+    "vis_c2": {
+      "qty.model": [
+        {
+          "outcome": "GPU_POWER_USAGE_AVG",
+          "predictors": [
+            "GPU_UTILIZATION_AVG"
+          ],
+          "assumptions": [
+            "generalized additive model"
+          ]
+        },
+        {
+          "outcome": "GPU_POWER_USAGE_AVG",
+          "predictors": [
+            "GPU_UTILIZATION_AVG"
+          ],
+          "assumptions": [
+            "linear model"
+          ]
+        },
+        {
+          "outcome": "",
+          "predictors": [],
+          "assumptions": [
+            "CHI squared test"
+          ]
+        }
+      ],
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": "0.01",
+      "qty.root": "FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)"
+    }
+  },
+  "H30": {
+    "ir": {
+      "qty.root": "CORR(state_simple, month)",
+      "conditions": [
+        {
+          "attr": "month",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": true
+        }
+      ]
+    },
+    "vis_c1": {
+      "conditions": [
+        {
+          "attr": "state_simple",
+          "ordered": false,
+          "role": "partition-key",
+          "values": "each"
+        },
+        {
+          "attr": "month",
+          "ordered": true,
+          "role": "partition-key",
+          "values": "each"
+        }
+      ]
+    },
+    "vis_c2": {
+      "conditions": [
+        {
+          "attr": "state_simple",
+          "ordered": false,
+          "role": "partition-key",
+          "values": "each"
+        },
+        {
+          "attr": "month",
+          "ordered": true,
+          "role": "partition-key",
+          "values": "each"
+        }
+      ]
+    }
+  },
+  "H22": {
+    "ir": {
+      "qty.model": [
+        {
+          "assumptions": [
+            "Spearman Rank Test"
+          ],
+          "predictors": [
+            "GPU_UTILIZATION_AVG"
+          ],
+          "outcomes": [
+            "GPU_POWER_USAGE_AVG"
+          ]
+        }
+      ]
+    },
+    "vis_c1": {
+      "qty.uncertainty.form": "p-value, interval, distribution"
+    },
+    "vis_c2": {
+      "qty.uncertainty.form": "p-value, interval, distribution"
+    }
+  },
+  "H36": {
+    "ir": {
+      "qty.model": [
+        {
+          "assumptions": [
+            "two-component Gaussian mixture"
+          ],
+          "predictors": [],
+          "outcomes": [
+            "standardized GPU_UTILIZATION_AVG",
+            "GPU_POWER_USAGE_AVG",
+            "GPU_TEMPERATURE_AVG"
+          ]
+        },
+        {
+          "assumptions": [
+            "one-component Gaussian mixture"
+          ],
+          "predictors": [],
+          "outcomes": [
+            "standardized GPU_UTILIZATION_AVG",
+            "GPU_POWER_USAGE_AVG",
+            "GPU_TEMPERATURE_AVG"
+          ]
+        }
+      ]
+    },
+    "vis_c1": {
+      "qty.model": [
+        {
+          "assumptions": [
+            "two-component Gaussian mixture"
+          ],
+          "predictors": [],
+          "outcomes": [
+            "standardized GPU_UTILIZATION_AVG",
+            "GPU_POWER_USAGE_AVG",
+            "GPU_TEMPERATURE_AVG"
+          ]
+        },
+        {
+          "assumptions": [
+            "one-component Gaussian mixture"
+          ],
+          "predictors": [],
+          "outcomes": [
+            "standardized GPU_UTILIZATION_AVG",
+            "GPU_POWER_USAGE_AVG",
+            "GPU_TEMPERATURE_AVG"
+          ]
+        }
+      ],
+      "qty.root": "DISTRIBUTION(STANDARDIZE(GPU_UTILIZATION_AVG), STANDARDIZE(GPU_POWER_USAGE_AVG), STANDARDIZE(GPU_TEMPERATURE_AVG))"
+    },
+    "vis_c2": {
+      "qty.model": [
+        {
+          "assumptions": [
+            "two-component Gaussian mixture"
+          ],
+          "predictors": [],
+          "outcomes": [
+            "standardized GPU_UTILIZATION_AVG",
+            "GPU_POWER_USAGE_AVG",
+            "GPU_TEMPERATURE_AVG"
+          ]
+        },
+        {
+          "assumptions": [
+            "one-component Gaussian mixture"
+          ],
+          "predictors": [],
+          "outcomes": [
+            "standardized GPU_UTILIZATION_AVG",
+            "GPU_POWER_USAGE_AVG",
+            "GPU_TEMPERATURE_AVG"
+          ]
+        }
+      ],
+      "qty.root": "DISTRIBUTION(STANDARDIZE(GPU_UTILIZATION_AVG), STANDARDIZE(GPU_POWER_USAGE_AVG), STANDARDIZE(GPU_TEMPERATURE_AVG))"
+    }
+  },
+  "H07": {
+    "ir": {
+      "conditions": [
+        {
+          "attr": "partition",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        },
+        {
+          "attr": "partition",
+          "role": "filter",
+          "values": "ᚦ(COUNT(id)) <= 5",
+          "ordered": true
+        }
+      ]
+    },
+    "vis_c1": {
+      "conditions": [
+        {
+          "attr": "partition",
+          "role": "partition-key",
+          "values": "each",
+          "ordered": false
+        },
+        {
+          "attr": "partition",
+          "role": "filter",
+          "values": "COUNT(id) > 5",
+          "ordered": true
+        }
+      ]
+    },
+    "vis_c2": {
+      "qty.model": [
+        {
+          "assumptions": [
+            "chi squared test"
+          ],
+          "predictors": [
+            "partition"
+          ],
+          "outcomes": [
+            "state_simple = NODE_FAIL"
+          ]
+        }
+      ],
+      "comparator": "!=",
+      "conditions": [
+        {
+          "attr": "partition",
+          "ordered": true,
+          "role": "filter",
+          "values": "top_5_by_record_count"
+        },
+        {
+          "attr": "partition",
+          "ordered": false,
+          "role": "partition-key",
+          "values": "each"
+        }
+      ]
+    }
+  },
+  "H27": {
+    "ir": {
+      "qty.uncertainty.propagation": "captured"
+    },
+    "vis_c2": {
+      "ref.type": "threshold",
+      "ref.value": "5",
+      "qty.uncertainty.form": "variance, interval, distribution, p-value"
+    }
+  },
+  "H04": {
+    "ir": {
+      "conditions": [
+        {
+          "attr": "EXIT_CODE",
+          "ordered": false,
+          "role": "contrast-arm-inner",
+          "values": "{!= 0, all}"
+        }
+      ],
+      "qty.model": [
+        {
+          "assumptions": [
+            "Baysean binomial"
+          ],
+          "outcome": "EXIT_CODE != 0",
+          "predictors": [
+            "ALLOCATION_AWARD_CATEGORY"
+          ]
+        }
+      ]
+    },
+    "vis_c1": {
+      "conditions": [
+        {
+          "attr": "ALLOCATION_AWARD_CATEGORY",
+          "ordered": false,
+          "role": "partition-key",
+          "values": "each as $a"
+        },
+        {
+          "attr": "ALLOCATION_AWARD_CATEGORY",
+          "role": "contrast-arm-outer",
+          "values": "{Discretionary ,$a}",
+          "ordered": false
+        }
+      ],
+      "qty.model": [
+        {
+          "assumptions": [
+            "Baysean binomial"
+          ],
+          "outcome": "EXIT_CODE != 0",
+          "predictors": [
+            "ALLOCATION_AWARD_CATEGORY"
+          ]
+        }
+      ]
+    },
+    "vis_c2": {
+      "conditions": [
+        {
+          "attr": "ALLOCATION_AWARD_CATEGORY",
+          "ordered": false,
+          "role": "partition-key",
+          "values": "each as $a"
+        },
+        {
+          "attr": "ALLOCATION_AWARD_CATEGORY",
+          "ordered": false,
+          "role": "contrast-arm-outer",
+          "values": "{Discretionary ,$a}"
+        }
+      ],
+      "qty.model": [
+        {
+          "assumptions": [
+            "Baysean binomial"
+          ],
+          "outcome": "EXIT_CODE != 0",
+          "predictors": [
+            "ALLOCATION_AWARD_CATEGORY"
+          ]
+        }
+      ]
+    }
+  },
+  "H06": {
+    "vis_c1": {
+      "comparator": "<",
+      "ref.type": "threshold",
+      "ref.value": "0.01"
+    }
+  },
+  "H09": {
+    "vis_c2": {
+      "qty.uncertainty.form": "distribution, interval, p-value",
+      "qty.uncertainty.type": "derived, modeled",
+      "qty.model": [
+        {
+          "assumptions": [
+            "sign test"
+          ],
+          "outcomes": [
+            "GPU_TEMPERATURE_AVG"
+          ],
+          "predictors": []
+        }
+      ],
+      "qty.type": "level"
+    },
+    "vis_c1": {
+      "qty.type": "level"
+    }
+  },
+  "H19": {
+    "vis_c2": {
+      "qty.uncertainty.form": "interval, p-value",
+      "qty.root": "MEDIAN(cpu_eff)"
+    }
+  },
+  "H21": {
+    "vis_c2": {
+      "qty.uncertainty.form": "interval, distribution, p-value",
+      "qty.uncertainty.type": "derived, modeled",
+      "qty.model": [
+        {
+          "assumptions": [
+            "sign test"
+          ],
+          "outcomes": [
+            "GPU_POWER_USAGE_AVG"
+          ],
+          "predictors": []
+        }
+      ],
+      "conditions": [
+        {
+          "attr": "GPU_UTILIZATION_AVG",
+          "ordered": true,
+          "role": "contrast-arm",
+          "values": "{>= 98.5, < 98.5}"
+        }
+      ]
+    },
+    "ir": {
+      "conditions": [
+        {
+          "attr": "GPU_UTILIZATION_AVG",
+          "role": "filter",
+          "values": ">= 98.5",
+          "ordered": true
+        }
+      ]
+    },
+    "vis_c1": {
+      "conditions": [
+        {
+          "attr": "GPU_UTILIZATION_AVG",
+          "ordered": true,
+          "role": "filter",
+          "values": ">= 98.5"
+        }
+      ]
+    }
+  },
+  "H35": {
+    "vis_c2": {
+      "qty.uncertainty.form": "interval, p-value",
+      "qty.uncertainty.type": "derived, modeled"
+    }
+  },
+  "H23": {
+    "vis_c1": {
+      "qty.uncertainty.form": "distribution, p-value",
+      "qty.uncertainty.type": "derived, modeled",
+      "qty.model": [
+        {
+          "assumptions": [
+            "z-test"
+          ],
+          "outcomes": [
+            "MEDIAN(GPU_POWER_USAGE_AVG)"
+          ],
+          "predictors": [
+            "GPU_MEMORY_UTILIZATION_AVG"
+          ]
+        }
+      ]
+    }
+  },
+  "H31": {
+    "vis_c1": {
+      "qty.uncertainty.form": "distribution, interval"
+    },
+    "vis_c2": {
+      "qty.uncertainty.form": "probability"
+    }
+  },
+  "H03": {
+    "vis_c2": {
+      "qty.uncertainty.form": "p-value, interval",
+      "conditions": [
+        {
+          "attr": "COUNT(*)",
+          "role": "contrast-arm",
+          "values": "{above_75th_percentile, below_75th_percentile}",
+          "ordered": true
+        },
+        {
+          "attr": "QUEUED_TIMESTAMP",
+          "role": "unit-change",
+          "values": "week",
+          "ordered": true
+        }
+      ]
+    },
+    "vis_c1": {
+      "qty.model": [
+        {
+          "assumptions": [
+            "t-test"
+          ],
+          "outcomes": [
+            "COUNT(*) WHERE EXIT_CODE != 0 / COUNT(*)"
+          ],
+          "predictors": []
+        }
+      ],
+      "conditions": [
+        {
+          "attr": "COUNT(*)",
+          "role": "contrast-arm",
+          "values": "{above_75th_percentile, below_75th_percentile}",
+          "ordered": true
+        },
+        {
+          "attr": "QUEUED_TIMESTAMP",
+          "role": "unit-change",
+          "values": "week",
+          "ordered": true
+        }
+      ]
+    },
+    "ir": {
+      "conditions": [
+        {
+          "attr": "COUNT(*)",
+          "role": "contrast-arm",
+          "values": "{above_75th_percentile, below_75th_percentile}",
+          "ordered": true
+        },
+        {
+          "attr": "QUEUED_TIMESTAMP",
+          "role": "unit-change",
+          "values": "week",
+          "ordered": true
+        }
+      ]
+    }
+  },
+  "H34": {
+    "vis_c1": {
+      "qty.root": "DISTRIBUTION(GPU_UTILIZATION_AVG)"
+    },
+    "vis_c2": {
+      "qty.root": "DISTRIBUTION(GPU_UTILIZATION_AVG)"
+    }
+  },
+  "H01": {
+    "vis_c2": {
+      "qty.model": [
+        {
+          "assumptions": [
+            "rank-based ANOVA"
+          ],
+          "outcomes": [
+            "QUEUED_WAIT_SECONDS"
+          ],
+          "predictors": [
+            "QUEUE_NAME"
+          ]
+        }
+      ]
+    }
+  },
+  "H10": {
+    "vis_c1": {
+      "qty.type": "level"
+    },
+    "vis_c2": {
+      "qty.type": "level"
+    }
+  },
+  "H32": {
+    "vis_c1": {
+      "conditions": [
+        {
+          "attr": "submit_time",
+          "role": "unit-change",
+          "values": "day",
+          "ordered": true
+        }
+      ]
+    }
+  }
+}

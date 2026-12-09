@@ -1,0 +1,58 @@
+{
+  "key": "ef72c7e494af88ce36185881ba6d2213cb26f11b4c2f9e69dd515fa40a923ca6",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "comparator",
+    "ref.type",
+    "ref.value",
+    "qty.root",
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "comparator",
+        "value": ">=",
+        "evidence": [
+          "Visible text: 'gap median = 0.196 (95% CrI 0.173–0.229) -> SUPPORTED (>=0.10)'",
+          "Visible text: 'Fleet average + 0.10 = 0.189' rule drawn as reference"
+        ]
+      },
+      {
+        "field_id": "ref.type",
+        "value": "computed",
+        "evidence": [
+          "Visible text: 'Fleet average = 0.089' and 'Fleet average + 0.10 = 0.189'",
+          "view 0 rule (reference-series): y=y [MEDIAN(?)]"
+        ]
+      },
+      {
+        "field_id": "ref.value",
+        "value": "P(hot)_fleet + 0.10",
+        "evidence": [
+          "Visible text: 'Fleet average + 0.10 = 0.189'",
+          "Visible text: 'Top host x3016c0s31b0n0: 0.262 vs fleet 0.089 | gap median = 0.196 ... -> SUPPORTED (>=0.10)'"
+        ]
+      },
+      {
+        "field_id": "qty.root",
+        "value": "P(GPU_TEMPERATURE_AVG >= 54.25)",
+        "evidence": [
+          "Title: 'per-host posterior median P(GPU_TEMPERATURE_AVG >= 54.25)'",
+          "line 24: model_df ... [\"HOST\", \"hot\"]",
+          "Axis: 'Posterior median P(hot reading)'"
+        ]
+      },
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"logistic_regression\", \"params\": {}, \"outcome\": [\"hot\"], \"predictors\": [], \"spec\": [\"BinomialBayesMixedGLM\", \"mixed-effects: hot ~ 1 + (1 | HOST)\", \"random intercept by HOST\", \"posterior median / 95% CrI\"]}]",
+        "evidence": [
+          "line 26: # ---- Mixed-effects logistic model: hot ~ 1 + (1 | HOST) ----",
+          "line 27: vc_formulas = {\"HOST\": \"0 + C(HOST)\"}",
+          "line 28: mod = BinomialBayesMixedGLM.from_formula(\"hot ~ 1\", vc_formulas, model_df)",
+          "Visible text: '95% CrI 0.173–0.229'"
+        ]
+      }
+    ]
+  }
+}

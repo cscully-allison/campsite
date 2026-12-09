@@ -2,28 +2,30 @@
   "representation": "nl",
   "fields": {
     "comparator": "<",
-    "ref.type": "absent",
+    "ref.type": "threshold",
     "ref.value": 0.01,
     "qty.type": "association",
-    "qty.root": "correlation between GPU_UTILIZATION_AVG and GPU_POWER_USAGE_AVG",
+    "qty.root": "ASSOCIATION(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG)",
     "qty.uncertainty.type": "modeled",
+    "qty.uncertainty.value": "one tailed p-value",
     "qty.uncertainty.form": "p-value",
-    "qty.uncertainty.propagation": "direct",
+    "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
-        "outcome": "",
-        "predictors": [
+        "family": "spearman_rank",
+        "params": {},
+        "outcome": [
           "GPU_UTILIZATION_AVG",
           "GPU_POWER_USAGE_AVG"
         ],
-        "assumptions": [
-          "Spearman Rank Test"
-        ]
+        "predictors": [],
+        "spec": []
       }
     ],
     "event.partition": "single",
     "conditions": []
   },
   "source_locations": {},
-  "warnings": []
+  "warnings": [],
+  "source": "normalized_ground_truth_docs/NL_ground_truth_standardized.xlsx (sheet 'Normalized')"
 }

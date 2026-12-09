@@ -1,0 +1,849 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.22,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "A",
+    "role_reason": "summary view beside a text panel",
+    "title": "Hot-sample share: top-decile-volume hosts vs. the rest",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[0].layer[0]",
+      "mark": "bar",
+      "role": "estimate",
+      "data": "data-115a1ec6f861f6470bfec60abfda73a3",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Group",
+         "type": "nominal"
+        },
+        {
+         "field": "hot_share",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_rows",
+         "format": ",",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_hosts",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "Group",
+        "type": "nominal",
+        "title": null
+       },
+       "y": {
+        "field": "hot_share",
+        "type": "quantitative",
+        "title": "Share of samples with GPU_TEMPERATURE_AVG >= 54.25"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[1]",
+      "mark": "rule",
+      "role": "interval",
+      "data": "data-115a1ec6f861f6470bfec60abfda73a3",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "Group",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "y2": {
+        "field": "ci_high"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[2]",
+      "mark": "point",
+      "role": "estimate",
+      "data": "data-9f0553e84b79cbc5c3c233df9e5eb257",
+      "n_rows": 624,
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "HOST",
+         "type": "nominal"
+        },
+        {
+         "field": "host_count",
+         "format": ",",
+         "type": "quantitative"
+        },
+        {
+         "field": "hot_share",
+         "format": ".3f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "Group",
+        "type": "nominal"
+       },
+       "xOffset": {
+        "field": "jitter",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "hot_share",
+        "type": "quantitative"
+       }
+      }
+     },
+     {
+      "path": "$.vconcat[0].layer[3]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-115a1ec6f861f6470bfec60abfda73a3",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "Group",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "ci_high",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "T",
+    "role_reason": "text marks only",
+    "title": "",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.vconcat[1]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-19b40516962f671497f2e1dcd57bb52b",
+      "n_rows": 1,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "note",
+        "type": "nominal"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$.vconcat[0]",
+    "text": "Hot-sample share: top-decile-volume hosts vs. the rest"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "Share of samples with GPU_TEMPERATURE_AVG >= 54.25"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].layer[3]",
+    "text": "0.128  (n=4,423,959 rows, 560 hosts)"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].layer[3]",
+    "text": "0.134  (n=576,041 rows, 64 hosts)"
+   },
+   {
+    "source": "text-mark@$.vconcat[1]",
+    "text": "count cutoff (P90) = 8,947 rows/host   |   difference (top - rest) = +0.0054   |   two-proportion z-test p = 4.35e-31   |   hypothesis (diff > 0): SUPPORTED"
+   }
+  ]
+ },
+ "datasets": {
+  "data-115a1ec6f861f6470bfec60abfda73a3": {
+   "n_rows": 2,
+   "chart_line": 54,
+   "columns": {
+    "hot_count": {
+     "lineage": {
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "SUM",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[GPU_TEMPERATURE_AVG >= 54.25]"
+      ],
+      "kind": "aggregate",
+      "describe": "SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG))",
+      "detail": {
+       "by": [
+        "Group"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 54
+    },
+    "n_rows": {
+     "lineage": {
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "SUM",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[GPU_TEMPERATURE_AVG >= 54.25]"
+      ],
+      "kind": "aggregate",
+      "describe": "SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG))",
+      "detail": {
+       "by": [
+        "Group"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 54
+    },
+    "n_hosts": {
+     "lineage": {
+      "columns": [
+       "HOST"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(HOST)",
+      "detail": {
+       "by": [
+        "Group"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 54
+    },
+    "hot_share": {
+     "lineage": {
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "expr",
+      "describe": "(SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)) / SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)))",
+      "detail": {
+       "expr": "(SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)) / SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)))"
+      }
+     },
+     "coverage": 0.5,
+     "line": 32,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "ci_low": {
+     "lineage": {
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "proportion_confint[0]",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "test",
+      "describe": "proportion_confint[0](GPU_TEMPERATURE_AVG)",
+      "detail": {
+       "test": "proportion_confint",
+       "groups": []
+      }
+     },
+     "coverage": 1.0,
+     "line": 34,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "ci_high": {
+     "lineage": {
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "proportion_confint[1]",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "test",
+      "describe": "proportion_confint[1](GPU_TEMPERATURE_AVG)",
+      "detail": {
+       "test": "proportion_confint",
+       "groups": []
+      }
+     },
+     "coverage": 1.0,
+     "line": 34,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label",
+       "line": 48
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": 48
+    }
+   }
+  },
+  "data-9f0553e84b79cbc5c3c233df9e5eb257": {
+   "n_rows": 624,
+   "chart_line": 70,
+   "columns": {
+    "HOST": {
+     "lineage": {
+      "columns": [
+       "HOST"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "data",
+      "describe": "HOST"
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 70
+    },
+    "host_count": {
+     "lineage": {
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[GPU_TEMPERATURE_AVG >= 54.25]"
+      ],
+      "kind": "aggregate",
+      "describe": "COUNT([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG))",
+      "detail": {
+       "by": [
+        "HOST"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 70
+    },
+    "hot_count": {
+     "lineage": {
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": "SUM",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[GPU_TEMPERATURE_AVG >= 54.25]"
+      ],
+      "kind": "aggregate",
+      "describe": "SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG))",
+      "detail": {
+       "by": [
+        "HOST"
+       ]
+      }
+     },
+     "coverage": 1.0,
+     "method": "carried",
+     "line": 70
+    },
+    "hot_share": {
+     "lineage": {
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "expr",
+      "describe": "(SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)) / COUNT([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)))",
+      "detail": {
+       "expr": "(SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)) / COUNT([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)))"
+      }
+     },
+     "coverage": 0.897,
+     "line": 19,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    }
+   }
+  },
+  "data-19b40516962f671497f2e1dcd57bb52b": {
+   "n_rows": 1,
+   "chart_line": 89,
+   "columns": {
+    "note": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "note"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[0]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-115a1ec6f861f6470bfec60abfda73a3",
+   "field": "hot_share",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_TEMPERATURE_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "expr",
+     "describe": "(SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)) / SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)))",
+     "detail": {
+      "expr": "(SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)) / SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)))"
+     }
+    },
+    "coverage": 0.5,
+    "line": 32,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[1]",
+   "role": "interval",
+   "channel": "y",
+   "data": "data-115a1ec6f861f6470bfec60abfda73a3",
+   "field": "ci_low",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_TEMPERATURE_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "proportion_confint[0]",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "test",
+     "describe": "proportion_confint[0](GPU_TEMPERATURE_AVG)",
+     "detail": {
+      "test": "proportion_confint",
+      "groups": []
+     }
+    },
+    "coverage": 1.0,
+    "line": 34,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[1]",
+   "role": "interval",
+   "channel": "y2",
+   "data": "data-115a1ec6f861f6470bfec60abfda73a3",
+   "field": "ci_high",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_TEMPERATURE_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "proportion_confint[1]",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "test",
+     "describe": "proportion_confint[1](GPU_TEMPERATURE_AVG)",
+     "detail": {
+      "test": "proportion_confint",
+      "groups": []
+     }
+    },
+    "coverage": 1.0,
+    "line": 34,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[2]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-9f0553e84b79cbc5c3c233df9e5eb257",
+   "field": "hot_share",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_TEMPERATURE_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": null,
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "expr",
+     "describe": "(SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)) / COUNT([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)))",
+     "detail": {
+      "expr": "(SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)) / COUNT([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)))"
+     }
+    },
+    "coverage": 0.897,
+    "line": 19,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.vconcat[0].layer[3]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-115a1ec6f861f6470bfec60abfda73a3",
+   "field": "ci_high",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "GPU_TEMPERATURE_AVG"
+     ],
+     "filters": [],
+     "group": [],
+     "agg": "proportion_confint[1]",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "test",
+     "describe": "proportion_confint[1](GPU_TEMPERATURE_AVG)",
+     "detail": {
+      "test": "proportion_confint",
+      "groups": []
+     }
+    },
+    "coverage": 1.0,
+    "line": 34,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "derive_column",
+   "line": 12,
+   "column": "is_hot",
+   "lineage": "GPU_TEMPERATURE_AVG"
+  },
+  {
+   "kind": "groupby",
+   "line": 15,
+   "by": [
+    "HOST"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 15,
+   "op": "COUNT,SUM",
+   "by": [
+    "HOST"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 19,
+   "column": "hot_share",
+   "lineage": "(SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)) / COUNT([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)))"
+  },
+  {
+   "kind": "label",
+   "line": 23,
+   "pred": "[GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG) >= 8947.0",
+   "true": "Top 10% busiest hosts",
+   "false": "Remaining hosts"
+  },
+  {
+   "kind": "derive_column",
+   "line": 23,
+   "column": "Group",
+   "lineage": "?"
+  },
+  {
+   "kind": "groupby",
+   "line": 27,
+   "by": [
+    "Group"
+   ]
+  },
+  {
+   "kind": "aggregate",
+   "line": 27,
+   "op": "COUNT,SUM",
+   "by": [
+    "Group"
+   ]
+  },
+  {
+   "kind": "derive_column",
+   "line": 32,
+   "column": "hot_share",
+   "lineage": "(SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)) / SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)))"
+  },
+  {
+   "kind": "test",
+   "line": 34,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    "SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG))",
+    "SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG))"
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "outputs": {},
+   "columns": [
+    "GPU_TEMPERATURE_AVG"
+   ],
+   "groups": []
+  },
+  {
+   "kind": "derive_column",
+   "line": 36,
+   "column": "ci_low",
+   "lineage": "?"
+  },
+  {
+   "kind": "derive_column",
+   "line": 37,
+   "column": "ci_high",
+   "lineage": "?"
+  },
+  {
+   "kind": "filter",
+   "line": 39,
+   "pred": "Group = 'Top 10% busiest hosts'"
+  },
+  {
+   "kind": "filter",
+   "line": 40,
+   "pred": "Group = 'Remaining hosts'"
+  },
+  {
+   "kind": "test",
+   "line": 43,
+   "name": "proportions_ztest",
+   "module": "statsmodels.stats.proportion",
+   "args": [],
+   "kwargs": {},
+   "outputs": {
+    "out0": 11.595458217872036,
+    "out1": 4.345337436797561e-31
+   },
+   "columns": [],
+   "groups": []
+  },
+  {
+   "kind": "derive_column",
+   "line": 48,
+   "column": "label",
+   "lineage": "?"
+  },
+  {
+   "kind": "aggregate",
+   "line": 57,
+   "op": "MAX",
+   "of": "(SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)) / SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG)))"
+  }
+ ],
+ "tests": [
+  {
+   "kind": "test",
+   "line": 34,
+   "name": "proportion_confint",
+   "module": "statsmodels.stats.proportion",
+   "args": [
+    "SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG))",
+    "SUM([GPU_TEMPERATURE_AVG >= 54.25](GPU_TEMPERATURE_AVG))"
+   ],
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "outputs": {},
+   "columns": [
+    "GPU_TEMPERATURE_AVG"
+   ],
+   "groups": []
+  },
+  {
+   "kind": "test",
+   "line": 43,
+   "name": "proportions_ztest",
+   "module": "statsmodels.stats.proportion",
+   "args": [],
+   "kwargs": {},
+   "outputs": {
+    "out0": 11.595458217872036,
+    "out1": 4.345337436797561e-31
+   },
+   "columns": [],
+   "groups": []
+  }
+ ],
+ "resampling": false,
+ "static": {
+  "comments": [
+   {
+    "line": 14,
+    "text": "Per-host counts and hot shares",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 21,
+    "text": "90th percentile cut on host sample counts",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 26,
+    "text": "Pooled group-level hot shares (matches the formal definition: rows pooled within group)",
+    "tests": [],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [],
+  "leaked_lines": []
+ }
+}

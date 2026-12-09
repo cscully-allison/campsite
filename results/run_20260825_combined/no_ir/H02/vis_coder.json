@@ -1,0 +1,22 @@
+{
+  "key": "65c4b6f8c5dc90560dbbaca7c1b419a81057a760c78bc3b05b0c68e522697266",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.model"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.model",
+        "value": "[{\"family\": \"kruskal_wallis\", \"params\": {}, \"outcome\": [\"QUEUED_WAIT_SECONDS\"], \"predictors\": [], \"spec\": [\"tie correction\", \"chi-square upper-tail p-value via regularized incomplete gamma\"]}]",
+        "evidence": [
+          "line 12: '# ---- Kruskal-Wallis H with tie correction (rank-based ANOVA) ----'",
+          "line 14: d[\"rank\"] = d[\"QUEUED_WAIT_SECONDS\"].rank(method=\"average\")",
+          "line 31: '# ---- chi-square upper-tail p-value (regularized incomplete gamma, numpy only) ----'",
+          "line 92 / title: 'Kruskal-Wallis: H = 35899.3, df = 4, p < 1e-300 -> REJECT H0 at alpha=0.01'",
+          "grouping QUEUE_NAME is a condition, not a predictor"
+        ]
+      }
+    ]
+  }
+}

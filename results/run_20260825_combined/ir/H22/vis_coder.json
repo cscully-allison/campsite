@@ -1,0 +1,21 @@
+{
+  "key": "2f625adf6f898b1a430027df206b26e85a6d02124b2a000d363c575a49bdda87",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "ASSOCIATION(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG)",
+        "evidence": [
+          "visible text: 'Hypothesis: CORR(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG) > 0, significant at p < 0.01'",
+          "view 1 title 'Spearman test of @e.rho with @p.sig (p < 0.01)'; rows 'Spearman rho (CORR of ranks)', 'Pearson rho', 'rho > 0 (positive)?'",
+          "code lines 24-29: Spearman correlation = Pearson correlation of ranks, significance via OLS on ranks",
+          "view 0: joint distribution rect of GPU_UTILIZATION_AVG vs GPU_POWER_USAGE_AVG with median power per util bin"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,714 @@
+{
+ "render_failed": false,
+ "error": null,
+ "seconds": 0.86,
+ "views": {
+  "views": [
+   {
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "hypothesis/test title",
+    "title": "Median CPU efficiency of single- vs multi-GPU jobs in GPU partitions Median difference (multi - single) = +0.166 [95% bootstrap CI +0.165, +0.168]; rank-based test p = 6.68e-167",
+    "facet": [],
+    "units": [
+     {
+      "path": "$.layer[0]",
+      "mark": "bar",
+      "role": "estimate",
+      "data": "data-bfb1e9a46b237fc7fdbd40be4df67dc8",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "gpu_group",
+        "type": "nominal",
+        "title": "Group"
+       },
+       "tooltip": [
+        {
+         "field": "gpu_group",
+         "type": "nominal"
+        },
+        {
+         "field": "median_cpu_eff",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_jobs",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "gpu_group",
+        "type": "nominal",
+        "title": "GPUs requested (GPU partitions only)"
+       },
+       "y": {
+        "field": "median_cpu_eff",
+        "type": "quantitative",
+        "title": "Median cpu_eff"
+       }
+      }
+     },
+     {
+      "path": "$.layer[1]",
+      "mark": "rule",
+      "role": "interval",
+      "data": "data-bfb1e9a46b237fc7fdbd40be4df67dc8",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "gpu_group",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "y2": {
+        "field": "ci_high"
+       }
+      }
+     },
+     {
+      "path": "$.layer[2]",
+      "mark": "text",
+      "role": "text",
+      "data": "data-bfb1e9a46b237fc7fdbd40be4df67dc8",
+      "n_rows": 2,
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "gpu_group",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "ci_high",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Median CPU efficiency of single- vs multi-GPU jobs in GPU partitions Median difference (multi - single) = +0.166 [95% bootstrap CI +0.165, +0.168]; rank-based test p = 6.68e-167"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "Group"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "GPUs requested (GPU partitions only)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Median cpu_eff"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "median=0.037  (n=78,186)"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "median=0.203  (n=7,909)"
+   }
+  ]
+ },
+ "datasets": {
+  "data-bfb1e9a46b237fc7fdbd40be4df67dc8": {
+   "n_rows": 2,
+   "chart_line": 76,
+   "columns": {
+    "gpu_group": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "gpu_group"
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": null
+    },
+    "median_cpu_eff": {
+     "lineage": {
+      "columns": [
+       "cpu_eff"
+      ],
+      "filters": [
+       "CONTAINS(partition, 'gpu')",
+       "(gpus_requested >= 1) AND (?)",
+       "NOT (gpus_requested > 1)"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1)"
+     },
+     "coverage": 0.5,
+     "line": 46,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "ci_low": {
+     "lineage": {
+      "columns": [
+       "cpu_eff"
+      ],
+      "filters": [
+       "CONTAINS(partition, 'gpu')",
+       "(gpus_requested >= 1) AND (?)",
+       "NOT (gpus_requested > 1)"
+      ],
+      "group": [],
+      "agg": "PERCENTILE",
+      "q": 2.5,
+      "resampled": true,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "PERCENTILE(MEDIAN(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]",
+      "inner": {
+       "columns": [
+        "cpu_eff"
+       ],
+       "filters": [
+        "CONTAINS(partition, 'gpu')",
+        "(gpus_requested >= 1) AND (?)",
+        "NOT (gpus_requested > 1)"
+       ],
+       "group": [],
+       "agg": "MEDIAN",
+       "q": null,
+       "resampled": true,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "MEDIAN(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]"
+      }
+     },
+     "coverage": 0.5,
+     "line": 47,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "ci_high": {
+     "lineage": {
+      "columns": [
+       "cpu_eff"
+      ],
+      "filters": [
+       "CONTAINS(partition, 'gpu')",
+       "(gpus_requested >= 1) AND (?)",
+       "NOT (gpus_requested > 1)"
+      ],
+      "group": [],
+      "agg": "PERCENTILE",
+      "q": 97.5,
+      "resampled": true,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "PERCENTILE(MEDIAN(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]",
+      "inner": {
+       "columns": [
+        "cpu_eff"
+       ],
+       "filters": [
+        "CONTAINS(partition, 'gpu')",
+        "(gpus_requested >= 1) AND (?)",
+        "NOT (gpus_requested > 1)"
+       ],
+       "group": [],
+       "agg": "MEDIAN",
+       "q": null,
+       "resampled": true,
+       "transform": [],
+       "kind": "aggregate",
+       "describe": "MEDIAN(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]"
+      }
+     },
+     "coverage": 0.5,
+     "line": 48,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "n_jobs": {
+     "lineage": {
+      "columns": [
+       "cpu_eff"
+      ],
+      "filters": [
+       "CONTAINS(partition, 'gpu')",
+       "(gpus_requested >= 1) AND (?)",
+       "NOT (gpus_requested > 1)"
+      ],
+      "group": [],
+      "agg": "COUNT",
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "COUNT(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1)"
+     },
+     "coverage": 0.5,
+     "line": 28,
+     "group_keys": [],
+     "method": "value-match",
+     "group_values": []
+    },
+    "label": {
+     "lineage": {
+      "columns": [],
+      "filters": [],
+      "group": [],
+      "agg": null,
+      "q": null,
+      "resampled": false,
+      "transform": [],
+      "kind": "derived",
+      "describe": "?",
+      "detail": {
+       "name": "label",
+       "line": 66
+      }
+     },
+     "coverage": 0.0,
+     "method": "derived",
+     "line": 66
+    }
+   }
+  }
+ },
+ "plotted": [
+  {
+   "view": 0,
+   "unit": "$.layer[0]",
+   "role": "estimate",
+   "channel": "y",
+   "data": "data-bfb1e9a46b237fc7fdbd40be4df67dc8",
+   "field": "median_cpu_eff",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "cpu_eff"
+     ],
+     "filters": [
+      "CONTAINS(partition, 'gpu')",
+      "(gpus_requested >= 1) AND (?)",
+      "NOT (gpus_requested > 1)"
+     ],
+     "group": [],
+     "agg": "MEDIAN",
+     "q": null,
+     "resampled": false,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "MEDIAN(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1)"
+    },
+    "coverage": 0.5,
+    "line": 46,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "interval",
+   "channel": "y",
+   "data": "data-bfb1e9a46b237fc7fdbd40be4df67dc8",
+   "field": "ci_low",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "cpu_eff"
+     ],
+     "filters": [
+      "CONTAINS(partition, 'gpu')",
+      "(gpus_requested >= 1) AND (?)",
+      "NOT (gpus_requested > 1)"
+     ],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 2.5,
+     "resampled": true,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(MEDIAN(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]",
+     "inner": {
+      "columns": [
+       "cpu_eff"
+      ],
+      "filters": [
+       "CONTAINS(partition, 'gpu')",
+       "(gpus_requested >= 1) AND (?)",
+       "NOT (gpus_requested > 1)"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": true,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]"
+     }
+    },
+    "coverage": 0.5,
+    "line": 47,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[1]",
+   "role": "interval",
+   "channel": "y2",
+   "data": "data-bfb1e9a46b237fc7fdbd40be4df67dc8",
+   "field": "ci_high",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "cpu_eff"
+     ],
+     "filters": [
+      "CONTAINS(partition, 'gpu')",
+      "(gpus_requested >= 1) AND (?)",
+      "NOT (gpus_requested > 1)"
+     ],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 97.5,
+     "resampled": true,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(MEDIAN(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]",
+     "inner": {
+      "columns": [
+       "cpu_eff"
+      ],
+      "filters": [
+       "CONTAINS(partition, 'gpu')",
+       "(gpus_requested >= 1) AND (?)",
+       "NOT (gpus_requested > 1)"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": true,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]"
+     }
+    },
+    "coverage": 0.5,
+    "line": 48,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  },
+  {
+   "view": 0,
+   "unit": "$.layer[2]",
+   "role": "text",
+   "channel": "y",
+   "data": "data-bfb1e9a46b237fc7fdbd40be4df67dc8",
+   "field": "ci_high",
+   "aggregate": null,
+   "lineage": {
+    "lineage": {
+     "columns": [
+      "cpu_eff"
+     ],
+     "filters": [
+      "CONTAINS(partition, 'gpu')",
+      "(gpus_requested >= 1) AND (?)",
+      "NOT (gpus_requested > 1)"
+     ],
+     "group": [],
+     "agg": "PERCENTILE",
+     "q": 97.5,
+     "resampled": true,
+     "transform": [],
+     "kind": "aggregate",
+     "describe": "PERCENTILE(MEDIAN(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]",
+     "inner": {
+      "columns": [
+       "cpu_eff"
+      ],
+      "filters": [
+       "CONTAINS(partition, 'gpu')",
+       "(gpus_requested >= 1) AND (?)",
+       "NOT (gpus_requested > 1)"
+      ],
+      "group": [],
+      "agg": "MEDIAN",
+      "q": null,
+      "resampled": true,
+      "transform": [],
+      "kind": "aggregate",
+      "describe": "MEDIAN(cpu_eff) WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]"
+     }
+    },
+    "coverage": 0.5,
+    "line": 48,
+    "group_keys": [],
+    "method": "value-match",
+    "group_values": []
+   }
+  }
+ ],
+ "events": [
+  {
+   "kind": "derive_column",
+   "line": 9,
+   "column": "partition",
+   "lineage": "partition"
+  },
+  {
+   "kind": "derive_column",
+   "line": 10,
+   "column": "gpus_requested",
+   "lineage": "gpus_requested"
+  },
+  {
+   "kind": "derive_column",
+   "line": 11,
+   "column": "cpu_eff",
+   "lineage": "cpu_eff"
+  },
+  {
+   "kind": "filter",
+   "line": 13,
+   "pred": "CONTAINS(partition, 'gpu')"
+  },
+  {
+   "kind": "filter",
+   "line": 15,
+   "pred": "(gpus_requested >= 1) AND (?)"
+  },
+  {
+   "kind": "label",
+   "line": 17,
+   "pred": "gpus_requested > 1",
+   "true": "Multi GPU (>1)",
+   "false": "Single GPU (=1)"
+  },
+  {
+   "kind": "derive_column",
+   "line": 17,
+   "column": "gpu_group",
+   "lineage": "?"
+  },
+  {
+   "kind": "filter",
+   "line": 23,
+   "pred": "NOT (gpus_requested > 1)"
+  },
+  {
+   "kind": "filter",
+   "line": 24,
+   "pred": "gpus_requested > 1"
+  },
+  {
+   "kind": "random",
+   "line": 30,
+   "op": "integers",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 31,
+   "op": "MEDIAN",
+   "of": "cpu_eff WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND NOT (gpus_requested > 1) [resampled]",
+   "resampled": true
+  },
+  {
+   "kind": "random",
+   "line": 30,
+   "op": "integers",
+   "of": null
+  },
+  {
+   "kind": "aggregate_array",
+   "line": 31,
+   "op": "MEDIAN",
+   "of": "cpu_eff WHERE CONTAINS(partition, 'gpu') AND (gpus_requested >= 1) AND (?) AND gpus_requested > 1 [resampled]",
+   "resampled": true
+  },
+  {
+   "kind": "model",
+   "line": 61,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "?",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 61,
+   "name": "OLS",
+   "endog": "y",
+   "exog": [
+    "x1"
+   ],
+   "formula": "None"
+  },
+  {
+   "kind": "derive_column",
+   "line": 66,
+   "column": "label",
+   "lineage": "?"
+  }
+ ],
+ "tests": [
+  {
+   "kind": "model",
+   "line": 61,
+   "name": "OLS",
+   "module": "statsmodels.regression.linear_model",
+   "args": [
+    "?",
+    "?"
+   ],
+   "formula": null,
+   "variables": {},
+   "arg_columns": [
+    [],
+    []
+   ]
+  },
+  {
+   "kind": "model_fit",
+   "line": 61,
+   "name": "OLS",
+   "endog": "y",
+   "exog": [
+    "x1"
+   ],
+   "formula": "None"
+  }
+ ],
+ "resampling": true,
+ "static": {
+  "comments": [
+   {
+    "line": 7,
+    "text": "---- Filter: GPU partitions, jobs with a GPU request and a valid cpu_eff ----",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 19,
+    "text": "---- Bootstrap CI for the median of each group + for the difference ----",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 36,
+    "text": "negative supports the hypothesis",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 54,
+    "text": "---- Formal test: Mann-Whitney / rank-sum on the two groups (statsmodels) ----",
+    "tests": [
+     "mann-whitney",
+     "rank-sum"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 55,
+    "text": "statsmodels' rank-based two-sample comparison (Brunner-Munzel style) via",
+    "tests": [],
+    "leaked": false
+   },
+   {
+    "line": 56,
+    "text": "statsmodels.stats.weightstats: use the normal-approximation rank sum through OLS on ranks.",
+    "tests": [
+     "ols",
+     "rank sum"
+    ],
+    "leaked": false
+   }
+  ],
+  "test_mentions": [
+   {
+    "line": 19,
+    "text": "---- Bootstrap CI for the median of each group + for the difference ----",
+    "tests": [
+     "bootstrap"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 54,
+    "text": "---- Formal test: Mann-Whitney / rank-sum on the two groups (statsmodels) ----",
+    "tests": [
+     "mann-whitney",
+     "rank-sum"
+    ],
+    "leaked": false
+   },
+   {
+    "line": 56,
+    "text": "statsmodels.stats.weightstats: use the normal-approximation rank sum through OLS on ranks.",
+    "tests": [
+     "ols",
+     "rank sum"
+    ],
+    "leaked": false
+   }
+  ],
+  "leaked_lines": []
+ }
+}

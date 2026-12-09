@@ -1,0 +1,21 @@
+{
+  "key": "d10dda9986bc65a06c99306d78c0bbc7497e64a3fc97cbf2235094a0e4d7f113",
+  "prompt_version": "vis-coder-v2",
+  "requested": [
+    "qty.root"
+  ],
+  "coding": {
+    "values": [
+      {
+        "field_id": "qty.root",
+        "value": "MEDIAN(GPU_TEMPERATURE_AVG)",
+        "evidence": [
+          "view 0 rule (reference): x=median [MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0']",
+          "line 14: obs_median = float(np.median(vals))",
+          "title: 'Is the median GPU_TEMPERATURE_AVG of x3001c0s1b0n0 above the fleet reference of 38.5°C?'",
+          "text: 'median = 32.25  (95% CI 32.0–32.5) | diff vs 38.5 = -6.25 | sign-test p = 2.62e-181'"
+        ]
+      }
+    ]
+  }
+}
