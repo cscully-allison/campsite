@@ -707,7 +707,9 @@ def query_key(q: RefQuery, dataset_fp: str, filters: Optional[list] = None, grou
     groups = q.groups if groups is None else groups
     arm = q.arms if use_arms else None
     payload = {
-        "v": 2, "data": dataset_fp,                 # v2: cells sorted by key "root": q.root, "aggs": [(lab, str(e)) for lab, e in q.aggs],
+        # v3: v2 lost "root" / "aggs" to a comment, so queries differing only in their
+        # aggregate shared one cache entry
+        "v": 3, "data": dataset_fp, "root": q.root, "aggs": [(lab, str(e)) for lab, e in q.aggs],
         "depicted": q.depicted, "share": q.share_attr, "family": q.family, "me": q.model_estimated,
         "filters": sorted(str(f.pred) for f in filters),
         "groups": sorted(f"{g.group[0]}={g.group[1]}|{g.pairwise}|{g.binds}" for g in groups),

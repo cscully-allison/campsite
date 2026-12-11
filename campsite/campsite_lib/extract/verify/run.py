@@ -8,7 +8,8 @@ Writes ``results/<run>/verification/``:
   witnesses.jsonl  one row per distinct witness (content-hashed id)
   additions.jsonl  per (hyp, cond, ref_source): chart elements no witness accounts for (phase 4b)
   coverage.json    outcome counts per (cond, ref_source, field), slot rows by where
-                   (chart / code_only), abstain reasons, additions summary
+                   (chart / code_only), abstain reasons, additions summary, and the phase-7
+                   mutation summary if ``verify.mutate`` has been run
 
 Pairs: (artifact, NL) for vis_c1 and vis_c2; (artifact, IR) for vis_c1. The output is
 deterministic (sorted rows, cached polars executions, seeded subsamples). ``--split test``
@@ -107,6 +108,11 @@ def run(run_dir: Path, hyps: list[str] | None = None, reference: str = "both", r
                                                      for r in add_rows), encoding="utf-8")
     coverage = _coverage(rows)
     coverage["additions"] = summarize(add_rows)
+    mut = out_dir / "mutations.json"            # phase 7 summary (verify.mutate), kept across reruns
+    if mut.exists():
+        m = json.loads(mut.read_text(encoding="utf-8"))
+        coverage["mutation"] = {k: m.get(k) for k in ("suite_version", "verifier_version", "totals", "scope")}
+        coverage["mutation"]["stale"] = m.get("verifier_version") != VERIFIER_VERSION
     (out_dir / "coverage.json").write_text(json.dumps(coverage, indent=2, sort_keys=True), encoding="utf-8")
     return coverage
 

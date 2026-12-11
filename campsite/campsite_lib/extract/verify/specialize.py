@@ -63,7 +63,38 @@ def _arm_labels(ctx) -> list[str]:
     return sorted({l for l in labels if len(l) >= 2}, key=lambda s: (-len(s), s))
 
 
+def _eq(a, b) -> bool:
+    return abs(a - b) <= 1e-9 * max(abs(a), abs(b), 1.0)
+
+
+def _claim_commitment(ctx, slot: str, directional: bool) -> Optional[FieldVerdict]:
+    """A stated claim ``<op> <number>`` in the chart: the evidence that realizes a concrete
+    comparator / ref.value also commits the open one (read in the reference's operand order)."""
+    from .verifier import _MIRROR, _reflect, orientation_state, value_claims
+    k = ctx.ref.get("ref.value")
+    num = float(k) if isinstance(k, (int, float)) and not isinstance(k, bool) else None
+    # thresholds are inequalities: "F = 9,515.7" / "df = 3" report a statistic, not an extent
+    claims = [c for c in value_claims(ctx) if (num is None or _eq(c["value"], num))
+              and c["op"] in ("<", "<=", ">", ">=")]
+    if not claims:
+        return None
+    c = claims[0]
+    st = orientation_state(ctx, getattr(ctx, "code", None))
+    if st["ordered"] and st["rev"] is None and (directional or c["value"] != 0):
+        return abstain(slot, "orientation_unknown",
+                       f"the chart states '{c['op']} {c['value']:g}' but its operand order for {st['arms']} is unknown")
+    rev, kind = bool(st["rev"]), st["kind"] or "difference"
+    if directional:
+        value = _MIRROR[c["op"]] if rev else c["op"]
+    else:
+        value = _reflect(c["value"], kind) if rev and c["value"] != 0 else c["value"]
+    return _row(slot, value, "chart", claim=c, reflected=rev, elements=[c["element"]])
+
+
 def direction(ctx, slot: str) -> FieldVerdict:
+    claimed = _claim_commitment(ctx, slot, directional=True)
+    if claimed is not None:
+        return claimed
     for c in _calls(ctx):
         alt = str(_kwargs(c).get("alternative", "")).strip("'\"").lower()
         if alt in ONE_SIDED:
@@ -102,6 +133,9 @@ def extent(ctx, slot: str) -> FieldVerdict:
     if rules:
         r = rules[0]
         return _row(slot, r["value"], "chart", rule=r, elements=[f"unit:{r['unit']}"])
+    claimed = _claim_commitment(ctx, slot, directional=False)
+    if claimed is not None:
+        return claimed
     for c in _calls(ctx):
         for k in NULL_KWARGS:
             v = _kwargs(c).get(k)

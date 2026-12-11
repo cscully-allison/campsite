@@ -35,7 +35,7 @@ from __future__ import annotations
 
 import math
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from typing import Any, Optional
 
 import numpy as np
@@ -56,7 +56,7 @@ from .facts import SCALES
 from .reference import EMPTY, NA, THORN, UNDERSPECIFIED, Cond, Cross, Model, Reference, is_marker, is_open
 from .witness import PRECEDENCE, FieldVerdict, Witness, abstain
 
-VERIFIER_VERSION = "verify-v2"
+VERIFIER_VERSION = "verify-v3"
 FINER = "reference + chart groups"
 REL_TOL = 1e-6
 ALPHA = 0.05
@@ -134,6 +134,20 @@ def binom_tail(k: int, n: int, p: float) -> float:
     return min(sum(exp(log(comb(n, i)) + i * log(p) + (n - i) * log(1 - p)) for i in range(k, n + 1)), 1.0)
 
 
+def _assigned(pool: dict, hits: list) -> int:
+    """Hits after one-to-one assignment: a plotted value depicts at most as many reference
+    cells as it occurs in the pool (one rounded label "38.5" cannot show 17 hosts' means).
+    Numbers in text (labels, titles) count once per distinct value: a label string repeated
+    on every row still states one number."""
+    vals = np.asarray(pool["values"], dtype=float)
+    n = 0
+    for x, k in Counter(h[1] for _, _, h in hits).items():
+        mult = int(np.count_nonzero(np.abs(vals - x) <= REL_TOL * max(abs(x), 1e-12))) \
+            if pool["kind"] == "exact" else 1
+        n += min(k, max(mult, 1))
+    return n
+
+
 def match_pools(values: list[tuple[Any, float]], pools: dict) -> Optional[dict]:
     """Best pool for a set of (key, value) targets: ``{pool, hits, n, tail, p, coverage, matched}``,
     or None if no pool passes ``ALPHA / n_pools`` (Bonferroni over the pools tried)."""
@@ -147,12 +161,14 @@ def match_pools(values: list[tuple[Any, float]], pools: dict) -> Optional[dict]:
         hits = [(k, v, h) for k, v, h in found if h]
         if not hits:
             continue
+        n_hits = _assigned(pool, hits)
         sample = [v for _, v in values][:: max(1, len(values) // 100)]
         p = sum(chance(pool, v) for v in sample) / len(sample)
-        tail = binom_tail(len(hits), len(values), p)
+        tail = binom_tail(n_hits, len(values), p)
         if tail < threshold and (best is None or tail < best["tail"]):
-            best = {"pool": pid, "hits": len(hits), "n": len(values), "tail": tail, "p": p,
-                    "coverage": len(hits) / len(values),
+            best = {"pool": pid, "hits": n_hits, "n": len(values), "tail": tail, "p": p,
+                    "coverage": n_hits / len(values),
+                    **({"hits_unassigned": len(hits) - n_hits} if n_hits < len(hits) else {}),
                     "matched": [{"cell": k, "value": v, "scale": h[0], "plotted": h[1]} for k, v, h in hits[:6]]}
     return best
 
@@ -172,9 +188,11 @@ def match_result(res: ExecResult, pools: dict) -> Optional[dict]:
             m = match_pools([(_cell_key(c), c.value) for c in sel], pools)
             if m is None:
                 continue
+            hit = [c for c in sel if c.derived and
+                   any(x["cell"] == _cell_key(c) and x["value"] == c.value for x in m["matched"])]
             m.update({"reading": agg, "contrast": derived,
-                      "orientations": sorted({c.orientation for c in sel if c.derived and
-                                              any(x["cell"] == _cell_key(c) and x["value"] == c.value for x in m["matched"])})})
+                      "orientations": sorted({c.orientation for c in hit}),
+                      "contrast_kinds": sorted({c.kind for c in hit})})
             full = m["coverage"] >= 0.5 or derived
             m["full"] = full
             if best is None or (full, -m["tail"]) > (best["full"], -best["tail"]):
@@ -226,6 +244,10 @@ class Context:
         self.repro = (facts.get("reproducibility") or {}).get("status", "unknown")
         self._pools = None
         self._computed = None
+        # chart orientation of an ordered two-arm contrast, set by the root check when the
+        # root matched plotted contrast cells of one orientation (phase 7: reverse_arms)
+        self.orientation: Optional[dict] = None
+        self.code: Optional[str] = None
 
     @property
     def pools(self) -> dict:
@@ -299,13 +321,30 @@ class Context:
 # ── chart-side conditions (traced) ────────────────────────────────────────────
 
 
-def chart_conditions(legacy: dict, comp: Compiler) -> tuple[list[Condition], list[Condition]]:
+GROUP_CHANNELS = ("x", "y", "color", "column", "row", "facet", "xOffset", "yOffset", "shape", "detail")
+
+
+def chart_conditions(legacy: dict, comp: Compiler, units: Optional[list] = None) -> tuple[list[Condition], list[Condition]]:
+    """Filters and groupings the chart applies: traced filters / group keys of the plotted
+    lineage, plus (stored chart) nominal / ordinal encodings named after a data column in
+    the table of a plotted aggregate (a carried lineage drops its group keys)."""
     from ..values import Text, parse_expr
     import polars as pl
     filters, groups, seen = [], [], set()
+
+    def add_group(k) -> None:
+        snapped = comp.cols.snap(str(k))
+        if snapped in comp.schema and ("g", snapped) not in seen:
+            seen.add(("g", snapped))
+            groups.append(Condition(raw={"values": "each"}, role="partition-key", attr=snapped,
+                                    kind="group", group=(snapped, pl.col(snapped))))
+
+    agg_tables = set()
     for p in legacy.get("plotted") or []:
         rec = p.get("lineage") or {}
         lin = rec.get("lineage") or {}
+        if lin.get("kind") == "aggregate" and lin.get("agg"):
+            agg_tables.add(p.get("data"))
         for text in lin.get("filters") or []:
             if text in seen:
                 continue
@@ -319,11 +358,14 @@ def chart_conditions(legacy: dict, comp: Compiler) -> tuple[list[Condition], lis
             except (Unsupported, pl.exceptions.PolarsError, KeyError, AttributeError):
                 continue
         for k in rec.get("group_keys") or []:
-            snapped = comp.cols.snap(str(k))
-            if snapped in comp.schema and ("g", snapped) not in seen:
-                seen.add(("g", snapped))
-                groups.append(Condition(raw={"values": "each"}, role="partition-key", attr=snapped,
-                                        kind="group", group=(snapped, pl.col(snapped))))
+            add_group(k)
+    for u in units or []:
+        if u.get("data") not in agg_tables:
+            continue
+        for ch, e in (u.get("encoding") or {}).items():
+            if ch in GROUP_CHANNELS and isinstance(e, dict) and e.get("field") and \
+                    e.get("type") in ("nominal", "ordinal") and not e.get("aggregate"):
+                add_group(e["field"])
     return filters, groups
 
 
@@ -515,7 +557,7 @@ def check_root_and_conditions(ctx: Context) -> list[FieldVerdict]:
     ref_m = match_result(ref_res, pools)
 
     comp = Compiler(ctx.schema)
-    c_filters, c_groups = chart_conditions(ctx.legacy, comp)
+    c_filters, c_groups = chart_conditions(ctx.legacy, comp, ctx.units())
     configs: list[tuple[str, dict]] = []
     for i, f in enumerate(q.filters):
         configs.append((f"drop filter {f.describe()}", {"filters": [g for j, g in enumerate(q.filters) if j != i]}))
@@ -544,14 +586,30 @@ def check_root_and_conditions(ctx: Context) -> list[FieldVerdict]:
         return Witness("relaxation", {"relaxation": label, "explanation": explanation,
                                       "match": {k: m[k] for k in ("pool", "hits", "n", "tail", "coverage")}, **extra})
 
+    def note_orientation(m: dict, res: ExecResult) -> None:
+        """Chart orientation of the contrast: from the root match if it matched contrast
+        cells, else from the contrast cells of the same execution matched on their own."""
+        if not m.get("contrast") and q.arms is not None and res.status == "ok":
+            derived = [c for c in res.cells if c.derived]
+            m2 = match_pools([(_cell_key(c), c.value) for c in derived], pools) if derived else None
+            if m2 is not None:
+                hit = [c for c in derived if any(x["cell"] == _cell_key(c) and x["value"] == c.value
+                                                 for x in m2["matched"])]
+                m = {**m2, "contrast": True, "orientations": sorted({c.orientation for c in hit}),
+                     "contrast_kinds": sorted({c.kind for c in hit})}
+        if m.get("contrast") and len(m.get("orientations") or []) == 1 and len(m.get("contrast_kinds") or []) == 1:
+            ctx.orientation = {"orientation": m["orientations"][0], "kind": m["contrast_kinds"][0],
+                               "pool": m["pool"]}
+
     # 1. root shown under the reference analysis set
     if ref_m is not None:
+        note_orientation(ref_m, ref_res)
         root = _gate(ctx, "qty.root", "realized_asserted", root_witness(ref_m, "reference"), ref_m["pool"],
                      _grade(q, ref_m["reading"]), ref_m["matched"])
         # (a chart that also plots the complement or other groups shows context; that is not a contradiction)
         if "conditions" in out:
             cond = out["conditions"]
-        elif not ref_m["full"]:
+        elif ref_m["coverage"] < 1.0:          # the chart shows part of the reference cells: why?
             cond = _relaxed_conditions(ctx, q, configs, pools, ref_m, pending, unsupported, relax_witness)
         elif pending:
             cond = abstain("conditions", pending[0], "; ".join(f"{c.describe()}" for c in unsupported))
@@ -567,9 +625,11 @@ def check_root_and_conditions(ctx: Context) -> list[FieldVerdict]:
 
     # 2. root shown under a relaxed analysis set
     for label, kw in configs:
-        m = match_result(ctx.run(q, **kw), pools)
+        res_kw = ctx.run(q, **kw)
+        m = match_result(res_kw, pools)
         if m is None:
             continue
+        note_orientation(m, res_kw)
         root = _gate(ctx, "qty.root", "realized_asserted", root_witness(m, label), m["pool"],
                      _grade(q, m["reading"]), m["matched"])
         if "conditions" in out:
@@ -907,14 +967,26 @@ def stated_claims(ctx: Context) -> list[dict]:
     out, seen = [], set()
     for t in ctx.texts():
         text = str(t.get("text", ""))
-        for op, num in _CLAIM.findall(text):
-            op = _CLAIM_CANON.get(op, op)
+        for m in _CLAIM.finditer(text):
+            op, num = _CLAIM_CANON.get(m.group(1), m.group(1)), m.group(2)
             key = (op, float(num), text)
             if key not in seen:
                 seen.add(key)
                 out.append({"op": op, "value": float(num), "text": text[:200], "element": text_id(t),
-                            "lineage": "literal" if _contains_literal(ctx, float(num)) else "computed-or-unknown"})
+                            "lineage": "literal" if _contains_literal(ctx, float(num)) else "computed-or-unknown",
+                            "p_claim": bool(_P_BEFORE.search(text[max(0, m.start() - 12):m.start()]))})
     return out
+
+
+_P_BEFORE = re.compile(r"(?:\bp(?:[\s-]?value)?|\bα|\balpha)\s*[=:]?\s*$", re.I)
+
+
+def value_claims(ctx: Context) -> list[dict]:
+    """Claims that can state the reference threshold: a significance claim (``p < 0.01``)
+    only when the reference's uncertainty form is a p-value (H14), otherwise it is about the
+    test, not the quantity."""
+    pform = "p-value" in str(ctx.ref.get("qty.uncertainty.form") or "")
+    return [c for c in stated_claims(ctx) if pform or not c["p_claim"]]
 
 
 def _contains_literal(ctx: Context, v: float) -> bool:
@@ -947,39 +1019,112 @@ def _orientation_reversed(ctx: Context, code: Optional[str]) -> bool:
     return reversed_orders(nl_order(ctx.ref.to_json()), vis_order(code, ctx.ref.get("ref.value")))
 
 
+def ref_arms(ref: Reference) -> Optional[tuple]:
+    """The arms of an ordered two-arm contrast, in reference order (CB-16: the first listed
+    arm is the minuend / numerator)."""
+    from .executor import ARM_ROLES, _split_set
+    conds = ref.get("conditions")
+    for c in conds if isinstance(conds, list) else []:
+        if isinstance(c, Cond) and c.role in ARM_ROLES and isinstance(c.values, str):
+            items = _split_set(c.values)
+            if items and len(items) == 2:
+                return tuple(items)
+    return None
+
+
+def orientation_state(ctx: Context, code: Optional[str]) -> dict:
+    """How the chart's claims are oriented relative to the reference.
+
+    Ordered two-arm contrasts: known only when the root matched plotted contrast cells of
+    one orientation (``ctx.orientation``); ``rev`` is None otherwise. Other references keep
+    the model-count orientation (``orientation.vis_order``), defaulting to not reversed."""
+    arms = ref_arms(ctx.ref)
+    if arms is None:
+        return {"ordered": False, "rev": _orientation_reversed(ctx, code), "kind": "difference"}
+    o = ctx.orientation
+    if o is None:
+        return {"ordered": True, "rev": None, "kind": None, "arms": list(arms)}
+    return {"ordered": True, "rev": o["orientation"] == "reversed", "kind": o["kind"], "arms": list(arms),
+            "source": f"root matched {o['kind']} cells ({o['orientation']}) in {o['pool']}"}
+
+
+def _reflect(v: float, kind: str) -> Optional[float]:
+    """A threshold written for the opposite operand order."""
+    if kind == "ratio":
+        return 1.0 / v if v else None
+    return -v
+
+
 def check_reference(ctx: Context, code: Optional[str] = None) -> list[FieldVerdict]:
     """ref.value / comparator: realized only by an explicit witness (a stated claim, or a
     reference rule at the value). Exempt from the lineage gate (project decision): a
-    threshold necessarily comes from the hypothesis; its lineage is recorded."""
+    threshold necessarily comes from the hypothesis; its lineage is recorded.
+
+    Orientation: for an ordered two-arm contrast a claim is about one operand order. When
+    the chart's order is unknown, a claim that would realize the field is not a witness
+    (``abstain(orientation_unknown)``); when it is reversed, claims are read reflected and a
+    claim restating the reference literally is a claim about the opposite contrast."""
     out = []
     k = ctx.ref.get("ref.value")
     cmp_ = ctx.ref.get("comparator")
-    claims = stated_claims(ctx)
-    rev = _orientation_reversed(ctx, code)
+    claims = value_claims(ctx)
+    st = orientation_state(ctx, code)
+    unknown = st["ordered"] and st["rev"] is None
+    rev = bool(st["rev"])
+    kind = st["kind"] or "difference"
     rules = reference_rules(ctx)
     search = Witness("search", {"explanation": "no stated claim or reference rule in the chart",
                                 "claims": claims[:6], "rules": rules[:6]})
+    orient = {k_: v for k_, v in st.items() if v is not None}
 
     def eq(a, b):
-        return abs(a - b) <= 1e-9 * max(abs(a), abs(b), 1.0)
+        return a is not None and b is not None and abs(a - b) <= 1e-9 * max(abs(a), abs(b), 1.0)
+
+    num = float(k) if isinstance(k, (int, float)) and not isinstance(k, bool) else None
+    symmetric_k = num == 0 and kind == "difference"        # 0 reads the same either way round
 
     f = "ref.value"
     if f in ctx.ref.issues:
         out.append(abstain(f, "reference_invalid", ctx.ref.issues[f]))
     elif is_open(k):
         out.append(abstain(f, "open_slot", "see the slot row"))
-    elif isinstance(k, (int, float)) and not isinstance(k, bool):
-        targets = [(float(k), False)] + ([(-float(k), True)] if rev else [])
+    elif num is not None:
+        if not st["ordered"]:
+            targets = [(num, False)] + ([(-num, True)] if rev else [])
+        elif unknown or symmetric_k or not rev:
+            targets = [(num, False)]
+        else:
+            targets = [(_reflect(num, kind), True)]
+        if unknown and not symmetric_k:                     # either reading would do: not a witness
+            either = [num, -num] + ([1.0 / num] if num else [])
+            hit = next((c for c in claims for t in either if eq(c["value"], t)), None) or \
+                next((r for r in rules for t in either for s in SCALES if eq(r["value"], t * s)), None)
+            if hit is not None:
+                out.append(abstain(f, "orientation_unknown",
+                                   f"the chart states {hit.get('value')} but its operand order for "
+                                   f"{st['arms']} is not established"))
+                targets = []
         c_hits = [(c, refl) for c in claims for t, refl in targets if eq(c["value"], t)]
         r_hits = [(r, refl, s) for r in rules for t, refl in targets for s in SCALES if eq(r["value"], t * s)]
         t_hits = [text_id(t) for t in ctx.texts() for tv, _ in targets if _num_in_text(tv, t.get("text", ""))]
-        if c_hits or r_hits:
+        literal_rev = [c for c in claims if st["ordered"] and rev and not symmetric_k and eq(c["value"], num)]
+        if not targets:
+            pass
+        elif c_hits or r_hits:
             hit = {"claim": c_hits[0][0], "reflected": c_hits[0][1]} if c_hits else \
                 {"rule": r_hits[0][0], "reflected": r_hits[0][1], "scale": r_hits[0][2]}
             hit["elements"] = sorted({c["element"] for c, _ in c_hits} | {f"unit:{r['unit']}" for r, _, _ in r_hits}
                                      | set(t_hits if r_hits else []))
+            if orient.get("ordered"):
+                hit["orientation"] = orient
             out.append(FieldVerdict(f, "realized_asserted", Witness("claim", hit)))
-        elif len(claims) == 1 and claims[0]["op"] in ("<", "<=", ">", ">=") and claims[0]["value"] != 0:
+        elif literal_rev:
+            out.append(FieldVerdict(f, "contradicted", Witness("claim", {
+                "explanation": "the chart states the reference threshold for the opposite operand order",
+                "claim": literal_rev[0], "reference": k, "orientation": orient,
+                "elements": [literal_rev[0]["element"]]})))
+        elif len(claims) == 1 and claims[0]["op"] in ("<", "<=", ">", ">=") and claims[0]["value"] != 0 \
+                and not unknown:
             out.append(FieldVerdict(f, "contradicted", Witness("claim", {
                 "explanation": "the chart states a different threshold", "claim": claims[0], "reference": k,
                 "reflected_allowed": rev, "elements": [claims[0]["element"]]})))
@@ -996,20 +1141,45 @@ def check_reference(ctx: Context, code: Optional[str] = None) -> list[FieldVerdi
     elif is_open(cmp_):
         out.append(abstain(f, "open_slot", "see the slot row"))
     elif isinstance(cmp_, str) and cmp_ in _MIRROR:
-        num = float(k) if isinstance(k, (int, float)) and not isinstance(k, bool) else None
-        ok = [c for c in claims if (num is None or eq(c["value"], num)) and c["op"] == cmp_]
-        ok += [c for c in claims if rev and (num is None or eq(c["value"], -num)) and c["op"] == _MIRROR[cmp_]]
-        if ok:
-            out.append(FieldVerdict(f, "realized_asserted", Witness("claim", {
-                "claim": ok[0], "reflected": ok[0]["op"] != cmp_, "elements": [ok[0]["element"]]})))
+        at = (lambda c, v: num is None or eq(c["value"], v))
+        directional = cmp_ not in ("=", "!=") or not symmetric_k
+        if not st["ordered"]:
+            ok = [c for c in claims if at(c, num) and c["op"] == cmp_]
+            ok += [c for c in claims if rev and (num is None or eq(c["value"], -num)) and c["op"] == _MIRROR[cmp_]]
+            contra = [c for c in claims if num is not None and (eq(c["value"], num) or (rev and eq(c["value"], -num)))]
+        elif unknown and directional:
+            either = [c for c in claims if num is None or any(eq(c["value"], t) for t in
+                                                                ([num, -num] + ([1.0 / num] if num else [])))]
+            either = [c for c in either if c["op"] in (cmp_, _MIRROR[cmp_])]
+            if either:
+                out.append(abstain(f, "orientation_unknown",
+                                   f"the chart states '{either[0]['op']} {either[0]['value']:g}' but its operand "
+                                   f"order for {st['arms']} is not established"))
+            ok, contra = [], (None if either else [])        # None: the abstain row is already out
+        elif not rev or not directional:
+            ok = [c for c in claims if at(c, num) and c["op"] == cmp_]
+            contra = [c for c in claims if num is not None and eq(c["value"], num)]
+        else:                                               # reversed: read claims reflected
+            r_num = _reflect(num, kind) if num is not None else None
+            ok = [c for c in claims if (num is None or eq(c["value"], r_num)) and c["op"] == _MIRROR[cmp_]]
+            contra = [c for c in claims if (num is None or eq(c["value"], num)) and c["op"] == cmp_ and
+                      not symmetric_k]                      # the reference claim, about the opposite contrast
+            contra += [c for c in claims if num is not None and eq(c["value"], r_num) and c["op"] != _MIRROR[cmp_]]
+        if contra is None:
+            pass
+        elif ok:
+            data = {"claim": ok[0], "reflected": ok[0]["op"] != cmp_, "elements": [ok[0]["element"]]}
+            if orient.get("ordered"):
+                data["orientation"] = orient
+            out.append(FieldVerdict(f, "realized_asserted", Witness("claim", data)))
+        elif contra:
+            out.append(FieldVerdict(f, "contradicted", Witness("claim", {
+                "explanation": "the chart states a different comparator for the reference value"
+                + (" (operand order reversed)" if st["ordered"] and rev else ""),
+                "claim": contra[0], "reference": cmp_, "elements": [contra[0]["element"]],
+                **({"orientation": orient} if orient.get("ordered") else {})})))
         else:
-            same_value = [c for c in claims if num is not None and (eq(c["value"], num) or (rev and eq(c["value"], -num)))]
-            if same_value:
-                out.append(FieldVerdict(f, "contradicted", Witness("claim", {
-                    "explanation": "the chart states a different comparator for the reference value",
-                    "claim": same_value[0], "reference": cmp_, "elements": [same_value[0]["element"]]})))
-            else:
-                out.append(FieldVerdict(f, "unencoded", search))
+            out.append(FieldVerdict(f, "unencoded", search))
     else:
         out.append(abstain(f, "reference_not_applicable" if cmp_ in (NA, None) else "non_standard_comparator",
                            str(cmp_)))
@@ -1025,6 +1195,7 @@ def verify(facts: dict, evidence, reference: Reference, lf, schema: dict, *, cod
     from .specialize import detect_slots
 
     ctx = Context(facts, evidence, reference, lf, schema, exec_cache, dataset_fp)
+    ctx.code = code
     if facts.get("error"):
         return [abstain(f, "no_artifact", facts["error"]) for f in VERIFIED_FIELDS]
     if "_parse" in reference.issues:

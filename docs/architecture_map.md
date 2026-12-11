@@ -16,7 +16,7 @@ All paths are relative to `campsite/campsite_lib/extract/`.
 | Codebook and comparator | `codebook.py` (`normalize`, `to_canonical`, `ROOT_FUNCTIONS`, `MODEL_FAMILIES`, `_FAMILY_PATTERNS`, `TEST_FAMILIES`), `values.py` (`parse_expr`, `canonicalize`), `compare.py` (`StructuralComparator`), `orientation.py` | `parse_expr` is lenient (never raises). The family mapping lives in two overlapping tables. |
 | Ground truth | `ground_truth.py`, `build_nl_gt.py` → `nl_ground_truth.json`, `gt_split.json` | NL reference = the standardized sheet. Reviewed IR/VIS codes = comparisons + `corrections.json` + `gt_overrides.json` (run_20260825_combined only). |
 | Extensional verifier (prototype) | `si_exec.py` (polars executor), `si_verify.py` (target–decoy matching, relaxations) | Frozen as the prototype record (pass/fail/abstain on `qty.root` and `conditions`); reports in `eval/verify_{dev,test}.json`. |
-| Verification (new) | `verify/` | Phases 1–4: `reference.py`, `lint.py`, `executor.py`, `families.py`, `facts.py`, `verifier.py`, `specialize.py` (open-slot detectors), `additions.py` (phase 4b), `witness.py`, `run.py`, `derivability.py`. |
+| Verification (new) | `verify/` | Phases 1–4, 7: `reference.py`, `lint.py`, `executor.py`, `families.py`, `facts.py`, `verifier.py`, `specialize.py` (open-slot detectors), `additions.py` (phase 4b), `witness.py`, `run.py`, `derivability.py`, `mutate.py` (phase 7: mutation / metamorphic suite; `tests_real/test_verify_mutation.py` runs it on synthetic data). |
 | Pipeline / evaluation drivers | `run.py` (post-hoc extraction), `evaluate.py` (`EXTRACTORS`: displayed / v2 / v2llm), `check.py` (widget path) | All three still use `extract_vis` / `code_vis`. Unchanged until phase 5. |
 
 ## Data flow today (legacy)

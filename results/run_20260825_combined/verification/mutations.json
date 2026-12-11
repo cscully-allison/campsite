@@ -1,0 +1,613 @@
+{
+  "equivalent": [
+    {
+      "cond": "vis_c1",
+      "detail": "pool QUEUE_NAME",
+      "equivalence": "the chart also shows the mutated quantity (data:data-5a2df0c991294fa13fab5e96069907c9:ref)",
+      "field": "conditions",
+      "hyp": "H01",
+      "ref_source": "ir",
+      "variant": "pool_partition#0"
+    },
+    {
+      "cond": "vis_c1",
+      "detail": "pool QUEUE_NAME",
+      "equivalence": "the chart also shows the mutated quantity (data:data-5a2df0c991294fa13fab5e96069907c9:ref)",
+      "field": "conditions",
+      "hyp": "H01",
+      "ref_source": "nl",
+      "variant": "pool_partition#0"
+    },
+    {
+      "cond": "vis_c2",
+      "detail": "drop partition contains \"gpu\"",
+      "equivalence": "indistinguishable at the chart's precision (the reference's cells show as the same plotted values)",
+      "field": "conditions",
+      "hyp": "H19",
+      "ref_source": "nl",
+      "variant": "drop_filter#0"
+    },
+    {
+      "cond": "vis_c2",
+      "detail": "GPU_UTILIZATION_AVG: >= 98.5 \u2192 < 98.5",
+      "equivalence": "the chart also shows the mutated quantity (data:data-5036ea3aa69ecd36421c6b5f38c232d5:median_power)",
+      "field": "conditions",
+      "hyp": "H21",
+      "ref_source": "nl",
+      "variant": "complement#0"
+    }
+  ],
+  "false_alarms": [],
+  "metamorphic": {
+    "filter_stratify": {
+      "all": {
+        "false_alarm": 0,
+        "invariant": 4,
+        "n": 4
+      },
+      "vis_c1": {
+        "false_alarm": 0,
+        "invariant": 3,
+        "n": 3
+      },
+      "vis_c1/ir": {
+        "false_alarm": 0,
+        "invariant": 2,
+        "n": 2
+      },
+      "vis_c1/nl": {
+        "false_alarm": 0,
+        "invariant": 1,
+        "n": 1
+      },
+      "vis_c2": {
+        "false_alarm": 0,
+        "invariant": 1,
+        "n": 1
+      },
+      "vis_c2/nl": {
+        "false_alarm": 0,
+        "invariant": 1,
+        "n": 1
+      }
+    },
+    "identity": {
+      "all": {
+        "false_alarm": 0,
+        "invariant": 18,
+        "n": 18
+      },
+      "vis_c1": {
+        "false_alarm": 0,
+        "invariant": 12,
+        "n": 12
+      },
+      "vis_c1/ir": {
+        "false_alarm": 0,
+        "invariant": 6,
+        "n": 6
+      },
+      "vis_c1/nl": {
+        "false_alarm": 0,
+        "invariant": 6,
+        "n": 6
+      },
+      "vis_c2": {
+        "false_alarm": 0,
+        "invariant": 6,
+        "n": 6
+      },
+      "vis_c2/nl": {
+        "false_alarm": 0,
+        "invariant": 6,
+        "n": 6
+      }
+    },
+    "log1p_rank": {
+      "all": {
+        "false_alarm": 0,
+        "invariant": 3,
+        "n": 3
+      },
+      "vis_c1": {
+        "false_alarm": 0,
+        "invariant": 2,
+        "n": 2
+      },
+      "vis_c1/ir": {
+        "false_alarm": 0,
+        "invariant": 1,
+        "n": 1
+      },
+      "vis_c1/nl": {
+        "false_alarm": 0,
+        "invariant": 1,
+        "n": 1
+      },
+      "vis_c2": {
+        "false_alarm": 0,
+        "invariant": 1,
+        "n": 1
+      },
+      "vis_c2/nl": {
+        "false_alarm": 0,
+        "invariant": 1,
+        "n": 1
+      }
+    },
+    "unit_rescale": {
+      "all": {
+        "changed": 1,
+        "false_alarm": 0,
+        "invariant": 17,
+        "n": 18
+      },
+      "vis_c1": {
+        "false_alarm": 0,
+        "invariant": 12,
+        "n": 12
+      },
+      "vis_c1/ir": {
+        "false_alarm": 0,
+        "invariant": 6,
+        "n": 6
+      },
+      "vis_c1/nl": {
+        "false_alarm": 0,
+        "invariant": 6,
+        "n": 6
+      },
+      "vis_c2": {
+        "changed": 1,
+        "false_alarm": 0,
+        "invariant": 5,
+        "n": 6
+      },
+      "vis_c2/nl": {
+        "changed": 1,
+        "false_alarm": 0,
+        "invariant": 5,
+        "n": 6
+      }
+    },
+    "unrelated_element": {
+      "all": {
+        "false_alarm": 0,
+        "invariant": 18,
+        "n": 18
+      },
+      "vis_c1": {
+        "false_alarm": 0,
+        "invariant": 12,
+        "n": 12
+      },
+      "vis_c1/ir": {
+        "false_alarm": 0,
+        "invariant": 6,
+        "n": 6
+      },
+      "vis_c1/nl": {
+        "false_alarm": 0,
+        "invariant": 6,
+        "n": 6
+      },
+      "vis_c2": {
+        "false_alarm": 0,
+        "invariant": 6,
+        "n": 6
+      },
+      "vis_c2/nl": {
+        "false_alarm": 0,
+        "invariant": 6,
+        "n": 6
+      }
+    }
+  },
+  "missed": [],
+  "mutations": {
+    "complement": {
+      "all": {
+        "detected": 9,
+        "n": 9,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "equivalent": {
+        "n": 0,
+        "not_missed": null,
+        "sensitivity": null
+      },
+      "vis_c1": {
+        "detected": 6,
+        "n": 6,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/ir": {
+        "detected": 3,
+        "n": 3,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/nl": {
+        "detected": 3,
+        "n": 3,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2": {
+        "detected": 3,
+        "n": 3,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2/nl": {
+        "detected": 3,
+        "n": 3,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      }
+    },
+    "drop_filter": {
+      "all": {
+        "detected": 10,
+        "n": 10,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "equivalent": {
+        "n": 0,
+        "not_missed": null,
+        "sensitivity": null
+      },
+      "vis_c1": {
+        "detected": 6,
+        "n": 6,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/ir": {
+        "detected": 3,
+        "n": 3,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/nl": {
+        "detected": 3,
+        "n": 3,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2": {
+        "detected": 4,
+        "n": 4,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2/nl": {
+        "detected": 4,
+        "n": 4,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      }
+    },
+    "drop_from_chart": {
+      "all": {
+        "detected": 8,
+        "flagged": 1,
+        "n": 9,
+        "not_missed": 1.0,
+        "sensitivity": 0.889
+      },
+      "vis_c1": {
+        "detected": 4,
+        "flagged": 1,
+        "n": 5,
+        "not_missed": 1.0,
+        "sensitivity": 0.8
+      },
+      "vis_c1/ir": {
+        "detected": 2,
+        "n": 2,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/nl": {
+        "detected": 2,
+        "flagged": 1,
+        "n": 3,
+        "not_missed": 1.0,
+        "sensitivity": 0.667
+      },
+      "vis_c2": {
+        "detected": 4,
+        "n": 4,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2/nl": {
+        "detected": 4,
+        "n": 4,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      }
+    },
+    "hardcode_literal": {
+      "all": {
+        "detected": 8,
+        "flagged": 1,
+        "n": 9,
+        "not_missed": 1.0,
+        "sensitivity": 0.889
+      },
+      "vis_c1": {
+        "detected": 4,
+        "flagged": 1,
+        "n": 5,
+        "not_missed": 1.0,
+        "sensitivity": 0.8
+      },
+      "vis_c1/ir": {
+        "detected": 2,
+        "n": 2,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/nl": {
+        "detected": 2,
+        "flagged": 1,
+        "n": 3,
+        "not_missed": 1.0,
+        "sensitivity": 0.667
+      },
+      "vis_c2": {
+        "detected": 4,
+        "n": 4,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2/nl": {
+        "detected": 4,
+        "n": 4,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      }
+    },
+    "median_mean": {
+      "all": {
+        "detected": 12,
+        "flagged": 1,
+        "n": 13,
+        "not_missed": 1.0,
+        "sensitivity": 0.923
+      },
+      "vis_c1": {
+        "detected": 7,
+        "flagged": 1,
+        "n": 8,
+        "not_missed": 1.0,
+        "sensitivity": 0.875
+      },
+      "vis_c1/ir": {
+        "detected": 4,
+        "n": 4,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/nl": {
+        "detected": 3,
+        "flagged": 1,
+        "n": 4,
+        "not_missed": 1.0,
+        "sensitivity": 0.75
+      },
+      "vis_c2": {
+        "detected": 5,
+        "n": 5,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2/nl": {
+        "detected": 5,
+        "n": 5,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      }
+    },
+    "open_slot": {
+      "all": {
+        "detected": 34,
+        "n": 34,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1": {
+        "detected": 25,
+        "n": 25,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/ir": {
+        "detected": 15,
+        "n": 15,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/nl": {
+        "detected": 10,
+        "n": 10,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2": {
+        "detected": 9,
+        "n": 9,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2/nl": {
+        "detected": 9,
+        "n": 9,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      }
+    },
+    "pool_partition": {
+      "all": {
+        "detected": 2,
+        "n": 2,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "equivalent": {
+        "n": 0,
+        "not_missed": null,
+        "sensitivity": null
+      },
+      "vis_c2": {
+        "detected": 2,
+        "n": 2,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2/nl": {
+        "detected": 2,
+        "n": 2,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      }
+    },
+    "print_not_plot": {
+      "all": {
+        "detected": 8,
+        "flagged": 1,
+        "n": 9,
+        "not_missed": 1.0,
+        "sensitivity": 0.889
+      },
+      "vis_c1": {
+        "detected": 4,
+        "flagged": 1,
+        "n": 5,
+        "not_missed": 1.0,
+        "sensitivity": 0.8
+      },
+      "vis_c1/ir": {
+        "detected": 2,
+        "n": 2,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/nl": {
+        "detected": 2,
+        "flagged": 1,
+        "n": 3,
+        "not_missed": 1.0,
+        "sensitivity": 0.667
+      },
+      "vis_c2": {
+        "detected": 4,
+        "n": 4,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2/nl": {
+        "detected": 4,
+        "n": 4,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      }
+    },
+    "swap_family": {
+      "all": {
+        "detected": 3,
+        "n": 3,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1": {
+        "detected": 2,
+        "n": 2,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/ir": {
+        "detected": 1,
+        "n": 1,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/nl": {
+        "detected": 1,
+        "n": 1,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2": {
+        "detected": 1,
+        "n": 1,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2/nl": {
+        "detected": 1,
+        "n": 1,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      }
+    }
+  },
+  "scope": {
+    "code_side": true,
+    "code_side_skipped_datasets": [
+      "GPU Node"
+    ],
+    "hyps": [
+      "H01",
+      "H05",
+      "H08",
+      "H09",
+      "H12",
+      "H14",
+      "H19",
+      "H21",
+      "H23",
+      "H31"
+    ],
+    "ops": "all",
+    "reference": "both"
+  },
+  "suite_version": "mutate-v1",
+  "totals": {
+    "all": {
+      "changed_variants": 1,
+      "control_variants": 61,
+      "detected": 94,
+      "false_alarm_rate": 0.0,
+      "false_alarm_variants": 0,
+      "flagged": 4,
+      "mutation_cells": 98,
+      "sensitivity": 0.959
+    },
+    "vis_c1": {
+      "changed_variants": 0,
+      "control_variants": 41,
+      "detected": 58,
+      "false_alarm_rate": 0.0,
+      "false_alarm_variants": 0,
+      "flagged": 4,
+      "mutation_cells": 62,
+      "sensitivity": 0.935
+    },
+    "vis_c2": {
+      "changed_variants": 1,
+      "control_variants": 20,
+      "detected": 36,
+      "false_alarm_rate": 0.0,
+      "false_alarm_variants": 0,
+      "mutation_cells": 36,
+      "sensitivity": 1.0
+    }
+  },
+  "verifier_version": "verify-v3"
+}

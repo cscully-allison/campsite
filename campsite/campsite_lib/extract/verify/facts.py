@@ -326,8 +326,12 @@ def current_hashes(art: Path, dataset: str, fp_cache: Optional[dict] = None) -> 
 
 
 def build_facts(run_dir: Path, hyp: str, cond: str, dataset: str, *, retrace: bool = False,
-                sample: Optional[dict] = None, fp_cache: Optional[dict] = None, df_cache: Optional[dict] = None) -> dict:
-    """Build (and persist) the VisFacts record for one artifact."""
+                sample: Optional[dict] = None, fp_cache: Optional[dict] = None, df_cache: Optional[dict] = None,
+                spec_from_trace: bool = False) -> dict:
+    """Build (and persist) the VisFacts record for one artifact.
+
+    ``spec_from_trace``: the artifact has no stored chart yet (a constructed variant, phase 7);
+    the executed spec is written as its ``vega_lite.json`` and then serves as the stored chart."""
     run_dir = Path(run_dir)
     art = run_dir / COND_BASE[cond] / hyp
     sample = DEFAULT_SAMPLE if sample is None else sample
@@ -336,7 +340,11 @@ def build_facts(run_dir: Path, hyp: str, cond: str, dataset: str, *, retrace: bo
     if not (art / "visualization.py").exists():
         rec["error"] = "no visualization.py"
         return rec
-    rec["hashes"] = current_hashes(art, dataset, fp_cache)
+    if spec_from_trace:
+        for name in SPEC_FILES:
+            (art / name).unlink(missing_ok=True)
+    else:
+        rec["hashes"] = current_hashes(art, dataset, fp_cache)
     sf = spec_file(art)
     disk = json.loads(sf.read_text(encoding="utf-8")) if sf else {}
     # v3 needs the computed pool, which only a fresh trace gives: always trace (``retrace`` is
@@ -356,6 +364,11 @@ def build_facts(run_dir: Path, hyp: str, cond: str, dataset: str, *, retrace: bo
                              ir_text=ir_path.read_text(encoding="utf-8") if cond == "vis_c1" and ir_path.exists() else "",
                              disk_spec=disk, keep_spec=True, keep_values=True)
     executed = legacy.pop("executed_spec", None)
+    if spec_from_trace:
+        if executed:
+            (art / SPEC_FILES[0]).write_text(json.dumps(executed, sort_keys=True, ensure_ascii=False), encoding="utf-8")
+            disk = executed
+        rec["hashes"] = current_hashes(art, dataset, fp_cache)
     computed = legacy.pop("computed_values", {"families": [], "truncated": False})
     literals = legacy.pop("code_literals", [])
     rec["traced"] = True

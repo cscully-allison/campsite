@@ -11,7 +11,7 @@ LLMClient = Union[ChatOpenAI, ChatAnthropic]
 LOGFILE = "./log.txt"
 
 # Active model per provider — change the model here; everything else reads it
-ANTHROPIC_MODEL = "claude-opus-5"
+ANTHROPIC_MODEL = "claude-sonnet-5"
 OPENAI_MODEL = "gpt-5-nano"
 
 # Models that do not accept the temperature parameter
