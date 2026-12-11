@@ -1,0 +1,1400 @@
+{
+ "calls": [
+  {
+   "args": [
+    "queue_wait WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+    "queue_wait WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>"
+   ],
+   "columns": [
+    "queue_wait"
+   ],
+   "family": "mann_whitney_u",
+   "formula": null,
+   "groups": [],
+   "interval": false,
+   "kind": "test",
+   "kwargs": {},
+   "line": 38,
+   "module": "statsmodels.stats.nonparametric",
+   "name": "rank_compare_2indep",
+   "outputs": {
+    "pvalue": 0.0,
+    "statistic": -223.71844838961292
+   }
+  }
+ ],
+ "code_literals": [
+  -640.0,
+  -380.0,
+  -201.0,
+  -13.0,
+  -12.0,
+  -11.0,
+  -6.0,
+  -4.0,
+  -2.5,
+  -2.0,
+  -1.0,
+  -0.99,
+  -0.93,
+  -0.922936,
+  -0.87,
+  -0.81,
+  -0.030006,
+  -0.01,
+  -1e-300,
+  0.0,
+  1e-300,
+  0.01,
+  0.030006,
+  0.81,
+  0.87,
+  0.922936,
+  0.93,
+  0.99,
+  1.0,
+  2.0,
+  2.5,
+  4.0,
+  6.0,
+  11.0,
+  12.0,
+  13.0,
+  201.0,
+  380.0,
+  640.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR @L37": {
+    "agg": "COUNT",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 37,
+    "n": 2
+   },
+   "computed:10:test:statistic(queue_wait)@L38": {
+    "agg": "statistic",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "statistic(queue_wait)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 38,
+    "n": 1
+   },
+   "computed:1:aggregate:COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR @L57": {
+    "agg": "COUNT",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 57,
+    "n": 2
+   },
+   "computed:2:aggregate:COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR @L67": {
+    "agg": "COUNT",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 67,
+    "n": 2
+   },
+   "computed:3:aggregate:COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR @L79": {
+    "agg": "COUNT",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 79,
+    "n": 2
+   },
+   "computed:4:aggregate:COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR @L85": {
+    "agg": "COUNT",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 85,
+    "n": 2
+   },
+   "computed:5:aggregate:COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR @L143": {
+    "agg": "COUNT",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 143,
+    "n": 2
+   },
+   "computed:6:aggregate:MEDIAN(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR@L77": {
+    "agg": "MEDIAN",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "MEDIAN(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 77,
+    "n": 2
+   },
+   "computed:7:aggregate:MEDIAN(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR@L78": {
+    "agg": "MEDIAN",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "MEDIAN(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 78,
+    "n": 2
+   },
+   "computed:8:aggregate:PERCENTILE(queue_wait, 0) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030@L59": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "PERCENTILE(queue_wait, 0) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 59,
+    "n": 360
+   },
+   "computed:9:test:pvalue(queue_wait)@L38": {
+    "agg": "pvalue",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "pvalue(queue_wait)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 38,
+    "n": 1
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "acbb1e66011688771b4992389b2c55b3884a8b8ce3ad6788e7cd5f84f39d07f1",
+  "spec": "78fef17b37a8fb1545afbf8cdc8bf82032cd7641032798f2dc30a83222a39ea6",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H18",
+ "legacy": {
+  "datasets": {
+   "data-2284acb9d3241ba1d42bc556e9c989d4": {
+    "chart_line": 150,
+    "columns": {
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "ypos": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.81, 0.87, 0.93, 0.99]",
+       "kind": "literal",
+       "values": [
+        0.81,
+        0.87,
+        0.93,
+        0.99
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 4
+   },
+   "data-6e42b8b272a1bb4eec5a663e4a83c5cf": {
+    "chart_line": 124,
+    "columns": {
+     "eff_group": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "eff_group"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "log10_queue_wait": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "log10_queue_wait"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "median_queue_wait_seconds": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 59,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "PERCENTILE(queue_wait, 0.5) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": 0.5,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "n_jobs": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 37,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 2
+   },
+   "data-fb6ab3df1ecd98a886194d5e7919e1f5": {
+    "chart_line": 95,
+    "columns": {
+     "cumulative_proportion": {
+      "coverage": 0.005,
+      "group_keys": [],
+      "group_values": [],
+      "line": 59,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "PERCENTILE(queue_wait, 0) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": 0.0,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "eff_group": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "eff_group"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "log10_queue_wait": {
+      "coverage": 0.022,
+      "group_keys": [],
+      "group_values": [],
+      "line": 59,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "PERCENTILE(queue_wait, 0) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": 0.0,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "n_jobs": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 37,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "queue_wait_seconds": {
+      "coverage": 0.027,
+      "group_keys": [],
+      "group_values": [],
+      "line": 59,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "PERCENTILE(queue_wait, 0.06) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": 0.06,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 402
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "cpu_eff",
+    "kind": "derive_column",
+    "line": 17,
+    "lineage": "cpu_eff"
+   },
+   {
+    "column": "queue_wait",
+    "kind": "derive_column",
+    "line": 18,
+    "lineage": "queue_wait"
+   },
+   {
+    "column": "state_simple",
+    "kind": "derive_column",
+    "line": 19,
+    "lineage": "state_simple"
+   },
+   {
+    "kind": "filter",
+    "line": 22,
+    "pred": "state_simple = 'COMPLETED'"
+   },
+   {
+    "kind": "filter",
+    "line": 23,
+    "pred": "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)"
+   },
+   {
+    "false": "High cpu_eff (>= 0.922936)",
+    "kind": "label",
+    "line": 25,
+    "pred": "cpu_eff <= 0.030006",
+    "true": "Low cpu_eff (<= 0.030006)"
+   },
+   {
+    "column": "eff_group",
+    "kind": "derive_column",
+    "line": 25,
+    "lineage": "?"
+   },
+   {
+    "kind": "filter",
+    "line": 31,
+    "pred": "<mask>"
+   },
+   {
+    "kind": "filter",
+    "line": 32,
+    "pred": "<mask>"
+   },
+   {
+    "args": [
+     "queue_wait WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+     "queue_wait WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>"
+    ],
+    "columns": [
+     "queue_wait"
+    ],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {},
+    "line": 38,
+    "module": "statsmodels.stats.nonparametric",
+    "name": "rank_compare_2indep",
+    "outputs": {
+     "pvalue": 0.0,
+     "statistic": -223.71844838961292
+    }
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-fb6ab3df1ecd98a886194d5e7919e1f5",
+    "field": "log10_queue_wait",
+    "lineage": {
+     "coverage": 0.022,
+     "group_keys": [],
+     "group_values": [],
+     "line": 59,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "queue_wait"
+      ],
+      "describe": "PERCENTILE(queue_wait, 0) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+      "filters": [
+       "state_simple = 'COMPLETED'",
+       "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+       "<mask>"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": 0.0,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-fb6ab3df1ecd98a886194d5e7919e1f5",
+    "field": "cumulative_proportion",
+    "lineage": {
+     "coverage": 0.005,
+     "group_keys": [],
+     "group_values": [],
+     "line": 59,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "queue_wait"
+      ],
+      "describe": "PERCENTILE(queue_wait, 0) WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+      "filters": [
+       "state_simple = 'COMPLETED'",
+       "(cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936)",
+       "<mask>"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": 0.0,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-6e42b8b272a1bb4eec5a663e4a83c5cf",
+    "field": "log10_queue_wait",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "log10_queue_wait"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "reference-series",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-2284acb9d3241ba1d42bc556e9c989d4",
+    "field": "ypos",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.81, 0.87, 0.93, 0.99]",
+      "kind": "literal",
+      "values": [
+       0.81,
+       0.87,
+       0.93,
+       0.99
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "text",
+    "unit": "$.layer[2]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.04,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 10,
+     "tests": [],
+     "text": "1. Apply the hypothesis predicate"
+    },
+    {
+     "leaked": true,
+     "line": 11,
+     "tests": [],
+     "text": "state_simple = \"COMPLETED\" AND (cpu_eff <= 0.030006 OR cpu_eff >= 0.922936)"
+    },
+    {
+     "leaked": false,
+     "line": 12,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 34,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 35,
+     "tests": [
+      "mann-whitney"
+     ],
+     "text": "2. Mann-Whitney U (rank based two-sample test) via statsmodels"
+    },
+    {
+     "leaked": false,
+     "line": 36,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 40,
+     "tests": [],
+     "text": "probability that a random Low job waits longer than a random High job"
+    },
+    {
+     "leaked": false,
+     "line": 48,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 49,
+     "tests": [],
+     "text": "3. Build empirical CDF curves (subsample the quantile grid for speed)"
+    },
+    {
+     "leaked": false,
+     "line": 50,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    }
+   ],
+   "leaked_lines": [
+    11,
+    27,
+    28,
+    54,
+    55,
+    82,
+    83,
+    90
+   ],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 35,
+     "tests": [
+      "mann-whitney"
+     ],
+     "text": "2. Mann-Whitney U (rank based two-sample test) via statsmodels"
+    },
+    {
+     "leaked": false,
+     "line": 166,
+     "tests": [
+      "mann-whitney"
+     ],
+     "text": "Empirical CDFs of queue_wait; dashed rules = group medians; Mann-Whitney U p-value tested against 0.01"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     "queue_wait WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>",
+     "queue_wait WHERE state_simple = 'COMPLETED' AND (cpu_eff <= 0.030006) OR (cpu_eff >= 0.922936) AND <mask>"
+    ],
+    "columns": [
+     "queue_wait"
+    ],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {},
+    "line": 38,
+    "module": "statsmodels.stats.nonparametric",
+    "name": "rank_compare_2indep",
+    "outputs": {
+     "pvalue": 0.0,
+     "statistic": -223.71844838961292
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Do queue waits differ between the low- and high-CPU-efficiency tails of COMPLETED jobs? Empirical CDFs of queue_wait; dashed rules = group medians; Mann-Whitney U p-value tested against 0.01"
+    },
+    {
+     "source": "color.title@$.layer[0]",
+     "text": "CPU-efficiency tail group"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Queue wait  [log10(seconds + 1)]"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "Empirical cumulative proportion of jobs"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[0]",
+     "text": "Group"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[1]",
+     "text": "Queue wait (s)"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[2]",
+     "text": "Cum. proportion"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[3]",
+     "text": "n jobs"
+    },
+    {
+     "source": "title@$.layer[1].encoding.tooltip[1]",
+     "text": "Median wait (s)"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "Mann-Whitney U (rank test) on queue_wait, COMPLETED jobs, cpu_eff tails:  p < 1e-300"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "Hypothesis p < 0.01  ->  SUPPORTED"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "P(Low-eff job waits longer than High-eff job) = 0.200   (0.5 = no difference)"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "n(low) = 34,185    n(high) = 107,704"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "fallback: last data view",
+     "title": "Do queue waits differ between the low- and high-CPU-efficiency tails of COMPLETED jobs? Empirical CDFs of queue_wait; dashed rules = group medians; Mann-Whitney U p-value tested against 0.01",
+     "units": [
+      {
+       "data": "data-fb6ab3df1ecd98a886194d5e7919e1f5",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "eff_group",
+         "title": "CPU-efficiency tail group",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "eff_group",
+          "title": "Group",
+          "type": "nominal"
+         },
+         {
+          "field": "queue_wait_seconds",
+          "format": ",.0f",
+          "title": "Queue wait (s)",
+          "type": "quantitative"
+         },
+         {
+          "field": "cumulative_proportion",
+          "format": ".3f",
+          "title": "Cum. proportion",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_jobs",
+          "format": ",",
+          "title": "n jobs",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "log10_queue_wait",
+         "title": "Queue wait  [log10(seconds + 1)]",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "cumulative_proportion",
+         "title": "Empirical cumulative proportion of jobs",
+         "type": "quantitative"
+        }
+       },
+       "mark": "line",
+       "n_rows": 402,
+       "path": "$.layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-6e42b8b272a1bb4eec5a663e4a83c5cf",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "eff_group",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "eff_group",
+          "title": "Group",
+          "type": "nominal"
+         },
+         {
+          "field": "median_queue_wait_seconds",
+          "format": ",.0f",
+          "title": "Median wait (s)",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_jobs",
+          "format": ",",
+          "title": "n jobs",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "log10_queue_wait",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 2,
+       "path": "$.layer[1]",
+       "role": "reference-series"
+      },
+      {
+       "data": "data-2284acb9d3241ba1d42bc556e9c989d4",
+       "datum": {
+        "x": 12
+       },
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {},
+        "y": {
+         "field": "ypos",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 4,
+       "path": "$.layer[2]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "const:datum": {
+   "status": "literal",
+   "values": [
+    [
+     12.0,
+     "literal"
+    ]
+   ]
+  },
+  "data:data-2284acb9d3241ba1d42bc556e9c989d4:ypos": {
+   "status": "literal"
+  },
+  "data:data-6e42b8b272a1bb4eec5a663e4a83c5cf:log10_queue_wait": {
+   "status": "unknown"
+  },
+  "data:data-6e42b8b272a1bb4eec5a663e4a83c5cf:median_queue_wait_seconds": {
+   "status": "computed"
+  },
+  "data:data-6e42b8b272a1bb4eec5a663e4a83c5cf:n_jobs": {
+   "status": "computed"
+  },
+  "data:data-fb6ab3df1ecd98a886194d5e7919e1f5:cumulative_proportion": {
+   "status": "computed"
+  },
+  "data:data-fb6ab3df1ecd98a886194d5e7919e1f5:log10_queue_wait": {
+   "status": "computed"
+  },
+  "data:data-fb6ab3df1ecd98a886194d5e7919e1f5:n_jobs": {
+   "status": "computed"
+  },
+  "data:data-fb6ab3df1ecd98a886194d5e7919e1f5:queue_wait_seconds": {
+   "status": "computed"
+  },
+  "text:data-2284acb9d3241ba1d42bc556e9c989d4:label": {
+   "status": "unknown",
+   "values": [
+    [
+     0.2,
+     "unknown"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     107.0,
+     "unknown"
+    ],
+    [
+     185.0,
+     "unknown"
+    ],
+    [
+     704.0,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "const:datum": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-2284acb9d3241ba1d42bc556e9c989d4:ypos": {
+   "kind": "exact",
+   "n": 4
+  },
+  "data:data-6e42b8b272a1bb4eec5a663e4a83c5cf:log10_queue_wait": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-6e42b8b272a1bb4eec5a663e4a83c5cf:median_queue_wait_seconds": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-6e42b8b272a1bb4eec5a663e4a83c5cf:n_jobs": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-fb6ab3df1ecd98a886194d5e7919e1f5:cumulative_proportion": {
+   "kind": "exact",
+   "n": 400
+  },
+  "data:data-fb6ab3df1ecd98a886194d5e7919e1f5:log10_queue_wait": {
+   "kind": "exact",
+   "n": 393
+  },
+  "data:data-fb6ab3df1ecd98a886194d5e7919e1f5:n_jobs": {
+   "kind": "exact",
+   "n": 402
+  },
+  "data:data-fb6ab3df1ecd98a886194d5e7919e1f5:queue_wait_seconds": {
+   "kind": "exact",
+   "n": 393
+  },
+  "text:data-2284acb9d3241ba1d42bc556e9c989d4:label": {
+   "kind": "rounded",
+   "n": 5
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Do queue waits differ between the low- and high-CPU-efficiency tails of COMPLETED jobs? Empirical CDFs of queue_wait; dashed rules = group medians; Mann-Whitney U p-value tested against 0.01"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "CPU-efficiency tail group"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Queue wait  [log10(seconds + 1)]"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Empirical cumulative proportion of jobs"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[0]",
+    "text": "Group"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "Queue wait (s)"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "Cum. proportion"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[3]",
+    "text": "n jobs"
+   },
+   {
+    "source": "title@$.layer[1].encoding.tooltip[1]",
+    "text": "Median wait (s)"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "Mann-Whitney U (rank test) on queue_wait, COMPLETED jobs, cpu_eff tails:  p < 1e-300"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "Hypothesis p < 0.01  ->  SUPPORTED"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "P(Low-eff job waits longer than High-eff job) = 0.200   (0.5 = no difference)"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "n(low) = 34,185    n(high) = 107,704"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Do queue waits differ between the low- and high-CPU-efficiency tails of COMPLETED jobs? Empirical CDFs of queue_wait; dashed rules = group medians; Mann-Whitney U p-value tested against 0.01",
+    "units": [
+     {
+      "data": "data-fb6ab3df1ecd98a886194d5e7919e1f5",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "eff_group",
+        "title": "CPU-efficiency tail group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "eff_group",
+         "title": "Group",
+         "type": "nominal"
+        },
+        {
+         "field": "queue_wait_seconds",
+         "format": ",.0f",
+         "title": "Queue wait (s)",
+         "type": "quantitative"
+        },
+        {
+         "field": "cumulative_proportion",
+         "format": ".3f",
+         "title": "Cum. proportion",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_jobs",
+         "format": ",",
+         "title": "n jobs",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "log10_queue_wait",
+        "title": "Queue wait  [log10(seconds + 1)]",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "cumulative_proportion",
+        "title": "Empirical cumulative proportion of jobs",
+        "type": "quantitative"
+       }
+      },
+      "mark": "line",
+      "n_rows": 402,
+      "path": "$.layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-6e42b8b272a1bb4eec5a663e4a83c5cf",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "eff_group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "eff_group",
+         "title": "Group",
+         "type": "nominal"
+        },
+        {
+         "field": "median_queue_wait_seconds",
+         "format": ",.0f",
+         "title": "Median wait (s)",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_jobs",
+         "format": ",",
+         "title": "n jobs",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "log10_queue_wait",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 2,
+      "path": "$.layer[1]",
+      "role": "reference-series"
+     },
+     {
+      "data": "data-2284acb9d3241ba1d42bc556e9c989d4",
+      "datum": {
+       "x": 12
+      },
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {
+        "field": "ypos",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 4,
+      "path": "$.layer[2]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-2284acb9d3241ba1d42bc556e9c989d4": "data-2284acb9d3241ba1d42bc556e9c989d4",
+  "data-6e42b8b272a1bb4eec5a663e4a83c5cf": "data-6e42b8b272a1bb4eec5a663e4a83c5cf",
+  "data-fb6ab3df1ecd98a886194d5e7919e1f5": "data-fb6ab3df1ecd98a886194d5e7919e1f5"
+ },
+ "tables": {
+  "data-2284acb9d3241ba1d42bc556e9c989d4": {
+   "columns": {
+    "label": "str",
+    "ypos": "number"
+   },
+   "n_rows": 4
+  },
+  "data-6e42b8b272a1bb4eec5a663e4a83c5cf": {
+   "columns": {
+    "eff_group": "str",
+    "log10_queue_wait": "number",
+    "median_queue_wait_seconds": "number",
+    "n_jobs": "number"
+   },
+   "n_rows": 2
+  },
+  "data-fb6ab3df1ecd98a886194d5e7919e1f5": {
+   "columns": {
+    "cumulative_proportion": "number",
+    "eff_group": "str",
+    "log10_queue_wait": "number",
+    "n_jobs": "number",
+    "queue_wait_seconds": "number"
+   },
+   "n_rows": 402
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 2,
+   "source": "title@$",
+   "text": "Do queue waits differ between the low- and high-CPU-efficiency tails of COMPLETED jobs? Empirical CDFs of queue_wait; dashed rules = group medians; Mann-Whitney U p-value tested against 0.01",
+   "value": 0.01
+  },
+  {
+   "decimals": 0,
+   "source": "x.title@$.layer[0]",
+   "text": "Queue wait  [log10(seconds + 1)]",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "Mann-Whitney U (rank test) on queue_wait, COMPLETED jobs, cpu_eff tails:  p < 1e-300",
+   "value": 1e-300
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "Hypothesis p < 0.01  ->  SUPPORTED",
+   "value": 0.01
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[2]",
+   "text": "P(Low-eff job waits longer than High-eff job) = 0.200   (0.5 = no difference)",
+   "value": 0.2
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[2]",
+   "text": "P(Low-eff job waits longer than High-eff job) = 0.200   (0.5 = no difference)",
+   "value": 0.5
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "n(low) = 34,185    n(high) = 107,704",
+   "value": 34.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "n(low) = 34,185    n(high) = 107,704",
+   "value": 185.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "n(low) = 34,185    n(high) = 107,704",
+   "value": 107.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "n(low) = 34,185    n(high) = 107,704",
+   "value": 704.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Queue wait  [log10(seconds + 1)]",
+   "value": 1.0
+  },
+  {
+   "decimals": 2,
+   "source": "subtitle",
+   "text": "Empirical CDFs of queue_wait; dashed rules = group medians; Mann-Whitney U p-value tested against 0.01",
+   "value": 0.01
+  }
+ ],
+ "traced": true
+}

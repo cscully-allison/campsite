@@ -1,0 +1,1410 @@
+{
+ "calls": [],
+ "code_literals": [
+  -20000.0,
+  -1000.0,
+  -620.0,
+  -260.0,
+  -97.5,
+  -6.0,
+  -4.0,
+  -2.5,
+  -2.0,
+  -1.0,
+  0.0,
+  1.0,
+  2.0,
+  2.5,
+  4.0,
+  6.0,
+  97.5,
+  260.0,
+  620.0,
+  1000.0,
+  20000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug@L15": {
+    "agg": "MEDIAN",
+    "columns": [
+     "QUEUED_WAIT_SECONDS"
+    ],
+    "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+    "filters": [
+     "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 15,
+    "n": 1
+   },
+   "computed:1:aggregate:MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug@L27": {
+    "agg": "MEDIAN",
+    "columns": [
+     "QUEUED_WAIT_SECONDS"
+    ],
+    "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=debug",
+    "filters": [
+     "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+    ],
+    "groups": 5,
+    "kind": "aggregate",
+    "line": 27,
+    "n": 5
+   },
+   "computed:2:aggregate:PERCENTILE(MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, @L28": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "QUEUED_WAIT_SECONDS"
+    ],
+    "describe": "PERCENTILE(MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=debug [resampled]) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=debug [resampled]",
+    "filters": [
+     "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+    ],
+    "groups": 5,
+    "kind": "aggregate",
+    "line": 28,
+    "n": 10
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "Aurora",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "08caab132205288f810264326feabd9326d76ff4d6c8ba995899522b4d600149",
+  "dataset_rows": 735560,
+  "script": "4ea34d38d690742e46078e3da76edcf0edc1cecebcb744f1e902e753c4c79a32",
+  "spec": "207fd85247c262b8ffaea3068d06f81532fde9bc1ec10160edc323e35a1371eb",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H01",
+ "legacy": {
+  "datasets": {
+   "data-4fbc485c54c7ef686d735f867d69ddb3": {
+    "chart_line": 48,
+    "columns": {
+     "QUEUE_NAME": {
+      "coverage": 1.0,
+      "line": 48,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "QUEUE_NAME"
+       ],
+       "describe": "QUEUE_NAME",
+       "filters": [],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "ci_high": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 28,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "QUEUED_WAIT_SECONDS"
+       ],
+       "describe": "PERCENTILE(MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} [resampled]) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} [resampled]",
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "inner": {
+        "agg": "MEDIAN",
+        "columns": [
+         "QUEUED_WAIT_SECONDS"
+        ],
+        "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} [resampled]",
+        "filters": [
+         "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+        ],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": true,
+        "transform": []
+       },
+       "kind": "aggregate",
+       "q": 97.5,
+       "resampled": true,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_low": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 28,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "QUEUED_WAIT_SECONDS"
+       ],
+       "describe": "PERCENTILE(MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} [resampled]) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} [resampled]",
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "inner": {
+        "agg": "MEDIAN",
+        "columns": [
+         "QUEUED_WAIT_SECONDS"
+        ],
+        "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} [resampled]",
+        "filters": [
+         "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+        ],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": true,
+        "transform": []
+       },
+       "kind": "aggregate",
+       "q": 2.5,
+       "resampled": true,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "diff_from_pooled": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "line": 15,
+      "lineage": {
+       "agg": "MEDIAN",
+       "arithmetic": "difference",
+       "columns": [
+        "QUEUED_WAIT_SECONDS"
+       ],
+       "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "operands": [
+        {
+         "agg": "MEDIAN",
+         "columns": [
+          "QUEUED_WAIT_SECONDS"
+         ],
+         "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=tiny",
+         "filters": [
+          "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+         ],
+         "group": [
+          [
+           "QUEUE_NAME",
+           "tiny"
+          ]
+         ],
+         "kind": "aggregate",
+         "q": null,
+         "resampled": false,
+         "transform": []
+        },
+        {
+         "agg": "MEDIAN",
+         "columns": [
+          "QUEUED_WAIT_SECONDS"
+         ],
+         "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+         "filters": [
+          "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+         ],
+         "group": [],
+         "kind": "aggregate",
+         "q": null,
+         "resampled": false,
+         "transform": []
+        }
+       ],
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     },
+     "median_label": {
+      "coverage": 1.0,
+      "line": 48,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "((? + ?) + ?)",
+       "detail": {
+        "expr": "((? + ?) + ?)"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "expr",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried-expr"
+     },
+     "median_wait": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 27,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [
+        "QUEUED_WAIT_SECONDS"
+       ],
+       "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "n_jobs": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "n_jobs"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 5
+   },
+   "data-5a2df0c991294fa13fab5e96069907c9": {
+    "chart_line": 77,
+    "columns": {
+     "ref": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 15,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [
+        "QUEUED_WAIT_SECONDS"
+       ],
+       "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "filter",
+    "line": 8,
+    "pred": "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+   },
+   {
+    "column": "QUEUED_WAIT_SECONDS",
+    "kind": "derive_column",
+    "line": 9,
+    "lineage": "QUEUED_WAIT_SECONDS WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+   },
+   {
+    "kind": "aggregate",
+    "line": 15,
+    "of": "QUEUED_WAIT_SECONDS WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+    "op": "MEDIAN"
+   },
+   {
+    "by": [
+     "QUEUE_NAME"
+    ],
+    "kind": "groupby",
+    "line": 21
+   },
+   {
+    "kind": "random",
+    "line": 25,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 26,
+    "of": "QUEUED_WAIT_SECONDS WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=debug [resampled]",
+    "op": "MEDIAN",
+    "resampled": true
+   },
+   {
+    "kind": "random",
+    "line": 25,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 26,
+    "of": "QUEUED_WAIT_SECONDS WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=diag [resampled]",
+    "op": "MEDIAN",
+    "resampled": true
+   },
+   {
+    "kind": "random",
+    "line": 25,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 26,
+    "of": "QUEUED_WAIT_SECONDS WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=lustre_scaling [resampled]",
+    "op": "MEDIAN",
+    "resampled": true
+   },
+   {
+    "kind": "random",
+    "line": 25,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 26,
+    "of": "QUEUED_WAIT_SECONDS WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=nre-priority [resampled]",
+    "op": "MEDIAN",
+    "resampled": true
+   },
+   {
+    "kind": "random",
+    "line": 25,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 26,
+    "of": "QUEUED_WAIT_SECONDS WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=tiny [resampled]",
+    "op": "MEDIAN",
+    "resampled": true
+   },
+   {
+    "false": "Not distinguishable",
+    "kind": "label",
+    "line": 39,
+    "pred": "(ci_low > 114.0) OR (ci_high < 114.0)",
+    "true": "Differs (95% CI excludes reference)"
+   },
+   {
+    "column": "differs_from_reference",
+    "kind": "derive_column",
+    "line": 39,
+    "lineage": "?"
+   },
+   {
+    "column": "median_label",
+    "kind": "derive_column",
+    "line": 44,
+    "lineage": "((? + ?) + ?)"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-4fbc485c54c7ef686d735f867d69ddb3",
+    "field": "median_wait",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ],
+     "line": 27,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "QUEUED_WAIT_SECONDS"
+      ],
+      "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-4fbc485c54c7ef686d735f867d69ddb3",
+    "field": "ci_low",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ],
+     "line": 28,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "QUEUED_WAIT_SECONDS"
+      ],
+      "describe": "PERCENTILE(MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} [resampled]) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} [resampled]",
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "inner": {
+       "agg": "MEDIAN",
+       "columns": [
+        "QUEUED_WAIT_SECONDS"
+       ],
+       "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} [resampled]",
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": true,
+       "transform": []
+      },
+      "kind": "aggregate",
+      "q": 2.5,
+      "resampled": true,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-4fbc485c54c7ef686d735f867d69ddb3",
+    "field": "ci_high",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ],
+     "line": 28,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "QUEUED_WAIT_SECONDS"
+      ],
+      "describe": "PERCENTILE(MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} [resampled]) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} [resampled]",
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "inner": {
+       "agg": "MEDIAN",
+       "columns": [
+        "QUEUED_WAIT_SECONDS"
+       ],
+       "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} [resampled]",
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": true,
+       "transform": []
+      },
+      "kind": "aggregate",
+      "q": 97.5,
+      "resampled": true,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-5a2df0c991294fa13fab5e96069907c9",
+    "field": "ref",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 15,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "QUEUED_WAIT_SECONDS"
+      ],
+      "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "reference",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-4fbc485c54c7ef686d735f867d69ddb3",
+    "field": "median_wait",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ],
+     "line": 27,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "QUEUED_WAIT_SECONDS"
+      ],
+      "describe": "MEDIAN(QUEUED_WAIT_SECONDS) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[3]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": true,
+  "seconds": 0.85,
+  "static": {
+   "comments": [
+    {
+     "leaked": true,
+     "line": 12,
+     "tests": [],
+     "text": "Reference value for the underspecified referent (ᚦ): the pooled median across"
+    },
+    {
+     "leaked": true,
+     "line": 13,
+     "tests": [],
+     "text": "all five queues. The hypothesis MEDIAN(QUEUED_WAIT_SECONDS) != ᚦ ACROSS queues"
+    },
+    {
+     "leaked": false,
+     "line": 14,
+     "tests": [],
+     "text": "is evaluated by asking whether each queue's median differs from this reference."
+    },
+    {
+     "leaked": false,
+     "line": 17,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "Bootstrap CIs for each queue median (nonparametric uncertainty on the median)"
+    },
+    {
+     "leaked": false,
+     "line": 24,
+     "tests": [],
+     "text": "cap resample size for very large groups to keep it tractable"
+    }
+   ],
+   "leaked_lines": [
+    12,
+    13,
+    86
+   ],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 17,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "Bootstrap CIs for each queue median (nonparametric uncertainty on the median)"
+    }
+   ]
+  },
+  "tests": [],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Median queued wait by queue vs. reference (pooled) median Hypothesis: MEDIAN(QUEUED_WAIT_SECONDS) != ᚦ ACROSS EACH(QUEUE_NAME) Reference pooled median = 114.0 s; bars show 95% bootstrap CIs of each queue median"
+    },
+    {
+     "source": "color.title@$.layer[0]",
+     "text": "vs. reference median"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Median QUEUED_WAIT_SECONDS"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "Queue"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[1]",
+     "text": "Median wait (s)"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[2]",
+     "text": "CI low"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[3]",
+     "text": "CI high"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[4]",
+     "text": "Diff from reference (s)"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[5]",
+     "text": "Jobs"
+    },
+    {
+     "source": "tooltip.title@$.layer[2]",
+     "text": "Reference (pooled) median"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "146.0 s (n=214865)"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "135.0 s (n=84789)"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "101.0 s (n=192664)"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "95.0 s (n=66127)"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "94.0 s (n=73125)"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Median queued wait by queue vs. reference (pooled) median Hypothesis: MEDIAN(QUEUED_WAIT_SECONDS) != ᚦ ACROSS EACH(QUEUE_NAME) Reference pooled median = 114.0 s; bars show 95% bootstrap CIs of each queue median",
+     "units": [
+      {
+       "data": "data-4fbc485c54c7ef686d735f867d69ddb3",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "differs_from_reference",
+         "title": "vs. reference median",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "QUEUE_NAME",
+          "title": "Queue",
+          "type": "nominal"
+         },
+         {
+          "field": "median_wait",
+          "format": ".1f",
+          "title": "Median wait (s)",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_low",
+          "format": ".1f",
+          "title": "CI low",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_high",
+          "format": ".1f",
+          "title": "CI high",
+          "type": "quantitative"
+         },
+         {
+          "field": "diff_from_pooled",
+          "format": ".1f",
+          "title": "Diff from reference (s)",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_jobs",
+          "title": "Jobs",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "median_wait",
+         "title": "Median QUEUED_WAIT_SECONDS",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "QUEUE_NAME",
+         "title": "Queue",
+         "type": "nominal"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 5,
+       "path": "$.layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-4fbc485c54c7ef686d735f867d69ddb3",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "ci_low",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "ci_high"
+        },
+        "y": {
+         "field": "QUEUE_NAME",
+         "type": "nominal"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 5,
+       "path": "$.layer[1]",
+       "role": "interval"
+      },
+      {
+       "data": "data-5a2df0c991294fa13fab5e96069907c9",
+       "datum": {},
+       "encoding": {
+        "tooltip": {
+         "field": "ref",
+         "title": "Reference (pooled) median",
+         "type": "quantitative"
+        },
+        "x": {
+         "field": "ref",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[2]",
+       "role": "reference"
+      },
+      {
+       "data": "data-4fbc485c54c7ef686d735f867d69ddb3",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "median_label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "median_wait",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "QUEUE_NAME",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 5,
+       "path": "$.layer[3]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-4fbc485c54c7ef686d735f867d69ddb3:ci_high": {
+   "status": "computed"
+  },
+  "data:data-4fbc485c54c7ef686d735f867d69ddb3:ci_low": {
+   "status": "computed"
+  },
+  "data:data-4fbc485c54c7ef686d735f867d69ddb3:diff_from_pooled": {
+   "status": "computed"
+  },
+  "data:data-4fbc485c54c7ef686d735f867d69ddb3:median_wait": {
+   "status": "computed"
+  },
+  "data:data-4fbc485c54c7ef686d735f867d69ddb3:n_jobs": {
+   "status": "unknown"
+  },
+  "data:data-5a2df0c991294fa13fab5e96069907c9:ref": {
+   "status": "computed"
+  },
+  "text:data-4fbc485c54c7ef686d735f867d69ddb3:differs_from_reference": {
+   "status": "computed",
+   "values": [
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-4fbc485c54c7ef686d735f867d69ddb3:median_label": {
+   "status": "computed",
+   "values": [
+    [
+     94.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     101.0,
+     "computed"
+    ],
+    [
+     135.0,
+     "computed"
+    ],
+    [
+     146.0,
+     "computed"
+    ],
+    [
+     66127.0,
+     "unknown"
+    ],
+    [
+     73125.0,
+     "unknown"
+    ],
+    [
+     84789.0,
+     "unknown"
+    ],
+    [
+     192664.0,
+     "unknown"
+    ],
+    [
+     214865.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "computed",
+   "values": [
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     114.0,
+     "computed"
+    ],
+    [
+     114.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-4fbc485c54c7ef686d735f867d69ddb3:ci_high": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-4fbc485c54c7ef686d735f867d69ddb3:ci_low": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-4fbc485c54c7ef686d735f867d69ddb3:diff_from_pooled": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-4fbc485c54c7ef686d735f867d69ddb3:median_wait": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-4fbc485c54c7ef686d735f867d69ddb3:n_jobs": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-5a2df0c991294fa13fab5e96069907c9:ref": {
+   "kind": "exact",
+   "n": 1
+  },
+  "text:data-4fbc485c54c7ef686d735f867d69ddb3:differs_from_reference": {
+   "kind": "rounded",
+   "n": 5
+  },
+  "text:data-4fbc485c54c7ef686d735f867d69ddb3:median_label": {
+   "kind": "rounded",
+   "n": 10
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 4
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Median queued wait by queue vs. reference (pooled) median Hypothesis: MEDIAN(QUEUED_WAIT_SECONDS) != ᚦ ACROSS EACH(QUEUE_NAME) Reference pooled median = 114.0 s; bars show 95% bootstrap CIs of each queue median"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "vs. reference median"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Median QUEUED_WAIT_SECONDS"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Queue"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "Median wait (s)"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "CI low"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[3]",
+    "text": "CI high"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[4]",
+    "text": "Diff from reference (s)"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[5]",
+    "text": "Jobs"
+   },
+   {
+    "source": "tooltip.title@$.layer[2]",
+    "text": "Reference (pooled) median"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "146.0 s (n=214865)"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "135.0 s (n=84789)"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "101.0 s (n=192664)"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "95.0 s (n=66127)"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "94.0 s (n=73125)"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Median queued wait by queue vs. reference (pooled) median Hypothesis: MEDIAN(QUEUED_WAIT_SECONDS) != ᚦ ACROSS EACH(QUEUE_NAME) Reference pooled median = 114.0 s; bars show 95% bootstrap CIs of each queue median",
+    "units": [
+     {
+      "data": "data-4fbc485c54c7ef686d735f867d69ddb3",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "differs_from_reference",
+        "title": "vs. reference median",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "QUEUE_NAME",
+         "title": "Queue",
+         "type": "nominal"
+        },
+        {
+         "field": "median_wait",
+         "format": ".1f",
+         "title": "Median wait (s)",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".1f",
+         "title": "CI low",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".1f",
+         "title": "CI high",
+         "type": "quantitative"
+        },
+        {
+         "field": "diff_from_pooled",
+         "format": ".1f",
+         "title": "Diff from reference (s)",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_jobs",
+         "title": "Jobs",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "median_wait",
+        "title": "Median QUEUED_WAIT_SECONDS",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "QUEUE_NAME",
+        "title": "Queue",
+        "type": "nominal"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 5,
+      "path": "$.layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-4fbc485c54c7ef686d735f867d69ddb3",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "ci_high"
+       },
+       "y": {
+        "field": "QUEUE_NAME",
+        "type": "nominal"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 5,
+      "path": "$.layer[1]",
+      "role": "interval"
+     },
+     {
+      "data": "data-5a2df0c991294fa13fab5e96069907c9",
+      "datum": {},
+      "encoding": {
+       "tooltip": {
+        "field": "ref",
+        "title": "Reference (pooled) median",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "ref",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[2]",
+      "role": "reference"
+     },
+     {
+      "data": "data-4fbc485c54c7ef686d735f867d69ddb3",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "median_label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "median_wait",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "QUEUE_NAME",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 5,
+      "path": "$.layer[3]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-4fbc485c54c7ef686d735f867d69ddb3": "data-4fbc485c54c7ef686d735f867d69ddb3",
+  "data-5a2df0c991294fa13fab5e96069907c9": "data-5a2df0c991294fa13fab5e96069907c9"
+ },
+ "tables": {
+  "data-4fbc485c54c7ef686d735f867d69ddb3": {
+   "columns": {
+    "QUEUE_NAME": "str",
+    "ci_high": "number",
+    "ci_low": "number",
+    "diff_from_pooled": "number",
+    "differs_from_reference": "str",
+    "median_label": "str",
+    "median_wait": "number",
+    "n_jobs": "number"
+   },
+   "n_rows": 5
+  },
+  "data-5a2df0c991294fa13fab5e96069907c9": {
+   "columns": {
+    "ref": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 1,
+   "source": "title@$",
+   "text": "Median queued wait by queue vs. reference (pooled) median Hypothesis: MEDIAN(QUEUED_WAIT_SECONDS) != ᚦ ACROSS EACH(QUEUE_NAME) Reference pooled median = 114.0 s; bars show 95% bootstrap CIs of each qu",
+   "value": 114.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Median queued wait by queue vs. reference (pooled) median Hypothesis: MEDIAN(QUEUED_WAIT_SECONDS) != ᚦ ACROSS EACH(QUEUE_NAME) Reference pooled median = 114.0 s; bars show 95% bootstrap CIs of each qu",
+   "value": 95.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[3]",
+   "text": "146.0 s (n=214865)",
+   "value": 146.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "146.0 s (n=214865)",
+   "value": 214865.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[3]",
+   "text": "135.0 s (n=84789)",
+   "value": 135.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "135.0 s (n=84789)",
+   "value": 84789.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[3]",
+   "text": "101.0 s (n=192664)",
+   "value": 101.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "101.0 s (n=192664)",
+   "value": 192664.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[3]",
+   "text": "95.0 s (n=66127)",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "95.0 s (n=66127)",
+   "value": 66127.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[3]",
+   "text": "94.0 s (n=73125)",
+   "value": 94.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "94.0 s (n=73125)",
+   "value": 73125.0
+  },
+  {
+   "decimals": 1,
+   "source": "title",
+   "text": "Reference pooled median = 114.0 s; bars show 95% bootstrap CIs of each queue median",
+   "value": 114.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Reference pooled median = 114.0 s; bars show 95% bootstrap CIs of each queue median",
+   "value": 95.0
+  }
+ ],
+ "traced": true
+}

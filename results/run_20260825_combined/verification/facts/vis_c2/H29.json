@@ -1,0 +1,1725 @@
+{
+ "calls": [
+  {
+   "args": [
+    "?",
+    400896
+   ],
+   "columns": [],
+   "family": null,
+   "formula": null,
+   "groups": [],
+   "interval": true,
+   "kind": "test",
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "line": 24,
+   "module": "statsmodels.stats.proportion",
+   "name": "proportion_confint",
+   "outputs": {}
+  }
+ ],
+ "code_literals": [
+  -520.0,
+  -420.0,
+  -100.0,
+  -15.0,
+  -11.0,
+  -10.0,
+  -8.0,
+  -6.0,
+  -5.0,
+  -4.0,
+  -2.0,
+  -1.0,
+  -0.15,
+  -0.05,
+  0.0,
+  0.05,
+  0.15,
+  1.0,
+  2.0,
+  4.0,
+  5.0,
+  6.0,
+  8.0,
+  10.0,
+  11.0,
+  15.0,
+  100.0,
+  420.0,
+  520.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(user_hash) BY user_hash=24b498e@L14": {
+    "agg": "COUNT",
+    "columns": [
+     "user_hash"
+    ],
+    "describe": "COUNT(user_hash) BY user_hash=24b498e",
+    "filters": [],
+    "groups": 431,
+    "kind": "aggregate",
+    "line": 14,
+    "n": 218
+   },
+   "computed:1:aggregate:COUNT(?)@L9": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 9,
+    "n": 1
+   },
+   "computed:2:aggregate:COUNT(?)@L19": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 19,
+    "n": 1
+   },
+   "computed:3:aggregate:COUNT(?)@L34": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 34,
+    "n": 1
+   },
+   "computed:4:aggregate:COUNT(?)@L35": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 35,
+    "n": 1
+   },
+   "computed:5:aggregate:COUNT(?)@L75": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 75,
+    "n": 1
+   },
+   "computed:6:test:proportion_confint[0](?)@L24": {
+    "agg": "proportion_confint[0]",
+    "columns": [],
+    "describe": "proportion_confint[0](?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 24,
+    "n": 15
+   },
+   "computed:7:test:proportion_confint[1](?)@L24": {
+    "agg": "proportion_confint[1]",
+    "columns": [],
+    "describe": "proportion_confint[1](?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 24,
+    "n": 15
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "c1a0e6c066caac42f27ae5d4ecedd6eb9ec33b216cfaa597dc28e59720cc2117",
+  "spec": "21dd57279cc86d31658f46a07126b9bf5ec7de432b9477390328c0b185a7539c",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H29",
+ "legacy": {
+  "datasets": {
+   "data-0a28e9f71d34007aa9a4c493d4f106a6": {
+    "chart_line": 39,
+    "columns": {
+     "ci_high": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 24,
+      "lineage": {
+       "agg": "proportion_confint[1]",
+       "columns": [],
+       "describe": "proportion_confint[1](?)",
+       "detail": {
+        "groups": [],
+        "test": "proportion_confint"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_low": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 24,
+      "lineage": {
+       "agg": "proportion_confint[0]",
+       "columns": [],
+       "describe": "proportion_confint[0](?)",
+       "detail": {
+        "groups": [],
+        "test": "proportion_confint"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "MAP(·/400896.0(?))",
+       "detail": {
+        "name": "n_records"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "·/400896.0",
+        "MAP"
+       ]
+      },
+      "method": "derived"
+     },
+     "n_records": {
+      "coverage": 1.0,
+      "group_keys": [
+       "user_hash"
+      ],
+      "group_values": [
+       "22e9885",
+       "24b498e",
+       "3bed8ef",
+       "6bf3b34",
+       "82c0754",
+       "881c415",
+       "8b0053f",
+       "90119ab",
+       "98b6c36",
+       "b5fe0d4",
+       "cbc920d",
+       "d96c1ef"
+      ],
+      "line": 14,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "user_hash"
+       ],
+       "describe": "COUNT(user_hash)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "rank": {
+      "coverage": 0.933,
+      "group_keys": [
+       "user_hash"
+      ],
+      "group_values": [],
+      "line": 14,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "user_hash"
+       ],
+       "describe": "COUNT(user_hash)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "share": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "·/400896.0(?)",
+       "detail": {
+        "name": "n_records"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "·/400896.0"
+       ]
+      },
+      "method": "derived"
+     },
+     "user_hash": {
+      "coverage": 1.0,
+      "line": 39,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "user_hash"
+       ],
+       "describe": "user_hash",
+       "filters": [],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     }
+    },
+    "n_rows": 15
+   },
+   "data-2c20e8005183f470d7dc08df6ea62ba5": {
+    "chart_line": 64,
+    "columns": {
+     "lbl": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "lbl"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "t": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.15]",
+       "kind": "literal",
+       "values": [
+        0.15
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "aggregate",
+    "line": 14,
+    "of": "value_counts(user_hash)",
+    "op": "COUNT"
+   },
+   {
+    "column": "share",
+    "kind": "derive_column",
+    "line": 18,
+    "lineage": "·/400896.0(?)"
+   },
+   {
+    "column": "rank",
+    "kind": "derive_column",
+    "line": 19,
+    "lineage": "?"
+   },
+   {
+    "args": [
+     "?",
+     400896
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 24,
+    "module": "statsmodels.stats.proportion",
+    "name": "proportion_confint",
+    "outputs": {}
+   },
+   {
+    "column": "ci_low",
+    "kind": "derive_column",
+    "line": 25,
+    "lineage": "?"
+   },
+   {
+    "column": "ci_high",
+    "kind": "derive_column",
+    "line": 26,
+    "lineage": "?"
+   },
+   {
+    "false": "other users",
+    "kind": "label",
+    "line": 29,
+    "pred": "user_hash = '24b498e'",
+    "true": "24b498e"
+   },
+   {
+    "column": "is_target",
+    "kind": "derive_column",
+    "line": 29,
+    "lineage": "?"
+   },
+   {
+    "column": "label",
+    "kind": "derive_column",
+    "line": 30,
+    "lineage": "MAP(·/400896.0(?))"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-0a28e9f71d34007aa9a4c493d4f106a6",
+    "field": "share",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "·/400896.0(?)",
+      "detail": {
+       "name": "n_records"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "·/400896.0"
+      ]
+     },
+     "method": "derived"
+    },
+    "role": "estimate",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-0a28e9f71d34007aa9a4c493d4f106a6",
+    "field": "ci_low",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 24,
+     "lineage": {
+      "agg": "proportion_confint[0]",
+      "columns": [],
+      "describe": "proportion_confint[0](?)",
+      "detail": {
+       "groups": [],
+       "test": "proportion_confint"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-0a28e9f71d34007aa9a4c493d4f106a6",
+    "field": "ci_high",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 24,
+     "lineage": {
+      "agg": "proportion_confint[1]",
+      "columns": [],
+      "describe": "proportion_confint[1](?)",
+      "detail": {
+       "groups": [],
+       "test": "proportion_confint"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-0a28e9f71d34007aa9a4c493d4f106a6",
+    "field": "share",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "·/400896.0(?)",
+      "detail": {
+       "name": "n_records"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "·/400896.0"
+      ]
+     },
+     "method": "derived"
+    },
+    "role": "text",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-2c20e8005183f470d7dc08df6ea62ba5",
+    "field": "t",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.15]",
+      "kind": "literal",
+      "values": [
+       0.15
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.layer[3]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-2c20e8005183f470d7dc08df6ea62ba5",
+    "field": "t",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.15]",
+      "kind": "literal",
+      "values": [
+       0.15
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "text",
+    "unit": "$.layer[4]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.03,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 23,
+     "tests": [],
+     "text": "Wilson confidence intervals for each user's share of all records"
+    },
+    {
+     "leaked": false,
+     "line": 32,
+     "tests": [],
+     "text": "stats for the hypothesized user (may not be the most frequent)"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": []
+  },
+  "tests": [
+   {
+    "args": [
+     "?",
+     400896
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 24,
+    "module": "statsmodels.stats.proportion",
+    "name": "proportion_confint",
+    "outputs": {}
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 24b498e with 28.81%. Black rules = 95% Wilson CI for each user's share."
+    },
+    {
+     "source": "color.title@$.layer[0]",
+     "text": ""
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Share of all records"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "user_hash"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[1]",
+     "text": "frequency rank"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[4]",
+     "text": "95% CI low"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[5]",
+     "text": "95% CI high"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "28.81%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "8.89%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "8.00%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "6.56%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "5.16%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "4.56%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "2.94%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "2.46%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "2.10%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "1.80%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "1.76%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "1.66%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "1.58%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "1.35%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "1.34%"
+    },
+    {
+     "source": "text-mark@$.layer[4]",
+     "text": "15% threshold"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 24b498e with 28.81%. Black rules = 95% Wilson CI for each user's share.",
+     "units": [
+      {
+       "data": "data-0a28e9f71d34007aa9a4c493d4f106a6",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "is_target",
+         "title": "",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "user_hash",
+          "type": "nominal"
+         },
+         {
+          "field": "rank",
+          "title": "frequency rank",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_records",
+          "format": ",",
+          "type": "quantitative"
+         },
+         {
+          "field": "share",
+          "format": ".3%",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_low",
+          "format": ".3%",
+          "title": "95% CI low",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_high",
+          "format": ".3%",
+          "title": "95% CI high",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "share",
+         "title": "Share of all records",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "user_hash",
+         "title": "user_hash",
+         "type": "nominal"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 15,
+       "path": "$.layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-0a28e9f71d34007aa9a4c493d4f106a6",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "ci_low",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "ci_high"
+        },
+        "y": {
+         "field": "user_hash",
+         "type": "nominal"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 15,
+       "path": "$.layer[1]",
+       "role": "interval"
+      },
+      {
+       "data": "data-0a28e9f71d34007aa9a4c493d4f106a6",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "share",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "user_hash",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 15,
+       "path": "$.layer[2]",
+       "role": "text"
+      },
+      {
+       "data": "data-2c20e8005183f470d7dc08df6ea62ba5",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "t",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[3]",
+       "role": "reference"
+      },
+      {
+       "data": "data-2c20e8005183f470d7dc08df6ea62ba5",
+       "datum": {
+        "y": 5
+       },
+       "encoding": {
+        "text": {
+         "field": "lbl",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "t",
+         "type": "quantitative"
+        },
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[4]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "const:datum": {
+   "status": "computed",
+   "values": [
+    [
+     5.0,
+     "computed"
+    ]
+   ]
+  },
+  "data:data-0a28e9f71d34007aa9a4c493d4f106a6:ci_high": {
+   "status": "computed"
+  },
+  "data:data-0a28e9f71d34007aa9a4c493d4f106a6:ci_low": {
+   "status": "computed"
+  },
+  "data:data-0a28e9f71d34007aa9a4c493d4f106a6:n_records": {
+   "status": "computed"
+  },
+  "data:data-0a28e9f71d34007aa9a4c493d4f106a6:rank": {
+   "status": "computed"
+  },
+  "data:data-0a28e9f71d34007aa9a4c493d4f106a6:share": {
+   "status": "unknown"
+  },
+  "data:data-2c20e8005183f470d7dc08df6ea62ba5:t": {
+   "status": "literal"
+  },
+  "text:data-0a28e9f71d34007aa9a4c493d4f106a6:is_target": {
+   "status": "computed",
+   "values": [
+    [
+     24.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-0a28e9f71d34007aa9a4c493d4f106a6:label": {
+   "status": "unknown",
+   "values": [
+    [
+     1.34,
+     "computed"
+    ],
+    [
+     1.35,
+     "unknown"
+    ],
+    [
+     1.58,
+     "unknown"
+    ],
+    [
+     1.66,
+     "unknown"
+    ],
+    [
+     1.76,
+     "computed"
+    ],
+    [
+     1.8,
+     "computed"
+    ],
+    [
+     2.1,
+     "computed"
+    ],
+    [
+     2.46,
+     "unknown"
+    ],
+    [
+     2.94,
+     "computed"
+    ],
+    [
+     4.56,
+     "unknown"
+    ],
+    [
+     5.16,
+     "unknown"
+    ],
+    [
+     6.56,
+     "unknown"
+    ],
+    [
+     8.0,
+     "computed"
+    ],
+    [
+     8.89,
+     "unknown"
+    ],
+    [
+     28.81,
+     "unknown"
+    ]
+   ]
+  },
+  "text:data-0a28e9f71d34007aa9a4c493d4f106a6:user_hash": {
+   "status": "unknown",
+   "values": [
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     82.0,
+     "computed"
+    ],
+    [
+     98.0,
+     "computed"
+    ],
+    [
+     881.0,
+     "unknown"
+    ],
+    [
+     90119.0,
+     "unknown"
+    ],
+    [
+     Infinity,
+     "unknown"
+    ],
+    [
+     Infinity,
+     "unknown"
+    ]
+   ]
+  },
+  "text:data-2c20e8005183f470d7dc08df6ea62ba5:lbl": {
+   "status": "computed",
+   "values": [
+    [
+     15.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "computed",
+   "values": [
+    [
+     15.0,
+     "computed"
+    ],
+    [
+     15.0,
+     "computed"
+    ],
+    [
+     15.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     28.81,
+     "unknown"
+    ],
+    [
+     28.81,
+     "unknown"
+    ],
+    [
+     28.81,
+     "unknown"
+    ],
+    [
+     28.81,
+     "unknown"
+    ],
+    [
+     60.0,
+     "computed"
+    ],
+    [
+     60.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     134.0,
+     "unknown"
+    ],
+    [
+     134.0,
+     "unknown"
+    ],
+    [
+     400.0,
+     "computed"
+    ],
+    [
+     400.0,
+     "computed"
+    ],
+    [
+     431.0,
+     "computed"
+    ],
+    [
+     431.0,
+     "computed"
+    ],
+    [
+     896.0,
+     "unknown"
+    ],
+    [
+     896.0,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "const:datum": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-0a28e9f71d34007aa9a4c493d4f106a6:ci_high": {
+   "kind": "exact",
+   "n": 15
+  },
+  "data:data-0a28e9f71d34007aa9a4c493d4f106a6:ci_low": {
+   "kind": "exact",
+   "n": 15
+  },
+  "data:data-0a28e9f71d34007aa9a4c493d4f106a6:n_records": {
+   "kind": "exact",
+   "n": 15
+  },
+  "data:data-0a28e9f71d34007aa9a4c493d4f106a6:rank": {
+   "kind": "exact",
+   "n": 15
+  },
+  "data:data-0a28e9f71d34007aa9a4c493d4f106a6:share": {
+   "kind": "exact",
+   "n": 15
+  },
+  "data:data-2c20e8005183f470d7dc08df6ea62ba5:t": {
+   "kind": "exact",
+   "n": 1
+  },
+  "text:data-0a28e9f71d34007aa9a4c493d4f106a6:is_target": {
+   "kind": "rounded",
+   "n": 1
+  },
+  "text:data-0a28e9f71d34007aa9a4c493d4f106a6:label": {
+   "kind": "rounded",
+   "n": 15
+  },
+  "text:data-0a28e9f71d34007aa9a4c493d4f106a6:user_hash": {
+   "kind": "rounded",
+   "n": 7
+  },
+  "text:data-2c20e8005183f470d7dc08df6ea62ba5:lbl": {
+   "kind": "rounded",
+   "n": 1
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 26
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 24b498e with 28.81%. Black rules = 95% Wilson CI for each user's share."
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": ""
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Share of all records"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "user_hash"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "frequency rank"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[4]",
+    "text": "95% CI low"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[5]",
+    "text": "95% CI high"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "28.81%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "8.89%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "8.00%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "6.56%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "5.16%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "4.56%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "2.94%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "2.46%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "2.10%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "1.80%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "1.76%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "1.66%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "1.58%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "1.35%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "1.34%"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "15% threshold"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 24b498e with 28.81%. Black rules = 95% Wilson CI for each user's share.",
+    "units": [
+     {
+      "data": "data-0a28e9f71d34007aa9a4c493d4f106a6",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "is_target",
+        "title": "",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "user_hash",
+         "type": "nominal"
+        },
+        {
+         "field": "rank",
+         "title": "frequency rank",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_records",
+         "format": ",",
+         "type": "quantitative"
+        },
+        {
+         "field": "share",
+         "format": ".3%",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".3%",
+         "title": "95% CI low",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".3%",
+         "title": "95% CI high",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "share",
+        "title": "Share of all records",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "user_hash",
+        "title": "user_hash",
+        "type": "nominal"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 15,
+      "path": "$.layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-0a28e9f71d34007aa9a4c493d4f106a6",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "ci_high"
+       },
+       "y": {
+        "field": "user_hash",
+        "type": "nominal"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 15,
+      "path": "$.layer[1]",
+      "role": "interval"
+     },
+     {
+      "data": "data-0a28e9f71d34007aa9a4c493d4f106a6",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "share",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "user_hash",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 15,
+      "path": "$.layer[2]",
+      "role": "text"
+     },
+     {
+      "data": "data-2c20e8005183f470d7dc08df6ea62ba5",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "t",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[3]",
+      "role": "reference"
+     },
+     {
+      "data": "data-2c20e8005183f470d7dc08df6ea62ba5",
+      "datum": {
+       "y": 5
+      },
+      "encoding": {
+       "text": {
+        "field": "lbl",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "t",
+        "type": "quantitative"
+       },
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[4]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-0a28e9f71d34007aa9a4c493d4f106a6": "data-0a28e9f71d34007aa9a4c493d4f106a6",
+  "data-2c20e8005183f470d7dc08df6ea62ba5": "data-2c20e8005183f470d7dc08df6ea62ba5"
+ },
+ "tables": {
+  "data-0a28e9f71d34007aa9a4c493d4f106a6": {
+   "columns": {
+    "ci_high": "number",
+    "ci_low": "number",
+    "is_target": "str",
+    "label": "str",
+    "n_records": "number",
+    "rank": "number",
+    "share": "number",
+    "user_hash": "str"
+   },
+   "n_rows": 15
+  },
+  "data-2c20e8005183f470d7dc08df6ea62ba5": {
+   "columns": {
+    "lbl": "str",
+    "t": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 2",
+   "value": 24.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 2",
+   "value": 15.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 2",
+   "value": 400.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 2",
+   "value": 896.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 2",
+   "value": 60.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 2",
+   "value": 134.0
+  },
+  {
+   "decimals": 2,
+   "source": "title@$",
+   "text": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 2",
+   "value": 28.81
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 2",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 2",
+   "value": 431.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is user_hash 24b498e the most frequent user, with >15% of all records? Total records: 400,896. 15% threshold = 60,134 records. 24b498e: 28.81% of records (rank 1 of 431 users). Most frequent user is 2",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.layer[0].encoding.tooltip[4]",
+   "text": "95% CI low",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.layer[0].encoding.tooltip[5]",
+   "text": "95% CI high",
+   "value": 95.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "28.81%",
+   "value": 28.81
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "8.89%",
+   "value": 8.89
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "8.00%",
+   "value": 8.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "6.56%",
+   "value": 6.56
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "5.16%",
+   "value": 5.16
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "4.56%",
+   "value": 4.56
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "2.94%",
+   "value": 2.94
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "2.46%",
+   "value": 2.46
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "2.10%",
+   "value": 2.1
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "1.80%",
+   "value": 1.8
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "1.76%",
+   "value": 1.76
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "1.66%",
+   "value": 1.66
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "1.58%",
+   "value": 1.58
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "1.35%",
+   "value": 1.35
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "1.34%",
+   "value": 1.34
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "15% threshold",
+   "value": 15.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "95% CI low",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "95% CI high",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Total records: 400,896. 15% threshold = 60,134 records.",
+   "value": 400.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Total records: 400,896. 15% threshold = 60,134 records.",
+   "value": 896.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Total records: 400,896. 15% threshold = 60,134 records.",
+   "value": 15.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Total records: 400,896. 15% threshold = 60,134 records.",
+   "value": 60.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Total records: 400,896. 15% threshold = 60,134 records.",
+   "value": 134.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "24b498e: 28.81% of records (rank 1 of 431 users).",
+   "value": 24.0
+  },
+  {
+   "decimals": 2,
+   "source": "subtitle",
+   "text": "24b498e: 28.81% of records (rank 1 of 431 users).",
+   "value": 28.81
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "24b498e: 28.81% of records (rank 1 of 431 users).",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "24b498e: 28.81% of records (rank 1 of 431 users).",
+   "value": 431.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Most frequent user is 24b498e with 28.81%.",
+   "value": 24.0
+  },
+  {
+   "decimals": 2,
+   "source": "subtitle",
+   "text": "Most frequent user is 24b498e with 28.81%.",
+   "value": 28.81
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Black rules = 95% Wilson CI for each user's share.",
+   "value": 95.0
+  }
+ ],
+ "traced": true
+}

@@ -1,0 +1,3040 @@
+{
+ "calls": [],
+ "code_literals": [
+  -300000.0,
+  -200000.0,
+  -620.0,
+  -250.0,
+  -200.0,
+  -180.0,
+  -110.0,
+  -100.0,
+  -97.5,
+  -75.0,
+  -60.0,
+  -40.0,
+  -14.0,
+  -12.0,
+  -11.0,
+  -10.0,
+  -8.0,
+  -6.0,
+  -5.0,
+  -4.0,
+  -2.5,
+  -2.0,
+  -1.0,
+  -0.85,
+  -0.35,
+  0.0,
+  0.35,
+  0.85,
+  1.0,
+  2.0,
+  2.5,
+  4.0,
+  5.0,
+  6.0,
+  8.0,
+  10.0,
+  11.0,
+  12.0,
+  14.0,
+  40.0,
+  60.0,
+  75.0,
+  97.5,
+  100.0,
+  110.0,
+  180.0,
+  200.0,
+  250.0,
+  620.0,
+  200000.0,
+  300000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:BIN_EDGE(?)@L39": {
+    "agg": "BIN_EDGE",
+    "columns": [],
+    "describe": "BIN_EDGE(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 39,
+    "n": 61
+   },
+   "computed:1:aggregate:HISTOGRAM_COUNT(?)@L39": {
+    "agg": "HISTOGRAM_COUNT",
+    "columns": [],
+    "describe": "HISTOGRAM_COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 39,
+    "n": 59
+   },
+   "computed:2:aggregate:MAX(queue_wait)@L13": {
+    "agg": "MAX",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "MAX(queue_wait)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 13,
+    "n": 1
+   },
+   "computed:3:aggregate:PERCENTILE(?, 75)@L14": {
+    "agg": "PERCENTILE",
+    "columns": [],
+    "describe": "PERCENTILE(?, 75)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 14,
+    "n": 1
+   },
+   "computed:4:aggregate:PERCENTILE(?, 75)@L28": {
+    "agg": "PERCENTILE",
+    "columns": [],
+    "describe": "PERCENTILE(?, 75)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 28,
+    "n": 29
+   },
+   "computed:5:aggregate:PERCENTILE(?, 2.5)@L31": {
+    "agg": "PERCENTILE",
+    "columns": [],
+    "describe": "PERCENTILE(?, 2.5)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 31,
+    "n": 2
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "99dbdab957203174418da2d2494c3932c49c001fe3cf2b2a8899a76a85e8eae1",
+  "spec": "3e32a0dbf7585841b3670aa7902aee54daa6173549e9e9f7911adbe0d55b2d44",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H31",
+ "legacy": {
+  "datasets": {
+   "data-3df5858a346ae5e5486ca84f9380ecc1": {
+    "chart_line": 65,
+    "columns": {
+     "statistic": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "statistic"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "value": {
+      "coverage": 0.5,
+      "group_keys": [],
+      "group_values": [],
+      "line": 14,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [],
+       "describe": "PERCENTILE(?, 75)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 75.0,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 2
+   },
+   "data-8a8740164ad362515af9a8d5b5d5455f": {
+    "chart_line": 103,
+    "columns": {
+     "ci_high": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 31,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [],
+       "describe": "PERCENTILE(?, 97.5)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 97.5,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_low": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 31,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [],
+       "describe": "PERCENTILE(?, 2.5)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 2.5,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "max_queue_wait": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 13,
+      "lineage": {
+       "agg": "MAX",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "MAX(queue_wait)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "p75_queue_wait": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 14,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [],
+       "describe": "PERCENTILE(?, 75)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 75.0,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ratio": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "ratio"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "supports_hypothesis": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "supports_hypothesis"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-904cb75021c7e5384506a6010a936158": {
+    "chart_line": 47,
+    "columns": {
+     "n_jobs": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 39,
+      "lineage": {
+       "agg": "HISTOGRAM_COUNT",
+       "columns": [],
+       "describe": "HISTOGRAM_COUNT(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "wait_high": {
+      "coverage": 0.017,
+      "group_keys": [],
+      "group_values": [],
+      "line": 13,
+      "lineage": {
+       "agg": "MAX",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "MAX(queue_wait)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "wait_low": {
+      "coverage": 0.017,
+      "group_keys": [],
+      "line": 14,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "arithmetic": "difference",
+       "columns": [],
+       "describe": "PERCENTILE(?, 75)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "operands": [
+        {
+         "agg": "PERCENTILE",
+         "columns": [],
+         "describe": "PERCENTILE(?, 75)",
+         "filters": [],
+         "group": [],
+         "kind": "aggregate",
+         "q": 75.0,
+         "resampled": false,
+         "transform": []
+        },
+        {
+         "agg": "PERCENTILE",
+         "columns": [],
+         "describe": "PERCENTILE(?, 75)",
+         "filters": [],
+         "group": [],
+         "kind": "aggregate",
+         "q": 75.0,
+         "resampled": false,
+         "transform": []
+        }
+       ],
+       "q": 75.0,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     }
+    },
+    "n_rows": 60
+   },
+   "data-a9684be888f758753a35d362f3ef3215": {
+    "chart_line": 131,
+    "columns": {
+     "threshold": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [100.0]",
+       "kind": "literal",
+       "values": [
+        100.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "aggregate",
+    "line": 13,
+    "of": "queue_wait",
+    "op": "MAX"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 26,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 36,
+    "of": null,
+    "op": "choice"
+   },
+   {
+    "kind": "histogram",
+    "line": 39,
+    "of": "?"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-904cb75021c7e5384506a6010a936158",
+    "field": "wait_low",
+    "lineage": {
+     "coverage": 0.017,
+     "group_keys": [],
+     "line": 14,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "arithmetic": "difference",
+      "columns": [],
+      "describe": "PERCENTILE(?, 75)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "operands": [
+       {
+        "agg": "PERCENTILE",
+        "columns": [],
+        "describe": "PERCENTILE(?, 75)",
+        "filters": [],
+        "group": [],
+        "kind": "aggregate",
+        "q": 75.0,
+        "resampled": false,
+        "transform": []
+       },
+       {
+        "agg": "PERCENTILE",
+        "columns": [],
+        "describe": "PERCENTILE(?, 75)",
+        "filters": [],
+        "group": [],
+        "kind": "aggregate",
+        "q": 75.0,
+        "resampled": false,
+        "transform": []
+       }
+      ],
+      "q": 75.0,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match-derived"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-904cb75021c7e5384506a6010a936158",
+    "field": "n_jobs",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 39,
+     "lineage": {
+      "agg": "HISTOGRAM_COUNT",
+      "columns": [],
+      "describe": "HISTOGRAM_COUNT(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-904cb75021c7e5384506a6010a936158",
+    "field": "wait_high",
+    "lineage": {
+     "coverage": 0.017,
+     "group_keys": [],
+     "group_values": [],
+     "line": 13,
+     "lineage": {
+      "agg": "MAX",
+      "columns": [
+       "queue_wait"
+      ],
+      "describe": "MAX(queue_wait)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-3df5858a346ae5e5486ca84f9380ecc1",
+    "field": "value",
+    "lineage": {
+     "coverage": 0.5,
+     "group_keys": [],
+     "group_values": [],
+     "line": 14,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [],
+      "describe": "PERCENTILE(?, 75)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 75.0,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "reference-series",
+    "unit": "$.vconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-3df5858a346ae5e5486ca84f9380ecc1",
+    "field": "value",
+    "lineage": {
+     "coverage": 0.5,
+     "group_keys": [],
+     "group_values": [],
+     "line": 14,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [],
+      "describe": "PERCENTILE(?, 75)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 75.0,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.vconcat[0].layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-8a8740164ad362515af9a8d5b5d5455f",
+    "field": "ci_low",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 31,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [],
+      "describe": "PERCENTILE(?, 2.5)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 2.5,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[1].layer[0]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-8a8740164ad362515af9a8d5b5d5455f",
+    "field": "ci_high",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 31,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [],
+      "describe": "PERCENTILE(?, 97.5)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 97.5,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[1].layer[0]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-8a8740164ad362515af9a8d5b5d5455f",
+    "field": "ratio",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "ratio"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[1].layer[1]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-a9684be888f758753a35d362f3ef3215",
+    "field": "threshold",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [100.0]",
+      "kind": "literal",
+      "values": [
+       100.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.vconcat[1].layer[2]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-a9684be888f758753a35d362f3ef3215",
+    "field": "threshold",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [100.0]",
+      "kind": "literal",
+      "values": [
+       100.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "text",
+    "unit": "$.vconcat[1].layer[3]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-8a8740164ad362515af9a8d5b5d5455f",
+    "field": "ratio",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "ratio"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "text",
+    "unit": "$.vconcat[1].layer[4]",
+    "view": 1
+   }
+  ],
+  "render_failed": false,
+  "resampling": true,
+  "seconds": 0.38,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 8,
+     "tests": [],
+     "text": "---- Extract the quantity of interest -------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 18,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "---- Bootstrap uncertainty on the ratio (numpy resampling) -----------------"
+    },
+    {
+     "leaked": false,
+     "line": 22,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "subsample size per bootstrap draw"
+    },
+    {
+     "leaked": false,
+     "line": 33,
+     "tests": [],
+     "text": "---- Panel 1: distribution of queue_wait (log scale) with P75 and MAX ------"
+    },
+    {
+     "leaked": false,
+     "line": 91,
+     "tests": [],
+     "text": "---- Panel 2: observed ratio vs. threshold of 100 --------------------------"
+    }
+   ],
+   "leaked_lines": [
+    61,
+    107,
+    152
+   ],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 18,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "---- Bootstrap uncertainty on the ratio (numpy resampling) -----------------"
+    },
+    {
+     "leaked": false,
+     "line": 22,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "subsample size per bootstrap draw"
+    },
+    {
+     "leaked": false,
+     "line": 122,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "bootstrap 2.5%"
+    },
+    {
+     "leaked": false,
+     "line": 123,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "bootstrap 97.5%"
+    },
+    {
+     "leaked": true,
+     "line": 152,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "Hypothesis test: MAX(queue_wait) / P75(queue_wait) > 100 (bootstrap 95% band)"
+    }
+   ]
+  },
+  "tests": [],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Is the maximum queue wait more than 100x the 75th-percentile queue wait?"
+    },
+    {
+     "source": "title@$.vconcat[0]",
+     "text": "Distribution of queue_wait with P75 and MAX marked"
+    },
+    {
+     "source": "x.title@$.vconcat[0].layer[0]",
+     "text": "queue_wait (seconds, log scale)"
+    },
+    {
+     "source": "y.title@$.vconcat[0].layer[0]",
+     "text": "Number of jobs"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[0]",
+     "text": "bin start (s)"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[1]",
+     "text": "bin end (s)"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[2]",
+     "text": "jobs"
+    },
+    {
+     "source": "color.title@$.vconcat[0].layer[1]",
+     "text": "Statistic"
+    },
+    {
+     "source": "title@$.vconcat[1]",
+     "text": "Hypothesis test: MAX(queue_wait) / P75(queue_wait) > 100 (bootstrap 95% band)"
+    },
+    {
+     "source": "x.title@$.vconcat[1].layer[0]",
+     "text": "Ratio  MAX(queue_wait) / PERCENTILE(queue_wait, 0.75)  (log scale)"
+    },
+    {
+     "source": "color.title@$.vconcat[1].layer[1]",
+     "text": "ratio > 100 ?"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[1].encoding.tooltip[0]",
+     "text": "observed ratio"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[1].encoding.tooltip[1]",
+     "text": "bootstrap 2.5%"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[1].encoding.tooltip[2]",
+     "text": "bootstrap 97.5%"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[1].encoding.tooltip[3]",
+     "text": "MAX"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[1].encoding.tooltip[4]",
+     "text": "P75"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[1].encoding.tooltip[5]",
+     "text": "supports"
+    },
+    {
+     "source": "text-mark@$.vconcat[0].layer[2]",
+     "text": "12884000000000.0"
+    },
+    {
+     "source": "text-mark@$.vconcat[0].layer[2]",
+     "text": "3455165000000000.0"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[4]",
+     "text": "268.17486805339956"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$.vconcat[0]",
+     "role": "C",
+     "role_reason": "context",
+     "title": "Distribution of queue_wait with P75 and MAX marked",
+     "units": [
+      {
+       "data": "data-904cb75021c7e5384506a6010a936158",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "wait_low",
+          "format": ".3s",
+          "title": "bin start (s)",
+          "type": "quantitative"
+         },
+         {
+          "field": "wait_high",
+          "format": ".3s",
+          "title": "bin end (s)",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_jobs",
+          "format": ",",
+          "title": "jobs",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "wait_low",
+         "title": "queue_wait (seconds, log scale)",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "wait_high"
+        },
+        "y": {
+         "field": "n_jobs",
+         "title": "Number of jobs",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 60,
+       "path": "$.vconcat[0].layer[0]",
+       "role": "interval"
+      },
+      {
+       "data": "data-3df5858a346ae5e5486ca84f9380ecc1",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "statistic",
+         "title": "Statistic",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "statistic",
+          "type": "nominal"
+         },
+         {
+          "field": "value",
+          "format": ",.0f",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "value",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 2,
+       "path": "$.vconcat[0].layer[1]",
+       "role": "reference-series"
+      },
+      {
+       "data": "data-3df5858a346ae5e5486ca84f9380ecc1",
+       "datum": {
+        "y": 8
+       },
+       "encoding": {
+        "color": {
+         "field": "statistic",
+         "type": "nominal"
+        },
+        "text": {
+         "field": "value",
+         "type": "quantitative"
+        },
+        "x": {
+         "field": "value",
+         "type": "quantitative"
+        },
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 2,
+       "path": "$.vconcat[0].layer[2]",
+       "role": "text"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 1,
+     "path": "$.vconcat[1]",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Hypothesis test: MAX(queue_wait) / P75(queue_wait) > 100 (bootstrap 95% band)",
+     "units": [
+      {
+       "data": "data-8a8740164ad362515af9a8d5b5d5455f",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "ci_low",
+         "title": "Ratio  MAX(queue_wait) / PERCENTILE(queue_wait, 0.75)  (log scale)",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "ci_high"
+        },
+        "y": {
+         "field": "label",
+         "title": null,
+         "type": "nominal"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[0]",
+       "role": "interval"
+      },
+      {
+       "data": "data-8a8740164ad362515af9a8d5b5d5455f",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "supports_hypothesis",
+         "title": "ratio > 100 ?",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "ratio",
+          "format": ".2f",
+          "title": "observed ratio",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_low",
+          "format": ".2f",
+          "title": "bootstrap 2.5%",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_high",
+          "format": ".2f",
+          "title": "bootstrap 97.5%",
+          "type": "quantitative"
+         },
+         {
+          "field": "max_queue_wait",
+          "format": ",.0f",
+          "title": "MAX",
+          "type": "quantitative"
+         },
+         {
+          "field": "p75_queue_wait",
+          "format": ",.0f",
+          "title": "P75",
+          "type": "quantitative"
+         },
+         {
+          "field": "supports_hypothesis",
+          "title": "supports",
+          "type": "nominal"
+         }
+        ],
+        "x": {
+         "field": "ratio",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "label",
+         "title": null,
+         "type": "nominal"
+        }
+       },
+       "mark": "point",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[1]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-a9684be888f758753a35d362f3ef3215",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "threshold",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[2]",
+       "role": "reference"
+      },
+      {
+       "data": "data-a9684be888f758753a35d362f3ef3215",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "threshold",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[3]",
+       "role": "text"
+      },
+      {
+       "data": "data-8a8740164ad362515af9a8d5b5d5455f",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "ratio",
+         "type": "quantitative"
+        },
+        "x": {
+         "field": "ratio",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "label",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[4]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "const:datum": {
+   "status": "literal",
+   "values": [
+    [
+     8.0,
+     "literal"
+    ]
+   ]
+  },
+  "data:data-3df5858a346ae5e5486ca84f9380ecc1:value": {
+   "status": "computed"
+  },
+  "data:data-8a8740164ad362515af9a8d5b5d5455f:ci_high": {
+   "status": "computed"
+  },
+  "data:data-8a8740164ad362515af9a8d5b5d5455f:ci_low": {
+   "status": "computed"
+  },
+  "data:data-8a8740164ad362515af9a8d5b5d5455f:max_queue_wait": {
+   "status": "computed"
+  },
+  "data:data-8a8740164ad362515af9a8d5b5d5455f:p75_queue_wait": {
+   "status": "computed"
+  },
+  "data:data-8a8740164ad362515af9a8d5b5d5455f:ratio": {
+   "status": "unknown"
+  },
+  "data:data-904cb75021c7e5384506a6010a936158:n_jobs": {
+   "status": "computed"
+  },
+  "data:data-904cb75021c7e5384506a6010a936158:wait_high": {
+   "status": "computed"
+  },
+  "data:data-904cb75021c7e5384506a6010a936158:wait_low": {
+   "status": "computed"
+  },
+  "data:data-a9684be888f758753a35d362f3ef3215:threshold": {
+   "status": "literal"
+  },
+  "text:data-3df5858a346ae5e5486ca84f9380ecc1:statistic": {
+   "status": "unknown",
+   "values": [
+    [
+     0.75,
+     "unknown"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "literal",
+   "values": [
+    [
+     0.75,
+     "unknown"
+    ],
+    [
+     2.5,
+     "computed"
+    ],
+    [
+     75.0,
+     "literal"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     97.5,
+     "literal"
+    ],
+    [
+     100.0,
+     "literal"
+    ],
+    [
+     100.0,
+     "literal"
+    ],
+    [
+     100.0,
+     "literal"
+    ],
+    [
+     100.0,
+     "literal"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "const:datum": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-3df5858a346ae5e5486ca84f9380ecc1:value": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-8a8740164ad362515af9a8d5b5d5455f:ci_high": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-8a8740164ad362515af9a8d5b5d5455f:ci_low": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-8a8740164ad362515af9a8d5b5d5455f:max_queue_wait": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-8a8740164ad362515af9a8d5b5d5455f:p75_queue_wait": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-8a8740164ad362515af9a8d5b5d5455f:ratio": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-904cb75021c7e5384506a6010a936158:n_jobs": {
+   "kind": "exact",
+   "n": 58
+  },
+  "data:data-904cb75021c7e5384506a6010a936158:wait_high": {
+   "kind": "exact",
+   "n": 60
+  },
+  "data:data-904cb75021c7e5384506a6010a936158:wait_low": {
+   "kind": "exact",
+   "n": 60
+  },
+  "data:data-a9684be888f758753a35d362f3ef3215:threshold": {
+   "kind": "exact",
+   "n": 1
+  },
+  "text:data-3df5858a346ae5e5486ca84f9380ecc1:statistic": {
+   "kind": "rounded",
+   "n": 1
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 9
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Is the maximum queue wait more than 100x the 75th-percentile queue wait?"
+   },
+   {
+    "source": "title@$.vconcat[0]",
+    "text": "Distribution of queue_wait with P75 and MAX marked"
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0]",
+    "text": "queue_wait (seconds, log scale)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "Number of jobs"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[0]",
+    "text": "bin start (s)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[1]",
+    "text": "bin end (s)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[2]",
+    "text": "jobs"
+   },
+   {
+    "source": "color.title@$.vconcat[0].layer[1]",
+    "text": "Statistic"
+   },
+   {
+    "source": "title@$.vconcat[1]",
+    "text": "Hypothesis test: MAX(queue_wait) / P75(queue_wait) > 100 (bootstrap 95% band)"
+   },
+   {
+    "source": "x.title@$.vconcat[1].layer[0]",
+    "text": "Ratio  MAX(queue_wait) / PERCENTILE(queue_wait, 0.75)  (log scale)"
+   },
+   {
+    "source": "color.title@$.vconcat[1].layer[1]",
+    "text": "ratio > 100 ?"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[1].encoding.tooltip[0]",
+    "text": "observed ratio"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[1].encoding.tooltip[1]",
+    "text": "bootstrap 2.5%"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[1].encoding.tooltip[2]",
+    "text": "bootstrap 97.5%"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[1].encoding.tooltip[3]",
+    "text": "MAX"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[1].encoding.tooltip[4]",
+    "text": "P75"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[1].encoding.tooltip[5]",
+    "text": "supports"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].layer[2]",
+    "text": "12884000000000.0"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].layer[2]",
+    "text": "3455165000000000.0"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[4]",
+    "text": "268.17486805339956"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "Distribution of queue_wait with P75 and MAX marked",
+    "units": [
+     {
+      "data": "data-904cb75021c7e5384506a6010a936158",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "wait_low",
+         "format": ".3s",
+         "title": "bin start (s)",
+         "type": "quantitative"
+        },
+        {
+         "field": "wait_high",
+         "format": ".3s",
+         "title": "bin end (s)",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_jobs",
+         "format": ",",
+         "title": "jobs",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "wait_low",
+        "title": "queue_wait (seconds, log scale)",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "wait_high"
+       },
+       "y": {
+        "field": "n_jobs",
+        "title": "Number of jobs",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 60,
+      "path": "$.vconcat[0].layer[0]",
+      "role": "interval"
+     },
+     {
+      "data": "data-3df5858a346ae5e5486ca84f9380ecc1",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "statistic",
+        "title": "Statistic",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "statistic",
+         "type": "nominal"
+        },
+        {
+         "field": "value",
+         "format": ",.0f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "value",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 2,
+      "path": "$.vconcat[0].layer[1]",
+      "role": "reference-series"
+     },
+     {
+      "data": "data-3df5858a346ae5e5486ca84f9380ecc1",
+      "datum": {
+       "y": 8
+      },
+      "encoding": {
+       "color": {
+        "field": "statistic",
+        "type": "nominal"
+       },
+       "text": {
+        "field": "value",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "value",
+        "type": "quantitative"
+       },
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 2,
+      "path": "$.vconcat[0].layer[2]",
+      "role": "text"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Hypothesis test: MAX(queue_wait) / P75(queue_wait) > 100 (bootstrap 95% band)",
+    "units": [
+     {
+      "data": "data-8a8740164ad362515af9a8d5b5d5455f",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "ci_low",
+        "title": "Ratio  MAX(queue_wait) / PERCENTILE(queue_wait, 0.75)  (log scale)",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "ci_high"
+       },
+       "y": {
+        "field": "label",
+        "title": null,
+        "type": "nominal"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[0]",
+      "role": "interval"
+     },
+     {
+      "data": "data-8a8740164ad362515af9a8d5b5d5455f",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "supports_hypothesis",
+        "title": "ratio > 100 ?",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "ratio",
+         "format": ".2f",
+         "title": "observed ratio",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".2f",
+         "title": "bootstrap 2.5%",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".2f",
+         "title": "bootstrap 97.5%",
+         "type": "quantitative"
+        },
+        {
+         "field": "max_queue_wait",
+         "format": ",.0f",
+         "title": "MAX",
+         "type": "quantitative"
+        },
+        {
+         "field": "p75_queue_wait",
+         "format": ",.0f",
+         "title": "P75",
+         "type": "quantitative"
+        },
+        {
+         "field": "supports_hypothesis",
+         "title": "supports",
+         "type": "nominal"
+        }
+       ],
+       "x": {
+        "field": "ratio",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "label",
+        "title": null,
+        "type": "nominal"
+       }
+      },
+      "mark": "point",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[1]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-a9684be888f758753a35d362f3ef3215",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "threshold",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[2]",
+      "role": "reference"
+     },
+     {
+      "data": "data-a9684be888f758753a35d362f3ef3215",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "threshold",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[3]",
+      "role": "text"
+     },
+     {
+      "data": "data-8a8740164ad362515af9a8d5b5d5455f",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "ratio",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "ratio",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "label",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[4]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-3df5858a346ae5e5486ca84f9380ecc1": "data-3df5858a346ae5e5486ca84f9380ecc1",
+  "data-8a8740164ad362515af9a8d5b5d5455f": "data-8a8740164ad362515af9a8d5b5d5455f",
+  "data-904cb75021c7e5384506a6010a936158": "data-904cb75021c7e5384506a6010a936158",
+  "data-a9684be888f758753a35d362f3ef3215": "data-a9684be888f758753a35d362f3ef3215"
+ },
+ "tables": {
+  "data-3df5858a346ae5e5486ca84f9380ecc1": {
+   "columns": {
+    "statistic": "str",
+    "value": "number"
+   },
+   "n_rows": 2
+  },
+  "data-8a8740164ad362515af9a8d5b5d5455f": {
+   "columns": {
+    "ci_high": "number",
+    "ci_low": "number",
+    "label": "str",
+    "max_queue_wait": "number",
+    "p75_queue_wait": "number",
+    "ratio": "number",
+    "supports_hypothesis": "str"
+   },
+   "n_rows": 1
+  },
+  "data-904cb75021c7e5384506a6010a936158": {
+   "columns": {
+    "n_jobs": "number",
+    "wait_high": "number",
+    "wait_low": "number"
+   },
+   "n_rows": 60
+  },
+  "data-a9684be888f758753a35d362f3ef3215": {
+   "columns": {
+    "threshold": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is the maximum queue wait more than 100x the 75th-percentile queue wait?",
+   "value": 100.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is the maximum queue wait more than 100x the 75th-percentile queue wait?",
+   "value": 75.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[1]",
+   "text": "Hypothesis test: MAX(queue_wait) / P75(queue_wait) > 100 (bootstrap 95% band)",
+   "value": 100.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[1]",
+   "text": "Hypothesis test: MAX(queue_wait) / P75(queue_wait) > 100 (bootstrap 95% band)",
+   "value": 95.0
+  },
+  {
+   "decimals": 2,
+   "source": "x.title@$.vconcat[1].layer[0]",
+   "text": "Ratio  MAX(queue_wait) / PERCENTILE(queue_wait, 0.75)  (log scale)",
+   "value": 0.75
+  },
+  {
+   "decimals": 0,
+   "source": "color.title@$.vconcat[1].layer[1]",
+   "text": "ratio > 100 ?",
+   "value": 100.0
+  },
+  {
+   "decimals": 1,
+   "source": "title@$.vconcat[1].layer[1].encoding.tooltip[1]",
+   "text": "bootstrap 2.5%",
+   "value": 2.5
+  },
+  {
+   "decimals": 1,
+   "source": "title@$.vconcat[1].layer[1].encoding.tooltip[2]",
+   "text": "bootstrap 97.5%",
+   "value": 97.5
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.vconcat[0].layer[2]",
+   "text": "12884000000000.0",
+   "value": 12884000000000.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.vconcat[0].layer[2]",
+   "text": "3455165000000000.0",
+   "value": 3455165000000000.0
+  },
+  {
+   "decimals": 14,
+   "source": "text-mark@$.vconcat[1].layer[4]",
+   "text": "268.17486805339956",
+   "value": 268.17486805339956
+  },
+  {
+   "decimals": 2,
+   "source": "title",
+   "text": "Ratio  MAX(queue_wait) / PERCENTILE(queue_wait, 0.75)  (log scale)",
+   "value": 0.75
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "ratio > 100 ?",
+   "value": 100.0
+  },
+  {
+   "decimals": 1,
+   "source": "title",
+   "text": "bootstrap 2.5%",
+   "value": 2.5
+  },
+  {
+   "decimals": 1,
+   "source": "title",
+   "text": "bootstrap 97.5%",
+   "value": 97.5
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Hypothesis test: MAX(queue_wait) / P75(queue_wait) > 100 (bootstrap 95% band)",
+   "value": 100.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Hypothesis test: MAX(queue_wait) / P75(queue_wait) > 100 (bootstrap 95% band)",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Is the maximum queue wait more than 100x the 75th-percentile queue wait?",
+   "value": 100.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Is the maximum queue wait more than 100x the 75th-percentile queue wait?",
+   "value": 75.0
+  }
+ ],
+ "traced": true
+}

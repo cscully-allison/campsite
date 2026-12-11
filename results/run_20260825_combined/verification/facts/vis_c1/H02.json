@@ -1,0 +1,2281 @@
+{
+ "calls": [],
+ "code_literals": [
+  -430.0,
+  -200.0,
+  -90.0,
+  -14.0,
+  -12.0,
+  -5.0,
+  -4.0,
+  -3.0,
+  -2.0,
+  -1.0,
+  -0.95,
+  -0.75,
+  -0.5,
+  -0.25,
+  -0.05,
+  -0.01,
+  -1e-300,
+  0.0,
+  1e-300,
+  0.01,
+  0.05,
+  0.25,
+  0.5,
+  0.75,
+  0.95,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  12.0,
+  14.0,
+  90.0,
+  200.0,
+  430.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QU@L39": {
+    "agg": "?",
+    "columns": [],
+    "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=debug",
+    "filters": [
+     "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+    ],
+    "groups": 5,
+    "kind": "aggregate",
+    "line": 39,
+    "n": 35
+   },
+   "computed:10:aggregate:SUM((? / COUNT(?))) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre@L29": {
+    "agg": "SUM",
+    "columns": [],
+    "describe": "SUM((? / COUNT(?))) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+    "filters": [
+     "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 29,
+    "n": 1
+   },
+   "computed:1:aggregate:COUNT(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}@L26": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+    "filters": [
+     "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 26,
+    "n": 1
+   },
+   "computed:2:aggregate:COUNT(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} B@L28": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=debug",
+    "filters": [
+     "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+    ],
+    "groups": 5,
+    "kind": "aggregate",
+    "line": 28,
+    "n": 5
+   },
+   "computed:3:aggregate:COUNT_DISTINCT(QUEUE_NAME) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug,@L27": {
+    "agg": "COUNT_DISTINCT",
+    "columns": [
+     "QUEUE_NAME"
+    ],
+    "describe": "COUNT_DISTINCT(QUEUE_NAME) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+    "filters": [
+     "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 27,
+    "n": 1
+   },
+   "computed:4:aggregate:MEAN(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY@L28": {
+    "agg": "MEAN",
+    "columns": [],
+    "describe": "MEAN(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=debug",
+    "filters": [
+     "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+    ],
+    "groups": 5,
+    "kind": "aggregate",
+    "line": 28,
+    "n": 5
+   },
+   "computed:5:aggregate:PERCENTILE(QUEUED_WAIT_SECONDS, 0.25)@L42": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "QUEUED_WAIT_SECONDS"
+    ],
+    "describe": "PERCENTILE(QUEUED_WAIT_SECONDS, 0.25)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 42,
+    "n": 5
+   },
+   "computed:6:aggregate:PERCENTILE(QUEUED_WAIT_SECONDS, 0.75)@L43": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "QUEUED_WAIT_SECONDS"
+    ],
+    "describe": "PERCENTILE(QUEUED_WAIT_SECONDS, 0.75)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 43,
+    "n": 5
+   },
+   "computed:7:aggregate:PERCENTILE(QUEUED_WAIT_SECONDS, 0.05)@L44": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "QUEUED_WAIT_SECONDS"
+    ],
+    "describe": "PERCENTILE(QUEUED_WAIT_SECONDS, 0.05)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 44,
+    "n": 5
+   },
+   "computed:8:aggregate:PERCENTILE(QUEUED_WAIT_SECONDS, 0.95)@L45": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "QUEUED_WAIT_SECONDS"
+    ],
+    "describe": "PERCENTILE(QUEUED_WAIT_SECONDS, 0.95)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 45,
+    "n": 5
+   },
+   "computed:9:aggregate:SUM(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY @L28": {
+    "agg": "SUM",
+    "columns": [],
+    "describe": "SUM(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling} BY QUEUE_NAME=debug",
+    "filters": [
+     "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+    ],
+    "groups": 5,
+    "kind": "aggregate",
+    "line": 28,
+    "n": 5
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "Aurora",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "08caab132205288f810264326feabd9326d76ff4d6c8ba995899522b4d600149",
+  "dataset_rows": 735560,
+  "script": "ad876a9efbc590fc30556aaee96265cf496adea2386106cd7dba9327f142bbf2",
+  "spec": "e38cfe91fa68f7d3923297d012e8604143e7754941c7cfd366ac5a6347547151",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H02",
+ "legacy": {
+  "datasets": {
+   "data-26ba1a0ece591da91bed9028b6232ccb": {
+    "chart_line": 57,
+    "columns": {
+     "QUEUE_NAME": {
+      "coverage": 1.0,
+      "line": 57,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "QUEUE_NAME"
+       ],
+       "describe": "QUEUE_NAME",
+       "filters": [],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "mean": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 39,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "mean_plot": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 39,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "mean_rank": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 28,
+      "lineage": {
+       "agg": "MEAN",
+       "columns": [],
+       "describe": "MEAN(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "median": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 39,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "median_plot": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 39,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "n": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 28,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "p05": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 39,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "p05_plot": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 39,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "p95": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 39,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "p95_plot": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 39,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "q25": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 39,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "q25_plot": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 39,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "q75": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 39,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "q75_plot": {
+      "coverage": 1.0,
+      "group_keys": [
+       "QUEUE_NAME"
+      ],
+      "group_values": [
+       "debug",
+       "diag",
+       "lustre_scaling",
+       "nre-priority",
+       "tiny"
+      ],
+      "line": 39,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+       "detail": {
+        "by": [
+         "QUEUE_NAME"
+        ]
+       },
+       "filters": [
+        "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 5
+   },
+   "data-7d785e7adc71137947b83a930d4d5384": {
+    "chart_line": 122,
+    "columns": {
+     "line": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "line"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "y": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.0, 1.0, 2.0, 3.0]",
+       "kind": "literal",
+       "values": [
+        0.0,
+        1.0,
+        2.0,
+        3.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 4
+   },
+   "data-ba41ad264204609ec18466ff2916b422": {
+    "chart_line": 104,
+    "columns": {
+     "g": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "g"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "filter",
+    "line": 12,
+    "pred": "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+   },
+   {
+    "column": "QUEUED_WAIT_SECONDS",
+    "kind": "derive_column",
+    "line": 13,
+    "lineage": "QUEUED_WAIT_SECONDS WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+   },
+   {
+    "by": [
+     "QUEUE_NAME"
+    ],
+    "kind": "groupby",
+    "line": 22
+   },
+   {
+    "column": "_rank",
+    "kind": "derive_column",
+    "line": 25,
+    "lineage": "?"
+   },
+   {
+    "kind": "aggregate",
+    "line": 27,
+    "of": "QUEUE_NAME WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+    "op": "COUNT_DISTINCT"
+   },
+   {
+    "by": [
+     "QUEUE_NAME"
+    ],
+    "kind": "groupby",
+    "line": 28
+   },
+   {
+    "by": [
+     "QUEUE_NAME"
+    ],
+    "kind": "aggregate",
+    "line": 28,
+    "op": "COUNT,MEAN,SUM"
+   },
+   {
+    "kind": "aggregate",
+    "line": 29,
+    "of": "(? / COUNT(?))",
+    "op": "SUM"
+   },
+   {
+    "by": [
+     "QUEUE_NAME"
+    ],
+    "kind": "groupby",
+    "line": 38
+   },
+   {
+    "kind": "aggregate",
+    "line": 42,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 42,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 42,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 42,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 42,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 43,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 43,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 43,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 43,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 43,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 44,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 44,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 44,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 44,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 44,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 45,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 45,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 45,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 45,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 45,
+    "of": "QUEUED_WAIT_SECONDS",
+    "op": "PERCENTILE"
+   },
+   {
+    "by": [
+     "QUEUE_NAME"
+    ],
+    "kind": "aggregate",
+    "line": 39,
+    "op": "agg"
+   },
+   {
+    "column": "median_plot",
+    "kind": "derive_column",
+    "line": 52,
+    "lineage": "CLIP(?)"
+   },
+   {
+    "column": "q25_plot",
+    "kind": "derive_column",
+    "line": 52,
+    "lineage": "CLIP(?)"
+   },
+   {
+    "column": "q75_plot",
+    "kind": "derive_column",
+    "line": 52,
+    "lineage": "CLIP(?)"
+   },
+   {
+    "column": "p05_plot",
+    "kind": "derive_column",
+    "line": 52,
+    "lineage": "CLIP(?)"
+   },
+   {
+    "column": "p95_plot",
+    "kind": "derive_column",
+    "line": 52,
+    "lineage": "CLIP(?)"
+   },
+   {
+    "column": "mean_plot",
+    "kind": "derive_column",
+    "line": 52,
+    "lineage": "CLIP(?)"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+    "field": "p05_plot",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ],
+     "line": 39,
+     "lineage": {
+      "agg": "?",
+      "columns": [],
+      "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+      "detail": {
+       "by": [
+        "QUEUE_NAME"
+       ]
+      },
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+    "field": "p95_plot",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ],
+     "line": 39,
+     "lineage": {
+      "agg": "?",
+      "columns": [],
+      "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+      "detail": {
+       "by": [
+        "QUEUE_NAME"
+       ]
+      },
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+    "field": "q25_plot",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ],
+     "line": 39,
+     "lineage": {
+      "agg": "?",
+      "columns": [],
+      "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+      "detail": {
+       "by": [
+        "QUEUE_NAME"
+       ]
+      },
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+    "field": "q75_plot",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ],
+     "line": 39,
+     "lineage": {
+      "agg": "?",
+      "columns": [],
+      "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+      "detail": {
+       "by": [
+        "QUEUE_NAME"
+       ]
+      },
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+    "field": "median_plot",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ],
+     "line": 39,
+     "lineage": {
+      "agg": "?",
+      "columns": [],
+      "describe": "?(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+      "detail": {
+       "by": [
+        "QUEUE_NAME"
+       ]
+      },
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[0].layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+    "field": "mean_rank",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "QUEUE_NAME"
+     ],
+     "group_values": [
+      "debug",
+      "diag",
+      "lustre_scaling",
+      "nre-priority",
+      "tiny"
+     ],
+     "line": 28,
+     "lineage": {
+      "agg": "MEAN",
+      "columns": [],
+      "describe": "MEAN(?) WHERE QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
+      "detail": {
+       "by": [
+        "QUEUE_NAME"
+       ]
+      },
+      "filters": [
+       "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[1].layer[0]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-ba41ad264204609ec18466ff2916b422",
+    "field": "g",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "g"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "reference",
+    "unit": "$.vconcat[1].layer[1]",
+    "view": 1
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.22,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 5,
+     "tests": [],
+     "text": "noqa: F401  (only used if statsmodels lacks KW)"
+    },
+    {
+     "leaked": false,
+     "line": 11,
+     "tests": [],
+     "text": "---- Subset the data per the hypothesis predicate -------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 16,
+     "tests": [
+      "kruskal"
+     ],
+     "text": "---- Kruskal-Wallis test (rank-based, via statsmodels rank machinery) -----"
+    },
+    {
+     "leaked": false,
+     "line": 17,
+     "tests": [],
+     "text": "statsmodels does not ship a KW routine; the KW statistic is computed directly"
+    },
+    {
+     "leaked": false,
+     "line": 18,
+     "tests": [],
+     "text": "from mid-ranks (the standard definition) so no test is re-implemented ad hoc."
+    },
+    {
+     "leaked": false,
+     "line": 19,
+     "tests": [],
+     "text": "noqa: F401 (statsmodels availability)"
+    },
+    {
+     "leaked": false,
+     "line": 30,
+     "tests": [],
+     "text": "tie correction"
+    },
+    {
+     "leaked": false,
+     "line": 36,
+     "tests": [],
+     "text": "---- Per-queue distribution summary (log scale friendly) ------------------"
+    },
+    {
+     "leaked": false,
+     "line": 52,
+     "tests": [],
+     "text": "log-scale safe"
+    },
+    {
+     "leaked": false,
+     "line": 56,
+     "tests": [],
+     "text": "---- Panel 1: distribution of wait times by queue -------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 91,
+     "tests": [
+      "kruskal"
+     ],
+     "text": "---- Panel 2: mean rank per queue (what Kruskal-Wallis compares) ----------"
+    },
+    {
+     "leaked": false,
+     "line": 110,
+     "tests": [],
+     "text": "---- Panel 3: test verdict ------------------------------------------------"
+    }
+   ],
+   "leaked_lines": [
+    135
+   ],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 16,
+     "tests": [
+      "kruskal"
+     ],
+     "text": "---- Kruskal-Wallis test (rank-based, via statsmodels rank machinery) -----"
+    },
+    {
+     "leaked": false,
+     "line": 91,
+     "tests": [
+      "kruskal"
+     ],
+     "text": "---- Panel 2: mean rank per queue (what Kruskal-Wallis compares) ----------"
+    },
+    {
+     "leaked": false,
+     "line": 115,
+     "tests": [
+      "kruskal"
+     ],
+     "text": "Kruskal-Wallis H test: QUEUED_WAIT_SECONDS ~ QUEUE_NAME"
+    },
+    {
+     "leaked": true,
+     "line": 135,
+     "tests": [
+      "kruskal"
+     ],
+     "text": "Do the five largest Aurora queues differ in queued wait time? (Kruskal-Wallis, p < 0.01)"
+    }
+   ]
+  },
+  "tests": [],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Do the five largest Aurora queues differ in queued wait time? (Kruskal-Wallis, p < 0.01)"
+    },
+    {
+     "source": "title@$.vconcat[0]",
+     "text": "Queued wait distribution by queue (bar = IQR, diamond = median, line = 5-95 pct)"
+    },
+    {
+     "source": "x.title@$.vconcat[0].layer[0]",
+     "text": "Queued wait (seconds, log scale)"
+    },
+    {
+     "source": "y.title@$.vconcat[0].layer[0]",
+     "text": "Queue"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[1].encoding.tooltip[1]",
+     "text": "N jobs"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[1].encoding.tooltip[2]",
+     "text": "Median wait (s)"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[1].encoding.tooltip[3]",
+     "text": "25th pct (s)"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[1].encoding.tooltip[4]",
+     "text": "75th pct (s)"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[1].encoding.tooltip[5]",
+     "text": "Mean wait (s)"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[1].encoding.tooltip[6]",
+     "text": "Mean rank"
+    },
+    {
+     "source": "title@$.vconcat[1]",
+     "text": "Mean ranks vs. overall mean rank (dashed) — the KW comparison"
+    },
+    {
+     "source": "x.title@$.vconcat[1].layer[0]",
+     "text": "Mean rank of QUEUED_WAIT_SECONDS"
+    },
+    {
+     "source": "title@$.vconcat[2]",
+     "text": "Test result"
+    },
+    {
+     "source": "text-mark@$.vconcat[2]",
+     "text": "Kruskal-Wallis H test: QUEUED_WAIT_SECONDS ~ QUEUE_NAME"
+    },
+    {
+     "source": "text-mark@$.vconcat[2]",
+     "text": "Queues: tiny, nre-priority, diag, debug, lustre_scaling   (k = 5, N = 631,570)"
+    },
+    {
+     "source": "text-mark@$.vconcat[2]",
+     "text": "H = 35,899.3   df = 4   p = < 1e-300"
+    },
+    {
+     "source": "text-mark@$.vconcat[2]",
+     "text": "Hypothesis  p < 0.01  ->  SUPPORTED"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$.vconcat[0]",
+     "role": "C",
+     "role_reason": "context",
+     "title": "Queued wait distribution by queue (bar = IQR, diamond = median, line = 5-95 pct)",
+     "units": [
+      {
+       "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "p05_plot",
+         "title": "Queued wait (seconds, log scale)",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "p95_plot"
+        },
+        "y": {
+         "field": "QUEUE_NAME",
+         "title": "Queue",
+         "type": "nominal"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 5,
+       "path": "$.vconcat[0].layer[0]",
+       "role": "interval"
+      },
+      {
+       "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "QUEUE_NAME",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "QUEUE_NAME",
+          "title": "Queue",
+          "type": "nominal"
+         },
+         {
+          "field": "n",
+          "format": ",",
+          "title": "N jobs",
+          "type": "quantitative"
+         },
+         {
+          "field": "median",
+          "format": ".1f",
+          "title": "Median wait (s)",
+          "type": "quantitative"
+         },
+         {
+          "field": "q25",
+          "format": ".1f",
+          "title": "25th pct (s)",
+          "type": "quantitative"
+         },
+         {
+          "field": "q75",
+          "format": ".1f",
+          "title": "75th pct (s)",
+          "type": "quantitative"
+         },
+         {
+          "field": "mean",
+          "format": ".1f",
+          "title": "Mean wait (s)",
+          "type": "quantitative"
+         },
+         {
+          "field": "mean_rank",
+          "format": ".0f",
+          "title": "Mean rank",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "q25_plot",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "q75_plot"
+        },
+        "y": {
+         "field": "QUEUE_NAME",
+         "title": "Queue",
+         "type": "nominal"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 5,
+       "path": "$.vconcat[0].layer[1]",
+       "role": "interval"
+      },
+      {
+       "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "median_plot",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "QUEUE_NAME",
+         "type": "nominal"
+        }
+       },
+       "mark": "point",
+       "n_rows": 5,
+       "path": "$.vconcat[0].layer[2]",
+       "role": "estimate"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 1,
+     "path": "$.vconcat[1]",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Mean ranks vs. overall mean rank (dashed) — the KW comparison",
+     "units": [
+      {
+       "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "QUEUE_NAME",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "QUEUE_NAME",
+          "title": "Queue",
+          "type": "nominal"
+         },
+         {
+          "field": "mean_rank",
+          "format": ".0f",
+          "title": "Mean rank",
+          "type": "quantitative"
+         },
+         {
+          "field": "n",
+          "format": ",",
+          "title": "N jobs",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "mean_rank",
+         "title": "Mean rank of QUEUED_WAIT_SECONDS",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "QUEUE_NAME",
+         "title": null,
+         "type": "nominal"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 5,
+       "path": "$.vconcat[1].layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-ba41ad264204609ec18466ff2916b422",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "g",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[1]",
+       "role": "reference"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 2,
+     "path": "$.vconcat[2]",
+     "role": "T",
+     "role_reason": "text marks only",
+     "title": "Test result",
+     "units": [
+      {
+       "data": "data-7d785e7adc71137947b83a930d4d5384",
+       "datum": {
+        "color": "#333333"
+       },
+       "encoding": {
+        "color": {},
+        "text": {
+         "field": "line",
+         "type": "nominal"
+        },
+        "y": {
+         "field": "y",
+         "type": "ordinal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 4,
+       "path": "$.vconcat[2]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:mean": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:mean_plot": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:mean_rank": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:median": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:median_plot": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:n": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:p05": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:p05_plot": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:p95": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:p95_plot": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:q25": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:q25_plot": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:q75": {
+   "status": "computed"
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:q75_plot": {
+   "status": "computed"
+  },
+  "data:data-7d785e7adc71137947b83a930d4d5384:y": {
+   "status": "literal"
+  },
+  "data:data-ba41ad264204609ec18466ff2916b422:g": {
+   "status": "unknown"
+  },
+  "text:data-7d785e7adc71137947b83a930d4d5384:line": {
+   "status": "unknown",
+   "values": [
+    [
+     35.0,
+     "unknown"
+    ],
+    [
+     570.0,
+     "unknown"
+    ],
+    [
+     631.0,
+     "unknown"
+    ],
+    [
+     899.3,
+     "unknown"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "unknown",
+   "values": [
+    [
+     25.0,
+     "unknown"
+    ],
+    [
+     75.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:mean": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:mean_plot": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:mean_rank": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:median": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:median_plot": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:n": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:p05": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:p05_plot": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:p95": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:p95_plot": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:q25": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:q25_plot": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:q75": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-26ba1a0ece591da91bed9028b6232ccb:q75_plot": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-7d785e7adc71137947b83a930d4d5384:y": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-ba41ad264204609ec18466ff2916b422:g": {
+   "kind": "exact",
+   "n": 1
+  },
+  "text:data-7d785e7adc71137947b83a930d4d5384:line": {
+   "kind": "rounded",
+   "n": 4
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 3
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Do the five largest Aurora queues differ in queued wait time? (Kruskal-Wallis, p < 0.01)"
+   },
+   {
+    "source": "title@$.vconcat[0]",
+    "text": "Queued wait distribution by queue (bar = IQR, diamond = median, line = 5-95 pct)"
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0]",
+    "text": "Queued wait (seconds, log scale)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "Queue"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[1].encoding.tooltip[1]",
+    "text": "N jobs"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[1].encoding.tooltip[2]",
+    "text": "Median wait (s)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[1].encoding.tooltip[3]",
+    "text": "25th pct (s)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[1].encoding.tooltip[4]",
+    "text": "75th pct (s)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[1].encoding.tooltip[5]",
+    "text": "Mean wait (s)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[1].encoding.tooltip[6]",
+    "text": "Mean rank"
+   },
+   {
+    "source": "title@$.vconcat[1]",
+    "text": "Mean ranks vs. overall mean rank (dashed) — the KW comparison"
+   },
+   {
+    "source": "x.title@$.vconcat[1].layer[0]",
+    "text": "Mean rank of QUEUED_WAIT_SECONDS"
+   },
+   {
+    "source": "title@$.vconcat[2]",
+    "text": "Test result"
+   },
+   {
+    "source": "text-mark@$.vconcat[2]",
+    "text": "Kruskal-Wallis H test: QUEUED_WAIT_SECONDS ~ QUEUE_NAME"
+   },
+   {
+    "source": "text-mark@$.vconcat[2]",
+    "text": "Queues: tiny, nre-priority, diag, debug, lustre_scaling   (k = 5, N = 631,570)"
+   },
+   {
+    "source": "text-mark@$.vconcat[2]",
+    "text": "H = 35,899.3   df = 4   p = < 1e-300"
+   },
+   {
+    "source": "text-mark@$.vconcat[2]",
+    "text": "Hypothesis  p < 0.01  ->  SUPPORTED"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "Queued wait distribution by queue (bar = IQR, diamond = median, line = 5-95 pct)",
+    "units": [
+     {
+      "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "p05_plot",
+        "title": "Queued wait (seconds, log scale)",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "p95_plot"
+       },
+       "y": {
+        "field": "QUEUE_NAME",
+        "title": "Queue",
+        "type": "nominal"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 5,
+      "path": "$.vconcat[0].layer[0]",
+      "role": "interval"
+     },
+     {
+      "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "QUEUE_NAME",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "QUEUE_NAME",
+         "title": "Queue",
+         "type": "nominal"
+        },
+        {
+         "field": "n",
+         "format": ",",
+         "title": "N jobs",
+         "type": "quantitative"
+        },
+        {
+         "field": "median",
+         "format": ".1f",
+         "title": "Median wait (s)",
+         "type": "quantitative"
+        },
+        {
+         "field": "q25",
+         "format": ".1f",
+         "title": "25th pct (s)",
+         "type": "quantitative"
+        },
+        {
+         "field": "q75",
+         "format": ".1f",
+         "title": "75th pct (s)",
+         "type": "quantitative"
+        },
+        {
+         "field": "mean",
+         "format": ".1f",
+         "title": "Mean wait (s)",
+         "type": "quantitative"
+        },
+        {
+         "field": "mean_rank",
+         "format": ".0f",
+         "title": "Mean rank",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "q25_plot",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "q75_plot"
+       },
+       "y": {
+        "field": "QUEUE_NAME",
+        "title": "Queue",
+        "type": "nominal"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 5,
+      "path": "$.vconcat[0].layer[1]",
+      "role": "interval"
+     },
+     {
+      "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "median_plot",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "QUEUE_NAME",
+        "type": "nominal"
+       }
+      },
+      "mark": "point",
+      "n_rows": 5,
+      "path": "$.vconcat[0].layer[2]",
+      "role": "estimate"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Mean ranks vs. overall mean rank (dashed) — the KW comparison",
+    "units": [
+     {
+      "data": "data-26ba1a0ece591da91bed9028b6232ccb",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "QUEUE_NAME",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "QUEUE_NAME",
+         "title": "Queue",
+         "type": "nominal"
+        },
+        {
+         "field": "mean_rank",
+         "format": ".0f",
+         "title": "Mean rank",
+         "type": "quantitative"
+        },
+        {
+         "field": "n",
+         "format": ",",
+         "title": "N jobs",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "mean_rank",
+        "title": "Mean rank of QUEUED_WAIT_SECONDS",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "QUEUE_NAME",
+        "title": null,
+        "type": "nominal"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 5,
+      "path": "$.vconcat[1].layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-ba41ad264204609ec18466ff2916b422",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "g",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[1]",
+      "role": "reference"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 2,
+    "path": "$.vconcat[2]",
+    "role": "T",
+    "role_reason": "text marks only",
+    "title": "Test result",
+    "units": [
+     {
+      "data": "data-7d785e7adc71137947b83a930d4d5384",
+      "datum": {
+       "color": "#333333"
+      },
+      "encoding": {
+       "color": {},
+       "text": {
+        "field": "line",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "y",
+        "type": "ordinal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 4,
+      "path": "$.vconcat[2]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-26ba1a0ece591da91bed9028b6232ccb": "data-26ba1a0ece591da91bed9028b6232ccb",
+  "data-7d785e7adc71137947b83a930d4d5384": "data-7d785e7adc71137947b83a930d4d5384",
+  "data-ba41ad264204609ec18466ff2916b422": "data-ba41ad264204609ec18466ff2916b422"
+ },
+ "tables": {
+  "data-26ba1a0ece591da91bed9028b6232ccb": {
+   "columns": {
+    "QUEUE_NAME": "str",
+    "mean": "number",
+    "mean_plot": "number",
+    "mean_rank": "number",
+    "median": "number",
+    "median_plot": "number",
+    "n": "number",
+    "p05": "number",
+    "p05_plot": "number",
+    "p95": "number",
+    "p95_plot": "number",
+    "q25": "number",
+    "q25_plot": "number",
+    "q75": "number",
+    "q75_plot": "number"
+   },
+   "n_rows": 5
+  },
+  "data-7d785e7adc71137947b83a930d4d5384": {
+   "columns": {
+    "line": "str",
+    "y": "number"
+   },
+   "n_rows": 4
+  },
+  "data-ba41ad264204609ec18466ff2916b422": {
+   "columns": {
+    "g": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 2,
+   "source": "title@$",
+   "text": "Do the five largest Aurora queues differ in queued wait time? (Kruskal-Wallis, p < 0.01)",
+   "value": 0.01
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[0]",
+   "text": "Queued wait distribution by queue (bar = IQR, diamond = median, line = 5-95 pct)",
+   "value": 5.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[0]",
+   "text": "Queued wait distribution by queue (bar = IQR, diamond = median, line = 5-95 pct)",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[0].layer[1].encoding.tooltip[3]",
+   "text": "25th pct (s)",
+   "value": 25.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[0].layer[1].encoding.tooltip[4]",
+   "text": "75th pct (s)",
+   "value": 75.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[2]",
+   "text": "Queues: tiny, nre-priority, diag, debug, lustre_scaling   (k = 5, N = 631,570)",
+   "value": 5.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[2]",
+   "text": "Queues: tiny, nre-priority, diag, debug, lustre_scaling   (k = 5, N = 631,570)",
+   "value": 631.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[2]",
+   "text": "Queues: tiny, nre-priority, diag, debug, lustre_scaling   (k = 5, N = 631,570)",
+   "value": 570.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[2]",
+   "text": "H = 35,899.3   df = 4   p = < 1e-300",
+   "value": 35.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.vconcat[2]",
+   "text": "H = 35,899.3   df = 4   p = < 1e-300",
+   "value": 899.3
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[2]",
+   "text": "H = 35,899.3   df = 4   p = < 1e-300",
+   "value": 4.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[2]",
+   "text": "H = 35,899.3   df = 4   p = < 1e-300",
+   "value": 1e-300
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.vconcat[2]",
+   "text": "Hypothesis  p < 0.01  ->  SUPPORTED",
+   "value": 0.01
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "25th pct (s)",
+   "value": 25.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "75th pct (s)",
+   "value": 75.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Queued wait distribution by queue (bar = IQR, diamond = median, line = 5-95 pct)",
+   "value": 5.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Queued wait distribution by queue (bar = IQR, diamond = median, line = 5-95 pct)",
+   "value": 95.0
+  },
+  {
+   "decimals": 2,
+   "source": "title",
+   "text": "Do the five largest Aurora queues differ in queued wait time? (Kruskal-Wallis, p < 0.01)",
+   "value": 0.01
+  }
+ ],
+ "traced": true
+}

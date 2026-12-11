@@ -1,0 +1,1426 @@
+{
+ "calls": [],
+ "code_literals": [
+  -700.0,
+  -380.0,
+  -102.0,
+  -100.0,
+  -90.0,
+  -75.0,
+  -50.0,
+  -25.0,
+  -12.0,
+  -11.0,
+  -10.0,
+  -6.0,
+  -4.0,
+  -2.5,
+  -2.0,
+  -1.0,
+  -0.99,
+  -0.92,
+  -0.86,
+  -0.25,
+  0.0,
+  0.25,
+  0.86,
+  0.92,
+  0.99,
+  1.0,
+  2.0,
+  2.5,
+  4.0,
+  6.0,
+  10.0,
+  11.0,
+  12.0,
+  25.0,
+  50.0,
+  75.0,
+  90.0,
+  100.0,
+  102.0,
+  380.0,
+  700.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:BIN_EDGE(GPU_UTILIZATION_AVG)@L17": {
+    "agg": "BIN_EDGE",
+    "columns": [
+     "GPU_UTILIZATION_AVG"
+    ],
+    "describe": "BIN_EDGE(GPU_UTILIZATION_AVG)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 17,
+    "n": 51
+   },
+   "computed:1:aggregate:COUNT(GPU_UTILIZATION_AVG)@L23": {
+    "agg": "COUNT",
+    "columns": [
+     "GPU_UTILIZATION_AVG"
+    ],
+    "describe": "COUNT(GPU_UTILIZATION_AVG)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 23,
+    "n": 1
+   },
+   "computed:2:aggregate:HISTOGRAM_COUNT(GPU_UTILIZATION_AVG)@L17": {
+    "agg": "HISTOGRAM_COUNT",
+    "columns": [
+     "GPU_UTILIZATION_AVG"
+    ],
+    "describe": "HISTOGRAM_COUNT(GPU_UTILIZATION_AVG)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 17,
+    "n": 50
+   },
+   "computed:3:aggregate:MAX(·/5000000.0(100.0*·(?)))@L51": {
+    "agg": "MAX",
+    "columns": [],
+    "describe": "MAX(·/5000000.0(100.0*·(?)))",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 51,
+    "n": 1
+   },
+   "computed:4:aggregate:PERCENTILE(GPU_UTILIZATION_AVG, 25)@L11": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "GPU_UTILIZATION_AVG"
+    ],
+    "describe": "PERCENTILE(GPU_UTILIZATION_AVG, 25)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 11,
+    "n": 2
+   }
+  },
+  "sampled": true,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "GPU Node",
+  "sample": 5000000
+ },
+ "hashes": {
+  "dataset": "953ca41667e4f25928d26d9105d0a3fa96b4aaca8c3d5055ae22d9cad37bc427",
+  "dataset_rows": 158246524,
+  "script": "c25c0fe23229e3be06eeb6c2b80b4d9db9ef7fea295d31a3a88369b45760c510",
+  "spec": "7a4081f78ce68138d550b5caf5ea255762b5340a38c9f3852ed99a2f1085d1c2",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H33",
+ "legacy": {
+  "datasets": {
+   "data-595f6eb843837e25b6ccf98d30ac55d8": {
+    "chart_line": 66,
+    "columns": {
+     "text": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "text"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "x": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [50.0]",
+       "kind": "literal",
+       "values": [
+        50.0
+       ]
+      },
+      "method": "literal"
+     },
+     "y": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "line": 51,
+      "lineage": {
+       "agg": "MAX",
+       "arithmetic": "*0.99",
+       "columns": [],
+       "describe": "MAX(·/5000000.0(100.0*·(?)))",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "100.0*·",
+        "·/5000000.0"
+       ]
+      },
+      "method": "value-match-derived"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-82b76b3b19f7531c3aef39676f5b2c51": {
+    "chart_line": 40,
+    "columns": {
+     "quartile": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "quartile"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "value": {
+      "coverage": 0.667,
+      "group_keys": [],
+      "group_values": [],
+      "line": 11,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "GPU_UTILIZATION_AVG"
+       ],
+       "describe": "PERCENTILE(GPU_UTILIZATION_AVG, 25)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 25.0,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 3
+   },
+   "data-97efc47d874ddfb235c1191811f3aa73": {
+    "chart_line": 56,
+    "columns": {
+     "iqr": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 11,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "GPU_UTILIZATION_AVG"
+       ],
+       "describe": "PERCENTILE(GPU_UTILIZATION_AVG, 75)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 75.0,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "q1": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.0]",
+       "kind": "literal",
+       "values": [
+        0.0
+       ]
+      },
+      "method": "literal"
+     },
+     "q3": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 11,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "GPU_UTILIZATION_AVG"
+       ],
+       "describe": "PERCENTILE(GPU_UTILIZATION_AVG, 75)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 75.0,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "y": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "line": 51,
+      "lineage": {
+       "agg": "MAX",
+       "arithmetic": "*0.92",
+       "columns": [],
+       "describe": "MAX(·/5000000.0(100.0*·(?)))",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "100.0*·",
+        "·/5000000.0"
+       ]
+      },
+      "method": "value-match-derived"
+     },
+     "y2": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "line": 51,
+      "lineage": {
+       "agg": "MAX",
+       "arithmetic": "*0.86",
+       "columns": [],
+       "describe": "MAX(·/5000000.0(100.0*·(?)))",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "100.0*·",
+        "·/5000000.0"
+       ]
+      },
+      "method": "value-match-derived"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-edfc2cc632769d4dcc1bbd4a63c1a5cd": {
+    "chart_line": 25,
+    "columns": {
+     "bin_end": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 17,
+      "lineage": {
+       "agg": "BIN_EDGE",
+       "columns": [
+        "GPU_UTILIZATION_AVG"
+       ],
+       "describe": "BIN_EDGE(GPU_UTILIZATION_AVG)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "bin_start": {
+      "coverage": 0.98,
+      "group_keys": [],
+      "group_values": [],
+      "line": 17,
+      "lineage": {
+       "agg": "BIN_EDGE",
+       "columns": [
+        "GPU_UTILIZATION_AVG"
+       ],
+       "describe": "BIN_EDGE(GPU_UTILIZATION_AVG)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "count": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 17,
+      "lineage": {
+       "agg": "HISTOGRAM_COUNT",
+       "columns": [
+        "GPU_UTILIZATION_AVG"
+       ],
+       "describe": "HISTOGRAM_COUNT(GPU_UTILIZATION_AVG)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "pct_of_samples": {
+      "coverage": 0.02,
+      "group_keys": [],
+      "group_values": [],
+      "line": 51,
+      "lineage": {
+       "agg": "MAX",
+       "columns": [],
+       "describe": "MAX(·/5000000.0(100.0*·(?)))",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "100.0*·",
+        "·/5000000.0"
+       ]
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 50
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "histogram",
+    "line": 17,
+    "of": "GPU_UTILIZATION_AVG"
+   },
+   {
+    "column": "pct_of_samples",
+    "kind": "derive_column",
+    "line": 23,
+    "lineage": "·/5000000.0(100.0*·(?))"
+   },
+   {
+    "kind": "aggregate",
+    "line": 51,
+    "of": "·/5000000.0(100.0*·(?))",
+    "op": "MAX"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-edfc2cc632769d4dcc1bbd4a63c1a5cd",
+    "field": "bin_start",
+    "lineage": {
+     "coverage": 0.98,
+     "group_keys": [],
+     "group_values": [],
+     "line": 17,
+     "lineage": {
+      "agg": "BIN_EDGE",
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "describe": "BIN_EDGE(GPU_UTILIZATION_AVG)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "distribution",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-edfc2cc632769d4dcc1bbd4a63c1a5cd",
+    "field": "pct_of_samples",
+    "lineage": {
+     "coverage": 0.02,
+     "group_keys": [],
+     "group_values": [],
+     "line": 51,
+     "lineage": {
+      "agg": "MAX",
+      "columns": [],
+      "describe": "MAX(·/5000000.0(100.0*·(?)))",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "100.0*·",
+       "·/5000000.0"
+      ]
+     },
+     "method": "value-match"
+    },
+    "role": "distribution",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-edfc2cc632769d4dcc1bbd4a63c1a5cd",
+    "field": "bin_end",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 17,
+     "lineage": {
+      "agg": "BIN_EDGE",
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "describe": "BIN_EDGE(GPU_UTILIZATION_AVG)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "distribution",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-97efc47d874ddfb235c1191811f3aa73",
+    "field": "q1",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.0]",
+      "kind": "literal",
+      "values": [
+       0.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-97efc47d874ddfb235c1191811f3aa73",
+    "field": "y",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "line": 51,
+     "lineage": {
+      "agg": "MAX",
+      "arithmetic": "*0.92",
+      "columns": [],
+      "describe": "MAX(·/5000000.0(100.0*·(?)))",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "100.0*·",
+       "·/5000000.0"
+      ]
+     },
+     "method": "value-match-derived"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-97efc47d874ddfb235c1191811f3aa73",
+    "field": "q3",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 11,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "describe": "PERCENTILE(GPU_UTILIZATION_AVG, 75)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 75.0,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y2",
+    "data": "data-97efc47d874ddfb235c1191811f3aa73",
+    "field": "y2",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "line": 51,
+     "lineage": {
+      "agg": "MAX",
+      "arithmetic": "*0.86",
+      "columns": [],
+      "describe": "MAX(·/5000000.0(100.0*·(?)))",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "100.0*·",
+       "·/5000000.0"
+      ]
+     },
+     "method": "value-match-derived"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-82b76b3b19f7531c3aef39676f5b2c51",
+    "field": "value",
+    "lineage": {
+     "coverage": 0.667,
+     "group_keys": [],
+     "group_values": [],
+     "line": 11,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "describe": "PERCENTILE(GPU_UTILIZATION_AVG, 25)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 25.0,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "reference-series",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-82b76b3b19f7531c3aef39676f5b2c51",
+    "field": "value",
+    "lineage": {
+     "coverage": 0.667,
+     "group_keys": [],
+     "group_values": [],
+     "line": 11,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "describe": "PERCENTILE(GPU_UTILIZATION_AVG, 25)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 25.0,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[3]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-595f6eb843837e25b6ccf98d30ac55d8",
+    "field": "x",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [50.0]",
+      "kind": "literal",
+      "values": [
+       50.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "text",
+    "unit": "$.layer[4]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-595f6eb843837e25b6ccf98d30ac55d8",
+    "field": "y",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "line": 51,
+     "lineage": {
+      "agg": "MAX",
+      "arithmetic": "*0.99",
+      "columns": [],
+      "describe": "MAX(·/5000000.0(100.0*·(?)))",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "100.0*·",
+       "·/5000000.0"
+      ]
+     },
+     "method": "value-match-derived"
+    },
+    "role": "text",
+    "unit": "$.layer[4]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.09,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 10,
+     "tests": [],
+     "text": "--- Empirical quartiles and IQR ---"
+    },
+    {
+     "leaked": false,
+     "line": 15,
+     "tests": [],
+     "text": "--- Histogram of the distribution (binned to 2-pp bins) ---"
+    },
+    {
+     "leaked": false,
+     "line": 35,
+     "tests": [],
+     "text": "--- Quartile rules ---"
+    },
+    {
+     "leaked": false,
+     "line": 50,
+     "tests": [],
+     "text": "--- IQR span bar drawn near the top of the plot ---"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": []
+  },
+  "tests": [],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Distribution of GPU_UTILIZATION_AVG with quartiles: is the IQR at least 90 percentage points?"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "GPU_UTILIZATION_AVG (percent)"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "Percent of samples"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[0]",
+     "text": "Bin start"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[1]",
+     "text": "Bin end"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[2]",
+     "text": "Samples"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[3]",
+     "text": "% of samples"
+    },
+    {
+     "source": "title@$.layer[1].encoding.tooltip[0]",
+     "text": "IQR (Q3-Q1)"
+    },
+    {
+     "source": "title@$.layer[2].encoding.tooltip[1]",
+     "text": "Value"
+    },
+    {
+     "source": "text-mark@$.layer[4]",
+     "text": "IQR = Q3 - Q1 = 59.25 - 0.00 = 59.25 pp  |  claim (IQR >= 90 pp): NOT SUPPORTED"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "fallback: last data view",
+     "title": "Distribution of GPU_UTILIZATION_AVG with quartiles: is the IQR at least 90 percentage points?",
+     "units": [
+      {
+       "data": "data-edfc2cc632769d4dcc1bbd4a63c1a5cd",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "bin_start",
+          "title": "Bin start",
+          "type": "quantitative"
+         },
+         {
+          "field": "bin_end",
+          "title": "Bin end",
+          "type": "quantitative"
+         },
+         {
+          "field": "count",
+          "format": ",",
+          "title": "Samples",
+          "type": "quantitative"
+         },
+         {
+          "field": "pct_of_samples",
+          "format": ".2f",
+          "title": "% of samples",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "bin_start",
+         "title": "GPU_UTILIZATION_AVG (percent)",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "bin_end"
+        },
+        "y": {
+         "field": "pct_of_samples",
+         "title": "Percent of samples",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 50,
+       "path": "$.layer[0]",
+       "role": "distribution"
+      },
+      {
+       "data": "data-97efc47d874ddfb235c1191811f3aa73",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "iqr",
+          "format": ".2f",
+          "title": "IQR (Q3-Q1)",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "q1",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "q3"
+        },
+        "y": {
+         "field": "y",
+         "type": "quantitative"
+        },
+        "y2": {
+         "field": "y2"
+        }
+       },
+       "mark": "rect",
+       "n_rows": 1,
+       "path": "$.layer[1]",
+       "role": "interval"
+      },
+      {
+       "data": "data-82b76b3b19f7531c3aef39676f5b2c51",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "quartile",
+          "type": "nominal"
+         },
+         {
+          "field": "value",
+          "format": ".2f",
+          "title": "Value",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "value",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 3,
+       "path": "$.layer[2]",
+       "role": "reference-series"
+      },
+      {
+       "data": "data-82b76b3b19f7531c3aef39676f5b2c51",
+       "datum": {
+        "y": 10
+       },
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "value",
+         "type": "quantitative"
+        },
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 3,
+       "path": "$.layer[3]",
+       "role": "text"
+      },
+      {
+       "data": "data-595f6eb843837e25b6ccf98d30ac55d8",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "text",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "y",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[4]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "const:datum": {
+   "status": "computed",
+   "values": [
+    [
+     10.0,
+     "computed"
+    ]
+   ]
+  },
+  "data:data-038d621a120bd96b394efacb5c12ecda:x": {
+   "status": "literal"
+  },
+  "data:data-038d621a120bd96b394efacb5c12ecda:y": {
+   "status": "computed"
+  },
+  "data:data-24656295b36ea70d94207d10ba64e95e:bin_end": {
+   "status": "computed"
+  },
+  "data:data-24656295b36ea70d94207d10ba64e95e:bin_start": {
+   "status": "computed"
+  },
+  "data:data-24656295b36ea70d94207d10ba64e95e:count": {
+   "status": "computed"
+  },
+  "data:data-24656295b36ea70d94207d10ba64e95e:pct_of_samples": {
+   "status": "computed"
+  },
+  "data:data-50737c1b005c2354c683a08186ca1dcb:value": {
+   "status": "computed"
+  },
+  "data:data-dd691887c0860749fa931afb03039b0b:iqr": {
+   "status": "computed"
+  },
+  "data:data-dd691887c0860749fa931afb03039b0b:q3": {
+   "status": "computed"
+  },
+  "data:data-dd691887c0860749fa931afb03039b0b:y": {
+   "status": "computed"
+  },
+  "data:data-dd691887c0860749fa931afb03039b0b:y2": {
+   "status": "computed"
+  },
+  "text:data-038d621a120bd96b394efacb5c12ecda:text": {
+   "status": "unknown",
+   "values": [
+    [
+     59.0,
+     "unknown"
+    ],
+    [
+     59.0,
+     "unknown"
+    ],
+    [
+     90.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-50737c1b005c2354c683a08186ca1dcb:quartile": {
+   "status": "computed",
+   "values": [
+    [
+     25.0,
+     "computed"
+    ],
+    [
+     50.0,
+     "computed"
+    ],
+    [
+     75.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "computed",
+   "values": [
+    [
+     90.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "const:datum": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-038d621a120bd96b394efacb5c12ecda:x": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-038d621a120bd96b394efacb5c12ecda:y": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-24656295b36ea70d94207d10ba64e95e:bin_end": {
+   "kind": "exact",
+   "n": 50
+  },
+  "data:data-24656295b36ea70d94207d10ba64e95e:bin_start": {
+   "kind": "exact",
+   "n": 49
+  },
+  "data:data-24656295b36ea70d94207d10ba64e95e:count": {
+   "kind": "exact",
+   "n": 50
+  },
+  "data:data-24656295b36ea70d94207d10ba64e95e:pct_of_samples": {
+   "kind": "exact",
+   "n": 50
+  },
+  "data:data-50737c1b005c2354c683a08186ca1dcb:value": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-dd691887c0860749fa931afb03039b0b:iqr": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-dd691887c0860749fa931afb03039b0b:q3": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-dd691887c0860749fa931afb03039b0b:y": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-dd691887c0860749fa931afb03039b0b:y2": {
+   "kind": "exact",
+   "n": 1
+  },
+  "text:data-038d621a120bd96b394efacb5c12ecda:text": {
+   "kind": "rounded",
+   "n": 3
+  },
+  "text:data-50737c1b005c2354c683a08186ca1dcb:quartile": {
+   "kind": "rounded",
+   "n": 3
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 1
+  }
+ },
+ "reproducibility": {
+  "detail": "traced on a row sample; not comparable to the stored spec",
+  "status": "sampled"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Distribution of GPU_UTILIZATION_AVG with quartiles: is the IQR at least 90 percentage points?"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "GPU_UTILIZATION_AVG (percent)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Percent of samples"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[0]",
+    "text": "Bin start"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "Bin end"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "Samples"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[3]",
+    "text": "% of samples"
+   },
+   {
+    "source": "title@$.layer[1].encoding.tooltip[0]",
+    "text": "IQR (Q3-Q1)"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[1]",
+    "text": "Value"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "IQR = Q3 - Q1 = 59.00 - 0.00 = 59.00 pp  |  claim (IQR >= 90 pp): NOT SUPPORTED"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Distribution of GPU_UTILIZATION_AVG with quartiles: is the IQR at least 90 percentage points?",
+    "units": [
+     {
+      "data": "data-24656295b36ea70d94207d10ba64e95e",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "bin_start",
+         "title": "Bin start",
+         "type": "quantitative"
+        },
+        {
+         "field": "bin_end",
+         "title": "Bin end",
+         "type": "quantitative"
+        },
+        {
+         "field": "count",
+         "format": ",",
+         "title": "Samples",
+         "type": "quantitative"
+        },
+        {
+         "field": "pct_of_samples",
+         "format": ".2f",
+         "title": "% of samples",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "bin_start",
+        "title": "GPU_UTILIZATION_AVG (percent)",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "bin_end"
+       },
+       "y": {
+        "field": "pct_of_samples",
+        "title": "Percent of samples",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 50,
+      "path": "$.layer[0]",
+      "role": "distribution"
+     },
+     {
+      "data": "data-dd691887c0860749fa931afb03039b0b",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "iqr",
+         "format": ".2f",
+         "title": "IQR (Q3-Q1)",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "q1",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "q3"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       },
+       "y2": {
+        "field": "y2"
+       }
+      },
+      "mark": "rect",
+      "n_rows": 1,
+      "path": "$.layer[1]",
+      "role": "interval"
+     },
+     {
+      "data": "data-50737c1b005c2354c683a08186ca1dcb",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "quartile",
+         "type": "nominal"
+        },
+        {
+         "field": "value",
+         "format": ".2f",
+         "title": "Value",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "value",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 3,
+      "path": "$.layer[2]",
+      "role": "reference-series"
+     },
+     {
+      "data": "data-50737c1b005c2354c683a08186ca1dcb",
+      "datum": {
+       "y": 10
+      },
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "value",
+        "type": "quantitative"
+       },
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 3,
+      "path": "$.layer[3]",
+      "role": "text"
+     },
+     {
+      "data": "data-038d621a120bd96b394efacb5c12ecda",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "text",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[4]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-595f6eb843837e25b6ccf98d30ac55d8": "data-038d621a120bd96b394efacb5c12ecda",
+  "data-82b76b3b19f7531c3aef39676f5b2c51": "data-50737c1b005c2354c683a08186ca1dcb",
+  "data-97efc47d874ddfb235c1191811f3aa73": "data-dd691887c0860749fa931afb03039b0b",
+  "data-edfc2cc632769d4dcc1bbd4a63c1a5cd": "data-24656295b36ea70d94207d10ba64e95e"
+ },
+ "tables": {
+  "data-038d621a120bd96b394efacb5c12ecda": {
+   "columns": {
+    "text": "str",
+    "x": "number",
+    "y": "number"
+   },
+   "n_rows": 1
+  },
+  "data-24656295b36ea70d94207d10ba64e95e": {
+   "columns": {
+    "bin_end": "number",
+    "bin_start": "number",
+    "count": "number",
+    "pct_of_samples": "number"
+   },
+   "n_rows": 50
+  },
+  "data-50737c1b005c2354c683a08186ca1dcb": {
+   "columns": {
+    "quartile": "str",
+    "value": "number"
+   },
+   "n_rows": 3
+  },
+  "data-dd691887c0860749fa931afb03039b0b": {
+   "columns": {
+    "iqr": "number",
+    "q1": "number",
+    "q3": "number",
+    "y": "number",
+    "y2": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Distribution of GPU_UTILIZATION_AVG with quartiles: is the IQR at least 90 percentage points?",
+   "value": 90.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[4]",
+   "text": "IQR = Q3 - Q1 = 59.25 - 0.00 = 59.25 pp  |  claim (IQR >= 90 pp): NOT SUPPORTED",
+   "value": 59.25
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[4]",
+   "text": "IQR = Q3 - Q1 = 59.25 - 0.00 = 59.25 pp  |  claim (IQR >= 90 pp): NOT SUPPORTED",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "IQR = Q3 - Q1 = 59.25 - 0.00 = 59.25 pp  |  claim (IQR >= 90 pp): NOT SUPPORTED",
+   "value": 90.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Distribution of GPU_UTILIZATION_AVG with quartiles: is the IQR at least 90 percentage points?",
+   "value": 90.0
+  }
+ ],
+ "traced": true
+}

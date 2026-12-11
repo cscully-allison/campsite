@@ -1,0 +1,1729 @@
+{
+ "calls": [
+  {
+   "args": [
+    "cpu_used WHERE state_simple = 'COMPLETED' AND <mask>",
+    "?"
+   ],
+   "columns": null,
+   "family": "robust_regression",
+   "formula": null,
+   "groups": null,
+   "interval": false,
+   "kind": "model",
+   "kwargs": null,
+   "line": 35,
+   "module": "statsmodels.robust.robust_linear_model",
+   "name": "RLM",
+   "outputs": null
+  },
+  {
+   "args": null,
+   "columns": null,
+   "family": "robust_regression",
+   "formula": "None",
+   "groups": null,
+   "interval": false,
+   "kind": "model_fit",
+   "kwargs": null,
+   "line": 35,
+   "module": null,
+   "name": "RLM",
+   "outputs": null
+  }
+ ],
+ "code_literals": [
+  -60000.0,
+  -5000.0,
+  -380.0,
+  -300.0,
+  -120.0,
+  -110.0,
+  -18.0,
+  -12.0,
+  -11.0,
+  -8.0,
+  -6.0,
+  -4.0,
+  -3.0,
+  -2.5,
+  -2.0,
+  -1.0,
+  -0.15,
+  -0.05,
+  0.0,
+  0.05,
+  0.15,
+  1.0,
+  2.0,
+  2.5,
+  3.0,
+  4.0,
+  6.0,
+  8.0,
+  11.0,
+  12.0,
+  18.0,
+  110.0,
+  120.0,
+  300.0,
+  380.0,
+  5000.0,
+  60000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(?) WHERE state_simple = 'COMPLETED' AND <mask>@L29": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE state_simple = 'COMPLETED' AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 29,
+    "n": 1
+   },
+   "computed:1:aggregate:COUNT(?) WHERE state_simple = 'COMPLETED' AND <mask>@L45": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE state_simple = 'COMPLETED' AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 45,
+    "n": 1
+   },
+   "computed:2:aggregate:COUNT(?) WHERE state_simple = 'COMPLETED' AND <mask>@L102": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE state_simple = 'COMPLETED' AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 102,
+    "n": 1
+   },
+   "computed:3:aggregate:MAX(processors_req) WHERE state_simple = 'COMPLETED' AND <mask>@L50": {
+    "agg": "MAX",
+    "columns": [
+     "processors_req"
+    ],
+    "describe": "MAX(processors_req) WHERE state_simple = 'COMPLETED' AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 50,
+    "n": 1
+   },
+   "computed:4:aggregate:MIN(processors_req) WHERE state_simple = 'COMPLETED' AND <mask>@L49": {
+    "agg": "MIN",
+    "columns": [
+     "processors_req"
+    ],
+    "describe": "MIN(processors_req) WHERE state_simple = 'COMPLETED' AND <mask>",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 49,
+    "n": 1
+   },
+   "computed:5:model:bse(y,processors_req)@LNone": {
+    "agg": "bse",
+    "columns": [
+     "y",
+     "processors_req"
+    ],
+    "describe": "bse(y,processors_req)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 2
+   },
+   "computed:6:model:conf_int(y,processors_req)@LNone": {
+    "agg": "conf_int",
+    "columns": [
+     "y",
+     "processors_req"
+    ],
+    "describe": "conf_int(y,processors_req)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 4
+   },
+   "computed:7:model:params(y,processors_req)@LNone": {
+    "agg": "params",
+    "columns": [
+     "y",
+     "processors_req"
+    ],
+    "describe": "params(y,processors_req)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 2
+   },
+   "computed:8:model:pvalues(y,processors_req)@LNone": {
+    "agg": "pvalues",
+    "columns": [
+     "y",
+     "processors_req"
+    ],
+    "describe": "pvalues(y,processors_req)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 1
+   },
+   "computed:9:model:tvalues(y,processors_req)@LNone": {
+    "agg": "tvalues",
+    "columns": [
+     "y",
+     "processors_req"
+    ],
+    "describe": "tvalues(y,processors_req)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 2
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "ae773772d8511e0be1e8d7a017d0749be64f98db38b29c4e2ac24efaf8611718",
+  "spec": "9c59127a4d5ab59cdcc50bcfc06d04707ca34b137b2705aeaad9ba2d7696f792",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H20",
+ "legacy": {
+  "datasets": {
+   "data-06b0372b18a58bb7866581b9a273f60c": {
+    "chart_line": 69,
+    "columns": {
+     "cpu used": {
+      "coverage": 0.25,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "params",
+       "columns": [
+        "y",
+        "processors_req"
+       ],
+       "describe": "params(y,processors_req)",
+       "detail": {
+        "model": "RLM",
+        "term": "const"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "model",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "processors req": {
+      "coverage": 0.5,
+      "group_keys": [],
+      "group_values": [],
+      "line": 49,
+      "lineage": {
+       "agg": "MIN",
+       "columns": [
+        "processors_req"
+       ],
+       "describe": "MIN(processors_req) WHERE state_simple = 'COMPLETED' AND <mask>",
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "series": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "series"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 4
+   },
+   "data-97b594a2baf93ba5d5663860e2557743": {
+    "chart_line": 107,
+    "columns": {
+     "ci lower": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "conf_int",
+       "columns": [
+        "y",
+        "processors_req"
+       ],
+       "describe": "conf_int(y,processors_req)",
+       "detail": {
+        "model": "RLM"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "model",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci upper": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "conf_int",
+       "columns": [
+        "y",
+        "processors_req"
+       ],
+       "describe": "conf_int(y,processors_req)",
+       "detail": {
+        "model": "RLM"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "model",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "estimate": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "params",
+       "columns": [
+        "y",
+        "processors_req"
+       ],
+       "describe": "params(y,processors_req)",
+       "detail": {
+        "model": "RLM",
+        "term": "processors_req"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "model",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "n jobs": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [60000.0]",
+       "kind": "literal",
+       "values": [
+        60000.0
+       ]
+      },
+      "method": "literal"
+     },
+     "supports hypothesis": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "supports hypothesis"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "term": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "term"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "threshold": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [1.0]",
+       "kind": "literal",
+       "values": [
+        1.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-bd62665398a8cb3d3fc0bf14e2a2317f": {
+    "chart_line": 59,
+    "columns": {
+     "cpu used": {
+      "coverage": 1.0,
+      "line": 59,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "cpu_used"
+       ],
+       "describe": "cpu_used WHERE state_simple = 'COMPLETED' AND <mask>",
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "processors req": {
+      "coverage": 1.0,
+      "line": 59,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "processors_req"
+       ],
+       "describe": "processors_req WHERE state_simple = 'COMPLETED' AND <mask>",
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "state_simple": {
+      "coverage": 1.0,
+      "line": 59,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "state_simple WHERE state_simple = 'COMPLETED' AND <mask>",
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     }
+    },
+    "n_rows": 5000
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "state_simple",
+    "kind": "derive_column",
+    "line": 20,
+    "lineage": "state_simple"
+   },
+   {
+    "column": "processors_req",
+    "kind": "derive_column",
+    "line": 21,
+    "lineage": "processors_req"
+   },
+   {
+    "column": "cpu_used",
+    "kind": "derive_column",
+    "line": 22,
+    "lineage": "cpu_used"
+   },
+   {
+    "kind": "filter",
+    "line": 24,
+    "pred": "state_simple = 'COMPLETED'"
+   },
+   {
+    "kind": "filter",
+    "line": 25,
+    "pred": "<mask>"
+   },
+   {
+    "arg_columns": [
+     [
+      "cpu_used"
+     ],
+     [
+      "const",
+      "processors_req"
+     ]
+    ],
+    "args": [
+     "cpu_used WHERE state_simple = 'COMPLETED' AND <mask>",
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 35,
+    "module": "statsmodels.robust.robust_linear_model",
+    "name": "RLM",
+    "variables": {}
+   },
+   {
+    "endog": "y",
+    "exog": [
+     "processors_req"
+    ],
+    "formula": "None",
+    "kind": "model_fit",
+    "line": 35,
+    "name": "RLM"
+   },
+   {
+    "kind": "aggregate",
+    "line": 49,
+    "of": "processors_req WHERE state_simple = 'COMPLETED' AND <mask>",
+    "op": "MIN"
+   },
+   {
+    "kind": "aggregate",
+    "line": 50,
+    "of": "processors_req WHERE state_simple = 'COMPLETED' AND <mask>",
+    "op": "MAX"
+   },
+   {
+    "column": "robust fit",
+    "kind": "derive_column",
+    "line": 52,
+    "lineage": "323964949781808.7+·(3387629936376.559*·(?))"
+   },
+   {
+    "column": "slope equals 1 reference",
+    "kind": "derive_column",
+    "line": 53,
+    "lineage": "323964949781808.7+·(1.0*·(?))"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-bd62665398a8cb3d3fc0bf14e2a2317f",
+    "field": "processors req",
+    "lineage": {
+     "coverage": 1.0,
+     "line": 59,
+     "lineage": {
+      "agg": null,
+      "columns": [
+       "processors_req"
+      ],
+      "describe": "processors_req WHERE state_simple = 'COMPLETED' AND <mask>",
+      "filters": [
+       "state_simple = 'COMPLETED'",
+       "<mask>"
+      ],
+      "group": [],
+      "kind": "data",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "carried"
+    },
+    "role": "distribution",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-bd62665398a8cb3d3fc0bf14e2a2317f",
+    "field": "cpu used",
+    "lineage": {
+     "coverage": 1.0,
+     "line": 59,
+     "lineage": {
+      "agg": null,
+      "columns": [
+       "cpu_used"
+      ],
+      "describe": "cpu_used WHERE state_simple = 'COMPLETED' AND <mask>",
+      "filters": [
+       "state_simple = 'COMPLETED'",
+       "<mask>"
+      ],
+      "group": [],
+      "kind": "data",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "carried"
+    },
+    "role": "distribution",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-06b0372b18a58bb7866581b9a273f60c",
+    "field": "processors req",
+    "lineage": {
+     "coverage": 0.5,
+     "group_keys": [],
+     "group_values": [],
+     "line": 49,
+     "lineage": {
+      "agg": "MIN",
+      "columns": [
+       "processors_req"
+      ],
+      "describe": "MIN(processors_req) WHERE state_simple = 'COMPLETED' AND <mask>",
+      "filters": [
+       "state_simple = 'COMPLETED'",
+       "<mask>"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-06b0372b18a58bb7866581b9a273f60c",
+    "field": "cpu used",
+    "lineage": {
+     "coverage": 0.25,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "params",
+      "columns": [
+       "y",
+       "processors_req"
+      ],
+      "describe": "params(y,processors_req)",
+      "detail": {
+       "model": "RLM",
+       "term": "const"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "model",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-97b594a2baf93ba5d5663860e2557743",
+    "field": "ci lower",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "conf_int",
+      "columns": [
+       "y",
+       "processors_req"
+      ],
+      "describe": "conf_int(y,processors_req)",
+      "detail": {
+       "model": "RLM"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "model",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[1].layer[0]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-97b594a2baf93ba5d5663860e2557743",
+    "field": "ci upper",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "conf_int",
+      "columns": [
+       "y",
+       "processors_req"
+      ],
+      "describe": "conf_int(y,processors_req)",
+      "detail": {
+       "model": "RLM"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "model",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[1].layer[0]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-97b594a2baf93ba5d5663860e2557743",
+    "field": "estimate",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "params",
+      "columns": [
+       "y",
+       "processors_req"
+      ],
+      "describe": "params(y,processors_req)",
+      "detail": {
+       "model": "RLM",
+       "term": "processors_req"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "model",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[1].layer[1]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-97b594a2baf93ba5d5663860e2557743",
+    "field": "threshold",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [1.0]",
+      "kind": "literal",
+      "values": [
+       1.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.vconcat[1].layer[2]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-97b594a2baf93ba5d5663860e2557743",
+    "field": "ci upper",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "conf_int",
+      "columns": [
+       "y",
+       "processors_req"
+      ],
+      "describe": "conf_int(y,processors_req)",
+      "detail": {
+       "model": "RLM"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "model",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.vconcat[1].layer[3]",
+    "view": 1
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.06,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 10,
+     "tests": [],
+     "text": "Hypothesis:"
+    },
+    {
+     "leaked": false,
+     "line": 11,
+     "tests": [
+      "regression"
+     ],
+     "text": "Robust regression of cpu_used on processors_req, restricted to"
+    },
+    {
+     "leaked": false,
+     "line": 12,
+     "tests": [],
+     "text": "COMPLETED jobs.  The claim is that the slope (expectation of the"
+    },
+    {
+     "leaked": false,
+     "line": 13,
+     "tests": [
+      "regression"
+     ],
+     "text": "robust regression coefficient) is < 1, and that the upper end of"
+    },
+    {
+     "leaked": false,
+     "line": 14,
+     "tests": [],
+     "text": "its confidence interval is also < 1."
+    },
+    {
+     "leaked": false,
+     "line": 15,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 17,
+     "tests": [],
+     "text": "--- 1. Prepare the analysis sample -----------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 27,
+     "tests": [],
+     "text": "Subsample for tractability (deterministic)"
+    },
+    {
+     "leaked": false,
+     "line": 32,
+     "tests": [
+      "huber",
+      "regression"
+     ],
+     "text": "--- 2. Robust regression (Huber M-estimator) -------------------"
+    },
+    {
+     "leaked": false,
+     "line": 43,
+     "tests": [],
+     "text": "--- 3. Panel A: data + fitted robust line vs. the slope = 1 reference"
+    },
+    {
+     "leaked": false,
+     "line": 44,
+     "tests": [],
+     "text": "Bin the raw scatter so the chart stays light-weight"
+    },
+    {
+     "leaked": false,
+     "line": 91,
+     "tests": [],
+     "text": "--- 4. Panel B: slope estimate with 95% CI vs. threshold of 1 ---"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 11,
+     "tests": [
+      "regression"
+     ],
+     "text": "Robust regression of cpu_used on processors_req, restricted to"
+    },
+    {
+     "leaked": false,
+     "line": 13,
+     "tests": [
+      "regression"
+     ],
+     "text": "robust regression coefficient) is < 1, and that the upper end of"
+    },
+    {
+     "leaked": false,
+     "line": 32,
+     "tests": [
+      "huber",
+      "regression"
+     ],
+     "text": "--- 2. Robust regression (Huber M-estimator) -------------------"
+    },
+    {
+     "leaked": false,
+     "line": 88,
+     "tests": [
+      "regression"
+     ],
+     "text": "Robust regression: cpu_used ~ processors_req"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "arg_columns": [
+     [
+      "cpu_used"
+     ],
+     [
+      "const",
+      "processors_req"
+     ]
+    ],
+    "args": [
+     "cpu_used WHERE state_simple = 'COMPLETED' AND <mask>",
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 35,
+    "module": "statsmodels.robust.robust_linear_model",
+    "name": "RLM",
+    "variables": {}
+   },
+   {
+    "endog": "y",
+    "exog": [
+     "processors_req"
+    ],
+    "formula": "None",
+    "kind": "model_fit",
+    "line": 35,
+    "name": "RLM"
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Is the robust cpu_used~processors_req slope (and its CI upper bound) below 1? (COMPLETED jobs)"
+    },
+    {
+     "source": "title@$.vconcat[0]",
+     "text": "Robust regression: cpu_used ~ processors_req"
+    },
+    {
+     "source": "x.title@$.vconcat[0].layer[0]",
+     "text": "processors_req (COMPLETED jobs)"
+    },
+    {
+     "source": "y.title@$.vconcat[0].layer[0]",
+     "text": "cpu_used"
+    },
+    {
+     "source": "color.title@$.vconcat[0].layer[1]",
+     "text": "Line"
+    },
+    {
+     "source": "title@$.vconcat[1]",
+     "text": "95% CI for robust slope vs. threshold = 1 (dashed)"
+    },
+    {
+     "source": "color.title@$.vconcat[1].layer[0]",
+     "text": "Verdict"
+    },
+    {
+     "source": "x.title@$.vconcat[1].layer[0]",
+     "text": "Robust slope estimate (cpu_used per processor requested)"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[3]",
+     "text": "not supported (CI upper >= 1)"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$.vconcat[0]",
+     "role": "C",
+     "role_reason": "context",
+     "title": "Robust regression: cpu_used ~ processors_req",
+     "units": [
+      {
+       "data": "data-bd62665398a8cb3d3fc0bf14e2a2317f",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "processors req",
+          "type": "quantitative"
+         },
+         {
+          "field": "cpu used",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "processors req",
+         "title": "processors_req (COMPLETED jobs)",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "cpu used",
+         "title": "cpu_used",
+         "type": "quantitative"
+        }
+       },
+       "mark": "point",
+       "n_rows": 5000,
+       "path": "$.vconcat[0].layer[0]",
+       "role": "distribution"
+      },
+      {
+       "data": "data-06b0372b18a58bb7866581b9a273f60c",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "series",
+         "title": "Line",
+         "type": "nominal"
+        },
+        "detail": {
+         "field": "series",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "series",
+          "type": "nominal"
+         },
+         {
+          "field": "cpu used",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "processors req",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "cpu used",
+         "type": "quantitative"
+        }
+       },
+       "mark": "line",
+       "n_rows": 4,
+       "path": "$.vconcat[0].layer[1]",
+       "role": "estimate"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 1,
+     "path": "$.vconcat[1]",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "95% CI for robust slope vs. threshold = 1 (dashed)",
+     "units": [
+      {
+       "data": "data-97b594a2baf93ba5d5663860e2557743",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "supports hypothesis",
+         "title": "Verdict",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "estimate",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci lower",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci upper",
+          "type": "quantitative"
+         },
+         {
+          "field": "supports hypothesis",
+          "type": "nominal"
+         },
+         {
+          "field": "n jobs",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "ci lower",
+         "title": "Robust slope estimate (cpu_used per processor requested)",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "ci upper"
+        },
+        "y": {
+         "field": "term",
+         "title": null,
+         "type": "nominal"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[0]",
+       "role": "interval"
+      },
+      {
+       "data": "data-97b594a2baf93ba5d5663860e2557743",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "supports hypothesis",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "estimate",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci lower",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci upper",
+          "type": "quantitative"
+         },
+         {
+          "field": "supports hypothesis",
+          "type": "nominal"
+         }
+        ],
+        "x": {
+         "field": "estimate",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "term",
+         "title": null,
+         "type": "nominal"
+        }
+       },
+       "mark": "point",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[1]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-97b594a2baf93ba5d5663860e2557743",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "threshold",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[2]",
+       "role": "reference"
+      },
+      {
+       "data": "data-97b594a2baf93ba5d5663860e2557743",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "supports hypothesis",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "ci upper",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "term",
+         "title": null,
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[3]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-06b0372b18a58bb7866581b9a273f60c:cpu used": {
+   "status": "computed"
+  },
+  "data:data-06b0372b18a58bb7866581b9a273f60c:processors req": {
+   "status": "computed"
+  },
+  "data:data-97b594a2baf93ba5d5663860e2557743:ci lower": {
+   "status": "computed"
+  },
+  "data:data-97b594a2baf93ba5d5663860e2557743:ci upper": {
+   "status": "computed"
+  },
+  "data:data-97b594a2baf93ba5d5663860e2557743:estimate": {
+   "status": "computed"
+  },
+  "data:data-97b594a2baf93ba5d5663860e2557743:n jobs": {
+   "status": "literal"
+  },
+  "data:data-97b594a2baf93ba5d5663860e2557743:threshold": {
+   "status": "literal"
+  },
+  "data:data-bd62665398a8cb3d3fc0bf14e2a2317f:cpu used": {
+   "status": "computed"
+  },
+  "data:data-bd62665398a8cb3d3fc0bf14e2a2317f:processors req": {
+   "status": "computed"
+  },
+  "text:spec": {
+   "status": "unknown",
+   "values": [
+    [
+     95.0,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-06b0372b18a58bb7866581b9a273f60c:cpu used": {
+   "kind": "exact",
+   "n": 4
+  },
+  "data:data-06b0372b18a58bb7866581b9a273f60c:processors req": {
+   "kind": "exact",
+   "n": 4
+  },
+  "data:data-97b594a2baf93ba5d5663860e2557743:ci lower": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-97b594a2baf93ba5d5663860e2557743:ci upper": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-97b594a2baf93ba5d5663860e2557743:estimate": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-97b594a2baf93ba5d5663860e2557743:n jobs": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-97b594a2baf93ba5d5663860e2557743:threshold": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-bd62665398a8cb3d3fc0bf14e2a2317f:cpu used": {
+   "kind": "exact",
+   "n": 5000
+  },
+  "data:data-bd62665398a8cb3d3fc0bf14e2a2317f:processors req": {
+   "kind": "exact",
+   "n": 5000
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 1
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Is the robust cpu_used~processors_req slope (and its CI upper bound) below 1? (COMPLETED jobs)"
+   },
+   {
+    "source": "title@$.vconcat[0]",
+    "text": "Robust regression: cpu_used ~ processors_req"
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0]",
+    "text": "processors_req (COMPLETED jobs)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "cpu_used"
+   },
+   {
+    "source": "color.title@$.vconcat[0].layer[1]",
+    "text": "Line"
+   },
+   {
+    "source": "title@$.vconcat[1]",
+    "text": "95% CI for robust slope vs. threshold = 1 (dashed)"
+   },
+   {
+    "source": "color.title@$.vconcat[1].layer[0]",
+    "text": "Verdict"
+   },
+   {
+    "source": "x.title@$.vconcat[1].layer[0]",
+    "text": "Robust slope estimate (cpu_used per processor requested)"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[3]",
+    "text": "not supported (CI upper >= 1)"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "Robust regression: cpu_used ~ processors_req",
+    "units": [
+     {
+      "data": "data-bd62665398a8cb3d3fc0bf14e2a2317f",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "processors req",
+         "type": "quantitative"
+        },
+        {
+         "field": "cpu used",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "processors req",
+        "title": "processors_req (COMPLETED jobs)",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "cpu used",
+        "title": "cpu_used",
+        "type": "quantitative"
+       }
+      },
+      "mark": "point",
+      "n_rows": 5000,
+      "path": "$.vconcat[0].layer[0]",
+      "role": "distribution"
+     },
+     {
+      "data": "data-06b0372b18a58bb7866581b9a273f60c",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "series",
+        "title": "Line",
+        "type": "nominal"
+       },
+       "detail": {
+        "field": "series",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "series",
+         "type": "nominal"
+        },
+        {
+         "field": "cpu used",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "processors req",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "cpu used",
+        "type": "quantitative"
+       }
+      },
+      "mark": "line",
+      "n_rows": 4,
+      "path": "$.vconcat[0].layer[1]",
+      "role": "estimate"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "95% CI for robust slope vs. threshold = 1 (dashed)",
+    "units": [
+     {
+      "data": "data-97b594a2baf93ba5d5663860e2557743",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "supports hypothesis",
+        "title": "Verdict",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "estimate",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci lower",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci upper",
+         "type": "quantitative"
+        },
+        {
+         "field": "supports hypothesis",
+         "type": "nominal"
+        },
+        {
+         "field": "n jobs",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "ci lower",
+        "title": "Robust slope estimate (cpu_used per processor requested)",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "ci upper"
+       },
+       "y": {
+        "field": "term",
+        "title": null,
+        "type": "nominal"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[0]",
+      "role": "interval"
+     },
+     {
+      "data": "data-97b594a2baf93ba5d5663860e2557743",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "supports hypothesis",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "estimate",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci lower",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci upper",
+         "type": "quantitative"
+        },
+        {
+         "field": "supports hypothesis",
+         "type": "nominal"
+        }
+       ],
+       "x": {
+        "field": "estimate",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "term",
+        "title": null,
+        "type": "nominal"
+       }
+      },
+      "mark": "point",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[1]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-97b594a2baf93ba5d5663860e2557743",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "threshold",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[2]",
+      "role": "reference"
+     },
+     {
+      "data": "data-97b594a2baf93ba5d5663860e2557743",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "supports hypothesis",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "ci upper",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "term",
+        "title": null,
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[3]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-06b0372b18a58bb7866581b9a273f60c": "data-06b0372b18a58bb7866581b9a273f60c",
+  "data-97b594a2baf93ba5d5663860e2557743": "data-97b594a2baf93ba5d5663860e2557743",
+  "data-bd62665398a8cb3d3fc0bf14e2a2317f": "data-bd62665398a8cb3d3fc0bf14e2a2317f"
+ },
+ "tables": {
+  "data-06b0372b18a58bb7866581b9a273f60c": {
+   "columns": {
+    "cpu used": "number",
+    "processors req": "number",
+    "series": "str"
+   },
+   "n_rows": 4
+  },
+  "data-97b594a2baf93ba5d5663860e2557743": {
+   "columns": {
+    "ci lower": "number",
+    "ci upper": "number",
+    "estimate": "number",
+    "n jobs": "number",
+    "supports hypothesis": "str",
+    "term": "str",
+    "threshold": "number"
+   },
+   "n_rows": 1
+  },
+  "data-bd62665398a8cb3d3fc0bf14e2a2317f": {
+   "columns": {
+    "cpu used": "number",
+    "processors req": "number",
+    "state_simple": "str"
+   },
+   "n_rows": 5000
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is the robust cpu_used~processors_req slope (and its CI upper bound) below 1? (COMPLETED jobs)",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[1]",
+   "text": "95% CI for robust slope vs. threshold = 1 (dashed)",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[1]",
+   "text": "95% CI for robust slope vs. threshold = 1 (dashed)",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1].layer[3]",
+   "text": "not supported (CI upper >= 1)",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "95% CI for robust slope vs. threshold = 1 (dashed)",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "95% CI for robust slope vs. threshold = 1 (dashed)",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Is the robust cpu_used~processors_req slope (and its CI upper bound) below 1? (COMPLETED jobs)",
+   "value": 1.0
+  }
+ ],
+ "traced": true
+}

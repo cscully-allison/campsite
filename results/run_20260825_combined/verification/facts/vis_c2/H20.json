@@ -1,0 +1,1617 @@
+{
+ "calls": [
+  {
+   "args": [
+    "LOG1P(cpu_used) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+    "?"
+   ],
+   "columns": null,
+   "family": "robust_regression",
+   "formula": null,
+   "groups": null,
+   "interval": false,
+   "kind": "model",
+   "kwargs": null,
+   "line": 28,
+   "module": "statsmodels.robust.robust_linear_model",
+   "name": "RLM",
+   "outputs": null
+  },
+  {
+   "args": null,
+   "columns": null,
+   "family": "robust_regression",
+   "formula": "None",
+   "groups": null,
+   "interval": false,
+   "kind": "model_fit",
+   "kwargs": null,
+   "line": 28,
+   "module": null,
+   "name": "RLM",
+   "outputs": null
+  },
+  {
+   "args": [
+    "?"
+   ],
+   "columns": [],
+   "family": null,
+   "formula": null,
+   "groups": [],
+   "interval": false,
+   "kind": "test",
+   "kwargs": {},
+   "line": 48,
+   "module": "statsmodels.api",
+   "name": "add_constant",
+   "outputs": {}
+  }
+ ],
+ "code_literals": [
+  -200000.0,
+  -600.0,
+  -420.0,
+  -100.0,
+  -30.0,
+  -12.0,
+  -8.0,
+  -6.0,
+  -4.0,
+  -3.0,
+  -1.96,
+  -1.0,
+  -0.3,
+  -0.05,
+  0.0,
+  0.05,
+  0.3,
+  1.0,
+  1.96,
+  3.0,
+  4.0,
+  6.0,
+  8.0,
+  12.0,
+  30.0,
+  100.0,
+  420.0,
+  600.0,
+  200000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(LOG1P(cpu_used)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND @L39": {
+    "agg": "COUNT",
+    "columns": [
+     "cpu_used"
+    ],
+    "describe": "COUNT(LOG1P(cpu_used)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0) BY bin=(0.684, 1.01]",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_used >= 0) AND (processors_req >= 0)"
+    ],
+    "groups": 30,
+    "kind": "aggregate",
+    "line": 39,
+    "n": 28
+   },
+   "computed:10:model:params(cpu_used)@LNone": {
+    "agg": "params",
+    "columns": [
+     "cpu_used"
+    ],
+    "describe": "params(cpu_used)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 2
+   },
+   "computed:11:model:pvalues(cpu_used)@LNone": {
+    "agg": "pvalues",
+    "columns": [
+     "cpu_used"
+    ],
+    "describe": "pvalues(cpu_used)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 1
+   },
+   "computed:12:model:tvalues(cpu_used)@LNone": {
+    "agg": "tvalues",
+    "columns": [
+     "cpu_used"
+    ],
+    "describe": "tvalues(cpu_used)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 2
+   },
+   "computed:13:test:add_constant[0](?)@L48": {
+    "agg": "add_constant[0]",
+    "columns": [],
+    "describe": "add_constant[0](?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 48,
+    "n": 101
+   },
+   "computed:1:aggregate:COUNT(?) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_re@L19": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_used >= 0) AND (processors_req >= 0)"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 19,
+    "n": 1
+   },
+   "computed:2:aggregate:COUNT(?) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_re@L84": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_used >= 0) AND (processors_req >= 0)"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 84,
+    "n": 1
+   },
+   "computed:3:aggregate:MAX(LOG1P(processors_req)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) @L47": {
+    "agg": "MAX",
+    "columns": [
+     "processors_req"
+    ],
+    "describe": "MAX(LOG1P(processors_req)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_used >= 0) AND (processors_req >= 0)"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 47,
+    "n": 1
+   },
+   "computed:4:aggregate:MEDIAN(LOG1P(cpu_used)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND@L39": {
+    "agg": "MEDIAN",
+    "columns": [
+     "cpu_used"
+    ],
+    "describe": "MEDIAN(LOG1P(cpu_used)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0) BY bin=(0.684, 1.01]",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_used >= 0) AND (processors_req >= 0)"
+    ],
+    "groups": 30,
+    "kind": "aggregate",
+    "line": 39,
+    "n": 30
+   },
+   "computed:5:aggregate:MEDIAN(LOG1P(processors_req)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= @L39": {
+    "agg": "MEDIAN",
+    "columns": [
+     "processors_req"
+    ],
+    "describe": "MEDIAN(LOG1P(processors_req)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0) BY bin=(0.684, 1.01]",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_used >= 0) AND (processors_req >= 0)"
+    ],
+    "groups": 30,
+    "kind": "aggregate",
+    "line": 39,
+    "n": 30
+   },
+   "computed:6:aggregate:MIN(LOG1P(processors_req)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) @L47": {
+    "agg": "MIN",
+    "columns": [
+     "processors_req"
+    ],
+    "describe": "MIN(LOG1P(processors_req)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "(cpu_used >= 0) AND (processors_req >= 0)"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 47,
+    "n": 1
+   },
+   "computed:7:aggregate:MIN(?)@L81": {
+    "agg": "MIN",
+    "columns": [],
+    "describe": "MIN(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 81,
+    "n": 1
+   },
+   "computed:8:model:bse(cpu_used)@LNone": {
+    "agg": "bse",
+    "columns": [
+     "cpu_used"
+    ],
+    "describe": "bse(cpu_used)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 2
+   },
+   "computed:9:model:conf_int(cpu_used)@LNone": {
+    "agg": "conf_int",
+    "columns": [
+     "cpu_used"
+    ],
+    "describe": "conf_int(cpu_used)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 4
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "0410d217155380364088fc38def5f5b6bda454079c302f2402ef28a97531dd7b",
+  "spec": "b3693e8957cdf6db0046a353dfd176f5a1b32fc303d974f2c9b44a4f0ebffdfa",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H20",
+ "legacy": {
+  "datasets": {
+   "data-8a8dd172ff269fef22fba749be896bd0": {
+    "chart_line": 67,
+    "columns": {
+     "fit": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "fit"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "hi": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "hi"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "lo": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "lo"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "log_proc": {
+      "coverage": 0.98,
+      "group_keys": [],
+      "group_values": [],
+      "line": 48,
+      "lineage": {
+       "agg": "add_constant[0]",
+       "columns": [],
+       "describe": "add_constant[0](?)",
+       "detail": {
+        "groups": [],
+        "test": "add_constant"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "slope_one": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "slope_one"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 100
+   },
+   "data-a366bc2fd6da56e1f35e21bd2f9324df": {
+    "chart_line": 60,
+    "columns": {
+     "log_cpu": {
+      "coverage": 1.0,
+      "line": 60,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [
+        "cpu_used"
+       ],
+       "describe": "MEDIAN(LOG1P(cpu_used)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+       "detail": {
+        "by": [
+         "bin"
+        ]
+       },
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "(cpu_used >= 0) AND (processors_req >= 0)"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "LOG1P"
+       ]
+      },
+      "method": "carried"
+     },
+     "log_proc": {
+      "coverage": 1.0,
+      "line": 60,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [
+        "processors_req"
+       ],
+       "describe": "MEDIAN(LOG1P(processors_req)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+       "detail": {
+        "by": [
+         "bin"
+        ]
+       },
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "(cpu_used >= 0) AND (processors_req >= 0)"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "LOG1P"
+       ]
+      },
+      "method": "carried"
+     },
+     "n": {
+      "coverage": 1.0,
+      "line": 60,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "cpu_used"
+       ],
+       "describe": "COUNT(LOG1P(cpu_used)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+       "detail": {
+        "by": [
+         "bin"
+        ]
+       },
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "(cpu_used >= 0) AND (processors_req >= 0)"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "LOG1P"
+       ]
+      },
+      "method": "carried"
+     }
+    },
+    "n_rows": 30
+   },
+   "data-a88a3aa60cb8772927d0ecc9c39dfb2a": {
+    "chart_line": 86,
+    "columns": {
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "x": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 47,
+      "lineage": {
+       "agg": "MIN",
+       "columns": [
+        "processors_req"
+       ],
+       "describe": "MIN(LOG1P(processors_req)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "(cpu_used >= 0) AND (processors_req >= 0)"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "LOG1P"
+       ]
+      },
+      "method": "value-match"
+     },
+     "y": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "y"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "filter",
+    "line": 8,
+    "pred": "state_simple = 'COMPLETED'"
+   },
+   {
+    "column": "cpu_used",
+    "kind": "derive_column",
+    "line": 9,
+    "lineage": "cpu_used WHERE state_simple = 'COMPLETED'"
+   },
+   {
+    "column": "processors_req",
+    "kind": "derive_column",
+    "line": 10,
+    "lineage": "processors_req WHERE state_simple = 'COMPLETED'"
+   },
+   {
+    "kind": "filter",
+    "line": 12,
+    "pred": "(cpu_used >= 0) AND (processors_req >= 0)"
+   },
+   {
+    "column": "log_cpu",
+    "kind": "derive_column",
+    "line": 14,
+    "lineage": "LOG1P(cpu_used) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)"
+   },
+   {
+    "column": "log_proc",
+    "kind": "derive_column",
+    "line": 15,
+    "lineage": "LOG1P(processors_req) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)"
+   },
+   {
+    "arg_columns": [
+     [
+      "cpu_used"
+     ],
+     []
+    ],
+    "args": [
+     "LOG1P(cpu_used) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 28,
+    "module": "statsmodels.robust.robust_linear_model",
+    "name": "RLM",
+    "variables": {}
+   },
+   {
+    "endog": "cpu_used",
+    "exog": [],
+    "formula": "None",
+    "kind": "model_fit",
+    "line": 28,
+    "name": "RLM"
+   },
+   {
+    "column": "bin",
+    "kind": "derive_column",
+    "line": 36,
+    "lineage": "LOG1P(processors_req) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)"
+   },
+   {
+    "by": [
+     "processors_req"
+    ],
+    "kind": "groupby",
+    "line": 38
+   },
+   {
+    "by": [
+     "processors_req"
+    ],
+    "kind": "aggregate",
+    "line": 39,
+    "op": "COUNT,MEDIAN"
+   },
+   {
+    "kind": "aggregate",
+    "line": 47,
+    "of": "LOG1P(processors_req) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+    "op": "MIN"
+   },
+   {
+    "kind": "aggregate",
+    "line": 47,
+    "of": "LOG1P(processors_req) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+    "op": "MAX"
+   },
+   {
+    "args": [
+     "?"
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {},
+    "line": 48,
+    "module": "statsmodels.api",
+    "name": "add_constant",
+    "outputs": {}
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-8a8dd172ff269fef22fba749be896bd0",
+    "field": "log_proc",
+    "lineage": {
+     "coverage": 0.98,
+     "group_keys": [],
+     "group_values": [],
+     "line": 48,
+     "lineage": {
+      "agg": "add_constant[0]",
+      "columns": [],
+      "describe": "add_constant[0](?)",
+      "detail": {
+       "groups": [],
+       "test": "add_constant"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-8a8dd172ff269fef22fba749be896bd0",
+    "field": "lo",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "lo"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y2",
+    "data": "data-8a8dd172ff269fef22fba749be896bd0",
+    "field": "hi",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "hi"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-8a8dd172ff269fef22fba749be896bd0",
+    "field": "log_proc",
+    "lineage": {
+     "coverage": 0.98,
+     "group_keys": [],
+     "group_values": [],
+     "line": 48,
+     "lineage": {
+      "agg": "add_constant[0]",
+      "columns": [],
+      "describe": "add_constant[0](?)",
+      "detail": {
+       "groups": [],
+       "test": "add_constant"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-8a8dd172ff269fef22fba749be896bd0",
+    "field": "fit",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "fit"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "estimate",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-8a8dd172ff269fef22fba749be896bd0",
+    "field": "log_proc",
+    "lineage": {
+     "coverage": 0.98,
+     "group_keys": [],
+     "group_values": [],
+     "line": 48,
+     "lineage": {
+      "agg": "add_constant[0]",
+      "columns": [],
+      "describe": "add_constant[0](?)",
+      "detail": {
+       "groups": [],
+       "test": "add_constant"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-8a8dd172ff269fef22fba749be896bd0",
+    "field": "slope_one",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "slope_one"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "estimate",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-a366bc2fd6da56e1f35e21bd2f9324df",
+    "field": "log_proc",
+    "lineage": {
+     "coverage": 1.0,
+     "line": 60,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "processors_req"
+      ],
+      "describe": "MEDIAN(LOG1P(processors_req)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+      "detail": {
+       "by": [
+        "bin"
+       ]
+      },
+      "filters": [
+       "state_simple = 'COMPLETED'",
+       "(cpu_used >= 0) AND (processors_req >= 0)"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P"
+      ]
+     },
+     "method": "carried"
+    },
+    "role": "estimate",
+    "unit": "$.layer[3]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-a366bc2fd6da56e1f35e21bd2f9324df",
+    "field": "log_cpu",
+    "lineage": {
+     "coverage": 1.0,
+     "line": 60,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "cpu_used"
+      ],
+      "describe": "MEDIAN(LOG1P(cpu_used)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+      "detail": {
+       "by": [
+        "bin"
+       ]
+      },
+      "filters": [
+       "state_simple = 'COMPLETED'",
+       "(cpu_used >= 0) AND (processors_req >= 0)"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P"
+      ]
+     },
+     "method": "carried"
+    },
+    "role": "estimate",
+    "unit": "$.layer[3]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-a88a3aa60cb8772927d0ecc9c39dfb2a",
+    "field": "x",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 47,
+     "lineage": {
+      "agg": "MIN",
+      "columns": [
+       "processors_req"
+      ],
+      "describe": "MIN(LOG1P(processors_req)) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+      "filters": [
+       "state_simple = 'COMPLETED'",
+       "(cpu_used >= 0) AND (processors_req >= 0)"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P"
+      ]
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[4]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-a88a3aa60cb8772927d0ecc9c39dfb2a",
+    "field": "y",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "y"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "text",
+    "unit": "$.layer[4]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.24,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 7,
+     "tests": [],
+     "text": "---- Prepare data: COMPLETED jobs only ----"
+    },
+    {
+     "leaked": false,
+     "line": 17,
+     "tests": [],
+     "text": "Subsample for tractable robust fitting / plotting (deterministic)"
+    },
+    {
+     "leaked": false,
+     "line": 27,
+     "tests": [
+      "huber",
+      "regression"
+     ],
+     "text": "---- Robust regression (Huber M-estimator) ----"
+    },
+    {
+     "leaked": false,
+     "line": 34,
+     "tests": [],
+     "text": "---- Binned observed data (median log cpu per binned log processors) ----"
+    },
+    {
+     "leaked": false,
+     "line": 46,
+     "tests": [],
+     "text": "---- Fitted robust line with CI band over the x range ----"
+    },
+    {
+     "leaked": false,
+     "line": 57,
+     "tests": [],
+     "text": "reference slope = 1 through same intercept"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 27,
+     "tests": [
+      "huber",
+      "regression"
+     ],
+     "text": "---- Robust regression (Huber M-estimator) ----"
+    },
+    {
+     "leaked": false,
+     "line": 92,
+     "tests": [
+      "regression"
+     ],
+     "text": "Robust regression of log1p(cpu_used) on log1p(processors_req), COMPLETED jobs (dashed = slope 1)"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "arg_columns": [
+     [
+      "cpu_used"
+     ],
+     []
+    ],
+    "args": [
+     "LOG1P(cpu_used) WHERE state_simple = 'COMPLETED' AND (cpu_used >= 0) AND (processors_req >= 0)",
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 28,
+    "module": "statsmodels.robust.robust_linear_model",
+    "name": "RLM",
+    "variables": {}
+   },
+   {
+    "endog": "cpu_used",
+    "exog": [],
+    "formula": "None",
+    "kind": "model_fit",
+    "line": 28,
+    "name": "RLM"
+   },
+   {
+    "args": [
+     "?"
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {},
+    "line": 48,
+    "module": "statsmodels.api",
+    "name": "add_constant",
+    "outputs": {}
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Robust regression of log1p(cpu_used) on log1p(processors_req), COMPLETED jobs (dashed = slope 1)"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "log1p(cpu_used)"
+    },
+    {
+     "source": "size.title@$.layer[3]",
+     "text": "jobs in bin"
+    },
+    {
+     "source": "x.title@$.layer[3]",
+     "text": "log1p(processors_req)"
+    },
+    {
+     "source": "text-mark@$.layer[4]",
+     "text": "Robust (Huber) slope = 0.686  95% CI [0.679, 0.693]  | H: CI upper < 1 -> SUPPORTED  (n=200,000)"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "fallback: last data view",
+     "title": "Robust regression of log1p(cpu_used) on log1p(processors_req), COMPLETED jobs (dashed = slope 1)",
+     "units": [
+      {
+       "data": "data-8a8dd172ff269fef22fba749be896bd0",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "log_proc",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "lo",
+         "title": "log1p(cpu_used)",
+         "type": "quantitative"
+        },
+        "y2": {
+         "field": "hi"
+        }
+       },
+       "mark": "area",
+       "n_rows": 100,
+       "path": "$.layer[0]",
+       "role": "interval"
+      },
+      {
+       "data": "data-8a8dd172ff269fef22fba749be896bd0",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "log_proc",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "fit",
+         "type": "quantitative"
+        }
+       },
+       "mark": "line",
+       "n_rows": 100,
+       "path": "$.layer[1]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-8a8dd172ff269fef22fba749be896bd0",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "log_proc",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "slope_one",
+         "type": "quantitative"
+        }
+       },
+       "mark": "line",
+       "n_rows": 100,
+       "path": "$.layer[2]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-a366bc2fd6da56e1f35e21bd2f9324df",
+       "datum": {},
+       "encoding": {
+        "size": {
+         "field": "n",
+         "title": "jobs in bin",
+         "type": "quantitative"
+        },
+        "tooltip": [
+         {
+          "field": "log_proc",
+          "type": "quantitative"
+         },
+         {
+          "field": "log_cpu",
+          "type": "quantitative"
+         },
+         {
+          "field": "n",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "log_proc",
+         "title": "log1p(processors_req)",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "log_cpu",
+         "title": "log1p(cpu_used)",
+         "type": "quantitative"
+        }
+       },
+       "mark": "point",
+       "n_rows": 30,
+       "path": "$.layer[3]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-a88a3aa60cb8772927d0ecc9c39dfb2a",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "temporal"
+        },
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "y",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[4]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-8a8dd172ff269fef22fba749be896bd0:fit": {
+   "status": "unknown"
+  },
+  "data:data-8a8dd172ff269fef22fba749be896bd0:hi": {
+   "status": "unknown"
+  },
+  "data:data-8a8dd172ff269fef22fba749be896bd0:lo": {
+   "status": "unknown"
+  },
+  "data:data-8a8dd172ff269fef22fba749be896bd0:log_proc": {
+   "status": "computed"
+  },
+  "data:data-8a8dd172ff269fef22fba749be896bd0:slope_one": {
+   "status": "unknown"
+  },
+  "data:data-a366bc2fd6da56e1f35e21bd2f9324df:log_cpu": {
+   "status": "computed"
+  },
+  "data:data-a366bc2fd6da56e1f35e21bd2f9324df:log_proc": {
+   "status": "computed"
+  },
+  "data:data-a366bc2fd6da56e1f35e21bd2f9324df:n": {
+   "status": "computed"
+  },
+  "data:data-a88a3aa60cb8772927d0ecc9c39dfb2a:x": {
+   "status": "computed"
+  },
+  "data:data-a88a3aa60cb8772927d0ecc9c39dfb2a:y": {
+   "status": "unknown"
+  },
+  "text:data-a88a3aa60cb8772927d0ecc9c39dfb2a:label": {
+   "status": "computed",
+   "values": [
+    [
+     0.679,
+     "computed"
+    ],
+    [
+     0.686,
+     "computed"
+    ],
+    [
+     0.693,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     200.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-8a8dd172ff269fef22fba749be896bd0:fit": {
+   "kind": "exact",
+   "n": 100
+  },
+  "data:data-8a8dd172ff269fef22fba749be896bd0:hi": {
+   "kind": "exact",
+   "n": 100
+  },
+  "data:data-8a8dd172ff269fef22fba749be896bd0:lo": {
+   "kind": "exact",
+   "n": 100
+  },
+  "data:data-8a8dd172ff269fef22fba749be896bd0:log_proc": {
+   "kind": "exact",
+   "n": 100
+  },
+  "data:data-8a8dd172ff269fef22fba749be896bd0:slope_one": {
+   "kind": "exact",
+   "n": 100
+  },
+  "data:data-a366bc2fd6da56e1f35e21bd2f9324df:log_cpu": {
+   "kind": "exact",
+   "n": 30
+  },
+  "data:data-a366bc2fd6da56e1f35e21bd2f9324df:log_proc": {
+   "kind": "exact",
+   "n": 30
+  },
+  "data:data-a366bc2fd6da56e1f35e21bd2f9324df:n": {
+   "kind": "exact",
+   "n": 30
+  },
+  "data:data-a88a3aa60cb8772927d0ecc9c39dfb2a:x": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-a88a3aa60cb8772927d0ecc9c39dfb2a:y": {
+   "kind": "exact",
+   "n": 1
+  },
+  "text:data-a88a3aa60cb8772927d0ecc9c39dfb2a:label": {
+   "kind": "rounded",
+   "n": 5
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Robust regression of log1p(cpu_used) on log1p(processors_req), COMPLETED jobs (dashed = slope 1)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "log1p(cpu_used)"
+   },
+   {
+    "source": "size.title@$.layer[3]",
+    "text": "jobs in bin"
+   },
+   {
+    "source": "x.title@$.layer[3]",
+    "text": "log1p(processors_req)"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "Robust (Huber) slope = 0.686  95% CI [0.679, 0.693]  | H: CI upper < 1 -> SUPPORTED  (n=200,000)"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Robust regression of log1p(cpu_used) on log1p(processors_req), COMPLETED jobs (dashed = slope 1)",
+    "units": [
+     {
+      "data": "data-8a8dd172ff269fef22fba749be896bd0",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "log_proc",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "lo",
+        "title": "log1p(cpu_used)",
+        "type": "quantitative"
+       },
+       "y2": {
+        "field": "hi"
+       }
+      },
+      "mark": "area",
+      "n_rows": 100,
+      "path": "$.layer[0]",
+      "role": "interval"
+     },
+     {
+      "data": "data-8a8dd172ff269fef22fba749be896bd0",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "log_proc",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "fit",
+        "type": "quantitative"
+       }
+      },
+      "mark": "line",
+      "n_rows": 100,
+      "path": "$.layer[1]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-8a8dd172ff269fef22fba749be896bd0",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "log_proc",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "slope_one",
+        "type": "quantitative"
+       }
+      },
+      "mark": "line",
+      "n_rows": 100,
+      "path": "$.layer[2]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-a366bc2fd6da56e1f35e21bd2f9324df",
+      "datum": {},
+      "encoding": {
+       "size": {
+        "field": "n",
+        "title": "jobs in bin",
+        "type": "quantitative"
+       },
+       "tooltip": [
+        {
+         "field": "log_proc",
+         "type": "quantitative"
+        },
+        {
+         "field": "log_cpu",
+         "type": "quantitative"
+        },
+        {
+         "field": "n",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "log_proc",
+        "title": "log1p(processors_req)",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "log_cpu",
+        "title": "log1p(cpu_used)",
+        "type": "quantitative"
+       }
+      },
+      "mark": "point",
+      "n_rows": 30,
+      "path": "$.layer[3]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-a88a3aa60cb8772927d0ecc9c39dfb2a",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "temporal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[4]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-8a8dd172ff269fef22fba749be896bd0": "data-8a8dd172ff269fef22fba749be896bd0",
+  "data-a366bc2fd6da56e1f35e21bd2f9324df": "data-a366bc2fd6da56e1f35e21bd2f9324df",
+  "data-a88a3aa60cb8772927d0ecc9c39dfb2a": "data-a88a3aa60cb8772927d0ecc9c39dfb2a"
+ },
+ "tables": {
+  "data-8a8dd172ff269fef22fba749be896bd0": {
+   "columns": {
+    "fit": "number",
+    "hi": "number",
+    "lo": "number",
+    "log_proc": "number",
+    "slope_one": "number"
+   },
+   "n_rows": 100
+  },
+  "data-a366bc2fd6da56e1f35e21bd2f9324df": {
+   "columns": {
+    "log_cpu": "number",
+    "log_proc": "number",
+    "n": "number"
+   },
+   "n_rows": 30
+  },
+  "data-a88a3aa60cb8772927d0ecc9c39dfb2a": {
+   "columns": {
+    "label": "str",
+    "x": "number",
+    "y": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Robust regression of log1p(cpu_used) on log1p(processors_req), COMPLETED jobs (dashed = slope 1)",
+   "value": 1.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[4]",
+   "text": "Robust (Huber) slope = 0.686  95% CI [0.679, 0.693]  | H: CI upper < 1 -> SUPPORTED  (n=200,000)",
+   "value": 0.686
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "Robust (Huber) slope = 0.686  95% CI [0.679, 0.693]  | H: CI upper < 1 -> SUPPORTED  (n=200,000)",
+   "value": 95.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[4]",
+   "text": "Robust (Huber) slope = 0.686  95% CI [0.679, 0.693]  | H: CI upper < 1 -> SUPPORTED  (n=200,000)",
+   "value": 0.679
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[4]",
+   "text": "Robust (Huber) slope = 0.686  95% CI [0.679, 0.693]  | H: CI upper < 1 -> SUPPORTED  (n=200,000)",
+   "value": 0.693
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "Robust (Huber) slope = 0.686  95% CI [0.679, 0.693]  | H: CI upper < 1 -> SUPPORTED  (n=200,000)",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "Robust (Huber) slope = 0.686  95% CI [0.679, 0.693]  | H: CI upper < 1 -> SUPPORTED  (n=200,000)",
+   "value": 200.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "Robust (Huber) slope = 0.686  95% CI [0.679, 0.693]  | H: CI upper < 1 -> SUPPORTED  (n=200,000)",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Robust regression of log1p(cpu_used) on log1p(processors_req), COMPLETED jobs (dashed = slope 1)",
+   "value": 1.0
+  }
+ ],
+ "traced": true
+}

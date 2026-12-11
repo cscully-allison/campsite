@@ -259,8 +259,66 @@ def _estimate_columns(tree) -> list[dict]:
     return out
 
 
+COMPUTED_PER_FAMILY = 5000
+COMPUTED_TOTAL = 200_000
+
+
+def computed_values(trace: Trace) -> dict:
+    """Every number the script computed, grouped by lineage family (verification: the
+    computed pool). Printed or logged values are computed too; whether they were *shown*
+    is decided from the spec alone."""
+    buckets: dict = {}                             # (Lin object, line) → values; Lins are shared
+    lins: dict = {}
+    for v, lin, line in trace.values:
+        k = (id(lin), line)
+        b = buckets.get(k)
+        if b is None:
+            b = buckets[k] = []
+            lins[k] = lin
+        b.append(v)
+    fams: dict = {}
+    for k, vals in buckets.items():
+        d = lins[k].to_dict()
+        line = k[1]
+        # one family per computation site; per-group lineage (group keys / predicates) is folded in
+        key = (d["kind"], str(d["agg"]), tuple(d["columns"]), tuple(d["transform"]), line)
+        f = fams.get(key)
+        if f is None:
+            f = fams[key] = {"kind": d["kind"], "agg": d["agg"], "columns": d["columns"], "filters": d["filters"],
+                             "describe": d["describe"], "line": line, "values": set(), "groups": set()}
+        f["values"].update(float(x) for x in vals)
+        f["groups"].add(json.dumps(d["group"], default=str))
+    out, total, truncated = [], 0, False
+    for key in sorted(fams, key=lambda k: (str(k[0]), k[1], str(k[2]), str(k[3]), k[4] if k[4] is not None else -1)):
+        f = fams[key]
+        vals = sorted(f["values"])
+        if len(vals) > COMPUTED_PER_FAMILY:
+            vals, truncated = vals[:: -(-len(vals) // COMPUTED_PER_FAMILY)], True
+        if total + len(vals) > COMPUTED_TOTAL:
+            truncated = True
+            break
+        total += len(vals)
+        out.append({**f, "values": vals, "groups": len(f["groups"])})
+    return {"families": out, "truncated": truncated}
+
+
+def code_literals(code: str) -> list:
+    """The script's numeric constants (with sign), sorted."""
+    import ast
+    out = set()
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return []
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool):
+            out.add(float(n.value))
+            out.add(-float(n.value))
+    return sorted(out)
+
+
 def build_vis_facts(code: str, df, ir_text: str = "", disk_spec: Optional[dict] = None,
-                    timeout: int = 600) -> dict:
+                    timeout: int = 600, keep_spec: bool = False, keep_values: bool = False) -> dict:
     trace = run_traced(code, df, timeout=timeout)
     spec = trace.spec or disk_spec or {}
     tree = build_view_tree(spec)
@@ -269,7 +327,7 @@ def build_vis_facts(code: str, df, ir_text: str = "", disk_spec: Optional[dict] 
     for p in plotted:
         rec = lineage.get(p["data"], {}).get("columns", {}).get(p["field"])
         p["lineage"] = rec
-    return {
+    out = {
         "render_failed": trace.error is not None,
         "error": trace.error,
         "seconds": trace.seconds,
@@ -281,6 +339,12 @@ def build_vis_facts(code: str, df, ir_text: str = "", disk_spec: Optional[dict] 
         "resampling": any(e["kind"] == "random" for e in trace.events),
         "static": static_facts(code, ir_text),
     }
+    if keep_spec:                                  # the executed spec (verification: reproducibility check)
+        out["executed_spec"] = trace.spec
+    if keep_values:                                # verification: computed pool + literal lineage
+        out["computed_values"] = computed_values(trace)
+        out["code_literals"] = code_literals(code)
+    return out
 
 
 def _read_spec(art: Path) -> dict:

@@ -65,6 +65,13 @@ MODEL_FAMILIES: dict[str, str] = {
     "generalized_linear_model": "model", "mixed_effects_model": "model",
 }
 
+# The CB-07 closed list (the Families sheet); MODEL_FAMILIES adds families seen only in generated code.
+CLOSED_FAMILIES = ("kruskal_wallis", "mann_whitney_u", "chi_square_gof", "spearman_rank", "wilcoxon_signed_rank",
+                   "hartigan_dip", "hill_estimator", "likelihood_ratio_test", "logistic_regression",
+                   "bayesian_binomial", "robust_regression", "segmented_regression", "linear_model", "gam",
+                   "mixture", "hidden_markov_model")
+assert set(CLOSED_FAMILIES) <= set(MODEL_FAMILIES)
+
 # Name (family id, legacy 'assumptions' entry, scipy / statsmodels identifier) → family.
 # First match wins, so the order matters. Chi-square independence and goodness-of-fit
 # share one family here, as they did before the standardization (flag F15 is open).

@@ -2193,3 +2193,81 @@ class TestDifferenceOrientation:
         comps = {c.field_id: c for c in StructuralComparator().compare_no_ir(
             self.B(**self.NL), self.B(comparator=">=", **{"ref.value": "10"}))}
         assert comps["comparator"].nl_vis_pass is False
+
+
+class TestVerifyReference:
+    """Phase 1: typed references, strict CB-06 roots, distinct ᚦ / [] / NA."""
+
+    def test_nl_references_load_and_round_trip(self):
+        from campsite.campsite_lib.extract.verify.reference import NL_GT_PATH, load_nl_references
+        refs = load_nl_references()
+        data = json.loads(NL_GT_PATH.read_text(encoding="utf-8"))
+        assert len(refs) == 36
+        assert all(r.to_json() == data[h]["fields"] for h, r in refs.items())
+
+    def test_markers_stay_distinct(self):
+        from campsite.campsite_lib.extract.verify.reference import EMPTY, NA, THORN, load_nl_references
+        refs = load_nl_references()
+        assert refs["H01"].get("ref.value") is THORN
+        assert refs["H01"].get("qty.model") is EMPTY or isinstance(refs["H01"].get("qty.model"), list)
+        assert any(r.get("qty.uncertainty.form") is NA for r in refs.values())
+        assert len({id(THORN), id(EMPTY), id(NA)}) == 3 and THORN != NA
+
+    def test_strict_root_parser(self):
+        from campsite.campsite_lib.extract.verify.reference import RootError, parse_root
+        assert parse_root("PROPORTION(EXIT_CODE != 0)").functions() == ["PROPORTION"]
+        assert parse_root("log1p(RUNTIME_SECONDS)").tree is not None
+        for bad, code in [("FOO(x)", "unsupported_function"), ("MEDIAN(x", "parse_error"),
+                          ("median of queue wait", "prose_root"), ("MEAN(a b)", "prose_root"),
+                          ("CORR(a, b)", "unsupported_function")]:
+            with pytest.raises(RootError) as e:
+                parse_root(bad)
+            assert e.value.code == code, bad
+
+    def test_lint_rejects_bad_reference(self, tmp_path):
+        from campsite.campsite_lib.extract.verify.reference import NL_GT_PATH, ReferenceLoadError, load_nl_references
+        data = json.loads(NL_GT_PATH.read_text(encoding="utf-8"))
+        data["H01"]["fields"]["comparator"] = "≥"
+        p = tmp_path / "gt.json"
+        p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        with pytest.raises(ReferenceLoadError):
+            load_nl_references(p)
+
+    def test_thorn_positions(self):
+        from campsite.campsite_lib.extract.verify.reference import load_nl_references
+        refs = load_nl_references()
+        assert ("ref.value", "") in refs["H01"].thorn_positions()
+        assert ("conditions", "[0]") in refs["H16"].thorn_positions()
+
+    def test_derivability_report(self):
+        from campsite.campsite_lib.extract.verify.derivability import derivability
+        from campsite.campsite_lib.extract.verify.reference import _build
+        base = {"qty.root": "MEDIAN(x)", "conditions": [], "qty.model": [], "comparator": ">", "ref.value": 1,
+                "qty.type": "level", "event.partition": "omnibus"}
+        refs = {"A": _build("A", "nl", base, strict=False),
+                "B": _build("B", "nl", {**base, "qty.type": "difference"}, strict=False),
+                "C": _build("C", "nl", {**base, "qty.root": "MEAN(x)"}, strict=False)}
+        rep = derivability(refs)
+        assert rep["qty.type"]["derivable_on_this_data"] is False
+        assert rep["qty.type"]["conflicting_pairs"][0]["pair"] == ["A", "B"]
+        assert rep["event.partition"]["derivable_on_this_data"] is True
+        lone = derivability({"C": refs["C"]})
+        assert lone["qty.type"]["derivable_on_this_data"] is None
+
+    def test_underspecified_is_open_slot(self):
+        from campsite.campsite_lib.extract.verify.reference import (
+            THORN, UNDERSPECIFIED, is_open, load_nl_references)
+        refs = load_nl_references()
+        assert is_open(THORN) and is_open(UNDERSPECIFIED) and UNDERSPECIFIED is not THORN
+        und = [h for h, r in refs.items() if r.get("qty.uncertainty.type") is UNDERSPECIFIED]
+        assert len(und) == 8
+        for h in und:
+            assert ("qty.uncertainty.type", "", "uncertainty_form") in refs[h].open_slots()
+            assert refs[h].to_json()["qty.uncertainty.type"] == "underspecified"
+        assert ("comparator", "", "direction") in refs["H05"].open_slots()        # '!=' leaves direction open
+
+    def test_outcome_precedence(self):
+        from campsite.campsite_lib.extract.verify.witness import OUTCOMES, PRECEDENCE
+        assert PRECEDENCE == ("contradicted", "asserted_unsupported", "realized_asserted",
+                              "realized_recoverable", "computed_not_shown", "unencoded")
+        assert set(PRECEDENCE) < set(OUTCOMES)

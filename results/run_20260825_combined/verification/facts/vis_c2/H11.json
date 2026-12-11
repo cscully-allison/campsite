@@ -1,0 +1,1441 @@
+{
+ "calls": [
+  {
+   "args": [
+    "?(?)",
+    "?(?)"
+   ],
+   "columns": [],
+   "family": null,
+   "formula": null,
+   "groups": [],
+   "interval": true,
+   "kind": "test",
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "line": 23,
+   "module": "statsmodels.stats.proportion",
+   "name": "proportion_confint",
+   "outputs": {}
+  },
+  {
+   "args": [],
+   "columns": [],
+   "family": "two_proportion_z",
+   "formula": null,
+   "groups": [],
+   "interval": false,
+   "kind": "test",
+   "kwargs": {
+    "alternative": "larger"
+   },
+   "line": 34,
+   "module": "statsmodels.stats.proportion",
+   "name": "proportions_ztest",
+   "outputs": {
+    "out0": 11.595458217872036,
+    "out1": 2.1726687183987805e-31
+   }
+  }
+ ],
+ "code_literals": [
+  -340.0,
+  -100.0,
+  -70.0,
+  -60.0,
+  -54.25,
+  -30.0,
+  -12.0,
+  -11.0,
+  -10.0,
+  -2.0,
+  -1.96,
+  -1.0,
+  -0.9,
+  -0.05,
+  0.0,
+  0.05,
+  0.9,
+  1.0,
+  1.96,
+  2.0,
+  10.0,
+  11.0,
+  12.0,
+  30.0,
+  54.25,
+  60.0,
+  70.0,
+  100.0,
+  340.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:?(?) BY Group=All other hosts@L19": {
+    "agg": "?",
+    "columns": [],
+    "describe": "?(?) BY Group=All other hosts",
+    "filters": [],
+    "groups": 2,
+    "kind": "aggregate",
+    "line": 19,
+    "n": 4
+   },
+   "computed:1:aggregate:COUNT(?) BY HOST=polaris-adminvm-01@L8": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) BY HOST=polaris-adminvm-01",
+    "filters": [],
+    "groups": 624,
+    "kind": "aggregate",
+    "line": 8,
+    "n": 330
+   },
+   "computed:2:aggregate:PERCENTILE(?, 0.9)@L9": {
+    "agg": "PERCENTILE",
+    "columns": [],
+    "describe": "PERCENTILE(?, 0.9)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 9,
+    "n": 1
+   },
+   "computed:3:test:out0(?)@L34": {
+    "agg": "out0",
+    "columns": [],
+    "describe": "out0(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 34,
+    "n": 1
+   },
+   "computed:4:test:out1(?)@L34": {
+    "agg": "out1",
+    "columns": [],
+    "describe": "out1(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 34,
+    "n": 1
+   },
+   "computed:5:test:proportion_confint[0](?)@L23": {
+    "agg": "proportion_confint[0]",
+    "columns": [],
+    "describe": "proportion_confint[0](?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 23,
+    "n": 2
+   },
+   "computed:6:test:proportion_confint[1](?)@L23": {
+    "agg": "proportion_confint[1]",
+    "columns": [],
+    "describe": "proportion_confint[1](?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 23,
+    "n": 2
+   }
+  },
+  "sampled": true,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "GPU Node",
+  "sample": 5000000
+ },
+ "hashes": {
+  "dataset": "953ca41667e4f25928d26d9105d0a3fa96b4aaca8c3d5055ae22d9cad37bc427",
+  "dataset_rows": 158246524,
+  "script": "bb74ebd6166a54cc2caaa14516ded99c9b434834154ef915d41d855261f9cebd",
+  "spec": "e69600debe9017818b72b8495e48d7e035b27240c60c12e1cd27a9058546d83d",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H11",
+ "legacy": {
+  "datasets": {
+   "data-98a5bd6e0d6ecc2e58951075803987b5": {
+    "chart_line": 53,
+    "columns": {
+     "Annotation": {
+      "coverage": 0.0,
+      "line": 51,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "line": 51,
+        "name": "Annotation"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "ci_high": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 23,
+      "lineage": {
+       "agg": "proportion_confint[1]",
+       "columns": [],
+       "describe": "proportion_confint[1](?)",
+       "detail": {
+        "groups": [],
+        "test": "proportion_confint"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_low": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 23,
+      "lineage": {
+       "agg": "proportion_confint[0]",
+       "columns": [],
+       "describe": "proportion_confint[0](?)",
+       "detail": {
+        "groups": [],
+        "test": "proportion_confint"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "hot_count": {
+      "coverage": 1.0,
+      "line": 53,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?)",
+       "detail": {
+        "by": [
+         "Group"
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "label": {
+      "coverage": 0.0,
+      "line": 50,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "line": 50,
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "n": {
+      "coverage": 1.0,
+      "line": 53,
+      "lineage": {
+       "agg": "?",
+       "columns": [],
+       "describe": "?(?)",
+       "detail": {
+        "by": [
+         "Group"
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "n_hosts": {
+      "coverage": 0.5,
+      "group_keys": [
+       "HOST"
+      ],
+      "line": 8,
+      "lineage": {
+       "agg": "COUNT",
+       "arithmetic": "ratio *60",
+       "columns": [],
+       "describe": "COUNT(?)",
+       "detail": {
+        "by": [
+         "HOST"
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "operands": [
+        {
+         "agg": "COUNT",
+         "columns": [],
+         "describe": "COUNT(?) BY HOST=polaris-gateway-27",
+         "detail": {
+          "by": [
+           "HOST"
+          ]
+         },
+         "filters": [],
+         "group": [
+          [
+           "HOST",
+           "polaris-gateway-27"
+          ]
+         ],
+         "kind": "aggregate",
+         "q": null,
+         "resampled": false,
+         "transform": []
+        },
+        {
+         "agg": "COUNT",
+         "columns": [],
+         "describe": "COUNT(?) BY HOST=polaris-pbs-01",
+         "detail": {
+          "by": [
+           "HOST"
+          ]
+         },
+         "filters": [],
+         "group": [
+          [
+           "HOST",
+           "polaris-pbs-01"
+          ]
+         ],
+         "kind": "aggregate",
+         "q": null,
+         "resampled": false,
+         "transform": []
+        }
+       ],
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     },
+     "proportion": {
+      "coverage": 1.0,
+      "group_keys": [
+       "Group"
+      ],
+      "line": 19,
+      "lineage": {
+       "agg": "?",
+       "arithmetic": "ratio",
+       "columns": [],
+       "describe": "?(?)",
+       "detail": {
+        "by": [
+         "Group"
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "operands": [
+        {
+         "agg": "?",
+         "columns": [],
+         "describe": "?(?) BY Group=All other hosts",
+         "detail": {
+          "by": [
+           "Group"
+          ]
+         },
+         "filters": [],
+         "group": [
+          [
+           "Group",
+           "All other hosts"
+          ]
+         ],
+         "kind": "aggregate",
+         "q": null,
+         "resampled": false,
+         "transform": []
+        },
+        {
+         "agg": "?",
+         "columns": [],
+         "describe": "?(?) BY Group=All other hosts",
+         "detail": {
+          "by": [
+           "Group"
+          ]
+         },
+         "filters": [],
+         "group": [
+          [
+           "Group",
+           "All other hosts"
+          ]
+         ],
+         "kind": "aggregate",
+         "q": null,
+         "resampled": false,
+         "transform": []
+        }
+       ],
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     }
+    },
+    "n_rows": 2
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "by": [
+     "HOST"
+    ],
+    "kind": "groupby",
+    "line": 8
+   },
+   {
+    "by": [
+     "HOST"
+    ],
+    "kind": "aggregate",
+    "line": 8,
+    "op": "COUNT"
+   },
+   {
+    "kind": "aggregate",
+    "line": 9,
+    "of": "?",
+    "op": "PERCENTILE"
+   },
+   {
+    "false": "All other hosts",
+    "kind": "label",
+    "line": 16,
+    "pred": "HOST IN {x3105c0s7b1n0, x3103c0s19b1n0, x3010c0s19b1n0, x3002c0s31b1n0, x3112c0s37b1n0, x3208c0s13b0n0, x3002c0s25b0n0, x3206c0s7b0n0, x3010c0s31b1n0, x3013c0s7b0n0, x3003c0s13b0n0, x3111c0s7b0n0, x3007c0s25b1n0, x3015c0s1b0n0, x3007c0s1b1n0, x3011c0s19b0n0, x3010c0s13b1n0, x3005c0s25b1n0, x3103c0s13b1n0, x3204c0s19b0n0…}",
+    "true": "Top decile hosts"
+   },
+   {
+    "column": "Group",
+    "kind": "derive_column",
+    "line": 16,
+    "lineage": "?"
+   },
+   {
+    "by": [
+     "Group"
+    ],
+    "kind": "groupby",
+    "line": 19
+   },
+   {
+    "by": [
+     "Group"
+    ],
+    "kind": "aggregate",
+    "line": 19,
+    "op": "agg"
+   },
+   {
+    "column": "proportion",
+    "kind": "derive_column",
+    "line": 20,
+    "lineage": "(?(?) / ?(?))"
+   },
+   {
+    "args": [
+     "?(?)",
+     "?(?)"
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 23,
+    "module": "statsmodels.stats.proportion",
+    "name": "proportion_confint",
+    "outputs": {}
+   },
+   {
+    "column": "ci_low",
+    "kind": "derive_column",
+    "line": 24,
+    "lineage": "?"
+   },
+   {
+    "column": "ci_high",
+    "kind": "derive_column",
+    "line": 25,
+    "lineage": "?"
+   },
+   {
+    "column": "n_hosts",
+    "kind": "derive_column",
+    "line": 26,
+    "lineage": "MAP(?)"
+   },
+   {
+    "kind": "filter",
+    "line": 32,
+    "pred": "Group = 'Top decile hosts'"
+   },
+   {
+    "kind": "filter",
+    "line": 33,
+    "pred": "Group = 'All other hosts'"
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alternative": "larger"
+    },
+    "line": 34,
+    "module": "statsmodels.stats.proportion",
+    "name": "proportions_ztest",
+    "outputs": {
+     "out0": 11.595458217872036,
+     "out1": 2.1726687183987805e-31
+    }
+   },
+   {
+    "column": "label",
+    "kind": "derive_column",
+    "line": 50,
+    "lineage": "?"
+   },
+   {
+    "column": "Annotation",
+    "kind": "derive_column",
+    "line": 51,
+    "lineage": "?"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-98a5bd6e0d6ecc2e58951075803987b5",
+    "field": "proportion",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "Group"
+     ],
+     "line": 19,
+     "lineage": {
+      "agg": "?",
+      "arithmetic": "ratio",
+      "columns": [],
+      "describe": "?(?)",
+      "detail": {
+       "by": [
+        "Group"
+       ]
+      },
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "operands": [
+       {
+        "agg": "?",
+        "columns": [],
+        "describe": "?(?) BY Group=All other hosts",
+        "detail": {
+         "by": [
+          "Group"
+         ]
+        },
+        "filters": [],
+        "group": [
+         [
+          "Group",
+          "All other hosts"
+         ]
+        ],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": false,
+        "transform": []
+       },
+       {
+        "agg": "?",
+        "columns": [],
+        "describe": "?(?) BY Group=All other hosts",
+        "detail": {
+         "by": [
+          "Group"
+         ]
+        },
+        "filters": [],
+        "group": [
+         [
+          "Group",
+          "All other hosts"
+         ]
+        ],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": false,
+        "transform": []
+       }
+      ],
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match-derived"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-98a5bd6e0d6ecc2e58951075803987b5",
+    "field": "ci_low",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 23,
+     "lineage": {
+      "agg": "proportion_confint[0]",
+      "columns": [],
+      "describe": "proportion_confint[0](?)",
+      "detail": {
+       "groups": [],
+       "test": "proportion_confint"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y2",
+    "data": "data-98a5bd6e0d6ecc2e58951075803987b5",
+    "field": "ci_high",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 23,
+     "lineage": {
+      "agg": "proportion_confint[1]",
+      "columns": [],
+      "describe": "proportion_confint[1](?)",
+      "detail": {
+       "groups": [],
+       "test": "proportion_confint"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-98a5bd6e0d6ecc2e58951075803987b5",
+    "field": "ci_high",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 23,
+     "lineage": {
+      "agg": "proportion_confint[1]",
+      "columns": [],
+      "describe": "proportion_confint[1](?)",
+      "detail": {
+       "groups": [],
+       "test": "proportion_confint"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.vconcat[0].layer[2]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.43,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 7,
+     "tests": [],
+     "text": "--- Define groups: top decile of hosts by observation count ---"
+    },
+    {
+     "leaked": false,
+     "line": 22,
+     "tests": [],
+     "text": "Wilson 95% CIs per group"
+    },
+    {
+     "leaked": false,
+     "line": 31,
+     "tests": [
+      "z-test"
+     ],
+     "text": "Two-proportion z-test (top decile vs others)"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 31,
+     "tests": [
+      "z-test"
+     ],
+     "text": "Two-proportion z-test (top decile vs others)"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     "?(?)",
+     "?(?)"
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 23,
+    "module": "statsmodels.stats.proportion",
+    "name": "proportion_confint",
+    "outputs": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alternative": "larger"
+    },
+    "line": 34,
+    "module": "statsmodels.stats.proportion",
+    "name": "proportions_ztest",
+    "outputs": {
+     "out0": 11.595458217872036,
+     "out1": 2.1726687183987805e-31
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$.vconcat[0]",
+     "text": "Hot-reading rate: top-decile-observation hosts vs all other hosts (95% Wilson CIs)"
+    },
+    {
+     "source": "y.title@$.vconcat[0].layer[0]",
+     "text": "Proportion of hot readings (GPU_TEMPERATURE_AVG >= 54.25 C)"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[1]",
+     "text": "Hosts"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[2]",
+     "text": "Readings"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[3]",
+     "text": "Hot readings"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[4]",
+     "text": "Proportion hot"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[5]",
+     "text": "CI low"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[6]",
+     "text": "CI high"
+    },
+    {
+     "source": "text-mark@$.vconcat[0].layer[2]",
+     "text": "12.81%"
+    },
+    {
+     "source": "text-mark@$.vconcat[0].layer[2]",
+     "text": "13.35%"
+    },
+    {
+     "source": "text-mark@$.vconcat[1]",
+     "text": "Difference (top decile - others) = +0.54 pp [95% CI +0.45, +0.64]   |   z = 11.60, one-sided p = 2.17e-31   |   host-count cutoff = 8947 obs"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$.vconcat[0]",
+     "role": "A",
+     "role_reason": "summary view beside a text panel",
+     "title": "Hot-reading rate: top-decile-observation hosts vs all other hosts (95% Wilson CIs)",
+     "units": [
+      {
+       "data": "data-98a5bd6e0d6ecc2e58951075803987b5",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "Group",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "Group",
+          "type": "nominal"
+         },
+         {
+          "field": "n_hosts",
+          "title": "Hosts",
+          "type": "quantitative"
+         },
+         {
+          "field": "n",
+          "format": ",",
+          "title": "Readings",
+          "type": "quantitative"
+         },
+         {
+          "field": "hot_count",
+          "format": ",",
+          "title": "Hot readings",
+          "type": "quantitative"
+         },
+         {
+          "field": "proportion",
+          "format": ".4f",
+          "title": "Proportion hot",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_low",
+          "format": ".4f",
+          "title": "CI low",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_high",
+          "format": ".4f",
+          "title": "CI high",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "Group",
+         "title": null,
+         "type": "nominal"
+        },
+        "y": {
+         "field": "proportion",
+         "title": "Proportion of hot readings (GPU_TEMPERATURE_AVG >= 54.25 C)",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 2,
+       "path": "$.vconcat[0].layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-98a5bd6e0d6ecc2e58951075803987b5",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "Group",
+         "type": "nominal"
+        },
+        "y": {
+         "field": "ci_low",
+         "type": "quantitative"
+        },
+        "y2": {
+         "field": "ci_high"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 2,
+       "path": "$.vconcat[0].layer[1]",
+       "role": "interval"
+      },
+      {
+       "data": "data-98a5bd6e0d6ecc2e58951075803987b5",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "Group",
+         "type": "nominal"
+        },
+        "y": {
+         "field": "ci_high",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 2,
+       "path": "$.vconcat[0].layer[2]",
+       "role": "text"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 1,
+     "path": "$.vconcat[1]",
+     "role": "T",
+     "role_reason": "text marks only",
+     "title": "",
+     "units": [
+      {
+       "data": "data-98a5bd6e0d6ecc2e58951075803987b5",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "Annotation",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 2,
+       "path": "$.vconcat[1]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-ca81fe8299e545e025d1a9417e554ff2:ci_high": {
+   "status": "computed"
+  },
+  "data:data-ca81fe8299e545e025d1a9417e554ff2:ci_low": {
+   "status": "computed"
+  },
+  "data:data-ca81fe8299e545e025d1a9417e554ff2:hot_count": {
+   "status": "computed"
+  },
+  "data:data-ca81fe8299e545e025d1a9417e554ff2:n": {
+   "status": "computed"
+  },
+  "data:data-ca81fe8299e545e025d1a9417e554ff2:n_hosts": {
+   "status": "computed"
+  },
+  "data:data-ca81fe8299e545e025d1a9417e554ff2:proportion": {
+   "status": "computed"
+  },
+  "text:data-ca81fe8299e545e025d1a9417e554ff2:Annotation": {
+   "status": "unknown",
+   "values": [
+    [
+     2.8,
+     "unknown"
+    ],
+    [
+     2.8,
+     "unknown"
+    ],
+    [
+     2.81,
+     "unknown"
+    ],
+    [
+     2.81,
+     "unknown"
+    ],
+    [
+     2.83,
+     "unknown"
+    ],
+    [
+     2.83,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     335.03,
+     "unknown"
+    ],
+    [
+     335.03,
+     "unknown"
+    ],
+    [
+     279919.0,
+     "unknown"
+    ],
+    [
+     279919.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:data-ca81fe8299e545e025d1a9417e554ff2:label": {
+   "status": "unknown",
+   "values": [
+    [
+     12.54,
+     "unknown"
+    ],
+    [
+     15.36,
+     "unknown"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "literal",
+   "values": [
+    [
+     54.25,
+     "literal"
+    ],
+    [
+     95.0,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-ca81fe8299e545e025d1a9417e554ff2:ci_high": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-ca81fe8299e545e025d1a9417e554ff2:ci_low": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-ca81fe8299e545e025d1a9417e554ff2:hot_count": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-ca81fe8299e545e025d1a9417e554ff2:n": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-ca81fe8299e545e025d1a9417e554ff2:n_hosts": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-ca81fe8299e545e025d1a9417e554ff2:proportion": {
+   "kind": "exact",
+   "n": 2
+  },
+  "text:data-ca81fe8299e545e025d1a9417e554ff2:Annotation": {
+   "kind": "rounded",
+   "n": 12
+  },
+  "text:data-ca81fe8299e545e025d1a9417e554ff2:label": {
+   "kind": "rounded",
+   "n": 2
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 2
+  }
+ },
+ "reproducibility": {
+  "detail": "traced on a row sample; not comparable to the stored spec",
+  "status": "sampled"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$.vconcat[0]",
+    "text": "Hot-reading rate: top-decile-observation hosts vs all other hosts (95% Wilson CIs)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "Proportion of hot readings (GPU_TEMPERATURE_AVG >= 54.25 C)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[1]",
+    "text": "Hosts"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[2]",
+    "text": "Readings"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[3]",
+    "text": "Hot readings"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[4]",
+    "text": "Proportion hot"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[5]",
+    "text": "CI low"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[6]",
+    "text": "CI high"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].layer[2]",
+    "text": "12.54%"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].layer[2]",
+    "text": "15.36%"
+   },
+   {
+    "source": "text-mark@$.vconcat[1]",
+    "text": "Difference (top decile - others) = +2.81 pp [95% CI +2.80, +2.83]   |   z = 335.03, one-sided p = 0   |   host-count cutoff = 279919 obs"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "A",
+    "role_reason": "summary view beside a text panel",
+    "title": "Hot-reading rate: top-decile-observation hosts vs all other hosts (95% Wilson CIs)",
+    "units": [
+     {
+      "data": "data-ca81fe8299e545e025d1a9417e554ff2",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Group",
+         "type": "nominal"
+        },
+        {
+         "field": "n_hosts",
+         "title": "Hosts",
+         "type": "quantitative"
+        },
+        {
+         "field": "n",
+         "format": ",",
+         "title": "Readings",
+         "type": "quantitative"
+        },
+        {
+         "field": "hot_count",
+         "format": ",",
+         "title": "Hot readings",
+         "type": "quantitative"
+        },
+        {
+         "field": "proportion",
+         "format": ".4f",
+         "title": "Proportion hot",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".4f",
+         "title": "CI low",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".4f",
+         "title": "CI high",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "Group",
+        "title": null,
+        "type": "nominal"
+       },
+       "y": {
+        "field": "proportion",
+        "title": "Proportion of hot readings (GPU_TEMPERATURE_AVG >= 54.25 C)",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 2,
+      "path": "$.vconcat[0].layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-ca81fe8299e545e025d1a9417e554ff2",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "Group",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "y2": {
+        "field": "ci_high"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 2,
+      "path": "$.vconcat[0].layer[1]",
+      "role": "interval"
+     },
+     {
+      "data": "data-ca81fe8299e545e025d1a9417e554ff2",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "Group",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "ci_high",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 2,
+      "path": "$.vconcat[0].layer[2]",
+      "role": "text"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "T",
+    "role_reason": "text marks only",
+    "title": "",
+    "units": [
+     {
+      "data": "data-ca81fe8299e545e025d1a9417e554ff2",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "Annotation",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 2,
+      "path": "$.vconcat[1]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-98a5bd6e0d6ecc2e58951075803987b5": "data-ca81fe8299e545e025d1a9417e554ff2"
+ },
+ "tables": {
+  "data-ca81fe8299e545e025d1a9417e554ff2": {
+   "columns": {
+    "Annotation": "str",
+    "Group": "str",
+    "ci_high": "number",
+    "ci_low": "number",
+    "hot_count": "number",
+    "label": "str",
+    "n": "number",
+    "n_hosts": "number",
+    "proportion": "number"
+   },
+   "n_rows": 2
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[0]",
+   "text": "Hot-reading rate: top-decile-observation hosts vs all other hosts (95% Wilson CIs)",
+   "value": 95.0
+  },
+  {
+   "decimals": 2,
+   "source": "y.title@$.vconcat[0].layer[0]",
+   "text": "Proportion of hot readings (GPU_TEMPERATURE_AVG >= 54.25 C)",
+   "value": 54.25
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.vconcat[0].layer[2]",
+   "text": "12.81%",
+   "value": 12.81
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.vconcat[0].layer[2]",
+   "text": "13.35%",
+   "value": 13.35
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Difference (top decile - others) = +0.54 pp [95% CI +0.45, +0.64]   |   z = 11.60, one-sided p = 2.17e-31   |   host-count cutoff = 8947 obs",
+   "value": 0.54
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Difference (top decile - others) = +0.54 pp [95% CI +0.45, +0.64]   |   z = 11.60, one-sided p = 2.17e-31   |   host-count cutoff = 8947 obs",
+   "value": 95.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Difference (top decile - others) = +0.54 pp [95% CI +0.45, +0.64]   |   z = 11.60, one-sided p = 2.17e-31   |   host-count cutoff = 8947 obs",
+   "value": 0.45
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Difference (top decile - others) = +0.54 pp [95% CI +0.45, +0.64]   |   z = 11.60, one-sided p = 2.17e-31   |   host-count cutoff = 8947 obs",
+   "value": 0.64
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Difference (top decile - others) = +0.54 pp [95% CI +0.45, +0.64]   |   z = 11.60, one-sided p = 2.17e-31   |   host-count cutoff = 8947 obs",
+   "value": 11.6
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Difference (top decile - others) = +0.54 pp [95% CI +0.45, +0.64]   |   z = 11.60, one-sided p = 2.17e-31   |   host-count cutoff = 8947 obs",
+   "value": 2.17e-31
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Difference (top decile - others) = +0.54 pp [95% CI +0.45, +0.64]   |   z = 11.60, one-sided p = 2.17e-31   |   host-count cutoff = 8947 obs",
+   "value": 8947.0
+  },
+  {
+   "decimals": 2,
+   "source": "title",
+   "text": "Proportion of hot readings (GPU_TEMPERATURE_AVG >= 54.25 C)",
+   "value": 54.25
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Hot-reading rate: top-decile-observation hosts vs all other hosts (95% Wilson CIs)",
+   "value": 95.0
+  }
+ ],
+ "traced": true
+}

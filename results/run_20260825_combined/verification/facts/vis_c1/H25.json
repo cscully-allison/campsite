@@ -1,0 +1,1683 @@
+{
+ "calls": [],
+ "code_literals": [
+  -10000.0,
+  -560.0,
+  -270.0,
+  -240.0,
+  -110.0,
+  -75.0,
+  -60.0,
+  -24.0,
+  -13.0,
+  -11.0,
+  -10.0,
+  -6.0,
+  -5.0,
+  -4.0,
+  -2.0,
+  -1.0,
+  0.0,
+  1.0,
+  2.0,
+  4.0,
+  5.0,
+  6.0,
+  10.0,
+  11.0,
+  13.0,
+  24.0,
+  60.0,
+  75.0,
+  110.0,
+  240.0,
+  270.0,
+  560.0,
+  10000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:BIN_EDGE(REQUESTED_CORE_HOURS)@L23": {
+    "agg": "BIN_EDGE",
+    "columns": [
+     "REQUESTED_CORE_HOURS"
+    ],
+    "describe": "BIN_EDGE(REQUESTED_CORE_HOURS)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 23,
+    "n": 60
+   },
+   "computed:1:aggregate:HISTOGRAM_COUNT(REQUESTED_CORE_HOURS)@L23": {
+    "agg": "HISTOGRAM_COUNT",
+    "columns": [
+     "REQUESTED_CORE_HOURS"
+    ],
+    "describe": "HISTOGRAM_COUNT(REQUESTED_CORE_HOURS)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 23,
+    "n": 59
+   },
+   "computed:2:aggregate:MAX(REQUESTED_CORE_HOURS)@L13": {
+    "agg": "MAX",
+    "columns": [
+     "REQUESTED_CORE_HOURS"
+    ],
+    "describe": "MAX(REQUESTED_CORE_HOURS)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 13,
+    "n": 1
+   },
+   "computed:3:aggregate:MAX(REQUESTED_CORE_HOURS)@L21": {
+    "agg": "MAX",
+    "columns": [
+     "REQUESTED_CORE_HOURS"
+    ],
+    "describe": "MAX(REQUESTED_CORE_HOURS)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 21,
+    "n": 1
+   },
+   "computed:4:aggregate:MIN(REQUESTED_CORE_HOURS)@L21": {
+    "agg": "MIN",
+    "columns": [
+     "REQUESTED_CORE_HOURS"
+    ],
+    "describe": "MIN(REQUESTED_CORE_HOURS)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 21,
+    "n": 1
+   },
+   "computed:5:aggregate:PERCENTILE(REQUESTED_CORE_HOURS, 75)@L14": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "REQUESTED_CORE_HOURS"
+    ],
+    "describe": "PERCENTILE(REQUESTED_CORE_HOURS, 75)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 14,
+    "n": 1
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "Aurora",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "08caab132205288f810264326feabd9326d76ff4d6c8ba995899522b4d600149",
+  "dataset_rows": 735560,
+  "script": "b11c20bdba00c07c7581f4f7899f93ddc55158ae5398a3ab57a69be14cf1a32b",
+  "spec": "bd211ae35c575633015690a32a98e2c9a70bacb61511907d031e6ae01d49a2b3",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H25",
+ "legacy": {
+  "datasets": {
+   "data-0bf7b587c026c67b7cfc92534e8cddb5": {
+    "chart_line": 47,
+    "columns": {
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "statistic": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "statistic"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "value": {
+      "coverage": 0.5,
+      "group_keys": [],
+      "group_values": [],
+      "line": 14,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "REQUESTED_CORE_HOURS"
+       ],
+       "describe": "PERCENTILE(REQUESTED_CORE_HOURS, 75)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 75.0,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 2
+   },
+   "data-32431c46b406d31f112440513ba9a8aa": {
+    "chart_line": 95,
+    "columns": {
+     "t": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [10000.0]",
+       "kind": "literal",
+       "values": [
+        10000.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-6f93b6848d6b43d7f29854567867b25e": {
+    "chart_line": 31,
+    "columns": {
+     "bin_end": {
+      "coverage": 0.983,
+      "group_keys": [],
+      "group_values": [],
+      "line": 23,
+      "lineage": {
+       "agg": "BIN_EDGE",
+       "columns": [
+        "REQUESTED_CORE_HOURS"
+       ],
+       "describe": "BIN_EDGE(REQUESTED_CORE_HOURS)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "bin_start": {
+      "coverage": 0.983,
+      "group_keys": [],
+      "group_values": [],
+      "line": 23,
+      "lineage": {
+       "agg": "BIN_EDGE",
+       "columns": [
+        "REQUESTED_CORE_HOURS"
+       ],
+       "describe": "BIN_EDGE(REQUESTED_CORE_HOURS)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "count": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 23,
+      "lineage": {
+       "agg": "HISTOGRAM_COUNT",
+       "columns": [
+        "REQUESTED_CORE_HOURS"
+       ],
+       "describe": "HISTOGRAM_COUNT(REQUESTED_CORE_HOURS)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 58
+   },
+   "data-9cce87cfe2b635d91c01daa57567d1f0": {
+    "chart_line": 79,
+    "columns": {
+     "kind": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "kind"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "MAP(?)",
+       "detail": {
+        "name": "value"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "MAP"
+       ]
+      },
+      "method": "derived"
+     },
+     "measure": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "measure"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "value": {
+      "coverage": 0.5,
+      "group_keys": [],
+      "line": 13,
+      "lineage": {
+       "agg": "MAX",
+       "arithmetic": "ratio",
+       "columns": [
+        "REQUESTED_CORE_HOURS"
+       ],
+       "describe": "MAX(REQUESTED_CORE_HOURS)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "operands": [
+        {
+         "agg": "MAX",
+         "columns": [
+          "REQUESTED_CORE_HOURS"
+         ],
+         "describe": "MAX(REQUESTED_CORE_HOURS)",
+         "filters": [],
+         "group": [],
+         "kind": "aggregate",
+         "q": null,
+         "resampled": false,
+         "transform": []
+        },
+        {
+         "agg": "PERCENTILE",
+         "columns": [
+          "REQUESTED_CORE_HOURS"
+         ],
+         "describe": "PERCENTILE(REQUESTED_CORE_HOURS, 75)",
+         "filters": [],
+         "group": [],
+         "kind": "aggregate",
+         "q": 75.0,
+         "resampled": false,
+         "transform": []
+        }
+       ],
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     }
+    },
+    "n_rows": 2
+   },
+   "data-fa6b33c3b76ed706e599e48bd06fb17f": {
+    "chart_line": 103,
+    "columns": {
+     "txt": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "txt"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "aggregate",
+    "line": 13,
+    "of": "REQUESTED_CORE_HOURS",
+    "op": "MAX"
+   },
+   {
+    "kind": "aggregate",
+    "line": 21,
+    "of": "REQUESTED_CORE_HOURS",
+    "op": "MIN"
+   },
+   {
+    "kind": "aggregate",
+    "line": 21,
+    "of": "REQUESTED_CORE_HOURS",
+    "op": "MAX"
+   },
+   {
+    "kind": "histogram",
+    "line": 23,
+    "of": "REQUESTED_CORE_HOURS"
+   },
+   {
+    "kind": "filter",
+    "line": 29,
+    "pred": "count > 0"
+   },
+   {
+    "column": "label",
+    "kind": "derive_column",
+    "line": 77,
+    "lineage": "MAP(?)"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-6f93b6848d6b43d7f29854567867b25e",
+    "field": "bin_start",
+    "lineage": {
+     "coverage": 0.983,
+     "group_keys": [],
+     "group_values": [],
+     "line": 23,
+     "lineage": {
+      "agg": "BIN_EDGE",
+      "columns": [
+       "REQUESTED_CORE_HOURS"
+      ],
+      "describe": "BIN_EDGE(REQUESTED_CORE_HOURS)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "distribution",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-6f93b6848d6b43d7f29854567867b25e",
+    "field": "count",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 23,
+     "lineage": {
+      "agg": "HISTOGRAM_COUNT",
+      "columns": [
+       "REQUESTED_CORE_HOURS"
+      ],
+      "describe": "HISTOGRAM_COUNT(REQUESTED_CORE_HOURS)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "distribution",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-6f93b6848d6b43d7f29854567867b25e",
+    "field": "bin_end",
+    "lineage": {
+     "coverage": 0.983,
+     "group_keys": [],
+     "group_values": [],
+     "line": 23,
+     "lineage": {
+      "agg": "BIN_EDGE",
+      "columns": [
+       "REQUESTED_CORE_HOURS"
+      ],
+      "describe": "BIN_EDGE(REQUESTED_CORE_HOURS)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "distribution",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-0bf7b587c026c67b7cfc92534e8cddb5",
+    "field": "value",
+    "lineage": {
+     "coverage": 0.5,
+     "group_keys": [],
+     "group_values": [],
+     "line": 14,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "REQUESTED_CORE_HOURS"
+      ],
+      "describe": "PERCENTILE(REQUESTED_CORE_HOURS, 75)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 75.0,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "reference-series",
+    "unit": "$.vconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-0bf7b587c026c67b7cfc92534e8cddb5",
+    "field": "value",
+    "lineage": {
+     "coverage": 0.5,
+     "group_keys": [],
+     "group_values": [],
+     "line": 14,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "REQUESTED_CORE_HOURS"
+      ],
+      "describe": "PERCENTILE(REQUESTED_CORE_HOURS, 75)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 75.0,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.vconcat[0].layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-9cce87cfe2b635d91c01daa57567d1f0",
+    "field": "value",
+    "lineage": {
+     "coverage": 0.5,
+     "group_keys": [],
+     "line": 13,
+     "lineage": {
+      "agg": "MAX",
+      "arithmetic": "ratio",
+      "columns": [
+       "REQUESTED_CORE_HOURS"
+      ],
+      "describe": "MAX(REQUESTED_CORE_HOURS)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "operands": [
+       {
+        "agg": "MAX",
+        "columns": [
+         "REQUESTED_CORE_HOURS"
+        ],
+        "describe": "MAX(REQUESTED_CORE_HOURS)",
+        "filters": [],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": false,
+        "transform": []
+       },
+       {
+        "agg": "PERCENTILE",
+        "columns": [
+         "REQUESTED_CORE_HOURS"
+        ],
+        "describe": "PERCENTILE(REQUESTED_CORE_HOURS, 75)",
+        "filters": [],
+        "group": [],
+        "kind": "aggregate",
+        "q": 75.0,
+        "resampled": false,
+        "transform": []
+       }
+      ],
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match-derived"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[1].layer[0]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-32431c46b406d31f112440513ba9a8aa",
+    "field": "t",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [10000.0]",
+      "kind": "literal",
+      "values": [
+       10000.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.vconcat[1].layer[1]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-9cce87cfe2b635d91c01daa57567d1f0",
+    "field": "value",
+    "lineage": {
+     "coverage": 0.5,
+     "group_keys": [],
+     "line": 13,
+     "lineage": {
+      "agg": "MAX",
+      "arithmetic": "ratio",
+      "columns": [
+       "REQUESTED_CORE_HOURS"
+      ],
+      "describe": "MAX(REQUESTED_CORE_HOURS)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "operands": [
+       {
+        "agg": "MAX",
+        "columns": [
+         "REQUESTED_CORE_HOURS"
+        ],
+        "describe": "MAX(REQUESTED_CORE_HOURS)",
+        "filters": [],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": false,
+        "transform": []
+       },
+       {
+        "agg": "PERCENTILE",
+        "columns": [
+         "REQUESTED_CORE_HOURS"
+        ],
+        "describe": "PERCENTILE(REQUESTED_CORE_HOURS, 75)",
+        "filters": [],
+        "group": [],
+        "kind": "aggregate",
+        "q": 75.0,
+        "resampled": false,
+        "transform": []
+       }
+      ],
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match-derived"
+    },
+    "role": "text",
+    "unit": "$.vconcat[1].layer[2]",
+    "view": 1
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.05,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 7,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": true,
+     "line": 8,
+     "tests": [],
+     "text": "Hypothesis: MAX(REQUESTED_CORE_HOURS) / PERCENTILE(REQUESTED_CORE_HOURS, 75) > 10000"
+    },
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 18,
+     "tests": [],
+     "text": "---- Panel A: distribution of REQUESTED_CORE_HOURS (log scale) with MAX and P75 markers"
+    },
+    {
+     "leaked": false,
+     "line": 20,
+     "tests": [],
+     "text": "log-spaced histogram so the extreme tail is visible"
+    },
+    {
+     "leaked": false,
+     "line": 71,
+     "tests": [],
+     "text": "---- Panel B: the tested ratio vs. the 10,000 threshold"
+    }
+   ],
+   "leaked_lines": [
+    8,
+    116
+   ],
+   "test_mentions": []
+  },
+  "tests": [],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Tail-heaviness of requested core hours: MAX(REQUESTED_CORE_HOURS) / P75 > 10,000?"
+    },
+    {
+     "source": "title@$.vconcat[0]",
+     "text": "A. Distribution of REQUESTED_CORE_HOURS with MAX and 75th percentile"
+    },
+    {
+     "source": "x.title@$.vconcat[0].layer[0]",
+     "text": "REQUESTED_CORE_HOURS (log scale, positive values)"
+    },
+    {
+     "source": "y.title@$.vconcat[0].layer[0]",
+     "text": "Number of jobs (log)"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[0]",
+     "text": "bin start"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[1]",
+     "text": "bin end"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[2]",
+     "text": "jobs"
+    },
+    {
+     "source": "color.title@$.vconcat[0].layer[1]",
+     "text": "Statistic"
+    },
+    {
+     "source": "title@$.vconcat[1]",
+     "text": "B. Observed MAX / P75 ratio vs. hypothesized threshold of 10,000"
+    },
+    {
+     "source": "x.title@$.vconcat[1].layer[0]",
+     "text": "Ratio (log scale)"
+    },
+    {
+     "source": "text-mark@$.vconcat[0].layer[2]",
+     "text": "P75 = 327.11"
+    },
+    {
+     "source": "text-mark@$.vconcat[0].layer[2]",
+     "text": "MAX = 12,617,428"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[2]",
+     "text": "38,572.3"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[2]",
+     "text": "10,000.0"
+    },
+    {
+     "source": "text-mark@$.vconcat[2]",
+     "text": "MAX/P75 = 38,572.3  vs  10,000  ->  hypothesis SUPPORTED"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$.vconcat[0]",
+     "role": "C",
+     "role_reason": "context",
+     "title": "A. Distribution of REQUESTED_CORE_HOURS with MAX and 75th percentile",
+     "units": [
+      {
+       "data": "data-6f93b6848d6b43d7f29854567867b25e",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "bin_start",
+          "format": ".4g",
+          "title": "bin start",
+          "type": "quantitative"
+         },
+         {
+          "field": "bin_end",
+          "format": ".4g",
+          "title": "bin end",
+          "type": "quantitative"
+         },
+         {
+          "field": "count",
+          "title": "jobs",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "bin_start",
+         "title": "REQUESTED_CORE_HOURS (log scale, positive values)",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "bin_end"
+        },
+        "y": {
+         "field": "count",
+         "title": "Number of jobs (log)",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 58,
+       "path": "$.vconcat[0].layer[0]",
+       "role": "distribution"
+      },
+      {
+       "data": "data-0bf7b587c026c67b7cfc92534e8cddb5",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "statistic",
+         "title": "Statistic",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "statistic",
+          "type": "nominal"
+         },
+         {
+          "field": "value",
+          "format": ",.4f",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "value",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 2,
+       "path": "$.vconcat[0].layer[1]",
+       "role": "reference-series"
+      },
+      {
+       "data": "data-0bf7b587c026c67b7cfc92534e8cddb5",
+       "datum": {
+        "y": 10
+       },
+       "encoding": {
+        "color": {
+         "field": "statistic",
+         "type": "nominal"
+        },
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "value",
+         "type": "quantitative"
+        },
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 2,
+       "path": "$.vconcat[0].layer[2]",
+       "role": "text"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 1,
+     "path": "$.vconcat[1]",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "B. Observed MAX / P75 ratio vs. hypothesized threshold of 10,000",
+     "units": [
+      {
+       "data": "data-9cce87cfe2b635d91c01daa57567d1f0",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "kind",
+         "title": null,
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "measure",
+          "type": "nominal"
+         },
+         {
+          "field": "value",
+          "format": ",.2f",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "value",
+         "title": "Ratio (log scale)",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "measure",
+         "title": null,
+         "type": "nominal"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 2,
+       "path": "$.vconcat[1].layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-32431c46b406d31f112440513ba9a8aa",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "t",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[1]",
+       "role": "reference"
+      },
+      {
+       "data": "data-9cce87cfe2b635d91c01daa57567d1f0",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "value",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "measure",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 2,
+       "path": "$.vconcat[1].layer[2]",
+       "role": "text"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 2,
+     "path": "$.vconcat[2]",
+     "role": "T",
+     "role_reason": "text marks only",
+     "title": "",
+     "units": [
+      {
+       "data": "data-fa6b33c3b76ed706e599e48bd06fb17f",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "txt",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.vconcat[2]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "const:datum": {
+   "status": "computed",
+   "values": [
+    [
+     10.0,
+     "computed"
+    ]
+   ]
+  },
+  "data:data-0bf7b587c026c67b7cfc92534e8cddb5:value": {
+   "status": "computed"
+  },
+  "data:data-32431c46b406d31f112440513ba9a8aa:t": {
+   "status": "literal"
+  },
+  "data:data-6f93b6848d6b43d7f29854567867b25e:bin_end": {
+   "status": "computed"
+  },
+  "data:data-6f93b6848d6b43d7f29854567867b25e:bin_start": {
+   "status": "computed"
+  },
+  "data:data-6f93b6848d6b43d7f29854567867b25e:count": {
+   "status": "computed"
+  },
+  "data:data-9cce87cfe2b635d91c01daa57567d1f0:value": {
+   "status": "computed"
+  },
+  "text:data-0bf7b587c026c67b7cfc92534e8cddb5:label": {
+   "status": "computed",
+   "values": [
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     327.11,
+     "computed"
+    ],
+    [
+     428.0,
+     "unknown"
+    ],
+    [
+     617.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:data-9cce87cfe2b635d91c01daa57567d1f0:label": {
+   "status": "computed",
+   "values": [
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     38.0,
+     "computed"
+    ],
+    [
+     572.3,
+     "unknown"
+    ]
+   ]
+  },
+  "text:data-fa6b33c3b76ed706e599e48bd06fb17f:txt": {
+   "status": "computed",
+   "values": [
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     38.0,
+     "computed"
+    ],
+    [
+     572.3,
+     "unknown"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "computed",
+   "values": [
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     75.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "const:datum": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-0bf7b587c026c67b7cfc92534e8cddb5:value": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-32431c46b406d31f112440513ba9a8aa:t": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-6f93b6848d6b43d7f29854567867b25e:bin_end": {
+   "kind": "exact",
+   "n": 58
+  },
+  "data:data-6f93b6848d6b43d7f29854567867b25e:bin_start": {
+   "kind": "exact",
+   "n": 58
+  },
+  "data:data-6f93b6848d6b43d7f29854567867b25e:count": {
+   "kind": "exact",
+   "n": 58
+  },
+  "data:data-9cce87cfe2b635d91c01daa57567d1f0:value": {
+   "kind": "exact",
+   "n": 2
+  },
+  "text:data-0bf7b587c026c67b7cfc92534e8cddb5:label": {
+   "kind": "rounded",
+   "n": 4
+  },
+  "text:data-9cce87cfe2b635d91c01daa57567d1f0:label": {
+   "kind": "rounded",
+   "n": 3
+  },
+  "text:data-fa6b33c3b76ed706e599e48bd06fb17f:txt": {
+   "kind": "rounded",
+   "n": 3
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 3
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Tail-heaviness of requested core hours: MAX(REQUESTED_CORE_HOURS) / P75 > 10,000?"
+   },
+   {
+    "source": "title@$.vconcat[0]",
+    "text": "A. Distribution of REQUESTED_CORE_HOURS with MAX and 75th percentile"
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0]",
+    "text": "REQUESTED_CORE_HOURS (log scale, positive values)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "Number of jobs (log)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[0]",
+    "text": "bin start"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[1]",
+    "text": "bin end"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[2]",
+    "text": "jobs"
+   },
+   {
+    "source": "color.title@$.vconcat[0].layer[1]",
+    "text": "Statistic"
+   },
+   {
+    "source": "title@$.vconcat[1]",
+    "text": "B. Observed MAX / P75 ratio vs. hypothesized threshold of 10,000"
+   },
+   {
+    "source": "x.title@$.vconcat[1].layer[0]",
+    "text": "Ratio (log scale)"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].layer[2]",
+    "text": "P75 = 327.11"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].layer[2]",
+    "text": "MAX = 12,617,428"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[2]",
+    "text": "38,572.3"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[2]",
+    "text": "10,000.0"
+   },
+   {
+    "source": "text-mark@$.vconcat[2]",
+    "text": "MAX/P75 = 38,572.3  vs  10,000  ->  hypothesis SUPPORTED"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "A. Distribution of REQUESTED_CORE_HOURS with MAX and 75th percentile",
+    "units": [
+     {
+      "data": "data-6f93b6848d6b43d7f29854567867b25e",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "bin_start",
+         "format": ".4g",
+         "title": "bin start",
+         "type": "quantitative"
+        },
+        {
+         "field": "bin_end",
+         "format": ".4g",
+         "title": "bin end",
+         "type": "quantitative"
+        },
+        {
+         "field": "count",
+         "title": "jobs",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "bin_start",
+        "title": "REQUESTED_CORE_HOURS (log scale, positive values)",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "bin_end"
+       },
+       "y": {
+        "field": "count",
+        "title": "Number of jobs (log)",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 58,
+      "path": "$.vconcat[0].layer[0]",
+      "role": "distribution"
+     },
+     {
+      "data": "data-0bf7b587c026c67b7cfc92534e8cddb5",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "statistic",
+        "title": "Statistic",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "statistic",
+         "type": "nominal"
+        },
+        {
+         "field": "value",
+         "format": ",.4f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "value",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 2,
+      "path": "$.vconcat[0].layer[1]",
+      "role": "reference-series"
+     },
+     {
+      "data": "data-0bf7b587c026c67b7cfc92534e8cddb5",
+      "datum": {
+       "y": 10
+      },
+      "encoding": {
+       "color": {
+        "field": "statistic",
+        "type": "nominal"
+       },
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "value",
+        "type": "quantitative"
+       },
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 2,
+      "path": "$.vconcat[0].layer[2]",
+      "role": "text"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "B. Observed MAX / P75 ratio vs. hypothesized threshold of 10,000",
+    "units": [
+     {
+      "data": "data-9cce87cfe2b635d91c01daa57567d1f0",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "kind",
+        "title": null,
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "measure",
+         "type": "nominal"
+        },
+        {
+         "field": "value",
+         "format": ",.2f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "value",
+        "title": "Ratio (log scale)",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "measure",
+        "title": null,
+        "type": "nominal"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 2,
+      "path": "$.vconcat[1].layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-32431c46b406d31f112440513ba9a8aa",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "t",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[1]",
+      "role": "reference"
+     },
+     {
+      "data": "data-9cce87cfe2b635d91c01daa57567d1f0",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "value",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "measure",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 2,
+      "path": "$.vconcat[1].layer[2]",
+      "role": "text"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 2,
+    "path": "$.vconcat[2]",
+    "role": "T",
+    "role_reason": "text marks only",
+    "title": "",
+    "units": [
+     {
+      "data": "data-fa6b33c3b76ed706e599e48bd06fb17f",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "txt",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.vconcat[2]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-0bf7b587c026c67b7cfc92534e8cddb5": "data-0bf7b587c026c67b7cfc92534e8cddb5",
+  "data-32431c46b406d31f112440513ba9a8aa": "data-32431c46b406d31f112440513ba9a8aa",
+  "data-6f93b6848d6b43d7f29854567867b25e": "data-6f93b6848d6b43d7f29854567867b25e",
+  "data-9cce87cfe2b635d91c01daa57567d1f0": "data-9cce87cfe2b635d91c01daa57567d1f0",
+  "data-fa6b33c3b76ed706e599e48bd06fb17f": "data-fa6b33c3b76ed706e599e48bd06fb17f"
+ },
+ "tables": {
+  "data-0bf7b587c026c67b7cfc92534e8cddb5": {
+   "columns": {
+    "label": "str",
+    "statistic": "str",
+    "value": "number"
+   },
+   "n_rows": 2
+  },
+  "data-32431c46b406d31f112440513ba9a8aa": {
+   "columns": {
+    "t": "number"
+   },
+   "n_rows": 1
+  },
+  "data-6f93b6848d6b43d7f29854567867b25e": {
+   "columns": {
+    "bin_end": "number",
+    "bin_start": "number",
+    "count": "number"
+   },
+   "n_rows": 58
+  },
+  "data-9cce87cfe2b635d91c01daa57567d1f0": {
+   "columns": {
+    "kind": "str",
+    "label": "str",
+    "measure": "str",
+    "value": "number"
+   },
+   "n_rows": 2
+  },
+  "data-fa6b33c3b76ed706e599e48bd06fb17f": {
+   "columns": {
+    "txt": "str"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Tail-heaviness of requested core hours: MAX(REQUESTED_CORE_HOURS) / P75 > 10,000?",
+   "value": 10.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Tail-heaviness of requested core hours: MAX(REQUESTED_CORE_HOURS) / P75 > 10,000?",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[0]",
+   "text": "A. Distribution of REQUESTED_CORE_HOURS with MAX and 75th percentile",
+   "value": 75.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[1]",
+   "text": "B. Observed MAX / P75 ratio vs. hypothesized threshold of 10,000",
+   "value": 10.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[1]",
+   "text": "B. Observed MAX / P75 ratio vs. hypothesized threshold of 10,000",
+   "value": 0.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.vconcat[0].layer[2]",
+   "text": "P75 = 327.11",
+   "value": 327.11
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[0].layer[2]",
+   "text": "MAX = 12,617,428",
+   "value": 12.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[0].layer[2]",
+   "text": "MAX = 12,617,428",
+   "value": 617.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[0].layer[2]",
+   "text": "MAX = 12,617,428",
+   "value": 428.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1].layer[2]",
+   "text": "38,572.3",
+   "value": 38.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.vconcat[1].layer[2]",
+   "text": "38,572.3",
+   "value": 572.3
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1].layer[2]",
+   "text": "10,000.0",
+   "value": 10.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.vconcat[1].layer[2]",
+   "text": "10,000.0",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[2]",
+   "text": "MAX/P75 = 38,572.3  vs  10,000  ->  hypothesis SUPPORTED",
+   "value": 38.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.vconcat[2]",
+   "text": "MAX/P75 = 38,572.3  vs  10,000  ->  hypothesis SUPPORTED",
+   "value": 572.3
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[2]",
+   "text": "MAX/P75 = 38,572.3  vs  10,000  ->  hypothesis SUPPORTED",
+   "value": 10.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[2]",
+   "text": "MAX/P75 = 38,572.3  vs  10,000  ->  hypothesis SUPPORTED",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "A. Distribution of REQUESTED_CORE_HOURS with MAX and 75th percentile",
+   "value": 75.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "B. Observed MAX / P75 ratio vs. hypothesized threshold of 10,000",
+   "value": 10.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "B. Observed MAX / P75 ratio vs. hypothesized threshold of 10,000",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Tail-heaviness of requested core hours: MAX(REQUESTED_CORE_HOURS) / P75 > 10,000?",
+   "value": 10.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Tail-heaviness of requested core hours: MAX(REQUESTED_CORE_HOURS) / P75 > 10,000?",
+   "value": 0.0
+  }
+ ],
+ "traced": true
+}

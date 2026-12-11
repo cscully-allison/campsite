@@ -1,0 +1,1663 @@
+{
+ "calls": [],
+ "code_literals": [
+  -200000.0,
+  -520.0,
+  -500.0,
+  -400.0,
+  -300.0,
+  -220.0,
+  -95.0,
+  -81.0,
+  -75.0,
+  -25.0,
+  -20.0,
+  -12.0,
+  -10.0,
+  -8.0,
+  -5.0,
+  -4.0,
+  -2.0,
+  -1.0,
+  -0.9,
+  -0.5,
+  -1e-06,
+  -1e-10,
+  -1e-12,
+  -1e-300,
+  0.0,
+  1e-300,
+  1e-12,
+  1e-10,
+  1e-06,
+  0.5,
+  0.9,
+  1.0,
+  2.0,
+  4.0,
+  5.0,
+  8.0,
+  10.0,
+  12.0,
+  20.0,
+  25.0,
+  75.0,
+  81.0,
+  95.0,
+  220.0,
+  300.0,
+  400.0,
+  500.0,
+  520.0,
+  200000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:BIN_EDGE(?)@L74": {
+    "agg": "BIN_EDGE",
+    "columns": [],
+    "describe": "BIN_EDGE(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 74,
+    "n": 81
+   },
+   "computed:1:aggregate:HISTOGRAM_COUNT(?)@L74": {
+    "agg": "HISTOGRAM_COUNT",
+    "columns": [],
+    "describe": "HISTOGRAM_COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 74,
+    "n": 73
+   },
+   "computed:2:aggregate:MAX(?)@L72": {
+    "agg": "MAX",
+    "columns": [],
+    "describe": "MAX(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 72,
+    "n": 1
+   },
+   "computed:3:aggregate:MEAN(?)@L34": {
+    "agg": "MEAN",
+    "columns": [],
+    "describe": "MEAN(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 34,
+    "n": 1
+   },
+   "computed:4:aggregate:MIN(?)@L72": {
+    "agg": "MIN",
+    "columns": [],
+    "describe": "MIN(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 72,
+    "n": 1
+   },
+   "computed:5:aggregate:MIN(?)@L130": {
+    "agg": "MIN",
+    "columns": [],
+    "describe": "MIN(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 130,
+    "n": 1
+   },
+   "computed:6:aggregate:PERCENTILE(?, 25)@L43": {
+    "agg": "PERCENTILE",
+    "columns": [],
+    "describe": "PERCENTILE(?, 25)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 43,
+    "n": 2
+   },
+   "computed:7:aggregate:STDDEV(?)@L35": {
+    "agg": "STDDEV",
+    "columns": [],
+    "describe": "STDDEV(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 35,
+    "n": 1
+   },
+   "computed:8:aggregate:SUM(?)@L36": {
+    "agg": "SUM",
+    "columns": [],
+    "describe": "SUM(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 36,
+    "n": 1
+   },
+   "computed:9:aggregate:SUM(?)@L52": {
+    "agg": "SUM",
+    "columns": [],
+    "describe": "SUM(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 52,
+    "n": 129
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "Aurora",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "08caab132205288f810264326feabd9326d76ff4d6c8ba995899522b4d600149",
+  "dataset_rows": 735560,
+  "script": "b27cc09351b0755954c317710decae5af8e393fea39a529c5a69fee3bbf0649f",
+  "spec": "c81ed4b9ffb2071fe764b7f6be2b4e47f786fedf1a722082ee156f1662b390bb",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H28",
+ "legacy": {
+  "datasets": {
+   "data-1c85ac1945953c906480872d853924bd": {
+    "chart_line": 132,
+    "columns": {
+     "BIC": {
+      "coverage": 0.5,
+      "group_keys": [],
+      "group_values": [],
+      "line": 130,
+      "lineage": {
+       "agg": "MIN",
+       "columns": [],
+       "describe": "MIN(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "BIC_minus_best": {
+      "coverage": 0.5,
+      "group_keys": [],
+      "group_values": [],
+      "line": 72,
+      "lineage": {
+       "agg": "MIN",
+       "columns": [],
+       "describe": "MIN(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "model": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "model"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 2
+   },
+   "data-942c1268fc31e5b786fa6b0599009301": {
+    "chart_line": 155,
+    "columns": {
+     "t": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "t"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-9af15a0887eaefbad3c053226c52a4dd": {
+    "chart_line": 143,
+    "columns": {
+     "y": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [10.0]",
+       "kind": "literal",
+       "values": [
+        10.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-accb26622d18ef1b46991a092ef5ddf7": {
+    "chart_line": 96,
+    "columns": {
+     "density": {
+      "coverage": 0.075,
+      "group_keys": [],
+      "group_values": [],
+      "line": 72,
+      "lineage": {
+       "agg": "MIN",
+       "columns": [],
+       "describe": "MIN(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "log1p_runtime_hi": {
+      "coverage": 0.988,
+      "group_keys": [],
+      "group_values": [],
+      "line": 74,
+      "lineage": {
+       "agg": "BIN_EDGE",
+       "columns": [],
+       "describe": "BIN_EDGE(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "log1p_runtime_lo": {
+      "coverage": 0.988,
+      "group_keys": [],
+      "group_values": [],
+      "line": 74,
+      "lineage": {
+       "agg": "BIN_EDGE",
+       "columns": [],
+       "describe": "BIN_EDGE(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 80
+   },
+   "data-b3ed0b4393c196c070871fe658581bad": {
+    "chart_line": 146,
+    "columns": {
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "y": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [10.0]",
+       "kind": "literal",
+       "values": [
+        10.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-bfadebc07ac07cb814625144953d199c": {
+    "chart_line": 104,
+    "columns": {
+     "density": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "density"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "log1p_runtime": {
+      "coverage": 0.004,
+      "group_keys": [],
+      "group_values": [],
+      "line": 72,
+      "lineage": {
+       "agg": "MIN",
+       "columns": [],
+       "describe": "MIN(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "model": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "model"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 1600
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "random",
+    "line": 20,
+    "of": null,
+    "op": "choice"
+   },
+   {
+    "kind": "histogram",
+    "line": 74,
+    "of": "?"
+   },
+   {
+    "kind": "aggregate",
+    "line": 130,
+    "of": "?",
+    "op": "MIN"
+   },
+   {
+    "column": "BIC_minus_best",
+    "kind": "derive_column",
+    "line": 130,
+    "lineage": "·-834668.6043706115(?)"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-accb26622d18ef1b46991a092ef5ddf7",
+    "field": "log1p_runtime_lo",
+    "lineage": {
+     "coverage": 0.988,
+     "group_keys": [],
+     "group_values": [],
+     "line": 74,
+     "lineage": {
+      "agg": "BIN_EDGE",
+      "columns": [],
+      "describe": "BIN_EDGE(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[0].hconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-accb26622d18ef1b46991a092ef5ddf7",
+    "field": "density",
+    "lineage": {
+     "coverage": 0.075,
+     "group_keys": [],
+     "group_values": [],
+     "line": 72,
+     "lineage": {
+      "agg": "MIN",
+      "columns": [],
+      "describe": "MIN(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[0].hconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-accb26622d18ef1b46991a092ef5ddf7",
+    "field": "log1p_runtime_hi",
+    "lineage": {
+     "coverage": 0.988,
+     "group_keys": [],
+     "group_values": [],
+     "line": 74,
+     "lineage": {
+      "agg": "BIN_EDGE",
+      "columns": [],
+      "describe": "BIN_EDGE(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.vconcat[0].hconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-bfadebc07ac07cb814625144953d199c",
+    "field": "log1p_runtime",
+    "lineage": {
+     "coverage": 0.004,
+     "group_keys": [],
+     "group_values": [],
+     "line": 72,
+     "lineage": {
+      "agg": "MIN",
+      "columns": [],
+      "describe": "MIN(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[0].hconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-bfadebc07ac07cb814625144953d199c",
+    "field": "density",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "density"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[0].hconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-1c85ac1945953c906480872d853924bd",
+    "field": "BIC_minus_best",
+    "lineage": {
+     "coverage": 0.5,
+     "group_keys": [],
+     "group_values": [],
+     "line": 72,
+     "lineage": {
+      "agg": "MIN",
+      "columns": [],
+      "describe": "MIN(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[0].hconcat[1].layer[0]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-9af15a0887eaefbad3c053226c52a4dd",
+    "field": "y",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [10.0]",
+      "kind": "literal",
+      "values": [
+       10.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.vconcat[0].hconcat[1].layer[1]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-b3ed0b4393c196c070871fe658581bad",
+    "field": "y",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [10.0]",
+      "kind": "literal",
+      "values": [
+       10.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "text",
+    "unit": "$.vconcat[0].hconcat[1].layer[2]",
+    "view": 1
+   }
+  ],
+  "render_failed": false,
+  "resampling": true,
+  "seconds": 0.36,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 8,
+     "tests": [],
+     "text": "------------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "Data: log1p(RUNTIME_SECONDS) for jobs with a valid runtime"
+    },
+    {
+     "leaked": false,
+     "line": 10,
+     "tests": [],
+     "text": "------------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 16,
+     "tests": [],
+     "text": "subsample for speed/stability of EM if extremely large (keep it deterministic)"
+    },
+    {
+     "leaked": false,
+     "line": 31,
+     "tests": [],
+     "text": "------------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 32,
+     "tests": [],
+     "text": "Model 1: one-component lognormal  ==  single Normal on log1p scale"
+    },
+    {
+     "leaked": false,
+     "line": 33,
+     "tests": [],
+     "text": "------------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 40,
+     "tests": [],
+     "text": "------------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 41,
+     "tests": [
+      "mixture"
+     ],
+     "text": "Model 2: two-component Normal mixture on log1p scale (EM)"
+    },
+    {
+     "leaked": false,
+     "line": 42,
+     "tests": [],
+     "text": "------------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 63,
+     "tests": [],
+     "text": "2 means + 2 sds + 1 mixing weight"
+    },
+    {
+     "leaked": false,
+     "line": 69,
+     "tests": [],
+     "text": "------------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 70,
+     "tests": [],
+     "text": "Empirical density (histogram) + fitted model densities"
+    },
+    {
+     "leaked": false,
+     "line": 71,
+     "tests": [],
+     "text": "------------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 123,
+     "tests": [],
+     "text": "------------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 124,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC comparison panel with the ΔBIC >= 10 decision threshold"
+    },
+    {
+     "leaked": false,
+     "line": 125,
+     "tests": [],
+     "text": "------------------------------------------------------------------"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 41,
+     "tests": [
+      "mixture"
+     ],
+     "text": "Model 2: two-component Normal mixture on log1p scale (EM)"
+    },
+    {
+     "leaked": false,
+     "line": 124,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC comparison panel with the ΔBIC >= 10 decision threshold"
+    },
+    {
+     "leaked": false,
+     "line": 89,
+     "tests": [
+      "mixture"
+     ],
+     "text": "2-component mixture"
+    },
+    {
+     "leaked": false,
+     "line": 91,
+     "tests": [
+      "mixture"
+     ],
+     "text": "mixture component 1"
+    },
+    {
+     "leaked": false,
+     "line": 93,
+     "tests": [
+      "mixture"
+     ],
+     "text": "mixture component 2"
+    },
+    {
+     "leaked": false,
+     "line": 109,
+     "tests": [
+      "mixture"
+     ],
+     "text": "2-component mixture"
+    },
+    {
+     "leaked": false,
+     "line": 110,
+     "tests": [
+      "mixture"
+     ],
+     "text": "mixture component 1"
+    },
+    {
+     "leaked": false,
+     "line": 110,
+     "tests": [
+      "mixture"
+     ],
+     "text": "mixture component 2"
+    },
+    {
+     "leaked": false,
+     "line": 120,
+     "tests": [
+      "mixture"
+     ],
+     "text": "RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture"
+    },
+    {
+     "leaked": false,
+     "line": 127,
+     "tests": [
+      "mixture"
+     ],
+     "text": "2-component mixture"
+    },
+    {
+     "leaked": false,
+     "line": 128,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC"
+    },
+    {
+     "leaked": false,
+     "line": 130,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC"
+    },
+    {
+     "leaked": false,
+     "line": 130,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC"
+    },
+    {
+     "leaked": false,
+     "line": 134,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC - min(BIC)  (lower is better)"
+    },
+    {
+     "leaked": false,
+     "line": 137,
+     "tests": [
+      "mixture"
+     ],
+     "text": "2-component mixture"
+    },
+    {
+     "leaked": false,
+     "line": 139,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC:Q"
+    },
+    {
+     "leaked": false,
+     "line": 161,
+     "tests": [
+      "bic"
+     ],
+     "text": "Model selection by BIC"
+    }
+   ]
+  },
+  "tests": [],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Is job runtime bimodal? n = 200,000 jobs used for fitting"
+    },
+    {
+     "source": "title@$.vconcat[0].hconcat[0]",
+     "text": "RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture"
+    },
+    {
+     "source": "x.title@$.vconcat[0].hconcat[0].layer[0]",
+     "text": "log1p(RUNTIME_SECONDS)"
+    },
+    {
+     "source": "y.title@$.vconcat[0].hconcat[0].layer[0]",
+     "text": "Density"
+    },
+    {
+     "source": "color.title@$.vconcat[0].hconcat[0].layer[1]",
+     "text": "Fitted model"
+    },
+    {
+     "source": "title@$.vconcat[0].hconcat[1]",
+     "text": "Model selection by BIC"
+    },
+    {
+     "source": "y.title@$.vconcat[0].hconcat[1].layer[0]",
+     "text": "BIC - min(BIC)  (lower is better)"
+    },
+    {
+     "source": "text-mark@$.vconcat[0].hconcat[1].layer[2]",
+     "text": "ΔBIC = 10 (strong-evidence threshold)"
+    },
+    {
+     "source": "text-mark@$.vconcat[1]",
+     "text": "ΔBIC = BIC(lognormal) - BIC(mixture) = 9,256.1  →  SUPPORTED (need ≥ 10)"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$.vconcat[0].hconcat[0]",
+     "role": "C",
+     "role_reason": "context",
+     "title": "RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture",
+     "units": [
+      {
+       "data": "data-accb26622d18ef1b46991a092ef5ddf7",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "log1p_runtime_lo",
+          "format": ".2f",
+          "type": "quantitative"
+         },
+         {
+          "field": "density",
+          "format": ".4f",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "log1p_runtime_lo",
+         "title": "log1p(RUNTIME_SECONDS)",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "log1p_runtime_hi"
+        },
+        "y": {
+         "field": "density",
+         "title": "Density",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 80,
+       "path": "$.vconcat[0].hconcat[0].layer[0]",
+       "role": "interval"
+      },
+      {
+       "data": "data-bfadebc07ac07cb814625144953d199c",
+       "datum": {
+        "opacity": 0.9
+       },
+       "encoding": {
+        "color": {
+         "field": "model",
+         "title": "Fitted model",
+         "type": "nominal"
+        },
+        "detail": {
+         "field": "model",
+         "type": "nominal"
+        },
+        "opacity": {},
+        "tooltip": [
+         {
+          "field": "model",
+          "type": "nominal"
+         },
+         {
+          "field": "density",
+          "format": ".4f",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "log1p_runtime",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "density",
+         "type": "quantitative"
+        }
+       },
+       "mark": "line",
+       "n_rows": 1600,
+       "path": "$.vconcat[0].hconcat[0].layer[1]",
+       "role": "estimate"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 1,
+     "path": "$.vconcat[0].hconcat[1]",
+     "role": "A",
+     "role_reason": "reference rule + estimate on y",
+     "title": "Model selection by BIC",
+     "units": [
+      {
+       "data": "data-1c85ac1945953c906480872d853924bd",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "model",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "model",
+          "type": "nominal"
+         },
+         {
+          "field": "BIC",
+          "format": ".1f",
+          "type": "quantitative"
+         },
+         {
+          "field": "BIC_minus_best",
+          "format": ".1f",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "model",
+         "title": null,
+         "type": "nominal"
+        },
+        "y": {
+         "field": "BIC_minus_best",
+         "title": "BIC - min(BIC)  (lower is better)",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 2,
+       "path": "$.vconcat[0].hconcat[1].layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-9af15a0887eaefbad3c053226c52a4dd",
+       "datum": {},
+       "encoding": {
+        "y": {
+         "field": "y",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.vconcat[0].hconcat[1].layer[1]",
+       "role": "reference"
+      },
+      {
+       "data": "data-b3ed0b4393c196c070871fe658581bad",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "y": {
+         "field": "y",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.vconcat[0].hconcat[1].layer[2]",
+       "role": "text"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 2,
+     "path": "$.vconcat[1]",
+     "role": "T",
+     "role_reason": "text marks only",
+     "title": "",
+     "units": [
+      {
+       "data": "data-942c1268fc31e5b786fa6b0599009301",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "t",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.vconcat[1]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "const:datum": {
+   "status": "computed",
+   "values": [
+    [
+     0.9,
+     "literal"
+    ],
+    [
+     1.0,
+     "computed"
+    ]
+   ]
+  },
+  "data:data-1c85ac1945953c906480872d853924bd:BIC": {
+   "status": "computed"
+  },
+  "data:data-1c85ac1945953c906480872d853924bd:BIC_minus_best": {
+   "status": "computed"
+  },
+  "data:data-9af15a0887eaefbad3c053226c52a4dd:y": {
+   "status": "literal"
+  },
+  "data:data-accb26622d18ef1b46991a092ef5ddf7:density": {
+   "status": "computed"
+  },
+  "data:data-accb26622d18ef1b46991a092ef5ddf7:log1p_runtime_hi": {
+   "status": "computed"
+  },
+  "data:data-accb26622d18ef1b46991a092ef5ddf7:log1p_runtime_lo": {
+   "status": "computed"
+  },
+  "data:data-b3ed0b4393c196c070871fe658581bad:y": {
+   "status": "literal"
+  },
+  "data:data-bfadebc07ac07cb814625144953d199c:density": {
+   "status": "unknown"
+  },
+  "data:data-bfadebc07ac07cb814625144953d199c:log1p_runtime": {
+   "status": "computed"
+  },
+  "text:data-942c1268fc31e5b786fa6b0599009301:t": {
+   "status": "computed",
+   "values": [
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     256.1,
+     "unknown"
+    ]
+   ]
+  },
+  "text:data-b3ed0b4393c196c070871fe658581bad:label": {
+   "status": "computed",
+   "values": [
+    [
+     10.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "computed",
+   "values": [
+    [
+     200.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "const:datum": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-1c85ac1945953c906480872d853924bd:BIC": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-1c85ac1945953c906480872d853924bd:BIC_minus_best": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-9af15a0887eaefbad3c053226c52a4dd:y": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-accb26622d18ef1b46991a092ef5ddf7:density": {
+   "kind": "exact",
+   "n": 74
+  },
+  "data:data-accb26622d18ef1b46991a092ef5ddf7:log1p_runtime_hi": {
+   "kind": "exact",
+   "n": 80
+  },
+  "data:data-accb26622d18ef1b46991a092ef5ddf7:log1p_runtime_lo": {
+   "kind": "exact",
+   "n": 79
+  },
+  "data:data-b3ed0b4393c196c070871fe658581bad:y": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-bfadebc07ac07cb814625144953d199c:density": {
+   "kind": "exact",
+   "n": 1600
+  },
+  "data:data-bfadebc07ac07cb814625144953d199c:log1p_runtime": {
+   "kind": "exact",
+   "n": 1596
+  },
+  "text:data-942c1268fc31e5b786fa6b0599009301:t": {
+   "kind": "rounded",
+   "n": 2
+  },
+  "text:data-b3ed0b4393c196c070871fe658581bad:label": {
+   "kind": "rounded",
+   "n": 1
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 1
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Is job runtime bimodal? n = 200,000 jobs used for fitting"
+   },
+   {
+    "source": "title@$.vconcat[0].hconcat[0]",
+    "text": "RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture"
+   },
+   {
+    "source": "x.title@$.vconcat[0].hconcat[0].layer[0]",
+    "text": "log1p(RUNTIME_SECONDS)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].hconcat[0].layer[0]",
+    "text": "Density"
+   },
+   {
+    "source": "color.title@$.vconcat[0].hconcat[0].layer[1]",
+    "text": "Fitted model"
+   },
+   {
+    "source": "title@$.vconcat[0].hconcat[1]",
+    "text": "Model selection by BIC"
+   },
+   {
+    "source": "y.title@$.vconcat[0].hconcat[1].layer[0]",
+    "text": "BIC - min(BIC)  (lower is better)"
+   },
+   {
+    "source": "text-mark@$.vconcat[0].hconcat[1].layer[2]",
+    "text": "ΔBIC = 10 (strong-evidence threshold)"
+   },
+   {
+    "source": "text-mark@$.vconcat[1]",
+    "text": "ΔBIC = BIC(lognormal) - BIC(mixture) = 9,256.1  →  SUPPORTED (need ≥ 10)"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$.vconcat[0].hconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture",
+    "units": [
+     {
+      "data": "data-accb26622d18ef1b46991a092ef5ddf7",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "log1p_runtime_lo",
+         "format": ".2f",
+         "type": "quantitative"
+        },
+        {
+         "field": "density",
+         "format": ".4f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "log1p_runtime_lo",
+        "title": "log1p(RUNTIME_SECONDS)",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "log1p_runtime_hi"
+       },
+       "y": {
+        "field": "density",
+        "title": "Density",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 80,
+      "path": "$.vconcat[0].hconcat[0].layer[0]",
+      "role": "interval"
+     },
+     {
+      "data": "data-bfadebc07ac07cb814625144953d199c",
+      "datum": {
+       "opacity": 0.9
+      },
+      "encoding": {
+       "color": {
+        "field": "model",
+        "title": "Fitted model",
+        "type": "nominal"
+       },
+       "detail": {
+        "field": "model",
+        "type": "nominal"
+       },
+       "opacity": {},
+       "tooltip": [
+        {
+         "field": "model",
+         "type": "nominal"
+        },
+        {
+         "field": "density",
+         "format": ".4f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "log1p_runtime",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "density",
+        "type": "quantitative"
+       }
+      },
+      "mark": "line",
+      "n_rows": 1600,
+      "path": "$.vconcat[0].hconcat[0].layer[1]",
+      "role": "estimate"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 1,
+    "path": "$.vconcat[0].hconcat[1]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on y",
+    "title": "Model selection by BIC",
+    "units": [
+     {
+      "data": "data-1c85ac1945953c906480872d853924bd",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "model",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "model",
+         "type": "nominal"
+        },
+        {
+         "field": "BIC",
+         "format": ".1f",
+         "type": "quantitative"
+        },
+        {
+         "field": "BIC_minus_best",
+         "format": ".1f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "model",
+        "title": null,
+        "type": "nominal"
+       },
+       "y": {
+        "field": "BIC_minus_best",
+        "title": "BIC - min(BIC)  (lower is better)",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 2,
+      "path": "$.vconcat[0].hconcat[1].layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-9af15a0887eaefbad3c053226c52a4dd",
+      "datum": {},
+      "encoding": {
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.vconcat[0].hconcat[1].layer[1]",
+      "role": "reference"
+     },
+     {
+      "data": "data-b3ed0b4393c196c070871fe658581bad",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.vconcat[0].hconcat[1].layer[2]",
+      "role": "text"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 2,
+    "path": "$.vconcat[1]",
+    "role": "T",
+    "role_reason": "text marks only",
+    "title": "",
+    "units": [
+     {
+      "data": "data-942c1268fc31e5b786fa6b0599009301",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "t",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.vconcat[1]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-1c85ac1945953c906480872d853924bd": "data-1c85ac1945953c906480872d853924bd",
+  "data-942c1268fc31e5b786fa6b0599009301": "data-942c1268fc31e5b786fa6b0599009301",
+  "data-9af15a0887eaefbad3c053226c52a4dd": "data-9af15a0887eaefbad3c053226c52a4dd",
+  "data-accb26622d18ef1b46991a092ef5ddf7": "data-accb26622d18ef1b46991a092ef5ddf7",
+  "data-b3ed0b4393c196c070871fe658581bad": "data-b3ed0b4393c196c070871fe658581bad",
+  "data-bfadebc07ac07cb814625144953d199c": "data-bfadebc07ac07cb814625144953d199c"
+ },
+ "tables": {
+  "data-1c85ac1945953c906480872d853924bd": {
+   "columns": {
+    "BIC": "number",
+    "BIC_minus_best": "number",
+    "model": "str"
+   },
+   "n_rows": 2
+  },
+  "data-942c1268fc31e5b786fa6b0599009301": {
+   "columns": {
+    "t": "str"
+   },
+   "n_rows": 1
+  },
+  "data-9af15a0887eaefbad3c053226c52a4dd": {
+   "columns": {
+    "y": "number"
+   },
+   "n_rows": 1
+  },
+  "data-accb26622d18ef1b46991a092ef5ddf7": {
+   "columns": {
+    "density": "number",
+    "log1p_runtime_hi": "number",
+    "log1p_runtime_lo": "number"
+   },
+   "n_rows": 80
+  },
+  "data-b3ed0b4393c196c070871fe658581bad": {
+   "columns": {
+    "label": "str",
+    "y": "number"
+   },
+   "n_rows": 1
+  },
+  "data-bfadebc07ac07cb814625144953d199c": {
+   "columns": {
+    "density": "number",
+    "log1p_runtime": "number",
+    "model": "str"
+   },
+   "n_rows": 1600
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is job runtime bimodal? n = 200,000 jobs used for fitting",
+   "value": 200.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Is job runtime bimodal? n = 200,000 jobs used for fitting",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[0].hconcat[0]",
+   "text": "RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[0].hconcat[0]",
+   "text": "RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture",
+   "value": 2.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[0].hconcat[1].layer[2]",
+   "text": "ΔBIC = 10 (strong-evidence threshold)",
+   "value": 10.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "ΔBIC = BIC(lognormal) - BIC(mixture) = 9,256.1  →  SUPPORTED (need ≥ 10)",
+   "value": 9.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "ΔBIC = BIC(lognormal) - BIC(mixture) = 9,256.1  →  SUPPORTED (need ≥ 10)",
+   "value": 256.1
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "ΔBIC = BIC(lognormal) - BIC(mixture) = 9,256.1  →  SUPPORTED (need ≥ 10)",
+   "value": 10.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "RUNTIME_SECONDS on log1p scale: 1-component lognormal vs 2-component mixture",
+   "value": 2.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Is job runtime bimodal? n = 200,000 jobs used for fitting",
+   "value": 200.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Is job runtime bimodal? n = 200,000 jobs used for fitting",
+   "value": 0.0
+  }
+ ],
+ "traced": true
+}

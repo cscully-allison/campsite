@@ -1,0 +1,4052 @@
+{
+ "calls": [
+  {
+   "args": [
+    "?",
+    "?"
+   ],
+   "columns": [],
+   "family": "z_test",
+   "formula": null,
+   "groups": [],
+   "interval": false,
+   "kind": "test",
+   "kwargs": {},
+   "line": 39,
+   "module": "statsmodels.stats.weightstats",
+   "name": "ztest",
+   "outputs": {
+    "out0": 769.0405376469162,
+    "out1": 0.0
+   }
+  }
+ ],
+ "code_literals": [
+  -760.0,
+  -340.0,
+  -60.0,
+  -24.0,
+  -12.0,
+  -11.0,
+  -10.0,
+  -6.0,
+  -5.0,
+  -3.0,
+  -1.0,
+  -0.75,
+  0.0,
+  0.75,
+  1.0,
+  3.0,
+  5.0,
+  6.0,
+  10.0,
+  11.0,
+  12.0,
+  24.0,
+  60.0,
+  340.0,
+  760.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(GPU_POWER_USAGE_AVG) BY None=0@L17": {
+    "agg": "COUNT",
+    "columns": [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    "describe": "COUNT(GPU_POWER_USAGE_AVG) BY None=0",
+    "filters": [],
+    "groups": 1306212,
+    "kind": "aggregate",
+    "line": 17,
+    "n": 16
+   },
+   "computed:10:aggregate:MEDIAN(MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>) WHERE <mask>@L30": {
+    "agg": "MEDIAN",
+    "columns": [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    "describe": "MEDIAN(MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>) WHERE <mask>",
+    "filters": [
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 30,
+    "n": 1
+   },
+   "computed:11:test:out0(?)@L39": {
+    "agg": "out0",
+    "columns": [],
+    "describe": "out0(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 39,
+    "n": 1
+   },
+   "computed:12:test:out1(?)@L39": {
+    "agg": "out1",
+    "columns": [],
+    "describe": "out1(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 39,
+    "n": 1
+   },
+   "computed:1:aggregate:COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>@L29": {
+    "agg": "COUNT",
+    "columns": [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    "describe": "COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>",
+    "filters": [
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 29,
+    "n": 1
+   },
+   "computed:2:aggregate:COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>@L30": {
+    "agg": "COUNT",
+    "columns": [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    "describe": "COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>",
+    "filters": [
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 30,
+    "n": 1
+   },
+   "computed:3:aggregate:COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>@L34": {
+    "agg": "COUNT",
+    "columns": [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    "describe": "COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>",
+    "filters": [
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 34,
+    "n": 2
+   },
+   "computed:4:aggregate:COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>@L37": {
+    "agg": "COUNT",
+    "columns": [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    "describe": "COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>",
+    "filters": [
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 37,
+    "n": 1
+   },
+   "computed:5:aggregate:COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>@L38": {
+    "agg": "COUNT",
+    "columns": [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    "describe": "COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>",
+    "filters": [
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 38,
+    "n": 1
+   },
+   "computed:6:aggregate:COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>@L47": {
+    "agg": "COUNT",
+    "columns": [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    "describe": "COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>",
+    "filters": [
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 47,
+    "n": 2
+   },
+   "computed:7:aggregate:MEDIAN(GPU_MEMORY_UTILIZATION_AVG) BY None=0@L17": {
+    "agg": "MEDIAN",
+    "columns": [
+     "GPU_MEMORY_UTILIZATION_AVG"
+    ],
+    "describe": "MEDIAN(GPU_MEMORY_UTILIZATION_AVG) BY None=0",
+    "filters": [],
+    "groups": 1306212,
+    "kind": "aggregate",
+    "line": 17,
+    "n": 800
+   },
+   "computed:8:aggregate:MEDIAN(GPU_POWER_USAGE_AVG) BY None=0@L17": {
+    "agg": "MEDIAN",
+    "columns": [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    "describe": "MEDIAN(GPU_POWER_USAGE_AVG) BY None=0",
+    "filters": [],
+    "groups": 1306212,
+    "kind": "aggregate",
+    "line": 17,
+    "n": 4903
+   },
+   "computed:9:aggregate:MEDIAN(MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>) WHERE <mask>@L29": {
+    "agg": "MEDIAN",
+    "columns": [
+     "GPU_POWER_USAGE_AVG"
+    ],
+    "describe": "MEDIAN(MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>) WHERE <mask>",
+    "filters": [
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 29,
+    "n": 1
+   }
+  },
+  "sampled": true,
+  "truncated": true
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "GPU Node",
+  "sample": 5000000
+ },
+ "hashes": {
+  "dataset": "953ca41667e4f25928d26d9105d0a3fa96b4aaca8c3d5055ae22d9cad37bc427",
+  "dataset_rows": 158246524,
+  "script": "6d6757d2549529c14adad4050d2ad857f09188e46eb3d2ef27fceaab1221c473",
+  "spec": "f761e033d3df5e9bf9da48b7a0b6ede1b07999a69be2e64c9db3460e2c5e27c0",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H23",
+ "legacy": {
+  "datasets": {
+   "data-9e5ee8641f6a292f4f5f88c403ea9d6a": {
+    "chart_line": 75,
+    "columns": {
+     "Memory Group": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "Memory Group"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "median_power": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 29,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [
+        "GPU_POWER_USAGE_AVG"
+       ],
+       "describe": "MEDIAN(MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>) WHERE <mask>",
+       "filters": [
+        "<mask>"
+       ],
+       "group": [],
+       "inner": {
+        "agg": "MEDIAN",
+        "columns": [
+         "GPU_POWER_USAGE_AVG"
+        ],
+        "describe": "MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>",
+        "detail": {
+         "by": [
+          null
+         ]
+        },
+        "filters": [
+         "<mask>"
+        ],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": false,
+        "transform": []
+       },
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "n_cells": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 29,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "GPU_POWER_USAGE_AVG"
+       ],
+       "describe": "COUNT(GPU_POWER_USAGE_AVG) WHERE <mask>",
+       "filters": [
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 2
+   },
+   "data-c9729bd5001ecba9d356b52f989d101d": {
+    "chart_line": 60,
+    "columns": {
+     "HOST": {
+      "coverage": 1.0,
+      "line": 60,
+      "lineage": {
+       "agg": "?",
+       "columns": [
+        "HOST"
+       ],
+       "describe": "?(HOST)",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "HOUR": {
+      "coverage": 1.0,
+      "line": 60,
+      "lineage": {
+       "agg": "?",
+       "columns": [
+        "TIMESTAMP"
+       ],
+       "describe": "?(TIMESTAMP)",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "mem_median": {
+      "coverage": 1.0,
+      "line": 60,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [
+        "GPU_MEMORY_UTILIZATION_AVG"
+       ],
+       "describe": "MEDIAN(GPU_MEMORY_UTILIZATION_AVG)",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "n_samples": {
+      "coverage": 1.0,
+      "line": 60,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "GPU_POWER_USAGE_AVG"
+       ],
+       "describe": "COUNT(GPU_POWER_USAGE_AVG)",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "power_median": {
+      "coverage": 1.0,
+      "line": 60,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [
+        "GPU_POWER_USAGE_AVG"
+       ],
+       "describe": "MEDIAN(GPU_POWER_USAGE_AVG)",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     }
+    },
+    "n_rows": 1306212
+   },
+   "data-e4dfda7e242a8b40128b342f69fe20ab": {
+    "chart_line": 90,
+    "columns": {
+     "text": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "text"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "TIMESTAMP",
+    "kind": "derive_column",
+    "line": 11,
+    "lineage": "TIMESTAMP"
+   },
+   {
+    "column": "HOUR",
+    "kind": "derive_column",
+    "line": 13,
+    "lineage": "TIMESTAMP"
+   },
+   {
+    "by": [
+     "HOST",
+     "TIMESTAMP"
+    ],
+    "kind": "groupby",
+    "line": 16
+   },
+   {
+    "by": [
+     "HOST",
+     "TIMESTAMP"
+    ],
+    "kind": "aggregate",
+    "line": 17,
+    "op": "COUNT,MEDIAN"
+   },
+   {
+    "false": "Low memory (median MEM < 24)",
+    "kind": "label",
+    "line": 22,
+    "pred": "GPU_MEMORY_UTILIZATION_AVG >= 24",
+    "true": "High memory (median MEM >= 24)"
+   },
+   {
+    "column": "Memory Group",
+    "kind": "derive_column",
+    "line": 22,
+    "lineage": "?"
+   },
+   {
+    "kind": "filter",
+    "line": 26,
+    "pred": "<mask>"
+   },
+   {
+    "kind": "filter",
+    "line": 27,
+    "pred": "<mask>"
+   },
+   {
+    "args": [
+     "?",
+     "?"
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {},
+    "line": 39,
+    "module": "statsmodels.stats.weightstats",
+    "name": "ztest",
+    "outputs": {
+     "out0": 769.0405376469162,
+     "out1": 0.0
+    }
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-c9729bd5001ecba9d356b52f989d101d",
+    "field": "power_median",
+    "lineage": {
+     "coverage": 1.0,
+     "line": 60,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "describe": "MEDIAN(GPU_POWER_USAGE_AVG)",
+      "detail": {
+       "by": [
+        null
+       ]
+      },
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "carried"
+    },
+    "role": "distribution",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-9e5ee8641f6a292f4f5f88c403ea9d6a",
+    "field": "median_power",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 29,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "describe": "MEDIAN(MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>) WHERE <mask>",
+      "filters": [
+       "<mask>"
+      ],
+      "group": [],
+      "inner": {
+       "agg": "MEDIAN",
+       "columns": [
+        "GPU_POWER_USAGE_AVG"
+       ],
+       "describe": "MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "reference-series",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-9e5ee8641f6a292f4f5f88c403ea9d6a",
+    "field": "median_power",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 29,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "GPU_POWER_USAGE_AVG"
+      ],
+      "describe": "MEDIAN(MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>) WHERE <mask>",
+      "filters": [
+       "<mask>"
+      ],
+      "group": [],
+      "inner": {
+       "agg": "MEDIAN",
+       "columns": [
+        "GPU_POWER_USAGE_AVG"
+       ],
+       "describe": "MEDIAN(GPU_POWER_USAGE_AVG) WHERE <mask>",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[2]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 12.66,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "---- Build host x hour cells -------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 33,
+     "tests": [
+      "mann-whitney"
+     ],
+     "text": "Test on ranks (rank-based two-sample test, equivalent in spirit to Mann-Whitney)"
+    },
+    {
+     "leaked": false,
+     "line": 43,
+     "tests": [],
+     "text": "---- Summary layer data ------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 59,
+     "tests": [],
+     "text": "---- Chart -------------------------------------------------------------------"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 33,
+     "tests": [
+      "mann-whitney"
+     ],
+     "text": "Test on ranks (rank-based two-sample test, equivalent in spirit to Mann-Whitney)"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     "?",
+     "?"
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {},
+    "line": 39,
+    "module": "statsmodels.stats.weightstats",
+    "name": "ztest",
+    "outputs": {
+     "out0": 769.0405376469162,
+     "out1": 0.0
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Do host-hour cells with high GPU memory utilization draw more power? (MEDIAN of host-hour median power, high vs low memory)"
+    },
+    {
+     "source": "color.title@$.layer[0]",
+     "text": "Cell memory-utilization group"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Host-hour median GPU power usage (W)"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "Number of host-hour cells"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[1]",
+     "text": "cells"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[2]",
+     "text": "mean power (W)"
+    },
+    {
+     "source": "title@$.layer[1].encoding.tooltip[1]",
+     "text": "group median power (W)"
+    },
+    {
+     "source": "title@$.layer[1].encoding.tooltip[2]",
+     "text": "# host-hour cells"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "202.35"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "55.245"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "median(high) = 202.3 W   |   median(low) = 55.2 W   |   difference = +147.1 W   |   rank-test p = 0   ->   hypothesis (diff > 0) SUPPORTED"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "fallback: last data view",
+     "title": "Do host-hour cells with high GPU memory utilization draw more power? (MEDIAN of host-hour median power, high vs low memory)",
+     "units": [
+      {
+       "data": "data-c9729bd5001ecba9d356b52f989d101d",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "Memory Group",
+         "title": "Cell memory-utilization group",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "Memory Group",
+          "type": "nominal"
+         },
+         {
+          "aggregate": "count",
+          "title": "cells",
+          "type": "quantitative"
+         },
+         {
+          "aggregate": "mean",
+          "field": "power_median",
+          "format": ".1f",
+          "title": "mean power (W)",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "bin": {
+          "maxbins": 60
+         },
+         "field": "power_median",
+         "title": "Host-hour median GPU power usage (W)",
+         "type": "quantitative"
+        },
+        "y": {
+         "aggregate": "count",
+         "title": "Number of host-hour cells",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 1306212,
+       "path": "$.layer[0]",
+       "role": "distribution"
+      },
+      {
+       "data": "data-9e5ee8641f6a292f4f5f88c403ea9d6a",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "Memory Group",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "Memory Group",
+          "type": "nominal"
+         },
+         {
+          "field": "median_power",
+          "format": ".2f",
+          "title": "group median power (W)",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_cells",
+          "title": "# host-hour cells",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "median_power",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 2,
+       "path": "$.layer[1]",
+       "role": "reference-series"
+      },
+      {
+       "data": "data-9e5ee8641f6a292f4f5f88c403ea9d6a",
+       "datum": {
+        "y": 10
+       },
+       "encoding": {
+        "color": {
+         "field": "Memory Group",
+         "type": "nominal"
+        },
+        "text": {
+         "field": "median_power",
+         "type": "quantitative"
+        },
+        "x": {
+         "field": "median_power",
+         "type": "quantitative"
+        },
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 2,
+       "path": "$.layer[2]",
+       "role": "text"
+      },
+      {
+       "data": "data-e4dfda7e242a8b40128b342f69fe20ab",
+       "datum": {
+        "x": 5,
+        "y": 5
+       },
+       "encoding": {
+        "text": {
+         "field": "text",
+         "type": "nominal"
+        },
+        "x": {},
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[3]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:count()": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:count()|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:max(mem_median)": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:max(mem_median)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:max(n_samples)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:max(power_median)": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:max(power_median)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mean(mem_median)": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mean(mem_median)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mean(n_samples)": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mean(n_samples)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mean(power_median)": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mean(power_median)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:median(mem_median)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:median(n_samples)": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:median(n_samples)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:median(power_median)": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:median(power_median)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:min(mem_median)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:min(n_samples)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:min(power_median)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:sum(mem_median)": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:sum(mem_median)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:sum(n_samples)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:sum(power_median)": {
+   "status": "computed"
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:sum(power_median)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-3cb45d16f9316e85112fa4210bb5688d:count()": {
+   "status": "computed"
+  },
+  "agg:data-3cb45d16f9316e85112fa4210bb5688d:count()|text": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:count()": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:count()|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:max(median_power)": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:max(median_power)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:max(n_cells)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:mean(median_power)": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:mean(median_power)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:mean(n_cells)": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:mean(n_cells)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:median(median_power)": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:median(median_power)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:median(n_cells)": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:median(n_cells)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:min(median_power)": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:min(median_power)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:min(n_cells)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:sum(median_power)": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:sum(median_power)|Memory Group": {
+   "status": "computed"
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:sum(n_cells)|Memory Group": {
+   "status": "computed"
+  },
+  "const:datum": {
+   "status": "computed",
+   "values": [
+    [
+     5.0,
+     "computed"
+    ],
+    [
+     5.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ]
+   ]
+  },
+  "data:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mem_median": {
+   "status": "computed"
+  },
+  "data:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:n_samples": {
+   "status": "computed"
+  },
+  "data:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:power_median": {
+   "status": "computed"
+  },
+  "data:data-c278d0408a024c9f88b126c44f8a42da:median_power": {
+   "status": "computed"
+  },
+  "data:data-c278d0408a024c9f88b126c44f8a42da:n_cells": {
+   "status": "computed"
+  },
+  "text:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:HOST": {
+   "sampled_every": 4,
+   "status": "computed",
+   "values": [
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:HOUR": {
+   "sampled_every": 1798,
+   "status": "computed",
+   "values": [
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:Memory Group": {
+   "sampled_every": 684,
+   "status": "computed",
+   "values": [
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-3cb45d16f9316e85112fa4210bb5688d:text": {
+   "status": "computed",
+   "values": [
+    [
+     55.2,
+     "computed"
+    ],
+    [
+     140.6,
+     "computed"
+    ],
+    [
+     195.9,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-c278d0408a024c9f88b126c44f8a42da:Memory Group": {
+   "status": "computed",
+   "values": [
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:count()|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:max(mem_median)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:max(mem_median)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:max(n_samples)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:max(power_median)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:max(power_median)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mean(mem_median)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mean(mem_median)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mean(n_samples)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mean(n_samples)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mean(power_median)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mean(power_median)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:median(mem_median)|Memory Group": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:median(n_samples)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:median(n_samples)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:median(power_median)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:median(power_median)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:min(mem_median)|Memory Group": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:min(n_samples)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:min(power_median)|Memory Group": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:sum(mem_median)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:sum(mem_median)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:sum(n_samples)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:sum(power_median)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:sum(power_median)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-3cb45d16f9316e85112fa4210bb5688d:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-3cb45d16f9316e85112fa4210bb5688d:count()|text": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:count()|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:max(median_power)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:max(median_power)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:max(n_cells)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:mean(median_power)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:mean(median_power)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:mean(n_cells)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:mean(n_cells)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:median(median_power)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:median(median_power)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:median(n_cells)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:median(n_cells)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:min(median_power)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:min(median_power)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:min(n_cells)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:sum(median_power)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:sum(median_power)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-c278d0408a024c9f88b126c44f8a42da:sum(n_cells)|Memory Group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "const:datum": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:mem_median": {
+   "kind": "exact",
+   "n": 571315
+  },
+  "data:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:n_samples": {
+   "kind": "exact",
+   "n": 1369489
+  },
+  "data:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:power_median": {
+   "kind": "exact",
+   "n": 1315624
+  },
+  "data:data-c278d0408a024c9f88b126c44f8a42da:median_power": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-c278d0408a024c9f88b126c44f8a42da:n_cells": {
+   "kind": "exact",
+   "n": 2
+  },
+  "text:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:HOST": {
+   "kind": "rounded",
+   "n": 8692
+  },
+  "text:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:HOUR": {
+   "kind": "rounded",
+   "n": 3597059
+  },
+  "text:data-1d99f3dac3ca1cb114b19a8a5aec0a4c:Memory Group": {
+   "kind": "rounded",
+   "n": 1369489
+  },
+  "text:data-3cb45d16f9316e85112fa4210bb5688d:text": {
+   "kind": "rounded",
+   "n": 3
+  },
+  "text:data-c278d0408a024c9f88b126c44f8a42da:Memory Group": {
+   "kind": "rounded",
+   "n": 2
+  }
+ },
+ "reproducibility": {
+  "detail": "traced on a row sample; not comparable to the stored spec",
+  "status": "sampled"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Do host-hour cells with high GPU memory utilization draw more power? (MEDIAN of host-hour median power, high vs low memory)"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "Cell memory-utilization group"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Host-hour median GPU power usage (W)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Number of host-hour cells"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "cells"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "mean power (W)"
+   },
+   {
+    "source": "title@$.layer[1].encoding.tooltip[1]",
+    "text": "group median power (W)"
+   },
+   {
+    "source": "title@$.layer[1].encoding.tooltip[2]",
+    "text": "# host-hour cells"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "195.8625"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "55.2175"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "median(high) = 195.9 W   |   median(low) = 55.2 W   |   difference = +140.6 W   |   rank-test p = 0   ->   hypothesis (diff > 0) SUPPORTED"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Do host-hour cells with high GPU memory utilization draw more power? (MEDIAN of host-hour median power, high vs low memory)",
+    "units": [
+     {
+      "data": "data-1d99f3dac3ca1cb114b19a8a5aec0a4c",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Memory Group",
+        "title": "Cell memory-utilization group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Memory Group",
+         "type": "nominal"
+        },
+        {
+         "aggregate": "count",
+         "title": "cells",
+         "type": "quantitative"
+        },
+        {
+         "aggregate": "mean",
+         "field": "power_median",
+         "format": ".1f",
+         "title": "mean power (W)",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "bin": {
+         "maxbins": 60
+        },
+        "field": "power_median",
+        "title": "Host-hour median GPU power usage (W)",
+        "type": "quantitative"
+       },
+       "y": {
+        "aggregate": "count",
+        "title": "Number of host-hour cells",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 1369489,
+      "path": "$.layer[0]",
+      "role": "distribution"
+     },
+     {
+      "data": "data-c278d0408a024c9f88b126c44f8a42da",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Memory Group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Memory Group",
+         "type": "nominal"
+        },
+        {
+         "field": "median_power",
+         "format": ".2f",
+         "title": "group median power (W)",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_cells",
+         "title": "# host-hour cells",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "median_power",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 2,
+      "path": "$.layer[1]",
+      "role": "reference-series"
+     },
+     {
+      "data": "data-c278d0408a024c9f88b126c44f8a42da",
+      "datum": {
+       "y": 10
+      },
+      "encoding": {
+       "color": {
+        "field": "Memory Group",
+        "type": "nominal"
+       },
+       "text": {
+        "field": "median_power",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "median_power",
+        "type": "quantitative"
+       },
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 2,
+      "path": "$.layer[2]",
+      "role": "text"
+     },
+     {
+      "data": "data-3cb45d16f9316e85112fa4210bb5688d",
+      "datum": {
+       "x": 5,
+       "y": 5
+      },
+      "encoding": {
+       "text": {
+        "field": "text",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[3]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-9e5ee8641f6a292f4f5f88c403ea9d6a": "data-c278d0408a024c9f88b126c44f8a42da",
+  "data-c9729bd5001ecba9d356b52f989d101d": "data-1d99f3dac3ca1cb114b19a8a5aec0a4c",
+  "data-e4dfda7e242a8b40128b342f69fe20ab": "data-3cb45d16f9316e85112fa4210bb5688d"
+ },
+ "tables": {
+  "data-1d99f3dac3ca1cb114b19a8a5aec0a4c": {
+   "columns": {
+    "HOST": "str",
+    "HOUR": "str",
+    "Memory Group": "str",
+    "mem_median": "number",
+    "n_samples": "number",
+    "power_median": "number"
+   },
+   "n_rows": 1369489
+  },
+  "data-3cb45d16f9316e85112fa4210bb5688d": {
+   "columns": {
+    "text": "str"
+   },
+   "n_rows": 1
+  },
+  "data-c278d0408a024c9f88b126c44f8a42da": {
+   "columns": {
+    "Memory Group": "str",
+    "median_power": "number",
+    "n_cells": "number"
+   },
+   "n_rows": 2
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "202.35",
+   "value": 202.35
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[2]",
+   "text": "55.245",
+   "value": 55.245
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[3]",
+   "text": "median(high) = 202.3 W   |   median(low) = 55.2 W   |   difference = +147.1 W   |   rank-test p = 0   ->   hypothesis (diff > 0) SUPPORTED",
+   "value": 202.3
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[3]",
+   "text": "median(high) = 202.3 W   |   median(low) = 55.2 W   |   difference = +147.1 W   |   rank-test p = 0   ->   hypothesis (diff > 0) SUPPORTED",
+   "value": 55.2
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[3]",
+   "text": "median(high) = 202.3 W   |   median(low) = 55.2 W   |   difference = +147.1 W   |   rank-test p = 0   ->   hypothesis (diff > 0) SUPPORTED",
+   "value": 147.1
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "median(high) = 202.3 W   |   median(low) = 55.2 W   |   difference = +147.1 W   |   rank-test p = 0   ->   hypothesis (diff > 0) SUPPORTED",
+   "value": 0.0
+  }
+ ],
+ "traced": true
+}

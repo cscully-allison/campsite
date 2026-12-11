@@ -1,0 +1,387 @@
+"""Phase 4 / 4b (rev. 2): the verifier, detectors and additions, on synthetic artifacts."""
+
+import random
+
+import pytest
+
+pl = pytest.importorskip("polars")
+pd = pytest.importorskip("pandas")
+np = pytest.importorskip("numpy")
+
+COMPUTED = {"method": "value-match", "lineage": {"kind": "aggregate", "agg": "MEDIAN", "columns": ["x"]}}
+LITERAL = {"method": "literal", "lineage": {"kind": "literal", "columns": [], "agg": None}}
+RAW = {"method": "carried", "lineage": {"kind": "data", "columns": ["x"], "agg": None}}
+
+
+def _frame(n=240, seed=3):
+    rnd = random.Random(seed)
+    rows = [{"part": "abc"[i % 3], "flag": int(i % 4 == 0), "x": round(rnd.uniform(1, 100), 3),
+             "y": 0.0} for i in range(n)]
+    for r in rows:
+        r["y"] = round(2 * r["x"] + rnd.gauss(0, 15), 3)
+    df = pd.DataFrame(rows)
+    return df, pl.from_pandas(df).lazy(), dict(pl.from_pandas(df).schema)
+
+
+class _Evidence:
+    def __init__(self, spec, cpools=None):
+        from campsite.campsite_lib.extract.verify.facts import build_pools, spec_tables
+        self.spec, self._pools, self._tables = spec, build_pools(spec), spec_tables(spec)
+        self._cpools = cpools or {}
+
+    def pools(self):
+        return self._pools
+
+    def tables(self):
+        return self._tables
+
+    def computed_pools(self):
+        return self._cpools
+
+
+def _ref(**over):
+    from campsite.campsite_lib.extract.verify.reference import _build
+    fields = {"qty.root": "MEDIAN(x)", "conditions": [{"attr": "part", "role": "partition-key", "values": "each"}],
+              "qty.model": [], "ref.value": 10, "comparator": ">", "qty.uncertainty.type": "none",
+              "qty.uncertainty.value": "NA", "qty.uncertainty.form": "NA", "qty.uncertainty.propagation": "NA"}
+    fields.update(over)
+    return _build("HX", "nl", fields, strict=False)
+
+
+def _layer(table, field="value", mark="bar", role_fields=None):
+    enc = {"x": {"field": "part", "type": "nominal"}, "y": {"field": field, "type": "quantitative"}}
+    enc.update(role_fields or {})
+    return {"mark": mark, "data": {"name": table}, "encoding": enc}
+
+
+def _spec(tables, layers=None, title="chart"):
+    layers = layers if layers is not None else [_layer(next(iter(tables)))]
+    return {"datasets": tables, "title": title, "layer": layers}
+
+
+def _facts(spec, lineage=None, calls=(), plotted=(), literals=(), computed=None, sampled=False,
+           repro="reproducible"):
+    """Facts as ``facts.build_facts`` would store them, for a synthetic spec."""
+    from campsite.campsite_lib.extract.verify.facts import build_pools, pool_lineage
+    from campsite.campsite_lib.extract.vis_views import build_view_tree
+    legacy = {"datasets": {t: {"columns": cols} for t, cols in (lineage or {}).items()},
+              "plotted": list(plotted), "views": {"views": [], "texts": []}, "tests": [], "events": []}
+    cp = {f"computed:{i}:aggregate:MEDIAN(x)@L{i + 1}": {"kind": "exact", "values": np.asarray(sorted(v), float),
+                                                         "halfwidth": np.zeros(0)}
+          for i, v in enumerate(computed or [])}
+    facts = {"hyp_id": "HX", "condition": "vis_c1", "legacy": legacy, "calls": list(calls),
+             "reproducibility": {"status": repro}, "text_numbers": [],
+             "shown": build_view_tree(spec).to_dict(), "code_literals": sorted(literals),
+             "computed": {"sampled": sampled, "families": {pid: {"kind": "aggregate", "line": i + 1,
+                                                                 "describe": "MEDIAN(x)"}
+                                                           for i, pid in enumerate(cp)}},
+             "pool_lineage": pool_lineage(build_pools(spec), legacy, cp, list(literals))}
+    return facts, cp
+
+
+def _verify(spec, ref, facts_cp):
+    from campsite.campsite_lib.extract.verify.verifier import verify
+    facts, cp = facts_cp
+    _, lf, schema = _frame()
+    out = verify(facts, _Evidence(spec, cp), ref, lf, schema)
+    errors = [(v.field_id, v.detail) for v in out if v.reason == "verifier_error"]
+    assert not errors, errors
+    assert len({v.field_id for v in out}) == len(out)
+    return {v.field_id: v for v in out}
+
+
+def _summary(df, agg="median", sub=None):
+    d = df if sub is None else df[sub]
+    return [{"part": k, "value": float(v)} for k, v in getattr(d.groupby("part")["x"], agg)().items()]
+
+
+def _raw(df):
+    return [{"x": float(a), "y": float(b)} for a, b in zip(df["x"], df["y"])]
+
+
+class TestRootAndConditions:
+    def test_realized_asserted_per_pool_next_to_large_raw_table(self):
+        df, _, _ = _frame()
+        spec = _spec({"summary": _summary(df), "raw": _raw(df)})
+        v = _verify(spec, _ref(), _facts(spec, {"summary": {"value": COMPUTED}}))
+        assert v["qty.root"].outcome == "realized_asserted"
+        assert v["qty.root"].witness.data["pool"] == "data:summary:value"
+        assert v["qty.root"].witness.data["lineage"] == "computed"
+        assert "unit:$.layer[0]" in v["qty.root"].witness.data["elements"]
+        assert v["conditions"].outcome == "realized_asserted"
+
+    def test_literal_lineage_is_asserted_unsupported(self):
+        df, _, _ = _frame()
+        spec = _spec({"summary": _summary(df)})
+        lits = [r["value"] for r in _summary(df)]
+        v = _verify(spec, _ref(), _facts(spec, {"summary": {"value": LITERAL}}, literals=lits))
+        assert v["qty.root"].outcome == "asserted_unsupported"
+        assert v["conditions"].outcome == "asserted_unsupported"
+
+    def test_unknown_lineage_abstains(self):
+        df, _, _ = _frame()
+        spec = _spec({"summary": _summary(df)})
+        v = _verify(spec, _ref(), _facts(spec))
+        assert v["qty.root"].outcome == "abstain" and v["qty.root"].reason == "lineage_unknown"
+
+    def test_computed_not_shown(self):
+        df, _, _ = _frame()
+        other = [{"part": k, "value": float(v)} for k, v in df.groupby("part")["y"].max().items()]
+        spec = _spec({"summary": other})
+        medians = [r["value"] for r in _summary(df)]
+        v = _verify(spec, _ref(), _facts(spec, {"summary": {"value": COMPUTED}}, computed=[medians]))
+        assert v["qty.root"].outcome == "computed_not_shown"
+        assert v["qty.root"].witness.data["line"] == 1
+
+    def test_printed_only_value_is_never_shown(self):
+        """D1: a value the script printed (in the computed pool, absent from the spec)."""
+        df, _, _ = _frame()
+        spec = _spec({"summary": [{"part": "a", "value": 1.0}]}, title="medians printed to stdout")
+        medians = [r["value"] for r in _summary(df)]
+        v = _verify(spec, _ref(), _facts(spec, computed=[medians]))
+        assert v["qty.root"].outcome == "computed_not_shown"
+
+    def test_sampled_trace_has_no_computed_pool(self):
+        df, _, _ = _frame()
+        spec = _spec({"summary": [{"part": "a", "value": 1.0}]})
+        medians = [r["value"] for r in _summary(df)]
+        v = _verify(spec, _ref(), _facts(spec, computed=[medians], sampled=True))
+        assert v["qty.root"].outcome == "abstain"
+
+    def test_conditions_contradicted_by_relaxation(self):
+        df, _, _ = _frame()
+        ref = _ref(conditions=[{"attr": "flag", "role": "filter", "values": "1"},
+                               {"attr": "part", "role": "partition-key", "values": "each"}])
+        spec = _spec({"summary": _summary(df)})
+        v = _verify(spec, ref, _facts(spec, {"summary": {"value": COMPUTED}}))
+        assert v["qty.root"].outcome == "realized_asserted"
+        assert v["conditions"].outcome == "contradicted"
+        assert "drop filter" in v["conditions"].witness.data["relaxation"]
+
+    def test_complement_shown_as_context_is_not_contradiction(self):
+        df, _, _ = _frame()
+        ref = _ref(conditions=[{"attr": "flag", "role": "filter", "values": "1"}])
+        rows = [{"part": "flag", "value": float(df[df.flag == 1].x.median())},
+                {"part": "rest", "value": float(df[df.flag == 0].x.median())}]
+        spec = _spec({"summary": rows})
+        v = _verify(spec, ref, _facts(spec, {"summary": {"value": COMPUTED}}))
+        assert v["qty.root"].outcome == "realized_asserted"
+        assert v["conditions"].outcome == "realized_asserted"
+
+    def test_finer_chart_grouping_abstains(self):
+        df, _, _ = _frame()
+        plotted = [{"field": "value", "data": "summary", "lineage": {"group_keys": ["part"], "lineage": {}}}]
+        spec = _spec({"summary": _summary(df)})
+        v = _verify(spec, _ref(conditions=[]), _facts(spec, {"summary": {"value": COMPUTED}}, plotted=plotted))
+        assert v["qty.root"].outcome == "realized_asserted"
+        assert v["conditions"].reason == "chart_finer_partition"
+
+    def test_root_contradicted_only_by_matching_alternative(self):
+        df, _, _ = _frame()
+        spec = _spec({"summary": _summary(df, "mean")})
+        mean = {"method": "value-match", "lineage": {"kind": "aggregate", "columns": ["x"], "agg": "MEAN"}}
+        v = _verify(spec, _ref(), _facts(spec, {"summary": {"value": mean}}))
+        assert v["qty.root"].outcome == "contradicted"
+        assert v["qty.root"].witness.data["alternative_root"] == "MEAN(x)"
+        # without a traced lineage aggregate: no witness → abstain, never contradicted
+        v = _verify(spec, _ref(), _facts(spec))
+        assert v["qty.root"].outcome == "abstain"
+
+    def test_association_recoverable_from_scatter(self):
+        df, _, _ = _frame()
+        lineage = {"raw": {"x": RAW, "y": {"method": "carried", "lineage": {"kind": "data", "columns": ["y"]}}}}
+        spec = _spec({"raw": _raw(df)}, layers=[{"mark": "point", "data": {"name": "raw"}, "encoding": {
+            "x": {"field": "x", "type": "quantitative"}, "y": {"field": "y", "type": "quantitative"}}}])
+        ref = _ref(**{"qty.root": "ASSOCIATION(x, y)", "conditions": []})
+        v = _verify(spec, ref, _facts(spec, lineage))
+        assert v["qty.root"].outcome == "realized_recoverable"
+        assert v["qty.root"].witness.kind == "recompute"
+
+    def test_irreproducible_spec_abstains(self):
+        df, _, _ = _frame()
+        spec = _spec({"summary": _summary(df)})
+        f = _facts(spec, {"summary": {"value": COMPUTED}}, repro="irreproducible")
+        assert _verify(spec, _ref(), f)["qty.root"].reason == "irreproducible_spec"
+
+    def test_pending_cb11_propagates(self):
+        df, _, _ = _frame()
+        ref = _ref(conditions=[{"attr": "x", "role": "filter", "values": "nonmissing"},
+                               {"attr": "part", "role": "partition-key", "values": "each"}])
+        spec = _spec({"summary": _summary(df)})
+        v = _verify(spec, ref, _facts(spec, {"summary": {"value": COMPUTED}}))
+        assert v["conditions"].reason == "pending_codebook:CB-11"
+
+
+KRUSKAL = {"name": "kruskal", "module": "scipy.stats", "family": "kruskal_wallis", "columns": ["x", "part"],
+           "line": 7}
+
+
+class TestOtherFields:
+    def _spec(self):
+        df, _, _ = _frame()
+        return _spec({"summary": _summary(df)})
+
+    def test_model_empty_reference(self):
+        spec = self._spec()
+        assert _verify(spec, _ref(), _facts(spec))["qty.model"].outcome == "realized_asserted"
+        v = _verify(spec, _ref(), _facts(spec, calls=[KRUSKAL]))["qty.model"]
+        assert v.outcome == "abstain" and v.reason == "calls_added"           # an addition, not drift
+
+    def test_model_same_structure_other_family_contradicts(self):
+        from campsite.campsite_lib.extract.verify.families import structure
+        spec = self._spec()
+        ref = _ref(**{"qty.model": [{"family": "anova", "params": {}, "outcome": ["x"], "predictors": ["part"],
+                                     "spec": []}]})
+        v = _verify(spec, ref, _facts(spec, calls=[KRUSKAL]))
+        expected = "contradicted" if structure("anova") == structure("kruskal_wallis") else "abstain"
+        assert v["qty.model"].outcome == expected
+
+    def test_model_fit_but_output_not_shown(self):
+        spec = self._spec()
+        ref = _ref(**{"qty.model": [{"family": "kruskal_wallis", "params": {}, "outcome": ["x"],
+                                     "predictors": [], "spec": []}]})
+        v = _verify(spec, ref, _facts(spec, calls=[KRUSKAL], computed=[[1234.5]]))
+        assert v["qty.model"].outcome == "computed_not_shown"
+
+    def test_ref_value_claim_and_rule(self):
+        spec = self._spec()
+        v = _verify(spec, _ref(), _facts(spec))
+        assert v["ref.value"].outcome == "unencoded" and v["comparator"].outcome == "unencoded"
+        claimed = _spec(spec["datasets"], title="difference > 10")
+        v = _verify(claimed, _ref(), _facts(claimed))
+        assert v["ref.value"].outcome == "realized_asserted" and v["comparator"].outcome == "realized_asserted"
+        ruled = _spec(spec["datasets"], layers=[_layer("summary"), {"mark": "rule", "encoding": {"y": {"datum": 10}}}])
+        v = _verify(ruled, _ref(), _facts(ruled, literals=[10.0]))
+        assert v["ref.value"].outcome == "realized_asserted"           # exempt from the lineage gate
+
+    def test_uncertainty_none_with_ci_is_addition_not_contradiction(self):
+        from campsite.campsite_lib.extract.verify.additions import additions
+        df, _, _ = _frame()
+        rows = [{**r, "lo": r["value"] - 1, "hi": r["value"] + 1} for r in _summary(df)]
+        spec = _spec({"summary": rows}, layers=[_layer("summary"), _layer(
+            "summary", "lo", "rule", {"y2": {"field": "hi"}})])
+        facts = _facts(spec, {"summary": {"value": COMPUTED, "lo": COMPUTED, "hi": COMPUTED}})
+        v = _verify(spec, _ref(), facts)
+        assert v["qty.uncertainty.type"].outcome == "abstain"
+        assert v["qty.uncertainty.type"].reason == "reference_none"
+        acc = additions(facts[0], list(v.values()))
+        assert any(a["class"] == "added_uncertainty" and a["element"] == "unit:$.layer[1]" for a in acc["added"])
+
+    def test_uncertainty_unencoded_and_computed_not_shown(self):
+        spec = self._spec()
+        v = _verify(spec, _ref(**{"qty.uncertainty.type": "modeled"}), _facts(spec))
+        assert v["qty.uncertainty.type"].outcome == "unencoded"
+        v = _verify(spec, _ref(**{"qty.uncertainty.type": "modeled"}), _facts(spec, calls=[KRUSKAL]))
+        assert v["qty.uncertainty.type"].outcome == "computed_not_shown"
+
+
+class TestDetectors:
+    """A5: one positive and one negative case per slot type."""
+
+    def _run(self, spec, ref, **kw):
+        df, _, _ = _frame()
+        return _verify(spec, ref, _facts(spec, {"summary": {"value": COMPUTED}}, **kw))
+
+    def _base(self):
+        df, _, _ = _frame()
+        return {"summary": _summary(df)}
+
+    def test_direction(self):
+        ref = _ref(comparator="!=", **{"ref.value": "ᚦ"})
+        tests = [{**KRUSKAL, "name": "mannwhitneyu", "family": "mann_whitney_u", "kwargs": {"alternative": "greater"}}]
+        v = self._run(_spec(self._base()), ref, calls=tests)["slot:comparator"]
+        assert v.outcome == "specialized" and v.witness.data["where"] == "code_only"
+        text = _spec(self._base(), title="queue a higher than queue b")
+        ref2 = _ref(comparator="!=", conditions=[{"attr": "part", "role": "contrast-arm",
+                                                  "values": "{queue a, queue b}"}])
+        v = self._run(text, ref2)["slot:comparator"]
+        assert v.outcome == "specialized" and v.witness.data["where"] == "chart"
+        v = self._run(_spec(self._base(), title="medians by part"), ref)["slot:comparator"]
+        assert v.outcome == "abstain" and v.reason == "no_closed_pattern"
+
+    def test_extent(self):
+        ref = _ref(comparator="!=", **{"ref.value": "ᚦ"})
+        ruled = _spec(self._base(), layers=[_layer("summary"), {"mark": "rule", "encoding": {"y": {"datum": 40}}}])
+        v = self._run(ruled, ref)["slot:ref.value"]
+        assert v.outcome == "specialized" and v.witness.data["value"] == 40 and v.witness.data["where"] == "chart"
+        assert v.witness.data["elements"] == ["unit:$.layer[1]"]
+        v = self._run(_spec(self._base()), ref)["slot:ref.value"]
+        assert v.outcome == "left_open"
+
+    def test_breakpoint(self):
+        ref = _ref(conditions=[{"attr": "x", "role": "contrast-arm", "values": "{< ᚦ, >= ᚦ}"}])
+        df, _, _ = _frame()
+        spec = _spec(self._base())
+        facts = _facts(spec, {"summary": {"value": COMPUTED}}, literals=[50.0, -50.0])
+        facts[0]["legacy"]["events"] = [{"kind": "filter", "pred": "x >= 50"}]
+        v = _verify(spec, ref, facts)["slot:conditions[0]"]
+        assert v.outcome == "specialized" and v.witness.data["constant"] == 50.0
+        facts[0]["legacy"]["events"] = [{"kind": "filter", "pred": "x >= 41.37"}]     # estimated, not a literal
+        assert _verify(spec, ref, facts)["slot:conditions[0]"].outcome == "left_open"
+
+    def test_predictors_and_component(self):
+        gm = {"name": "GaussianMixture", "module": "sklearn.mixture", "family": "mixture", "line": 9,
+              "columns": ["x", "y"], "kwargs": {"n_components": 2, "covariance_type": "full"}}
+        ref = _ref(**{"qty.model": [{"family": "mixture", "params": {"component": "ᚦ"}, "outcome": ["x"],
+                                     "predictors": ["ᚦ"], "spec": []}]})
+        v = self._run(_spec(self._base()), ref, calls=[gm])
+        assert v["slot:qty.model[0].predictors"].outcome == "specialized"
+        assert v["slot:qty.model[0].params.component"].witness.data["value"]["class"] == "gaussian"
+        v = self._run(_spec(self._base()), ref, calls=[{**gm, "columns": ["x"]}])
+        assert v["slot:qty.model[0].predictors"].outcome == "left_open"
+        v = self._run(_spec(self._base()), ref)
+        assert v["slot:qty.model[0].params.component"].reason == "no_traced_model_call"
+
+    def test_uncertainty_form(self):
+        ref = _ref(**{"qty.uncertainty.type": "underspecified"})
+        df, _, _ = _frame()
+        rows = [{**r, "lo": r["value"] - 1, "hi": r["value"] + 1} for r in _summary(df)]
+        ci = _spec({"summary": rows}, layers=[_layer("summary"), _layer("summary", "lo", "rule", {"y2": {"field": "hi"}})])
+        v = self._run(ci, ref)["slot:qty.uncertainty.type"]
+        assert v.outcome == "specialized" and v.witness.data["where"] == "chart"
+        v = self._run(_spec(self._base()), ref)["slot:qty.uncertainty.type"]
+        assert v.outcome == "left_open"
+        v = self._run(_spec(self._base()), ref, calls=[KRUSKAL])["slot:qty.uncertainty.type"]
+        assert v.outcome == "specialized" and v.witness.data["where"] == "code_only"
+
+
+class TestAdditions:
+    def test_reconciles_and_unrelated_element_is_an_addition(self):
+        from campsite.campsite_lib.extract.verify.additions import additions
+        df, _, _ = _frame()
+        tables = {"summary": _summary(df), "extra": [{"part": "z", "value": 999.0}]}
+        base = _spec(tables, layers=[_layer("summary")])
+        more = _spec(tables, layers=[_layer("summary"), _layer("extra", mark="point")])
+        lin = {"summary": {"value": COMPUTED}}
+        f0, f1 = _facts(base, lin), _facts(more, lin)
+        v0, v1 = _verify(base, _ref(), f0), _verify(more, _ref(), f1)
+        assert {k: x.outcome for k, x in v0.items()} == {k: x.outcome for k, x in v1.items()}
+        a0, a1 = additions(f0[0], list(v0.values())), additions(f1[0], list(v1.values()))
+        for a in (a0, a1):
+            assert a["linked"] + len(a["added"]) == a["total"]
+        new = {x["element"] for x in a1["added"]} - {x["element"] for x in a0["added"]}
+        assert new == {"unit:$.layer[1]", "field:extra:value"}
+
+
+class TestWitnessInvariants:
+    def test_every_non_abstain_has_witness(self):
+        from campsite.campsite_lib.extract.verify.witness import FieldVerdict, Witness
+        with pytest.raises(ValueError):
+            FieldVerdict("qty.root", "realized_asserted")
+        with pytest.raises(ValueError):
+            FieldVerdict("qty.root", "abstain")
+        with pytest.raises(ValueError):
+            FieldVerdict("qty.root", "pass", Witness("search", {}))
+        with pytest.raises(ValueError):                   # specialized only on slot rows
+            FieldVerdict("qty.root", "specialized", Witness("commitment", {}))
+        with pytest.raises(ValueError):
+            FieldVerdict("slot:ref.value", "realized_asserted", Witness("claim", {}))
+        assert Witness("search", {"a": 1}).id == Witness("search", {"a": 1}).id
+
+    def test_one_verdict_per_field(self):
+        from campsite.campsite_lib.extract.verify.verifier import VERIFIED_FIELDS
+        df, _, _ = _frame()
+        spec = _spec({"summary": _summary(df)})
+        v = _verify(spec, _ref(comparator="!=", **{"ref.value": "ᚦ"}), _facts(spec, {"summary": {"value": COMPUTED}}))
+        assert set(VERIFIED_FIELDS) <= set(v)
+        assert {"slot:comparator", "slot:ref.value"} <= set(v)

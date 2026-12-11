@@ -1,0 +1,1044 @@
+"""Verify a VIS artifact against a reference SI (verification plan, phase 4).
+
+``verify(facts, evidence, reference, lf, schema, ...) -> list[FieldVerdict]``, one
+verdict per field (plus one per ᚦ position inside conditions / qty.model). The
+reference is a parameter (NL for every artifact, IR as well for c1).
+
+Revision 2: only the stored chart counts as shown (D1); every value-based ``realized_*``
+needs ``computed`` lineage (A4: ``literal`` → ``asserted_unsupported``, ``unknown`` →
+``abstain(lineage_unknown)``); a reference value the script computed but never plotted →
+``computed_not_shown``; open slots (ᚦ / ``underspecified``) get their own ``slot:`` rows from
+``specialize.py``; chart content no reference element accounts for goes to the additions
+inventory (``additions.py``), never into field verdicts.
+
+Field checks:
+
+  1. ``qty.root``: the executor's values are looked up **per pool** (one pool per spec
+     table field / constant / text source). A pool matches when the binomial tail of
+     its hits under the pool's own decoy hit rate is below ``ALPHA / n_pools``. A match
+     → ``realized_asserted``. Depicted roots (DISTRIBUTION, FUNCTION, bare columns) and
+     associations are recomputed from plotted rows → ``realized_recoverable``. A
+     ``contradicted`` needs an alternative root (from the traced lineage aggregate) that
+     itself matches a pool.
+  2. ``qty.model``: traced calls → families (``families.call_family``), compared through
+     the Families sheet.
+  3. ``conditions``: relaxation search; ``contradicted`` only when a relaxation matches.
+  4. ``qty.uncertainty.*``: traced intervals / tests / resampling / information criteria.
+  5. ``ref.value`` / ``comparator``: only an explicit witness (a stated claim in the
+     chart text, or a reference rule at the value) realizes them; otherwise ``unencoded``.
+  6. ᚦ positions: an artifact that commits to a value is ``specialized``.
+
+``qty.type`` and ``event.partition`` are not verified (see ``derivability``).
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from collections import defaultdict
+from typing import Any, Optional
+
+import numpy as np
+
+from ..orientation import reversed_orders, vis_order
+from .executor import (
+    Compiler,
+    Condition,
+    ExecResult,
+    RefQuery,
+    Unsupported,
+    build_query,
+    execute,
+    execute_cached,
+)
+from .families import family_info, structure
+from .facts import SCALES
+from .reference import EMPTY, NA, THORN, UNDERSPECIFIED, Cond, Cross, Model, Reference, is_marker, is_open
+from .witness import PRECEDENCE, FieldVerdict, Witness, abstain
+
+VERIFIER_VERSION = "verify-v2"
+FINER = "reference + chart groups"
+REL_TOL = 1e-6
+ALPHA = 0.05
+DECOY_OFFSETS = tuple(sgn * k / 100 for k in range(1, 21) for sgn in (1, -1))
+P_FLOOR = 1e-3
+UNCERTAINTY_FIELDS = ("qty.uncertainty.type", "qty.uncertainty.value", "qty.uncertainty.form",
+                      "qty.uncertainty.propagation")
+VERIFIED_FIELDS = ("qty.root", "conditions", "qty.model", *UNCERTAINTY_FIELDS, "ref.value", "comparator")
+F17_HYPOTHESES = {"H25", "H27", "H33"}          # Flags sheet F17 (data spread vs uncertainty): pending
+_CLAIM = re.compile(r"(>=|<=|≥|≤|!=|≠|>|<|=)\s*(-?\d+(?:\.\d+)?)")
+_CLAIM_CANON = {"≥": ">=", "≤": "<=", "≠": "!="}
+_MIRROR = {"<": ">", ">": "<", "<=": ">=", ">=": "<=", "=": "=", "!=": "!="}
+
+
+# ── per-pool matching ─────────────────────────────────────────────────────────
+
+
+def _decimals(x: float) -> int:
+    s = repr(float(x))
+    if "e" in s:
+        return 99
+    frac = s.split(".")[1].rstrip("0") if "." in s else ""
+    return len(frac)
+
+
+def _resolution(v: float) -> float:
+    d = _decimals(v)
+    return max(abs(v), 1.0) * 1e-9 if d > 8 else 10.0 ** -d
+
+
+def decoys(v: float) -> list[float]:
+    """v·(1 ± 1..20%), snapped onto v's decimal lattice and kept distinct from v."""
+    r = _resolution(v)
+    out = []
+    for d in DECOY_OFFSETS:
+        x = round(v * (1 + d) / r) * r
+        if abs(x - v) < r / 2:
+            x = v + math.copysign(r, d)
+        out.append(x)
+    return out
+
+
+def locate(pool: dict, target: float) -> Optional[tuple[float, float]]:
+    """(scale, matched value) of ``target`` in one pool, or None."""
+    if not math.isfinite(target) or target == 0:
+        return None
+    vals = pool["values"]
+    if not len(vals):
+        return None
+    for s in SCALES:
+        t = target * s
+        if pool["kind"] == "exact":
+            tol = REL_TOL * max(abs(t), 1e-12)
+            i = int(np.searchsorted(vals, t - tol))
+            if i < len(vals) and abs(vals[i] - t) <= tol:
+                return s, float(vals[i])
+        else:
+            hit = np.nonzero(np.abs(vals - t) <= pool["halfwidth"] + 1e-12)[0]
+            if len(hit):
+                return s, float(vals[hit[0]])
+    return None
+
+
+def chance(pool: dict, v: float) -> float:
+    ds = decoys(v)
+    return max(sum(locate(pool, x) is not None for x in ds) / len(ds), P_FLOOR)
+
+
+def binom_tail(k: int, n: int, p: float) -> float:
+    if k <= 0:
+        return 1.0
+    if p >= 1.0:
+        return 1.0
+    from math import comb, exp, log
+    return min(sum(exp(log(comb(n, i)) + i * log(p) + (n - i) * log(1 - p)) for i in range(k, n + 1)), 1.0)
+
+
+def match_pools(values: list[tuple[Any, float]], pools: dict) -> Optional[dict]:
+    """Best pool for a set of (key, value) targets: ``{pool, hits, n, tail, p, coverage, matched}``,
+    or None if no pool passes ``ALPHA / n_pools`` (Bonferroni over the pools tried)."""
+    values = [(k, v) for k, v in values if v != 0 and math.isfinite(v)]
+    if not values or not pools:
+        return None
+    threshold = ALPHA / len(pools)
+    best = None
+    for pid, pool in pools.items():
+        found = [(k, v, locate(pool, v)) for k, v in values]
+        hits = [(k, v, h) for k, v, h in found if h]
+        if not hits:
+            continue
+        sample = [v for _, v in values][:: max(1, len(values) // 100)]
+        p = sum(chance(pool, v) for v in sample) / len(sample)
+        tail = binom_tail(len(hits), len(values), p)
+        if tail < threshold and (best is None or tail < best["tail"]):
+            best = {"pool": pid, "hits": len(hits), "n": len(values), "tail": tail, "p": p,
+                    "coverage": len(hits) / len(values),
+                    "matched": [{"cell": k, "value": v, "scale": h[0], "plotted": h[1]} for k, v, h in hits[:6]]}
+    return best
+
+
+def match_result(res: ExecResult, pools: dict) -> Optional[dict]:
+    """Best match over the readings (aggregate labels) of an execution; primary cells first,
+    contrasts (derived cells) as a second chance."""
+    if res.status != "ok":
+        return None
+    by_agg = defaultdict(list)
+    for c in res.cells:
+        by_agg[c.agg].append(c)
+    best = None
+    for agg, cells in sorted(by_agg.items()):
+        for derived in (False, True):
+            sel = [c for c in cells if c.derived == derived]
+            m = match_pools([(_cell_key(c), c.value) for c in sel], pools)
+            if m is None:
+                continue
+            m.update({"reading": agg, "contrast": derived,
+                      "orientations": sorted({c.orientation for c in sel if c.derived and
+                                              any(x["cell"] == _cell_key(c) and x["value"] == c.value for x in m["matched"])})})
+            full = m["coverage"] >= 0.5 or derived
+            m["full"] = full
+            if best is None or (full, -m["tail"]) > (best["full"], -best["tail"]):
+                best = m
+    return best
+
+
+def text_id(t: dict) -> str:
+    return f"text:{t.get('source', '')}"
+
+
+def _num_in_text(v: float, text: str) -> bool:
+    for m in re.findall(r"-?\d+(?:\.\d+)?", str(text)):
+        try:
+            x = float(m)
+        except ValueError:
+            continue
+        d = len(m.split(".")[1]) if "." in m else 0
+        if abs(x - v) <= 0.5 * 10 ** -d + 1e-12:
+            return True
+    return False
+
+
+def _cell_key(c) -> str:
+    return "|".join(f"{k}={v}" for k, v in c.key) + (f"|{c.kind}:{c.orientation}" if c.derived else "")
+
+
+# ── context ───────────────────────────────────────────────────────────────────
+
+
+def _aliased(legacy: dict, alias: dict) -> dict:
+    """The legacy facts with executed-spec table names mapped to the stored spec's."""
+    if not alias:
+        return legacy
+    out = dict(legacy)
+    out["datasets"] = {alias.get(k, k): v for k, v in (legacy.get("datasets") or {}).items()}
+    out["plotted"] = [{**p, "data": alias.get(p.get("data"), p.get("data"))} for p in legacy.get("plotted") or []]
+    return out
+
+
+class Context:
+    def __init__(self, facts: dict, evidence, reference: Reference, lf, schema: dict,
+                 exec_cache=None, dataset_fp: str = ""):
+        self.facts, self.evidence, self.ref = facts, evidence, reference
+        self.lf, self.schema = lf, schema
+        self.exec_cache, self.dataset_fp = exec_cache, dataset_fp
+        self.legacy = _aliased(facts.get("legacy") or {}, facts.get("table_alias") or {})
+        self.shown = facts.get("shown") or {"views": [], "texts": []}       # the stored chart (D1)
+        self.repro = (facts.get("reproducibility") or {}).get("status", "unknown")
+        self._pools = None
+        self._computed = None
+
+    @property
+    def pools(self) -> dict:
+        if self._pools is None:
+            self._pools = self.evidence.pools()
+        return self._pools
+
+    @property
+    def computed_pools(self) -> dict:
+        """The computed pool; empty when the trace ran on a row sample (values not comparable)."""
+        if self._computed is None:
+            sampled = (self.facts.get("computed") or {}).get("sampled", False)
+            get = getattr(self.evidence, "computed_pools", None)
+            self._computed = {} if sampled or get is None else get()
+        return self._computed
+
+    def lineage(self, pool: str) -> str:
+        return ((self.facts.get("pool_lineage") or {}).get(pool) or {}).get("status", "unknown")
+
+    def units(self) -> list[dict]:
+        return [u for v in self.shown.get("views") or [] for u in v.get("units") or []]
+
+    def texts(self) -> list[dict]:
+        return list(self.shown.get("texts") or [])
+
+    def value_elements(self, pool: str, matched: Optional[list] = None) -> list[str]:
+        """Elements of the matched pool plus of every other shown pool that shows the same
+        values (a median plotted as a bar and printed in its label is one realization)."""
+        out = set(self.pool_elements(pool, matched))
+        vals = [float(x["plotted"]) for x in matched or [] if x.get("plotted") is not None]
+        if vals:
+            for pid, p in self.pools.items():
+                if pid != pool and any(locate(p, v) is not None for v in vals[:20]):
+                    out |= set(self.pool_elements(pid, [{"plotted": v} for v in vals]))
+        return sorted(out)
+
+    def pool_elements(self, pool: str, matched: Optional[list] = None) -> list[str]:
+        """Chart elements a matched pool accounts for (additions accounting, phase 4b)."""
+        parts = pool.split(":")
+        out = []
+        if parts[0] in ("data", "text", "agg") and len(parts) >= 3:
+            table = parts[1]
+            fld = ":".join(parts[2:])
+            if parts[0] == "agg":
+                m = re.match(r"\w+\((.*)\)", fld.split("|")[0])
+                fld = m.group(1) if m else ""
+            if fld:
+                out.append(f"field:{table}:{fld}")
+            for u in self.units():
+                if u.get("data") == table and any(isinstance(e, dict) and e.get("field") == fld
+                                                  for e in (u.get("encoding") or {}).values()):
+                    out.append(f"unit:{u['path']}")
+        elif pool == "const:datum":
+            vals = {float(x["plotted"]) for x in matched or [] if "plotted" in x}
+            for u in self.units():
+                if any(isinstance(d, (int, float)) and float(d) in vals for d in (u.get("datum") or {}).values()):
+                    out.append(f"unit:{u['path']}")
+        elif pool == "text:spec":
+            vals = [x.get("plotted") for x in matched or []]
+            for t in self.texts():
+                if any(v is not None and _num_in_text(v, t.get("text", "")) for v in vals):
+                    out.append(text_id(t))
+        return sorted(set(out))
+
+    def run(self, q: RefQuery, **kw) -> ExecResult:
+        if self.exec_cache is not None:
+            return execute_cached(q, self.lf, self.exec_cache, self.dataset_fp, **kw)
+        return execute(q, self.lf, **kw)
+
+
+# ── chart-side conditions (traced) ────────────────────────────────────────────
+
+
+def chart_conditions(legacy: dict, comp: Compiler) -> tuple[list[Condition], list[Condition]]:
+    from ..values import Text, parse_expr
+    import polars as pl
+    filters, groups, seen = [], [], set()
+    for p in legacy.get("plotted") or []:
+        rec = p.get("lineage") or {}
+        lin = rec.get("lineage") or {}
+        for text in lin.get("filters") or []:
+            if text in seen:
+                continue
+            seen.add(text)
+            node = parse_expr(text, comp.cols)
+            if isinstance(node, Text):
+                continue
+            try:
+                filters.append(Condition(raw={"values": text}, role="filter", attr="chart", kind="filter",
+                                         pred=comp.predicate(node)))
+            except (Unsupported, pl.exceptions.PolarsError, KeyError, AttributeError):
+                continue
+        for k in rec.get("group_keys") or []:
+            snapped = comp.cols.snap(str(k))
+            if snapped in comp.schema and ("g", snapped) not in seen:
+                seen.add(("g", snapped))
+                groups.append(Condition(raw={"values": "each"}, role="partition-key", attr=snapped,
+                                        kind="group", group=(snapped, pl.col(snapped))))
+    return filters, groups
+
+
+# ── 1 + 3: qty.root and conditions ────────────────────────────────────────────
+
+
+def _refq(ctx: Context) -> RefQuery:
+    r = ctx.ref
+    models = r.get("qty.model")
+    return build_query(r.get("qty.root"), r.get("conditions") if isinstance(r.get("conditions"), list) else [],
+                       ctx.schema, [m.to_dict() for m in models] if isinstance(models, list) else None)
+
+
+def _lineage_records(legacy: dict) -> list[dict]:
+    out = []
+    for name, d in (legacy.get("datasets") or {}).items():
+        for col, rec in (d.get("columns") or {}).items():
+            lin = (rec or {}).get("lineage") or {}
+            out.append({"table": name, "column": col, "columns": [str(c) for c in lin.get("columns") or []],
+                        "agg": lin.get("agg"), "transform": [str(t) for t in lin.get("transform") or []],
+                        "filters": lin.get("filters") or [], "describe": lin.get("describe")})
+    return out
+
+
+def _table_rows(ctx: Context, table: str) -> list:
+    return ctx.evidence.tables().get(table) or []
+
+
+def _recover_association(ctx: Context, q: RefQuery, res: ExecResult) -> Optional[FieldVerdict]:
+    """Recompute an ASSOCIATION / SLOPE from two plotted columns whose lineage maps to the
+    reference columns (a scatter of the raw rows, or a fitted line)."""
+    from ..values import Func, parse_expr
+    node = parse_expr(q.root)
+    if not (isinstance(node, Func) and node.name.upper() in ("ASSOCIATION", "CORR", "SLOPE")):
+        return None
+    targets = {c.agg: c.value for c in res.cells if not c.derived and len(c.key) == 0}
+    if not targets:
+        return None
+    cols = [c.lower() for c in _root_columns(node)]
+    recs = _lineage_records(ctx.legacy)
+    by_table = defaultdict(list)
+    for r in recs:
+        if r["agg"] in (None, "", "none") and len(r["columns"]) == 1 and r["columns"][0].lower() in cols:
+            by_table[r["table"]].append(r)
+    import pandas as pd
+    for table, rs in by_table.items():
+        if len({r["columns"][0].lower() for r in rs}) < 2:
+            continue
+        rows = _table_rows(ctx, table)
+        if len(rows) < 3:
+            continue
+        df = pd.DataFrame(rows)
+        a = next(r for r in rs if r["columns"][0].lower() == cols[0])
+        b = next((r for r in rs if r["columns"][0].lower() == cols[-1] and r is not a), None)
+        if b is None or a["column"] not in df or b["column"] not in df:
+            continue
+        x, y = df[a["column"]].astype(float), df[b["column"]].astype(float)
+        got = {"PEARSON": x.corr(y, method="pearson"), "SPEARMAN": x.corr(y, method="spearman")}
+        if "OLS_SLOPE" in targets:
+            got["OLS_SLOPE"] = float(np.cov(y, x, ddof=1)[0, 1] / np.var(y, ddof=1)) if node.name.upper() == "SLOPE" else None
+        for reading, want in targets.items():
+            v = got.get(reading)
+            if v is None or not math.isfinite(v):
+                continue
+            exact = abs(v - want) <= 1e-6 * max(abs(want), 1e-12)
+            approx = abs(v - want) <= 0.02
+            if exact or approx:
+                w = Witness("recompute", {"table": table, "columns": [a["column"], b["column"]],
+                                          "reading": reading, "recomputed": v, "reference": want,
+                                          "rows": len(rows), "exact": exact})
+                pa, pb = f"data:{table}:{a['column']}", f"data:{table}:{b['column']}"
+                st = {ctx.lineage(pa), ctx.lineage(pb)}
+                pool = pa if ctx.lineage(pa) != "computed" else pb      # the weaker column decides
+                if "literal" in st:
+                    pool = pa if ctx.lineage(pa) == "literal" else pb
+                v = _gate(ctx, "qty.root", "realized_recoverable", w, pool, _grade(q, reading))
+                return FieldVerdict(v.field_id, v.outcome, Witness(v.witness.kind, {
+                    **v.witness.data, "elements": sorted(set(ctx.pool_elements(pa) + ctx.pool_elements(pb)))}),
+                    v.reason, v.detail) if v.witness else v
+    return None
+
+
+def _root_columns(node) -> list[str]:
+    from .executor import _columns
+    return _columns(node)
+
+
+def _depicted_witness(ctx: Context, q: RefQuery) -> Optional[Witness]:
+    """A plotted field derives from the depicted root's columns (and transforms)."""
+    want = {c.lower() for c in q.depicted["columns"]}
+    funcs = {f.upper() for f in re.findall(r"([A-Za-z_][\w]*)\(", q.depicted["text"])} - \
+        {"DISTRIBUTION", "FUNCTION", "VALUES"}
+    for p in ctx.legacy.get("plotted") or []:
+        lin = ((p.get("lineage") or {}).get("lineage") or {})
+        pcols = {str(c).lower() for c in lin.get("columns") or []}
+        ptrans = {str(t).upper().split("(")[0].strip("[") for t in lin.get("transform") or []}
+        if want and want <= pcols | _sibling_columns(ctx, p) and (not funcs or funcs <= ptrans | {"STANDARDIZE"}):
+            return Witness("lineage", {"plotted": p.get("field"), "table": p.get("data"),
+                                       "lineage": lin.get("describe"), "columns": sorted(want)})
+    return None
+
+
+def _sibling_columns(ctx: Context, plotted: dict) -> set:
+    """Columns of the other plotted fields in the same table (a scatter's x and y)."""
+    out = set()
+    for p in ctx.legacy.get("plotted") or []:
+        if p.get("data") == plotted.get("data"):
+            lin = ((p.get("lineage") or {}).get("lineage") or {})
+            out |= {str(c).lower() for c in lin.get("columns") or []}
+    return out
+
+
+def _alternative_roots(ctx: Context, q: RefQuery) -> list[str]:
+    """Roots the chart's traced lineage suggests (same columns, a different aggregate)."""
+    from ..values import Func, parse_expr
+    node = parse_expr(q.root)
+    ref_agg = node.name.upper() if isinstance(node, Func) else None
+    cols = {c.lower() for c in _root_columns(node)}
+    out = []
+    for r in _lineage_records(ctx.legacy):
+        agg = str(r["agg"] or "").upper()
+        if agg in ("MEDIAN", "MEAN", "SUM", "MIN", "MAX") and agg != ref_agg and \
+                cols and {c.lower() for c in r["columns"]} == cols and len(cols) == 1:
+            alt = f"{agg}({next(iter(r['columns']))})"
+            if alt not in out:
+                out.append(alt)
+    return out[:4]
+
+
+def _gate(ctx: Context, field_id: str, outcome: str, witness: Witness, pool: str, detail: str = "",
+          matched: Optional[list] = None) -> FieldVerdict:
+    """Lineage gate for value-match verdicts (rev. 2, A4): a matched *shown* value must
+    trace to a computation on the data. ``literal`` → ``asserted_unsupported``;
+    ``unknown`` → ``abstain(lineage_unknown)``."""
+    status = ctx.lineage(pool)
+    data = {**witness.data, "lineage": status, "elements": ctx.value_elements(pool, matched)}
+    w = Witness(witness.kind, data)
+    if status == "computed":
+        return FieldVerdict(field_id, outcome, w, detail=detail)
+    if status == "literal":
+        return FieldVerdict(field_id, "asserted_unsupported", w,
+                            detail=f"matched value is a literal in the script ({outcome} otherwise)")
+    return abstain(field_id, "lineage_unknown", f"pool {pool}: no traced lineage ({outcome} otherwise)")
+
+
+def _pick(*verdicts: Optional[FieldVerdict]) -> Optional[FieldVerdict]:
+    """Highest-precedence verdict among candidates (rev. 2 order)."""
+    cands = [v for v in verdicts if v is not None]
+    if not cands:
+        return None
+    return min(cands, key=lambda v: PRECEDENCE.index(v.outcome) if v.outcome in PRECEDENCE else len(PRECEDENCE))
+
+
+def check_root_and_conditions(ctx: Context) -> list[FieldVerdict]:
+    r = ctx.ref
+    out: dict[str, FieldVerdict] = {}
+    for f in ("qty.root", "conditions"):
+        if f in r.issues:
+            out[f] = abstain(f, "reference_invalid", r.issues[f])
+    if "qty.root" in out:
+        return list(out.values()) + ([] if "conditions" in out else [abstain("conditions", "reference_invalid",
+                                                                                 "root not executable")])
+    try:
+        q = _refq(ctx)
+    except Unsupported as e:
+        return [abstain("qty.root", e.code, e.detail),
+                out.get("conditions") or abstain("conditions", e.code, "root not executable")]
+    unsupported = list(q.unsupported)
+    pending = sorted({c.reason for c in unsupported if c.reason.startswith("pending_codebook")})
+
+    # depicted roots: recoverability by lineage (lineage implies computed)
+    if q.depicted is not None and not (q.arms and q.arms.agg_arms):
+        w = _depicted_witness(ctx, q)
+        root = FieldVerdict("qty.root", "realized_recoverable", w, detail="depicted root") if w else \
+            abstain("qty.root", "depicted_not_found", f"no plotted field derives from {q.depicted['text']}")
+        cond = out.get("conditions") or abstain("conditions", "depicted_root", "no reference values to match")
+        return [root, cond]
+
+    if ctx.repro == "irreproducible":
+        reason = "irreproducible_spec"
+        return [abstain("qty.root", reason, (ctx.facts.get("reproducibility") or {}).get("detail", "")),
+                out.get("conditions") or abstain("conditions", reason)]
+
+    pools = ctx.pools
+    ref_res = ctx.run(q)
+    if ref_res.status == "unexecutable":
+        return [abstain("qty.root", ref_res.reason, ref_res.detail),
+                out.get("conditions") or abstain("conditions", ref_res.reason, ref_res.detail)]
+    ref_m = match_result(ref_res, pools)
+
+    comp = Compiler(ctx.schema)
+    c_filters, c_groups = chart_conditions(ctx.legacy, comp)
+    configs: list[tuple[str, dict]] = []
+    for i, f in enumerate(q.filters):
+        configs.append((f"drop filter {f.describe()}", {"filters": [g for j, g in enumerate(q.filters) if j != i]}))
+    if len(q.filters) > 1:
+        configs.append(("drop all filters", {"filters": []}))
+    if q.groups:
+        configs.append(("pool groups", {"groups": []}))
+    if q.arms:
+        configs.append(("pool arms", {"use_arms": False}))
+    if c_filters:
+        configs.append(("reference + chart filters", {"filters": q.filters + c_filters}))
+    if c_groups:
+        configs.append((FINER, {"groups": q.groups + c_groups}))
+    if c_filters or c_groups:
+        configs.append(("chart analysis set", {"filters": c_filters, "groups": c_groups, "use_arms": False}))
+    for i, f in enumerate(q.filters):
+        comp_f = Condition(raw=f.raw, role="filter", attr=f.attr, kind="filter", pred=~f.pred)
+        configs.append((f"complement of {f.describe()}",
+                        {"filters": [g if j != i else comp_f for j, g in enumerate(q.filters)]}))
+
+    def root_witness(m: dict, config: str) -> Witness:
+        return Witness("value_match", {"config": config, "query": q.describe(), **{k: m[k] for k in (
+            "pool", "reading", "contrast", "hits", "n", "tail", "p", "coverage", "matched", "orientations")}})
+
+    def relax_witness(label: str, m: dict, explanation: str, **extra) -> Witness:
+        return Witness("relaxation", {"relaxation": label, "explanation": explanation,
+                                      "match": {k: m[k] for k in ("pool", "hits", "n", "tail", "coverage")}, **extra})
+
+    # 1. root shown under the reference analysis set
+    if ref_m is not None:
+        root = _gate(ctx, "qty.root", "realized_asserted", root_witness(ref_m, "reference"), ref_m["pool"],
+                     _grade(q, ref_m["reading"]), ref_m["matched"])
+        # (a chart that also plots the complement or other groups shows context; that is not a contradiction)
+        if "conditions" in out:
+            cond = out["conditions"]
+        elif not ref_m["full"]:
+            cond = _relaxed_conditions(ctx, q, configs, pools, ref_m, pending, unsupported, relax_witness)
+        elif pending:
+            cond = abstain("conditions", pending[0], "; ".join(f"{c.describe()}" for c in unsupported))
+        elif unsupported:
+            cond = abstain("conditions", "unexecuted_conditions",
+                           "; ".join(f"{c.describe()} ({c.reason})" for c in unsupported))
+        else:
+            cond = _gate(ctx, "conditions", "realized_asserted", Witness("value_match", {
+                "config": "reference", "explanation": "the reference analysis set reproduces the plotted values",
+                "pool": ref_m["pool"], "hits": ref_m["hits"], "n": ref_m["n"], "tail": ref_m["tail"]}),
+                ref_m["pool"], matched=ref_m["matched"])
+        return [root, cond]
+
+    # 2. root shown under a relaxed analysis set
+    for label, kw in configs:
+        m = match_result(ctx.run(q, **kw), pools)
+        if m is None:
+            continue
+        root = _gate(ctx, "qty.root", "realized_asserted", root_witness(m, label), m["pool"],
+                     _grade(q, m["reading"]), m["matched"])
+        if "conditions" in out:
+            cond = out["conditions"]
+        elif pending or unsupported:
+            cond = abstain("conditions", pending[0] if pending else "unexecuted_conditions",
+                           f"matched under '{label}', but some conditions were not executed")
+        elif label == FINER:
+            cond = abstain("conditions", "chart_finer_partition",
+                           "the chart stratifies the reference analysis set further; its pooled values are not shown")
+        else:
+            cond = _gate(ctx, "conditions", "contradicted",
+                         relax_witness(label, m, f"values only match under '{label}'"), m["pool"],
+                         matched=m["matched"])
+        return [root, cond]
+
+    # 3. not shown: recoverable from plotted rows, contradicted by an alternative root, or
+    #    computed by the script but never shown; precedence decides
+    recov = _recover_association(ctx, q, ref_res)
+    contra = None
+    for alt in _alternative_roots(ctx, q):
+        try:
+            qa = build_query(alt, ctx.ref.get("conditions") if isinstance(ctx.ref.get("conditions"), list) else [],
+                             ctx.schema)
+        except Unsupported:
+            continue
+        m = match_result(ctx.run(qa), pools)
+        if m is not None:
+            contra = _gate(ctx, "qty.root", "contradicted", Witness("value_match", {
+                "alternative_root": alt, "reference_root": q.root, "pool": m["pool"], "hits": m["hits"],
+                "n": m["n"], "tail": m["tail"], "matched": m["matched"]}), m["pool"], matched=m["matched"])
+            break
+    hidden = None
+    cpools = ctx.computed_pools
+    if cpools:
+        m = match_result(ref_res, cpools)
+        if m is not None:
+            fam = (ctx.facts.get("computed") or {}).get("families", {}).get(m["pool"], {})
+            hidden = FieldVerdict("qty.root", "computed_not_shown", Witness("computed", {
+                "explanation": "the script computed the reference value, but it is not in the chart",
+                "family": m["pool"], "line": fam.get("line"), "describe": fam.get("describe"),
+                "hits": m["hits"], "n": m["n"], "tail": m["tail"], "matched": m["matched"],
+                "elements": [f"computed:{fam.get('line')}"]}))
+    best = _pick(contra, recov, hidden)
+    if best is not None:
+        cond_reason = {"contradicted": "root_contradicted", "realized_recoverable": "recovered_only",
+                       "computed_not_shown": "root_not_shown"}.get(best.outcome, "root_not_shown")
+        return [best, out.get("conditions") or abstain("conditions", cond_reason, "reference values not shown")]
+
+    reason = pending[0] if pending else "unexecuted_conditions" if unsupported else \
+        "sampled_trace" if ctx.repro == "sampled" and not pools else "no_match"
+    return [abstain("qty.root", reason, "reference values not found in any pool"),
+            out.get("conditions") or abstain("conditions", reason, "root not realised; conditions undetermined")]
+
+
+def _relaxed_conditions(ctx, q, configs, pools, ref_m, pending, unsupported, relax_witness) -> FieldVerdict:
+    """Root partially matched under the reference: does a relaxation match fully?"""
+    for label, kw in configs:
+        m = match_result(ctx.run(q, **kw), pools)
+        if m is not None and m["full"] and m["coverage"] > ref_m["coverage"]:
+            if pending or unsupported:
+                return abstain("conditions", pending[0] if pending else "unexecuted_conditions",
+                               f"relaxation '{label}' matches, but some conditions were not executed")
+            if label == FINER:
+                return abstain("conditions", "chart_finer_partition",
+                               "the chart stratifies the reference analysis set further")
+            return _gate(ctx, "conditions", "contradicted", relax_witness(
+                label, m, f"'{label}' reproduces more plotted values than the reference",
+                reference_coverage=ref_m["coverage"]), m["pool"], matched=m["matched"])
+    return abstain("conditions", "partial_match", f"reference cells partly plotted ({ref_m['hits']}/{ref_m['n']})")
+
+
+def _grade(q: RefQuery, reading: str) -> str:
+    """Association hierarchy: association → monotone / linear → specific measure."""
+    if reading == "SPEARMAN":
+        return "monotone (spearman)"
+    if reading == "PEARSON":
+        return "linear (pearson)"
+    if reading == "OLS_SLOPE":
+        return "specific (slope)"
+    return reading
+
+
+# ── 2: qty.model ──────────────────────────────────────────────────────────────
+
+
+def _call_columns(call: dict) -> set:
+    cols = {str(c).lower() for c in call.get("columns") or []}
+    for a in call.get("args") or []:
+        cols |= {m.lower() for m in re.findall(r"[A-Za-z_][\w]*", str(a))}
+    return cols
+
+
+def _model_vars(m: Model) -> set:
+    out = set()
+    for v in list(m.outcome) + list(m.predictors):
+        if v == THORN.text:
+            continue
+        out |= {t.lower() for t in re.findall(r"[A-Za-z_][\w]*", str(v))
+                if t.upper() not in ("LOG1P", "MEDIAN", "STANDARDIZE", "P", "PROPORTION")}
+    return out
+
+
+def call_id(c: dict) -> str:
+    return f"call:{c.get('name')}@L{c.get('line')}"
+
+
+def _call_shown(ctx: Context, call: dict) -> Optional[bool]:
+    """Did the call's outputs reach the chart (D1)? True / False, or None when undeterminable
+    (no computed pool: the trace ran on a row sample)."""
+    name = str(call.get("name") or "").split(".")[-1].lower()
+    for p in ctx.legacy.get("plotted") or []:
+        lin = ((p.get("lineage") or {}).get("lineage") or {})
+        if lin.get("kind") in ("model", "test") and (not name or name in str(lin).lower()):
+            return True
+    fams = (ctx.facts.get("computed") or {}).get("families") or {}
+    cp = ctx.computed_pools
+    if not cp:
+        return None
+    mine = [pid for pid, f in fams.items() if f.get("kind") in ("model", "test") and
+            (f.get("line") == call.get("line") or (name and name in str(f.get("describe", "")).lower()))]
+    shown = [p for pid, p in ctx.pools.items()]
+    for pid in mine:
+        vals = cp.get(pid, {}).get("values")
+        if vals is None:
+            continue
+        for v in vals[:200]:
+            if any(locate(p, float(v)) is not None for p in shown):
+                return True
+    return False
+
+
+def _call_witness(ctx: Context, c: dict, **data) -> Witness:
+    return Witness("call", {"call": c["name"], "module": c.get("module"), "family": c.get("family"),
+                            "line": c.get("line"), **data, "elements": [call_id(c)]})
+
+
+def check_model(ctx: Context) -> FieldVerdict:
+    f = "qty.model"
+    ref = ctx.ref.get(f)
+    if f in ctx.ref.issues:
+        return abstain(f, "reference_invalid", ctx.ref.issues[f])
+    fam_calls = [c for c in ctx.facts.get("calls") or [] if c.get("family")]
+    if ctx.legacy.get("render_failed"):
+        return abstain(f, "render_failed")
+    if ref is EMPTY or ref == []:
+        if not fam_calls:
+            return FieldVerdict(f, "realized_asserted", Witness("search", {
+                "explanation": "complete trace, no model or test calls",
+                "calls": [c["name"] for c in ctx.facts.get("calls") or []]}))
+        # a test / model the reference does not name is an addition (phase 4b), not drift
+        return abstain(f, "calls_added", ", ".join(sorted({c["name"] for c in fam_calls})))
+    if is_open(ref):
+        return abstain(f, "open_slot")
+    if not isinstance(ref, list):
+        return abstain(f, "reference_invalid", str(ref))
+    if not fam_calls:
+        return abstain(f, "no_traced_model_call", "the model may be computed without a traced library call")
+    verdicts = []
+    for m in ref:
+        same = [c for c in fam_calls if c["family"] == m.family]
+        info = family_info(m.family) or {}
+        if same:
+            want = _model_vars(m)
+            hit = next((c for c in same if not want or want <= _call_columns(c)), None)
+            c = hit or same[0]
+            shown = _call_shown(ctx, c)
+            outcome = {True: "realized_asserted", False: "computed_not_shown", None: "abstain"}[shown]
+            verdicts.append((outcome, _call_witness(
+                ctx, c, variables=sorted(want), variables_traced=sorted(_call_columns(c))[:12],
+                variables_matched=hit is not None, compare_as_set=info.get("structure") == "symmetric",
+                shown=shown)))
+            continue
+        rivals = [c for c in fam_calls if structure(c["family"]) == structure(m.family)]
+        if rivals:
+            c = rivals[0]
+            verdicts.append(("contradicted", _call_witness(
+                ctx, c, explanation=f"same structure ({structure(m.family)}), different family",
+                reference_family=m.family)))
+        else:
+            verdicts.append(("missing", None))
+    for o in PRECEDENCE:
+        hits = [w for oo, w in verdicts if oo == o]
+        if hits and (o == "contradicted" or all(oo == o for oo, _ in verdicts)):
+            w = hits[0] if len(hits) == 1 else Witness("call", {"models": [w.data for w in hits],
+                                                                "elements": sorted({e for w in hits for e in w.data["elements"]})})
+            return FieldVerdict(f, o, w)
+    if any(o == "abstain" for o, _ in verdicts):
+        return abstain(f, "shown_undetermined", "sampled trace: cannot tell whether the model output is shown")
+    if any(o == "missing" for o, _ in verdicts):
+        return abstain(f, "family_not_traced", "some reference models have no traced call of their family")
+    return abstain(f, "mixed_model_outcomes", "; ".join(o for o, _ in verdicts))
+
+
+# ── 4: uncertainty ────────────────────────────────────────────────────────────
+
+_P_TEXT = re.compile(r"\bp\s*[=<>≤]|p-value|\bα\b|alpha", re.I)
+_IC_TEXT = re.compile(r"\b(BIC|AIC|WAIC|LOO)\b")
+_POST_TEXT = re.compile(r"posterior|credible", re.I)
+_CI_TEXT = re.compile(r"\bCI\b|confidence|interval|bootstrap", re.I)
+
+
+def _unit_fields_status(ctx: Context, units: list[dict]) -> str:
+    sts = set()
+    for u in units:
+        for e in (u.get("encoding") or {}).values():
+            if isinstance(e, dict) and e.get("field") and u.get("data"):
+                sts.add(ctx.lineage(f"data:{u['data']}:{e['field']}"))
+    if not sts:
+        return "computed" if units else "unknown"       # datum-only bands carry no data lineage
+    return "computed" if "computed" in sts else "literal" if sts == {"literal"} else "unknown"
+
+
+def uncertainty_evidence(ctx: Context) -> dict:
+    """Shown evidence from the stored chart only (D1); computed evidence from the trace."""
+    units = ctx.units()
+    texts = " ".join(str(t.get("text", "")) for t in ctx.texts())
+    interval = [u for u in units if u.get("role") == "interval" or u.get("mark") in ("errorbar", "errorband")]
+    dist = [u for u in units if u.get("role") == "distribution" or u.get("mark") == "boxplot"]
+    calls = ctx.facts.get("calls") or []
+    shown = {
+        "interval_units": [u["path"] for u in interval],
+        "distribution_units": [u["path"] for u in dist],
+        "p_value_text": bool(_P_TEXT.search(texts)),
+        "information_criterion": sorted(set(_IC_TEXT.findall(texts))),
+        "posterior_text": bool(_POST_TEXT.search(texts)),
+        "interval_text": bool(_CI_TEXT.search(texts)),
+    }
+    computed = {
+        "interval_calls": [c["name"] for c in calls if c.get("interval")],
+        "test_calls": [c["name"] for c in calls if c.get("family") and (family_info(c["family"]) or {}).get("kind") == "test"],
+        "model_calls": [c["name"] for c in calls if c.get("family") and (family_info(c["family"]) or {}).get("kind") == "model"],
+        "resampling": bool(ctx.legacy.get("resampling")),
+    }
+    forms_shown = set()
+    if interval or shown["interval_text"]:
+        forms_shown.add("interval")
+    if shown["p_value_text"]:
+        forms_shown.add("p-value")
+    if shown["information_criterion"]:
+        forms_shown.add("information criterion")
+    if shown["posterior_text"]:
+        forms_shown.add("probability")
+    if dist:
+        forms_shown.add("distribution")
+    forms_computed = set()
+    if computed["interval_calls"] or computed["resampling"]:
+        forms_computed.add("interval")
+    if computed["test_calls"]:
+        forms_computed.add("p-value")
+    elements = [f"unit:{p}" for p in shown["interval_units"] + shown["distribution_units"]]
+    elements += [text_id(t) for t in ctx.texts() if _P_TEXT.search(str(t.get("text", ""))) or
+                 _IC_TEXT.search(str(t.get("text", ""))) or _POST_TEXT.search(str(t.get("text", "")))]
+    return {"shown": shown, "computed": computed, "forms_shown": sorted(forms_shown),
+            "forms_computed": sorted(forms_computed), "lineage": _unit_fields_status(ctx, interval),
+            "elements": sorted(set(elements))}
+
+
+def _uncertainty_values(ref: Any) -> set:
+    return {x.strip() for x in str(ref).split(",") if x.strip() and x.strip() != UNDERSPECIFIED.text}
+
+
+def check_uncertainty(ctx: Context) -> list[FieldVerdict]:
+    out = []
+    ev = uncertainty_evidence(ctx)
+    for f in UNCERTAINTY_FIELDS:
+        ref = ctx.ref.get(f)
+        if f in ctx.ref.issues:
+            out.append(abstain(f, "reference_invalid", ctx.ref.issues[f]))
+        elif ctx.ref.hyp_id in F17_HYPOTHESES:
+            # TODO(F17): data spread vs uncertainty is undecided in the codebook
+            out.append(abstain(f, "pending_codebook:F17", "data spread vs uncertainty is undecided"))
+        elif isinstance(ref, str) and re.search(r"tail|sided", ref, re.I):
+            # TODO(CB-12): sidedness / direction
+            out.append(abstain(f, "pending_codebook:CB-12", f"sidedness ({ref})"))
+        elif ref is NA or ref is None:
+            out.append(abstain(f, "reference_not_applicable"))
+        elif is_open(ref):
+            out.append(abstain(f, "open_slot", "see the slot row"))
+        elif _uncertainty_values(ref) <= {"none"}:
+            # shown uncertainty where the reference says none is an addition (phase 4b), not drift
+            out.append(abstain(f, "reference_none"))
+        else:
+            out.append(_uncertainty_field(ctx, f, _uncertainty_values(ref), ev))
+    return out
+
+
+def _uncertainty_field(ctx: Context, f: str, values: set, ev: dict) -> FieldVerdict:
+    sh, co = ev["shown"], ev["computed"]
+    w = lambda **extra: Witness("search", {**sh, **co, **extra, "lineage": ev["lineage"], "elements": ev["elements"]})
+    shown_any = bool(ev["forms_shown"])
+    computed_any = bool(co["interval_calls"] or co["test_calls"] or co["model_calls"] or co["resampling"])
+
+    def gated(outcome: str, wit: Witness) -> FieldVerdict:
+        if outcome != "realized_asserted" or not sh["interval_units"] or ev["lineage"] == "computed":
+            return FieldVerdict(f, outcome, wit)
+        if ev["lineage"] == "literal":
+            return FieldVerdict(f, "asserted_unsupported", wit, detail="interval bounds are script literals")
+        return abstain(f, "lineage_unknown", "interval bounds have no traced lineage")
+
+    if not shown_any and not computed_any:
+        return FieldVerdict(f, "unencoded", w(explanation="no uncertainty in the chart or the trace"))
+    if f == "qty.uncertainty.type":
+        modeled = "modeled" in values and bool(co["model_calls"] or co["test_calls"])
+        derived = "derived" in values and bool(co["resampling"] or co["interval_calls"])
+        if not (modeled or derived):
+            return abstain(f, "type_not_confirmed", f"reference {sorted(values)}")
+        if shown_any:
+            return gated("realized_asserted", w(type=sorted(values)))
+        return FieldVerdict(f, "computed_not_shown", w(type=sorted(values)))
+    if f == "qty.uncertainty.form":
+        if values & set(ev["forms_shown"]):
+            return gated("realized_asserted", w(forms=sorted(values & set(ev["forms_shown"]))))
+        if values & set(ev["forms_computed"]):
+            return FieldVerdict(f, "computed_not_shown", w(forms=sorted(values & set(ev["forms_computed"]))))
+        return abstain(f, "form_not_confirmed", f"reference {sorted(values)}, shown {ev['forms_shown']}")
+    if f == "qty.uncertainty.value":
+        tokens = [t.lower() for v in values for t in re.findall(r"[A-Za-z]{3,}|\d+%?", v)]
+        texts = " ".join(str(t.get("text", "")) for t in ctx.texts()).lower()
+        blob = " ".join(map(str, co["test_calls"] + co["model_calls"] + co["interval_calls"])).lower()
+        if tokens and any(t in texts for t in tokens):
+            return gated("realized_asserted", w(value=sorted(values)))
+        if tokens and any(t in blob for t in tokens):
+            return FieldVerdict(f, "computed_not_shown", w(value=sorted(values)))
+        return abstain(f, "value_not_confirmed")
+    return abstain(f, "no_check_implemented", "propagation is not observable in the chart")
+
+
+# ── 5: ref.value and comparator ───────────────────────────────────────────────
+
+
+def stated_claims(ctx: Context) -> list[dict]:
+    """``<op> <number>`` claims in the stored chart's titles / text marks (D1: printed output
+    never counts)."""
+    out, seen = [], set()
+    for t in ctx.texts():
+        text = str(t.get("text", ""))
+        for op, num in _CLAIM.findall(text):
+            op = _CLAIM_CANON.get(op, op)
+            key = (op, float(num), text)
+            if key not in seen:
+                seen.add(key)
+                out.append({"op": op, "value": float(num), "text": text[:200], "element": text_id(t),
+                            "lineage": "literal" if _contains_literal(ctx, float(num)) else "computed-or-unknown"})
+    return out
+
+
+def _contains_literal(ctx: Context, v: float) -> bool:
+    return any(abs(v - x) <= 1e-9 * max(abs(v), 1.0) for x in ctx.facts.get("code_literals") or [])
+
+
+def reference_rules(ctx: Context) -> list[dict]:
+    """Constant positions of reference-role rules in the stored chart."""
+    out = []
+    for u in ctx.units():
+        if u.get("role") not in ("reference", "reference-series"):
+            continue
+        for ch, d in (u.get("datum") or {}).items():
+            if isinstance(d, (int, float)) and not isinstance(d, bool):
+                out.append({"value": float(d), "unit": u["path"], "channel": ch, "source": "datum"})
+        for ch, e in (u.get("encoding") or {}).items():
+            if isinstance(e, dict) and e.get("field") and u.get("data") and ch in ("x", "y"):
+                vals = (ctx.pools.get(f"data:{u['data']}:{e['field']}") or {}).get("values")
+                if vals is not None and 0 < len(set(map(float, vals))) <= 3:
+                    for v in sorted(set(map(float, vals))):
+                        out.append({"value": v, "unit": u["path"], "channel": ch, "source": "data",
+                                    "lineage": ctx.lineage(f"data:{u['data']}:{e['field']}")})
+    return out
+
+
+def _orientation_reversed(ctx: Context, code: Optional[str]) -> bool:
+    from ..orientation import nl_order
+    if not code:
+        return False
+    return reversed_orders(nl_order(ctx.ref.to_json()), vis_order(code, ctx.ref.get("ref.value")))
+
+
+def check_reference(ctx: Context, code: Optional[str] = None) -> list[FieldVerdict]:
+    """ref.value / comparator: realized only by an explicit witness (a stated claim, or a
+    reference rule at the value). Exempt from the lineage gate (project decision): a
+    threshold necessarily comes from the hypothesis; its lineage is recorded."""
+    out = []
+    k = ctx.ref.get("ref.value")
+    cmp_ = ctx.ref.get("comparator")
+    claims = stated_claims(ctx)
+    rev = _orientation_reversed(ctx, code)
+    rules = reference_rules(ctx)
+    search = Witness("search", {"explanation": "no stated claim or reference rule in the chart",
+                                "claims": claims[:6], "rules": rules[:6]})
+
+    def eq(a, b):
+        return abs(a - b) <= 1e-9 * max(abs(a), abs(b), 1.0)
+
+    f = "ref.value"
+    if f in ctx.ref.issues:
+        out.append(abstain(f, "reference_invalid", ctx.ref.issues[f]))
+    elif is_open(k):
+        out.append(abstain(f, "open_slot", "see the slot row"))
+    elif isinstance(k, (int, float)) and not isinstance(k, bool):
+        targets = [(float(k), False)] + ([(-float(k), True)] if rev else [])
+        c_hits = [(c, refl) for c in claims for t, refl in targets if eq(c["value"], t)]
+        r_hits = [(r, refl, s) for r in rules for t, refl in targets for s in SCALES if eq(r["value"], t * s)]
+        t_hits = [text_id(t) for t in ctx.texts() for tv, _ in targets if _num_in_text(tv, t.get("text", ""))]
+        if c_hits or r_hits:
+            hit = {"claim": c_hits[0][0], "reflected": c_hits[0][1]} if c_hits else \
+                {"rule": r_hits[0][0], "reflected": r_hits[0][1], "scale": r_hits[0][2]}
+            hit["elements"] = sorted({c["element"] for c, _ in c_hits} | {f"unit:{r['unit']}" for r, _, _ in r_hits}
+                                     | set(t_hits if r_hits else []))
+            out.append(FieldVerdict(f, "realized_asserted", Witness("claim", hit)))
+        elif len(claims) == 1 and claims[0]["op"] in ("<", "<=", ">", ">=") and claims[0]["value"] != 0:
+            out.append(FieldVerdict(f, "contradicted", Witness("claim", {
+                "explanation": "the chart states a different threshold", "claim": claims[0], "reference": k,
+                "reflected_allowed": rev, "elements": [claims[0]["element"]]})))
+        else:
+            out.append(FieldVerdict(f, "unencoded", search))
+    elif k is NA:
+        out.append(abstain(f, "reference_not_applicable"))
+    else:
+        out.append(abstain(f, "non_numeric_reference", str(k)))
+
+    f = "comparator"
+    if f in ctx.ref.issues:
+        out.append(abstain(f, "reference_invalid", ctx.ref.issues[f]))
+    elif is_open(cmp_):
+        out.append(abstain(f, "open_slot", "see the slot row"))
+    elif isinstance(cmp_, str) and cmp_ in _MIRROR:
+        num = float(k) if isinstance(k, (int, float)) and not isinstance(k, bool) else None
+        ok = [c for c in claims if (num is None or eq(c["value"], num)) and c["op"] == cmp_]
+        ok += [c for c in claims if rev and (num is None or eq(c["value"], -num)) and c["op"] == _MIRROR[cmp_]]
+        if ok:
+            out.append(FieldVerdict(f, "realized_asserted", Witness("claim", {
+                "claim": ok[0], "reflected": ok[0]["op"] != cmp_, "elements": [ok[0]["element"]]})))
+        else:
+            same_value = [c for c in claims if num is not None and (eq(c["value"], num) or (rev and eq(c["value"], -num)))]
+            if same_value:
+                out.append(FieldVerdict(f, "contradicted", Witness("claim", {
+                    "explanation": "the chart states a different comparator for the reference value",
+                    "claim": same_value[0], "reference": cmp_, "elements": [same_value[0]["element"]]})))
+            else:
+                out.append(FieldVerdict(f, "unencoded", search))
+    else:
+        out.append(abstain(f, "reference_not_applicable" if cmp_ in (NA, None) else "non_standard_comparator",
+                           str(cmp_)))
+    return out
+
+
+# ── entry point ───────────────────────────────────────────────────────────────
+
+
+def verify(facts: dict, evidence, reference: Reference, lf, schema: dict, *, code: Optional[str] = None,
+           exec_cache=None, dataset_fp: str = "") -> list[FieldVerdict]:
+    """One verdict per verified field and per open slot for one (artifact, reference) pair."""
+    from .specialize import detect_slots
+
+    ctx = Context(facts, evidence, reference, lf, schema, exec_cache, dataset_fp)
+    if facts.get("error"):
+        return [abstain(f, "no_artifact", facts["error"]) for f in VERIFIED_FIELDS]
+    if "_parse" in reference.issues:
+        return [abstain(f, "reference_invalid", reference.issues["_parse"]) for f in VERIFIED_FIELDS]
+    verdicts: list[FieldVerdict] = []
+    try:
+        verdicts += check_root_and_conditions(ctx)
+    except Exception as e:                                # a verifier bug must not hide other fields
+        verdicts += [abstain("qty.root", "verifier_error", repr(e)[:200]),
+                     abstain("conditions", "verifier_error", repr(e)[:200])]
+    for name, fn in (("qty.model", lambda: [check_model(ctx)]), ("qty.uncertainty", lambda: check_uncertainty(ctx)),
+                     ("ref.value", lambda: check_reference(ctx, code)), ("slot", lambda: detect_slots(ctx))):
+        try:
+            verdicts += fn()
+        except Exception as e:
+            verdicts.append(abstain(f"verifier:{name}", "verifier_error", repr(e)[:200]))
+    return verdicts

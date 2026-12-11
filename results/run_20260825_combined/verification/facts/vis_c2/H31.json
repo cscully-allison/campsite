@@ -1,0 +1,1296 @@
+{
+ "calls": [],
+ "code_literals": [
+  -650.0,
+  -380.0,
+  -300.0,
+  -270.0,
+  -100.0,
+  -14.0,
+  -12.0,
+  -10.0,
+  -5.0,
+  -4.0,
+  -3.0,
+  -2.0,
+  -1.5,
+  -1.0,
+  -0.999,
+  -0.99,
+  -0.75,
+  -0.5,
+  -0.25,
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  0.99,
+  0.999,
+  1.0,
+  1.5,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  10.0,
+  12.0,
+  14.0,
+  100.0,
+  270.0,
+  300.0,
+  380.0,
+  650.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:MAX(queue_wait)@L14": {
+    "agg": "MAX",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "MAX(queue_wait)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 14,
+    "n": 1
+   },
+   "computed:1:aggregate:MIN(?) WHERE survival > 0@L77": {
+    "agg": "MIN",
+    "columns": [],
+    "describe": "MIN(?) WHERE survival > 0",
+    "filters": [
+     "survival > 0"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 77,
+    "n": 1
+   },
+   "computed:2:aggregate:PERCENTILE(queue_wait, 0.25)@L11": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "PERCENTILE(queue_wait, 0.25)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 11,
+    "n": 1
+   },
+   "computed:3:aggregate:PERCENTILE(queue_wait, 0.5)@L12": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "PERCENTILE(queue_wait, 0.5)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 12,
+    "n": 1
+   },
+   "computed:4:aggregate:PERCENTILE(queue_wait, 0.75)@L13": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "PERCENTILE(queue_wait, 0.75)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 13,
+    "n": 1
+   },
+   "computed:5:aggregate:PERCENTILE(queue_wait, 0.99)@L15": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "PERCENTILE(queue_wait, 0.99)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 15,
+    "n": 1
+   },
+   "computed:6:aggregate:PERCENTILE(queue_wait, 0.999)@L16": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "PERCENTILE(queue_wait, 0.999)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 16,
+    "n": 1
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "f70aa40c3caa72fe28785767c44ef80b47cb5f04a2d068e2444158d9a89b68be",
+  "spec": "0cab492443f241371675833e31b302bd119a223222edf62e42850b331a5f05c7",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H31",
+ "legacy": {
+  "datasets": {
+   "data-6fae929f432bcb60b35b3d0de8113ce6": {
+    "chart_line": 56,
+    "columns": {
+     "kind": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "kind"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "x": {
+      "coverage": 0.167,
+      "group_keys": [],
+      "group_values": [],
+      "line": 11,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "PERCENTILE(queue_wait, 0.25)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 0.25,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 6
+   },
+   "data-a6e711e65e759aa8e524505fa1173505": {
+    "chart_line": 81,
+    "columns": {
+     "text": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "text"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "x": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [1.5]",
+       "kind": "literal",
+       "values": [
+        1.5
+       ]
+      },
+      "method": "literal"
+     },
+     "y": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 77,
+      "lineage": {
+       "agg": "MIN",
+       "columns": [],
+       "describe": "MIN(?) WHERE survival > 0",
+       "filters": [
+        "survival > 0"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-f554cc3eef5ea3dac2f7ddf4308825bc": {
+    "chart_line": 31,
+    "columns": {
+     "queue wait seconds": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "? WHERE survival > 0",
+       "detail": {
+        "name": "queue wait seconds"
+       },
+       "filters": [
+        "survival > 0"
+       ],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "survival": {
+      "coverage": 0.003,
+      "group_keys": [],
+      "group_values": [],
+      "line": 77,
+      "lineage": {
+       "agg": "MIN",
+       "columns": [],
+       "describe": "MIN(?) WHERE survival > 0",
+       "filters": [
+        "survival > 0"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 289
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "aggregate",
+    "line": 11,
+    "of": "queue_wait",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 12,
+    "of": "queue_wait",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 13,
+    "of": "queue_wait",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 14,
+    "of": "queue_wait",
+    "op": "MAX"
+   },
+   {
+    "kind": "aggregate",
+    "line": 15,
+    "of": "queue_wait",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "aggregate",
+    "line": 16,
+    "of": "queue_wait",
+    "op": "PERCENTILE"
+   },
+   {
+    "kind": "filter",
+    "line": 29,
+    "pred": "survival > 0"
+   },
+   {
+    "kind": "aggregate",
+    "line": 77,
+    "of": "? WHERE survival > 0",
+    "op": "MIN"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-f554cc3eef5ea3dac2f7ddf4308825bc",
+    "field": "queue wait seconds",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "? WHERE survival > 0",
+      "detail": {
+       "name": "queue wait seconds"
+      },
+      "filters": [
+       "survival > 0"
+      ],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "estimate",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-f554cc3eef5ea3dac2f7ddf4308825bc",
+    "field": "survival",
+    "lineage": {
+     "coverage": 0.003,
+     "group_keys": [],
+     "group_values": [],
+     "line": 77,
+     "lineage": {
+      "agg": "MIN",
+      "columns": [],
+      "describe": "MIN(?) WHERE survival > 0",
+      "filters": [
+       "survival > 0"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-6fae929f432bcb60b35b3d0de8113ce6",
+    "field": "x",
+    "lineage": {
+     "coverage": 0.167,
+     "group_keys": [],
+     "group_values": [],
+     "line": 11,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "queue_wait"
+      ],
+      "describe": "PERCENTILE(queue_wait, 0.25)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 0.25,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "reference-series",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-6fae929f432bcb60b35b3d0de8113ce6",
+    "field": "x",
+    "lineage": {
+     "coverage": 0.167,
+     "group_keys": [],
+     "group_values": [],
+     "line": 11,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "queue_wait"
+      ],
+      "describe": "PERCENTILE(queue_wait, 0.25)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 0.25,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-a6e711e65e759aa8e524505fa1173505",
+    "field": "x",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [1.5]",
+      "kind": "literal",
+      "values": [
+       1.5
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "text",
+    "unit": "$.layer[3]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-a6e711e65e759aa8e524505fa1173505",
+    "field": "y",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 77,
+     "lineage": {
+      "agg": "MIN",
+      "columns": [],
+      "describe": "MIN(?) WHERE survival > 0",
+      "filters": [
+       "survival > 0"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[3]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.03,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 8,
+     "tests": [],
+     "text": "---- Extract nonmissing queue_wait ----"
+    },
+    {
+     "leaked": false,
+     "line": 19,
+     "tests": [],
+     "text": "---- Empirical tail (survival) function on log-log axes ----"
+    },
+    {
+     "leaked": false,
+     "line": 20,
+     "tests": [],
+     "text": "A heavy tail shows as a slowly decaying (near-linear on log-log) survival curve."
+    },
+    {
+     "leaked": false,
+     "line": 25,
+     "tests": [],
+     "text": "P(X > x)"
+    },
+    {
+     "leaked": false,
+     "line": 44,
+     "tests": [],
+     "text": "---- Reference rules at key quantiles and the max ----"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": []
+  },
+  "tests": [],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Heavy tail check for queue_wait: survival function on log-log axes (max/Q3 = 268.2)"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Queue wait (seconds, log scale)"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "P(queue wait > x)  (log scale)"
+    },
+    {
+     "source": "color.title@$.layer[1]",
+     "text": "reference"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "Q1 = 3,000,000,000"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "median = 663,000,000,000"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "Q3 = 12,884,000,000,000"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "p99 = 2,989,733,000,000,000"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "p99.9 = 3,375,221,210,000,000"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "max = 3,455,165,000,000,000"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED   |   n = 319,628 nonmissing"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "fallback: last data view",
+     "title": "Heavy tail check for queue_wait: survival function on log-log axes (max/Q3 = 268.2)",
+     "units": [
+      {
+       "data": "data-f554cc3eef5ea3dac2f7ddf4308825bc",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "queue wait seconds",
+          "format": ",.0f",
+          "type": "quantitative"
+         },
+         {
+          "field": "survival",
+          "format": ".2e",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "queue wait seconds",
+         "title": "Queue wait (seconds, log scale)",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "survival",
+         "title": "P(queue wait > x)  (log scale)",
+         "type": "quantitative"
+        }
+       },
+       "mark": "line",
+       "n_rows": 289,
+       "path": "$.layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-6fae929f432bcb60b35b3d0de8113ce6",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "kind",
+         "title": "reference",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "label",
+          "type": "nominal"
+         }
+        ],
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 6,
+       "path": "$.layer[1]",
+       "role": "reference-series"
+      },
+      {
+       "data": "data-6fae929f432bcb60b35b3d0de8113ce6",
+       "datum": {
+        "y": 12
+       },
+       "encoding": {
+        "color": {
+         "field": "kind",
+         "type": "nominal"
+        },
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        },
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 6,
+       "path": "$.layer[2]",
+       "role": "text"
+      },
+      {
+       "data": "data-a6e711e65e759aa8e524505fa1173505",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "text",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "y",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[3]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "const:datum": {
+   "status": "literal",
+   "values": [
+    [
+     12.0,
+     "literal"
+    ]
+   ]
+  },
+  "data:data-6fae929f432bcb60b35b3d0de8113ce6:x": {
+   "status": "computed"
+  },
+  "data:data-a6e711e65e759aa8e524505fa1173505:x": {
+   "status": "literal"
+  },
+  "data:data-a6e711e65e759aa8e524505fa1173505:y": {
+   "status": "computed"
+  },
+  "data:data-f554cc3eef5ea3dac2f7ddf4308825bc:queue wait seconds": {
+   "status": "unknown"
+  },
+  "data:data-f554cc3eef5ea3dac2f7ddf4308825bc:survival": {
+   "status": "computed"
+  },
+  "text:data-6fae929f432bcb60b35b3d0de8113ce6:label": {
+   "status": "unknown",
+   "values": [
+    [
+     12.0,
+     "literal"
+    ],
+    [
+     165.0,
+     "unknown"
+    ],
+    [
+     210.0,
+     "unknown"
+    ],
+    [
+     221.0,
+     "unknown"
+    ],
+    [
+     375.0,
+     "unknown"
+    ],
+    [
+     455.0,
+     "unknown"
+    ],
+    [
+     663.0,
+     "unknown"
+    ],
+    [
+     733.0,
+     "unknown"
+    ],
+    [
+     884.0,
+     "unknown"
+    ],
+    [
+     989.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:data-a6e711e65e759aa8e524505fa1173505:text": {
+   "status": "unknown",
+   "values": [
+    [
+     12.0,
+     "literal"
+    ],
+    [
+     100.0,
+     "literal"
+    ],
+    [
+     165.0,
+     "unknown"
+    ],
+    [
+     268.2,
+     "unknown"
+    ],
+    [
+     319.0,
+     "unknown"
+    ],
+    [
+     455.0,
+     "unknown"
+    ],
+    [
+     628.0,
+     "unknown"
+    ],
+    [
+     884.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "unknown",
+   "values": [
+    [
+     268.2,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "const:datum": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-6fae929f432bcb60b35b3d0de8113ce6:x": {
+   "kind": "exact",
+   "n": 6
+  },
+  "data:data-a6e711e65e759aa8e524505fa1173505:x": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-a6e711e65e759aa8e524505fa1173505:y": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-f554cc3eef5ea3dac2f7ddf4308825bc:queue wait seconds": {
+   "kind": "exact",
+   "n": 289
+  },
+  "data:data-f554cc3eef5ea3dac2f7ddf4308825bc:survival": {
+   "kind": "exact",
+   "n": 289
+  },
+  "text:data-6fae929f432bcb60b35b3d0de8113ce6:label": {
+   "kind": "rounded",
+   "n": 10
+  },
+  "text:data-a6e711e65e759aa8e524505fa1173505:text": {
+   "kind": "rounded",
+   "n": 8
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 1
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Heavy tail check for queue_wait: survival function on log-log axes (max/Q3 = 268.2)"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Queue wait (seconds, log scale)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "P(queue wait > x)  (log scale)"
+   },
+   {
+    "source": "color.title@$.layer[1]",
+    "text": "reference"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "Q1 = 3,000,000,000"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "median = 663,000,000,000"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "Q3 = 12,884,000,000,000"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "p99 = 2,989,733,000,000,000"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "p99.9 = 3,375,221,210,000,000"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "max = 3,455,165,000,000,000"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED   |   n = 319,628 nonmissing"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Heavy tail check for queue_wait: survival function on log-log axes (max/Q3 = 268.2)",
+    "units": [
+     {
+      "data": "data-f554cc3eef5ea3dac2f7ddf4308825bc",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "queue wait seconds",
+         "format": ",.0f",
+         "type": "quantitative"
+        },
+        {
+         "field": "survival",
+         "format": ".2e",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "queue wait seconds",
+        "title": "Queue wait (seconds, log scale)",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "survival",
+        "title": "P(queue wait > x)  (log scale)",
+        "type": "quantitative"
+       }
+      },
+      "mark": "line",
+      "n_rows": 289,
+      "path": "$.layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-6fae929f432bcb60b35b3d0de8113ce6",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "kind",
+        "title": "reference",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "label",
+         "type": "nominal"
+        }
+       ],
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 6,
+      "path": "$.layer[1]",
+      "role": "reference-series"
+     },
+     {
+      "data": "data-6fae929f432bcb60b35b3d0de8113ce6",
+      "datum": {
+       "y": 12
+      },
+      "encoding": {
+       "color": {
+        "field": "kind",
+        "type": "nominal"
+       },
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 6,
+      "path": "$.layer[2]",
+      "role": "text"
+     },
+     {
+      "data": "data-a6e711e65e759aa8e524505fa1173505",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "text",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[3]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-6fae929f432bcb60b35b3d0de8113ce6": "data-6fae929f432bcb60b35b3d0de8113ce6",
+  "data-a6e711e65e759aa8e524505fa1173505": "data-a6e711e65e759aa8e524505fa1173505",
+  "data-f554cc3eef5ea3dac2f7ddf4308825bc": "data-f554cc3eef5ea3dac2f7ddf4308825bc"
+ },
+ "tables": {
+  "data-6fae929f432bcb60b35b3d0de8113ce6": {
+   "columns": {
+    "kind": "str",
+    "label": "str",
+    "x": "number"
+   },
+   "n_rows": 6
+  },
+  "data-a6e711e65e759aa8e524505fa1173505": {
+   "columns": {
+    "text": "str",
+    "x": "number",
+    "y": "number"
+   },
+   "n_rows": 1
+  },
+  "data-f554cc3eef5ea3dac2f7ddf4308825bc": {
+   "columns": {
+    "queue wait seconds": "number",
+    "survival": "number"
+   },
+   "n_rows": 289
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 1,
+   "source": "title@$",
+   "text": "Heavy tail check for queue_wait: survival function on log-log axes (max/Q3 = 268.2)",
+   "value": 268.2
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "Q1 = 3,000,000,000",
+   "value": 3.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "Q1 = 3,000,000,000",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "median = 663,000,000,000",
+   "value": 663.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "median = 663,000,000,000",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "Q3 = 12,884,000,000,000",
+   "value": 12.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "Q3 = 12,884,000,000,000",
+   "value": 884.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "Q3 = 12,884,000,000,000",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "p99 = 2,989,733,000,000,000",
+   "value": 2.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "p99 = 2,989,733,000,000,000",
+   "value": 989.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "p99 = 2,989,733,000,000,000",
+   "value": 733.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "p99 = 2,989,733,000,000,000",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "p99.9 = 3,375,221,210,000,000",
+   "value": 3.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "p99.9 = 3,375,221,210,000,000",
+   "value": 375.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "p99.9 = 3,375,221,210,000,000",
+   "value": 221.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "p99.9 = 3,375,221,210,000,000",
+   "value": 210.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "p99.9 = 3,375,221,210,000,000",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "max = 3,455,165,000,000,000",
+   "value": 3.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "max = 3,455,165,000,000,000",
+   "value": 455.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "max = 3,455,165,000,000,000",
+   "value": 165.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "max = 3,455,165,000,000,000",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED   |   n = 319,628 nonmissing",
+   "value": 3.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED   |   n = 319,628 nonmissing",
+   "value": 455.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED   |   n = 319,628 nonmissing",
+   "value": 165.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED   |   n = 319,628 nonmissing",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED   |   n = 319,628 nonmissing",
+   "value": 12.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED   |   n = 319,628 nonmissing",
+   "value": 884.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[3]",
+   "text": "max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED   |   n = 319,628 nonmissing",
+   "value": 268.2
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED   |   n = 319,628 nonmissing",
+   "value": 100.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED   |   n = 319,628 nonmissing",
+   "value": 319.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "max/Q3 = 3,455,165,000,000,000 / 12,884,000,000,000 = 268.2  ->  >100? SUPPORTED   |   n = 319,628 nonmissing",
+   "value": 628.0
+  },
+  {
+   "decimals": 1,
+   "source": "title",
+   "text": "Heavy tail check for queue_wait: survival function on log-log axes (max/Q3 = 268.2)",
+   "value": 268.2
+  }
+ ],
+ "traced": true
+}

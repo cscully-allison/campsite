@@ -1,0 +1,1774 @@
+{
+ "calls": [
+  {
+   "args": [
+    "GPU_TEMPERATURE_AVG WHERE HOST = 'x3001c0s1b0n0'"
+   ],
+   "columns": [
+    "GPU_TEMPERATURE_AVG"
+   ],
+   "family": "sign_test",
+   "formula": null,
+   "groups": [],
+   "interval": false,
+   "kind": "test",
+   "kwargs": {
+    "mu0": 38.5
+   },
+   "line": 18,
+   "module": "statsmodels.stats.descriptivestats",
+   "name": "sign_test",
+   "outputs": {
+    "out0": -1339.5,
+    "out1": 2.6238787138047993e-181
+   }
+  }
+ ],
+ "code_literals": [
+  -20000.0,
+  -2000.0,
+  -620.0,
+  -300.0,
+  -100.0,
+  -97.5,
+  -60.0,
+  -38.5,
+  -18.0,
+  -12.0,
+  -11.0,
+  -10.0,
+  -8.0,
+  -6.0,
+  -5.0,
+  -4.0,
+  -3.0,
+  -2.5,
+  -2.0,
+  -1.0,
+  -0.25,
+  0.0,
+  0.25,
+  1.0,
+  2.0,
+  2.5,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  8.0,
+  10.0,
+  11.0,
+  12.0,
+  18.0,
+  38.5,
+  60.0,
+  97.5,
+  100.0,
+  300.0,
+  620.0,
+  2000.0,
+  20000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:BIN_EDGE(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'@L45": {
+    "agg": "BIN_EDGE",
+    "columns": [
+     "GPU_TEMPERATURE_AVG"
+    ],
+    "describe": "BIN_EDGE(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+    "filters": [
+     "HOST = 'x3001c0s1b0n0'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 45,
+    "n": 61
+   },
+   "computed:1:aggregate:HISTOGRAM_COUNT(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'@L45": {
+    "agg": "HISTOGRAM_COUNT",
+    "columns": [
+     "GPU_TEMPERATURE_AVG"
+    ],
+    "describe": "HISTOGRAM_COUNT(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+    "filters": [
+     "HOST = 'x3001c0s1b0n0'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 45,
+    "n": 35
+   },
+   "computed:2:aggregate:MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'@L14": {
+    "agg": "MEDIAN",
+    "columns": [
+     "GPU_TEMPERATURE_AVG"
+    ],
+    "describe": "MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+    "filters": [
+     "HOST = 'x3001c0s1b0n0'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 14,
+    "n": 1
+   },
+   "computed:3:aggregate:PERCENTILE(MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0' [resampled])@L24": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "GPU_TEMPERATURE_AVG"
+    ],
+    "describe": "PERCENTILE(MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0' [resampled]) WHERE HOST = 'x3001c0s1b0n0' [resampled]",
+    "filters": [
+     "HOST = 'x3001c0s1b0n0'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 24,
+    "n": 2
+   },
+   "computed:4:aggregate:SUM(?)@L51": {
+    "agg": "SUM",
+    "columns": [],
+    "describe": "SUM(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 51,
+    "n": 1
+   },
+   "computed:5:test:out0(GPU_TEMPERATURE_AVG)@L18": {
+    "agg": "out0",
+    "columns": [
+     "GPU_TEMPERATURE_AVG"
+    ],
+    "describe": "out0(GPU_TEMPERATURE_AVG)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 18,
+    "n": 1
+   },
+   "computed:6:test:out1(GPU_TEMPERATURE_AVG)@L18": {
+    "agg": "out1",
+    "columns": [
+     "GPU_TEMPERATURE_AVG"
+    ],
+    "describe": "out1(GPU_TEMPERATURE_AVG)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 18,
+    "n": 1
+   }
+  },
+  "sampled": true,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "GPU Node",
+  "sample": 5000000
+ },
+ "hashes": {
+  "dataset": "953ca41667e4f25928d26d9105d0a3fa96b4aaca8c3d5055ae22d9cad37bc427",
+  "dataset_rows": 158246524,
+  "script": "d00c23a2493b6531b7c54d23b8fd3af959e6c07fe89400898f2faf1a4d670646",
+  "spec": "5087973998922243af76d372102d7eae52ad6e190607219224c0f458faa0e7bb",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H09",
+ "legacy": {
+  "datasets": {
+   "data-01ff62b8ffd7e04d2fa1215f976aa0ff": {
+    "chart_line": 66,
+    "columns": {
+     "x": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [38.5]",
+       "kind": "literal",
+       "values": [
+        38.5
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-1ac1fbd3ddf895f3e9d8582bed3ee933": {
+    "chart_line": 55,
+    "columns": {
+     "count": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 45,
+      "lineage": {
+       "agg": "HISTOGRAM_COUNT",
+       "columns": [
+        "GPU_TEMPERATURE_AVG"
+       ],
+       "describe": "HISTOGRAM_COUNT(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+       "filters": [
+        "HOST = 'x3001c0s1b0n0'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "pct": {
+      "coverage": 0.367,
+      "group_keys": [],
+      "group_values": [],
+      "line": 45,
+      "lineage": {
+       "agg": "HISTOGRAM_COUNT",
+       "columns": [
+        "GPU_TEMPERATURE_AVG"
+       ],
+       "describe": "HISTOGRAM_COUNT(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+       "filters": [
+        "HOST = 'x3001c0s1b0n0'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "temp_hi": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 45,
+      "lineage": {
+       "agg": "BIN_EDGE",
+       "columns": [
+        "GPU_TEMPERATURE_AVG"
+       ],
+       "describe": "BIN_EDGE(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+       "filters": [
+        "HOST = 'x3001c0s1b0n0'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "temp_lo": {
+      "coverage": 0.983,
+      "group_keys": [],
+      "group_values": [],
+      "line": 45,
+      "lineage": {
+       "agg": "BIN_EDGE",
+       "columns": [
+        "GPU_TEMPERATURE_AVG"
+       ],
+       "describe": "BIN_EDGE(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+       "filters": [
+        "HOST = 'x3001c0s1b0n0'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 60
+   },
+   "data-29fdd67a443902ee9adf5c9618cb916b": {
+    "chart_line": 70,
+    "columns": {
+     "t": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "t"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "x": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [38.5]",
+       "kind": "literal",
+       "values": [
+        38.5
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-fe92ee99f3f0f8e8f77730ce8e0ec455": {
+    "chart_line": 74,
+    "columns": {
+     "annotation": {
+      "coverage": 1.0,
+      "line": 74,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "(((? + MAP(?)) + ?) + ?)",
+       "detail": {
+        "expr": "(((? + MAP(?)) + ?) + ?)"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "expr",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried-expr"
+     },
+     "diff": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "line": 14,
+      "lineage": {
+       "agg": "MEDIAN",
+       "arithmetic": "-38.5",
+       "columns": [
+        "GPU_TEMPERATURE_AVG"
+       ],
+       "describe": "MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+       "filters": [
+        "HOST = 'x3001c0s1b0n0'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     },
+     "hi": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 24,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "GPU_TEMPERATURE_AVG"
+       ],
+       "describe": "PERCENTILE(MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0' [resampled]) WHERE HOST = 'x3001c0s1b0n0' [resampled]",
+       "filters": [
+        "HOST = 'x3001c0s1b0n0'"
+       ],
+       "group": [],
+       "inner": {
+        "agg": "MEDIAN",
+        "columns": [
+         "GPU_TEMPERATURE_AVG"
+        ],
+        "describe": "MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0' [resampled]",
+        "filters": [
+         "HOST = 'x3001c0s1b0n0'"
+        ],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": true,
+        "transform": []
+       },
+       "kind": "aggregate",
+       "q": 97.5,
+       "resampled": true,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "lo": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 24,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "GPU_TEMPERATURE_AVG"
+       ],
+       "describe": "PERCENTILE(MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0' [resampled]) WHERE HOST = 'x3001c0s1b0n0' [resampled]",
+       "filters": [
+        "HOST = 'x3001c0s1b0n0'"
+       ],
+       "group": [],
+       "inner": {
+        "agg": "MEDIAN",
+        "columns": [
+         "GPU_TEMPERATURE_AVG"
+        ],
+        "describe": "MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0' [resampled]",
+        "filters": [
+         "HOST = 'x3001c0s1b0n0'"
+        ],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": true,
+        "transform": []
+       },
+       "kind": "aggregate",
+       "q": 2.5,
+       "resampled": true,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "median": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 14,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [
+        "GPU_TEMPERATURE_AVG"
+       ],
+       "describe": "MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+       "filters": [
+        "HOST = 'x3001c0s1b0n0'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "n": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 51,
+      "lineage": {
+       "agg": "SUM",
+       "columns": [],
+       "describe": "SUM(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "p_value": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 18,
+      "lineage": {
+       "agg": "out1",
+       "columns": [
+        "GPU_TEMPERATURE_AVG"
+       ],
+       "describe": "out1(GPU_TEMPERATURE_AVG)",
+       "detail": {
+        "groups": [],
+        "test": "sign_test"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "filter",
+    "line": 12,
+    "pred": "HOST = 'x3001c0s1b0n0'"
+   },
+   {
+    "args": [
+     "GPU_TEMPERATURE_AVG WHERE HOST = 'x3001c0s1b0n0'"
+    ],
+    "columns": [
+     "GPU_TEMPERATURE_AVG"
+    ],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "mu0": 38.5
+    },
+    "line": 18,
+    "module": "statsmodels.stats.descriptivestats",
+    "name": "sign_test",
+    "outputs": {
+     "out0": -1339.5,
+     "out1": 2.6238787138047993e-181
+    }
+   },
+   {
+    "kind": "random",
+    "line": 23,
+    "of": "GPU_TEMPERATURE_AVG WHERE HOST = 'x3001c0s1b0n0'",
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 23,
+    "of": "GPU_TEMPERATURE_AVG WHERE HOST = 'x3001c0s1b0n0' [resampled]",
+    "op": "MEDIAN",
+    "resampled": true
+   },
+   {
+    "column": "annotation",
+    "kind": "derive_column",
+    "line": 35,
+    "lineage": "(((? + MAP(?)) + ?) + ?)"
+   },
+   {
+    "kind": "histogram",
+    "line": 45,
+    "of": "GPU_TEMPERATURE_AVG WHERE HOST = 'x3001c0s1b0n0'"
+   },
+   {
+    "kind": "aggregate",
+    "line": 51,
+    "of": "?",
+    "op": "SUM"
+   },
+   {
+    "column": "pct",
+    "kind": "derive_column",
+    "line": 51,
+    "lineage": "·/8876.0(100.0*·(?))"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-1ac1fbd3ddf895f3e9d8582bed3ee933",
+    "field": "temp_lo",
+    "lineage": {
+     "coverage": 0.983,
+     "group_keys": [],
+     "group_values": [],
+     "line": 45,
+     "lineage": {
+      "agg": "BIN_EDGE",
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "describe": "BIN_EDGE(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+      "filters": [
+       "HOST = 'x3001c0s1b0n0'"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-1ac1fbd3ddf895f3e9d8582bed3ee933",
+    "field": "pct",
+    "lineage": {
+     "coverage": 0.367,
+     "group_keys": [],
+     "group_values": [],
+     "line": 45,
+     "lineage": {
+      "agg": "HISTOGRAM_COUNT",
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "describe": "HISTOGRAM_COUNT(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+      "filters": [
+       "HOST = 'x3001c0s1b0n0'"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-1ac1fbd3ddf895f3e9d8582bed3ee933",
+    "field": "temp_hi",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 45,
+     "lineage": {
+      "agg": "BIN_EDGE",
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "describe": "BIN_EDGE(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+      "filters": [
+       "HOST = 'x3001c0s1b0n0'"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-fe92ee99f3f0f8e8f77730ce8e0ec455",
+    "field": "lo",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 24,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "describe": "PERCENTILE(MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0' [resampled]) WHERE HOST = 'x3001c0s1b0n0' [resampled]",
+      "filters": [
+       "HOST = 'x3001c0s1b0n0'"
+      ],
+      "group": [],
+      "inner": {
+       "agg": "MEDIAN",
+       "columns": [
+        "GPU_TEMPERATURE_AVG"
+       ],
+       "describe": "MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0' [resampled]",
+       "filters": [
+        "HOST = 'x3001c0s1b0n0'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": true,
+       "transform": []
+      },
+      "kind": "aggregate",
+      "q": 2.5,
+      "resampled": true,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-fe92ee99f3f0f8e8f77730ce8e0ec455",
+    "field": "hi",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 24,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "describe": "PERCENTILE(MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0' [resampled]) WHERE HOST = 'x3001c0s1b0n0' [resampled]",
+      "filters": [
+       "HOST = 'x3001c0s1b0n0'"
+      ],
+      "group": [],
+      "inner": {
+       "agg": "MEDIAN",
+       "columns": [
+        "GPU_TEMPERATURE_AVG"
+       ],
+       "describe": "MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0' [resampled]",
+       "filters": [
+        "HOST = 'x3001c0s1b0n0'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": true,
+       "transform": []
+      },
+      "kind": "aggregate",
+      "q": 97.5,
+      "resampled": true,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-01ff62b8ffd7e04d2fa1215f976aa0ff",
+    "field": "x",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [38.5]",
+      "kind": "literal",
+      "values": [
+       38.5
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-fe92ee99f3f0f8e8f77730ce8e0ec455",
+    "field": "median",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 14,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "describe": "MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+      "filters": [
+       "HOST = 'x3001c0s1b0n0'"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "reference",
+    "unit": "$.layer[3]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-29fdd67a443902ee9adf5c9618cb916b",
+    "field": "x",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [38.5]",
+      "kind": "literal",
+      "values": [
+       38.5
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "text",
+    "unit": "$.layer[4]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-fe92ee99f3f0f8e8f77730ce8e0ec455",
+    "field": "median",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 14,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "GPU_TEMPERATURE_AVG"
+      ],
+      "describe": "MEDIAN(GPU_TEMPERATURE_AVG) WHERE HOST = 'x3001c0s1b0n0'",
+      "filters": [
+       "HOST = 'x3001c0s1b0n0'"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[5]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": true,
+  "seconds": 0.23,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 11,
+     "tests": [],
+     "text": "--- Subset the host of interest -------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 16,
+     "tests": [
+      "binomial"
+     ],
+     "text": "--- Sign test (exact binomial) for H0: median == 38.5 ----------------------"
+    },
+    {
+     "leaked": false,
+     "line": 20,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "--- Bootstrap CI for the median --------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 43,
+     "tests": [],
+     "text": "--- Distribution histogram --------------------------------------------------"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 16,
+     "tests": [
+      "binomial"
+     ],
+     "text": "--- Sign test (exact binomial) for H0: median == 38.5 ----------------------"
+    },
+    {
+     "leaked": false,
+     "line": 20,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "--- Bootstrap CI for the median --------------------------------------------"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     "GPU_TEMPERATURE_AVG WHERE HOST = 'x3001c0s1b0n0'"
+    ],
+    "columns": [
+     "GPU_TEMPERATURE_AVG"
+    ],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "mu0": 38.5
+    },
+    "line": 18,
+    "module": "statsmodels.stats.descriptivestats",
+    "name": "sign_test",
+    "outputs": {
+     "out0": -1339.5,
+     "out1": 2.6238787138047993e-181
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Is the median GPU_TEMPERATURE_AVG of x3001c0s1b0n0 above the fleet reference of 38.5°C?"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "GPU_TEMPERATURE_AVG (°C)"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "% of samples for host"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[0]",
+     "text": "bin start"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[1]",
+     "text": "bin end"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[2]",
+     "text": "samples"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[3]",
+     "text": "% of samples"
+    },
+    {
+     "source": "tooltip.title@$.layer[2]",
+     "text": "fleet reference median"
+    },
+    {
+     "source": "title@$.layer[3].encoding.tooltip[1]",
+     "text": "CI low"
+    },
+    {
+     "source": "title@$.layer[3].encoding.tooltip[2]",
+     "text": "CI high"
+    },
+    {
+     "source": "title@$.layer[3].encoding.tooltip[3]",
+     "text": "sign-test p"
+    },
+    {
+     "source": "text-mark@$.layer[4]",
+     "text": "fleet median 38.5°C"
+    },
+    {
+     "source": "text-mark@$.layer[5]",
+     "text": "32.25"
+    },
+    {
+     "source": "text-mark@$.layer[6]",
+     "text": "median = 32.25  (95% CI 32.0–32.5) | diff vs 38.5 = -6.25 | sign-test p = 2.62e-181 | n = 8876"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Is the median GPU_TEMPERATURE_AVG of x3001c0s1b0n0 above the fleet reference of 38.5°C?",
+     "units": [
+      {
+       "data": "data-1ac1fbd3ddf895f3e9d8582bed3ee933",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "temp_lo",
+          "format": ".2f",
+          "title": "bin start",
+          "type": "quantitative"
+         },
+         {
+          "field": "temp_hi",
+          "format": ".2f",
+          "title": "bin end",
+          "type": "quantitative"
+         },
+         {
+          "field": "count",
+          "title": "samples",
+          "type": "quantitative"
+         },
+         {
+          "field": "pct",
+          "format": ".2f",
+          "title": "% of samples",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "temp_lo",
+         "title": "GPU_TEMPERATURE_AVG (°C)",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "temp_hi"
+        },
+        "y": {
+         "field": "pct",
+         "title": "% of samples for host",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 60,
+       "path": "$.layer[0]",
+       "role": "interval"
+      },
+      {
+       "data": "data-fe92ee99f3f0f8e8f77730ce8e0ec455",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "lo",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "hi"
+        }
+       },
+       "mark": "rect",
+       "n_rows": 1,
+       "path": "$.layer[1]",
+       "role": "interval"
+      },
+      {
+       "data": "data-01ff62b8ffd7e04d2fa1215f976aa0ff",
+       "datum": {},
+       "encoding": {
+        "tooltip": {
+         "field": "x",
+         "title": "fleet reference median",
+         "type": "quantitative"
+        },
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[2]",
+       "role": "reference"
+      },
+      {
+       "data": "data-fe92ee99f3f0f8e8f77730ce8e0ec455",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "median",
+          "format": ".2f",
+          "type": "quantitative"
+         },
+         {
+          "field": "lo",
+          "format": ".2f",
+          "title": "CI low",
+          "type": "quantitative"
+         },
+         {
+          "field": "hi",
+          "format": ".2f",
+          "title": "CI high",
+          "type": "quantitative"
+         },
+         {
+          "field": "p_value",
+          "format": ".3g",
+          "title": "sign-test p",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "median",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[3]",
+       "role": "reference"
+      },
+      {
+       "data": "data-29fdd67a443902ee9adf5c9618cb916b",
+       "datum": {
+        "y": 0
+       },
+       "encoding": {
+        "text": {
+         "field": "t",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        },
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[4]",
+       "role": "text"
+      },
+      {
+       "data": "data-fe92ee99f3f0f8e8f77730ce8e0ec455",
+       "datum": {
+        "y": 0
+       },
+       "encoding": {
+        "text": {
+         "field": "median",
+         "type": "quantitative"
+        },
+        "x": {
+         "field": "median",
+         "type": "quantitative"
+        },
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[5]",
+       "role": "text"
+      },
+      {
+       "data": "data-fe92ee99f3f0f8e8f77730ce8e0ec455",
+       "datum": {
+        "x": 5,
+        "y": 318
+       },
+       "encoding": {
+        "text": {
+         "field": "annotation",
+         "type": "nominal"
+        },
+        "x": {},
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[6]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "const:datum": {
+   "status": "literal",
+   "values": [
+    [
+     5.0,
+     "literal"
+    ],
+    [
+     318.0,
+     "unknown"
+    ]
+   ]
+  },
+  "data:data-01ff62b8ffd7e04d2fa1215f976aa0ff:x": {
+   "status": "literal"
+  },
+  "data:data-29fdd67a443902ee9adf5c9618cb916b:x": {
+   "status": "literal"
+  },
+  "data:data-4e9d55a1099e800c1cf3de7d5b39f6da:count": {
+   "status": "computed"
+  },
+  "data:data-4e9d55a1099e800c1cf3de7d5b39f6da:pct": {
+   "status": "computed"
+  },
+  "data:data-4e9d55a1099e800c1cf3de7d5b39f6da:temp_hi": {
+   "status": "computed"
+  },
+  "data:data-4e9d55a1099e800c1cf3de7d5b39f6da:temp_lo": {
+   "status": "computed"
+  },
+  "data:data-ce93b2ae436dacfc1e1cd550f0846b89:diff": {
+   "status": "computed"
+  },
+  "data:data-ce93b2ae436dacfc1e1cd550f0846b89:hi": {
+   "status": "computed"
+  },
+  "data:data-ce93b2ae436dacfc1e1cd550f0846b89:lo": {
+   "status": "computed"
+  },
+  "data:data-ce93b2ae436dacfc1e1cd550f0846b89:median": {
+   "status": "computed"
+  },
+  "data:data-ce93b2ae436dacfc1e1cd550f0846b89:n": {
+   "status": "computed"
+  },
+  "text:data-29fdd67a443902ee9adf5c9618cb916b:t": {
+   "status": "literal",
+   "values": [
+    [
+     38.5,
+     "literal"
+    ]
+   ]
+  },
+  "text:data-ce93b2ae436dacfc1e1cd550f0846b89:annotation": {
+   "status": "computed",
+   "values": [
+    [
+     -6.0,
+     "literal"
+    ],
+    [
+     32.25,
+     "computed"
+    ],
+    [
+     32.5,
+     "computed"
+    ],
+    [
+     32.5,
+     "computed"
+    ],
+    [
+     38.5,
+     "literal"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     279743.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "literal",
+   "values": [
+    [
+     38.5,
+     "literal"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "const:datum": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-01ff62b8ffd7e04d2fa1215f976aa0ff:x": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-29fdd67a443902ee9adf5c9618cb916b:x": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-4e9d55a1099e800c1cf3de7d5b39f6da:count": {
+   "kind": "exact",
+   "n": 39
+  },
+  "data:data-4e9d55a1099e800c1cf3de7d5b39f6da:pct": {
+   "kind": "exact",
+   "n": 39
+  },
+  "data:data-4e9d55a1099e800c1cf3de7d5b39f6da:temp_hi": {
+   "kind": "exact",
+   "n": 60
+  },
+  "data:data-4e9d55a1099e800c1cf3de7d5b39f6da:temp_lo": {
+   "kind": "exact",
+   "n": 59
+  },
+  "data:data-ce93b2ae436dacfc1e1cd550f0846b89:diff": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-ce93b2ae436dacfc1e1cd550f0846b89:hi": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-ce93b2ae436dacfc1e1cd550f0846b89:lo": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-ce93b2ae436dacfc1e1cd550f0846b89:median": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-ce93b2ae436dacfc1e1cd550f0846b89:n": {
+   "kind": "exact",
+   "n": 1
+  },
+  "text:data-29fdd67a443902ee9adf5c9618cb916b:t": {
+   "kind": "rounded",
+   "n": 1
+  },
+  "text:data-ce93b2ae436dacfc1e1cd550f0846b89:annotation": {
+   "kind": "rounded",
+   "n": 7
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 1
+  }
+ },
+ "reproducibility": {
+  "detail": "traced on a row sample; not comparable to the stored spec",
+  "status": "sampled"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Is the median GPU_TEMPERATURE_AVG of x3001c0s1b0n0 above the fleet reference of 38.5°C?"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "GPU_TEMPERATURE_AVG (°C)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "% of samples for host"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[0]",
+    "text": "bin start"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "bin end"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "samples"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[3]",
+    "text": "% of samples"
+   },
+   {
+    "source": "tooltip.title@$.layer[2]",
+    "text": "fleet reference median"
+   },
+   {
+    "source": "title@$.layer[3].encoding.tooltip[1]",
+    "text": "CI low"
+   },
+   {
+    "source": "title@$.layer[3].encoding.tooltip[2]",
+    "text": "CI high"
+   },
+   {
+    "source": "title@$.layer[3].encoding.tooltip[3]",
+    "text": "sign-test p"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "fleet median 38.5°C"
+   },
+   {
+    "source": "text-mark@$.layer[5]",
+    "text": "32.5"
+   },
+   {
+    "source": "text-mark@$.layer[6]",
+    "text": "median = 32.5  (95% CI 32.25–32.5) | diff vs 38.5 = -6.0 | sign-test p = 0 | n = 279743"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Is the median GPU_TEMPERATURE_AVG of x3001c0s1b0n0 above the fleet reference of 38.5°C?",
+    "units": [
+     {
+      "data": "data-4e9d55a1099e800c1cf3de7d5b39f6da",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "temp_lo",
+         "format": ".2f",
+         "title": "bin start",
+         "type": "quantitative"
+        },
+        {
+         "field": "temp_hi",
+         "format": ".2f",
+         "title": "bin end",
+         "type": "quantitative"
+        },
+        {
+         "field": "count",
+         "title": "samples",
+         "type": "quantitative"
+        },
+        {
+         "field": "pct",
+         "format": ".2f",
+         "title": "% of samples",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "temp_lo",
+        "title": "GPU_TEMPERATURE_AVG (°C)",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "temp_hi"
+       },
+       "y": {
+        "field": "pct",
+        "title": "% of samples for host",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 60,
+      "path": "$.layer[0]",
+      "role": "interval"
+     },
+     {
+      "data": "data-ce93b2ae436dacfc1e1cd550f0846b89",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "lo",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "hi"
+       }
+      },
+      "mark": "rect",
+      "n_rows": 1,
+      "path": "$.layer[1]",
+      "role": "interval"
+     },
+     {
+      "data": "data-01ff62b8ffd7e04d2fa1215f976aa0ff",
+      "datum": {},
+      "encoding": {
+       "tooltip": {
+        "field": "x",
+        "title": "fleet reference median",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[2]",
+      "role": "reference"
+     },
+     {
+      "data": "data-ce93b2ae436dacfc1e1cd550f0846b89",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "median",
+         "format": ".2f",
+         "type": "quantitative"
+        },
+        {
+         "field": "lo",
+         "format": ".2f",
+         "title": "CI low",
+         "type": "quantitative"
+        },
+        {
+         "field": "hi",
+         "format": ".2f",
+         "title": "CI high",
+         "type": "quantitative"
+        },
+        {
+         "field": "p_value",
+         "format": ".3g",
+         "title": "sign-test p",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "median",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[3]",
+      "role": "reference"
+     },
+     {
+      "data": "data-29fdd67a443902ee9adf5c9618cb916b",
+      "datum": {
+       "y": 0
+      },
+      "encoding": {
+       "text": {
+        "field": "t",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[4]",
+      "role": "text"
+     },
+     {
+      "data": "data-ce93b2ae436dacfc1e1cd550f0846b89",
+      "datum": {
+       "y": 0
+      },
+      "encoding": {
+       "text": {
+        "field": "median",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "median",
+        "type": "quantitative"
+       },
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[5]",
+      "role": "text"
+     },
+     {
+      "data": "data-ce93b2ae436dacfc1e1cd550f0846b89",
+      "datum": {
+       "x": 5,
+       "y": 318
+      },
+      "encoding": {
+       "text": {
+        "field": "annotation",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[6]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-01ff62b8ffd7e04d2fa1215f976aa0ff": "data-01ff62b8ffd7e04d2fa1215f976aa0ff",
+  "data-1ac1fbd3ddf895f3e9d8582bed3ee933": "data-4e9d55a1099e800c1cf3de7d5b39f6da",
+  "data-29fdd67a443902ee9adf5c9618cb916b": "data-29fdd67a443902ee9adf5c9618cb916b",
+  "data-fe92ee99f3f0f8e8f77730ce8e0ec455": "data-ce93b2ae436dacfc1e1cd550f0846b89"
+ },
+ "tables": {
+  "data-01ff62b8ffd7e04d2fa1215f976aa0ff": {
+   "columns": {
+    "x": "number"
+   },
+   "n_rows": 1
+  },
+  "data-29fdd67a443902ee9adf5c9618cb916b": {
+   "columns": {
+    "t": "str",
+    "x": "number"
+   },
+   "n_rows": 1
+  },
+  "data-4e9d55a1099e800c1cf3de7d5b39f6da": {
+   "columns": {
+    "count": "number",
+    "pct": "number",
+    "temp_hi": "number",
+    "temp_lo": "number"
+   },
+   "n_rows": 60
+  },
+  "data-ce93b2ae436dacfc1e1cd550f0846b89": {
+   "columns": {
+    "annotation": "str",
+    "diff": "number",
+    "hi": "number",
+    "label": "str",
+    "lo": "number",
+    "median": "number",
+    "n": "number",
+    "p_value": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 1,
+   "source": "title@$",
+   "text": "Is the median GPU_TEMPERATURE_AVG of x3001c0s1b0n0 above the fleet reference of 38.5°C?",
+   "value": 38.5
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[4]",
+   "text": "fleet median 38.5°C",
+   "value": 38.5
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[5]",
+   "text": "32.25",
+   "value": 32.25
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 32.25  (95% CI 32.0–32.5) | diff vs 38.5 = -6.25 | sign-test p = 2.62e-181 | n = 8876",
+   "value": 32.25
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 32.25  (95% CI 32.0–32.5) | diff vs 38.5 = -6.25 | sign-test p = 2.62e-181 | n = 8876",
+   "value": 95.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 32.25  (95% CI 32.0–32.5) | diff vs 38.5 = -6.25 | sign-test p = 2.62e-181 | n = 8876",
+   "value": 32.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 32.25  (95% CI 32.0–32.5) | diff vs 38.5 = -6.25 | sign-test p = 2.62e-181 | n = 8876",
+   "value": 32.5
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 32.25  (95% CI 32.0–32.5) | diff vs 38.5 = -6.25 | sign-test p = 2.62e-181 | n = 8876",
+   "value": 38.5
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 32.25  (95% CI 32.0–32.5) | diff vs 38.5 = -6.25 | sign-test p = 2.62e-181 | n = 8876",
+   "value": -6.25
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 32.25  (95% CI 32.0–32.5) | diff vs 38.5 = -6.25 | sign-test p = 2.62e-181 | n = 8876",
+   "value": 2.62e-181
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 32.25  (95% CI 32.0–32.5) | diff vs 38.5 = -6.25 | sign-test p = 2.62e-181 | n = 8876",
+   "value": 8876.0
+  },
+  {
+   "decimals": 1,
+   "source": "title",
+   "text": "Is the median GPU_TEMPERATURE_AVG of x3001c0s1b0n0 above the fleet reference of 38.5°C?",
+   "value": 38.5
+  }
+ ],
+ "traced": true
+}

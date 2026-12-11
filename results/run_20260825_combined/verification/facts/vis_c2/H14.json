@@ -1,0 +1,1449 @@
+{
+ "calls": [],
+ "code_literals": [
+  -520.0,
+  -100.0,
+  -97.0,
+  -25.0,
+  -12.0,
+  -4.0,
+  -3.0,
+  -2.5758293035489004,
+  -2.0,
+  -1.5,
+  -1.0,
+  -0.7,
+  -0.5,
+  -0.01,
+  -1e-12,
+  -1e-300,
+  0.0,
+  1e-300,
+  1e-12,
+  0.01,
+  0.5,
+  0.7,
+  1.0,
+  1.5,
+  2.0,
+  2.5758293035489004,
+  3.0,
+  4.0,
+  12.0,
+  25.0,
+  97.0,
+  100.0,
+  520.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(NODES_REQUESTED)))))) WHERE NODES_REQU@L43": {
+    "agg": "COUNT",
+    "columns": [
+     "NODES_REQUESTED"
+    ],
+    "describe": "COUNT(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(NODES_REQUESTED)))))) WHERE NODES_REQUESTED > 0 BY None=0",
+    "filters": [
+     "NODES_REQUESTED > 0"
+    ],
+    "groups": 250,
+    "kind": "aggregate",
+    "line": 43,
+    "n": 10
+   },
+   "computed:1:aggregate:COUNT(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(RUNTIME_SECONDS)))))) WHERE NODES_REQU@L43": {
+    "agg": "COUNT",
+    "columns": [
+     "RUNTIME_SECONDS"
+    ],
+    "describe": "COUNT(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(RUNTIME_SECONDS)))))) WHERE NODES_REQUESTED > 0 BY None=0",
+    "filters": [
+     "NODES_REQUESTED > 0"
+    ],
+    "groups": 250,
+    "kind": "aggregate",
+    "line": 43,
+    "n": 25
+   },
+   "computed:2:aggregate:COUNT(·/735559.0(100.0*·(?))) WHERE NODES_REQUESTED > 0@L44": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(·/735559.0(100.0*·(?))) WHERE NODES_REQUESTED > 0",
+    "filters": [
+     "NODES_REQUESTED > 0"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 44,
+    "n": 236
+   },
+   "computed:3:aggregate:COUNT(100.0*·(?)) WHERE NODES_REQUESTED > 0@L44": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(100.0*·(?)) WHERE NODES_REQUESTED > 0",
+    "filters": [
+     "NODES_REQUESTED > 0"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 44,
+    "n": 236
+   },
+   "computed:4:aggregate:COUNT(?) WHERE NODES_REQUESTED > 0@L16": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE NODES_REQUESTED > 0",
+    "filters": [
+     "NODES_REQUESTED > 0"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 16,
+    "n": 1
+   },
+   "computed:5:aggregate:COUNT(?) WHERE NODES_REQUESTED > 0 BY None=0@L43": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE NODES_REQUESTED > 0 BY None=0",
+    "filters": [
+     "NODES_REQUESTED > 0"
+    ],
+    "groups": 250,
+    "kind": "aggregate",
+    "line": 43,
+    "n": 236
+   },
+   "computed:6:aggregate:MEAN(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(RUNTIME_SECONDS)))))) WHERE NODES_REQUE@L48": {
+    "agg": "MEAN",
+    "columns": [
+     "RUNTIME_SECONDS"
+    ],
+    "describe": "MEAN(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(RUNTIME_SECONDS)))))) WHERE NODES_REQUESTED > 0 BY None=0",
+    "filters": [
+     "NODES_REQUESTED > 0"
+    ],
+    "groups": 10,
+    "kind": "aggregate",
+    "line": 48,
+    "n": 20
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "Aurora",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "08caab132205288f810264326feabd9326d76ff4d6c8ba995899522b4d600149",
+  "dataset_rows": 735560,
+  "script": "ed6484ce4a9636275372fa96536a8288868a5e7da7f1aea0bca88af154661525",
+  "spec": "1eeb18d7c76a410c069170df1e58d46b3d7d87df87d94504b15d8d2e2d51d70a",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H14",
+ "legacy": {
+  "datasets": {
+   "data-1cbd27b958705e5f3ff10a712b7da311": {
+    "chart_line": 67,
+    "columns": {
+     "mean_runtime_rank_pct": {
+      "coverage": 1.0,
+      "line": 67,
+      "lineage": {
+       "agg": "MEAN",
+       "columns": [
+        "RUNTIME_SECONDS"
+       ],
+       "describe": "MEAN(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(RUNTIME_SECONDS)))))) WHERE NODES_REQUESTED > 0",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [
+        "NODES_REQUESTED > 0"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "LOG1P",
+        "RANK",
+        "·-0.5",
+        "100.0*·",
+        "·/735559.0"
+       ]
+      },
+      "method": "carried"
+     },
+     "nodes_rank_pct": {
+      "coverage": 1.0,
+      "line": 67,
+      "lineage": {
+       "agg": "MEAN",
+       "columns": [
+        "RUNTIME_SECONDS"
+       ],
+       "describe": "MEAN(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(RUNTIME_SECONDS)))))) WHERE NODES_REQUESTED > 0",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [
+        "NODES_REQUESTED > 0"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "LOG1P",
+        "RANK",
+        "·-0.5",
+        "100.0*·",
+        "·/735559.0"
+       ]
+      },
+      "method": "carried"
+     }
+    },
+    "n_rows": 10
+   },
+   "data-2bd44c4fdcfc0c3731e12a68aaeb3b33": {
+    "chart_line": 54,
+    "columns": {
+     "n_jobs": {
+      "coverage": 1.0,
+      "line": 54,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(?) WHERE NODES_REQUESTED > 0",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [
+        "NODES_REQUESTED > 0"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "nodes_rank_pct": {
+      "coverage": 1.0,
+      "line": 54,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "NODES_REQUESTED"
+       ],
+       "describe": "COUNT(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(NODES_REQUESTED)))))) WHERE NODES_REQUESTED > 0",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [
+        "NODES_REQUESTED > 0"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "LOG1P",
+        "RANK",
+        "·-0.5",
+        "100.0*·",
+        "·/735559.0"
+       ]
+      },
+      "method": "carried"
+     },
+     "pct_of_jobs": {
+      "coverage": 1.0,
+      "line": 54,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(·/735559.0(100.0*·(?))) WHERE NODES_REQUESTED > 0",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [
+        "NODES_REQUESTED > 0"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "100.0*·",
+        "·/735559.0"
+       ]
+      },
+      "method": "carried"
+     },
+     "runtime_rank_pct": {
+      "coverage": 1.0,
+      "line": 54,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "RUNTIME_SECONDS"
+       ],
+       "describe": "COUNT(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(RUNTIME_SECONDS)))))) WHERE NODES_REQUESTED > 0",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [
+        "NODES_REQUESTED > 0"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "LOG1P",
+        "RANK",
+        "·-0.5",
+        "100.0*·",
+        "·/735559.0"
+       ]
+      },
+      "method": "carried"
+     }
+    },
+    "n_rows": 250
+   },
+   "data-657e202746b20e9f78fb7b5c08590918": {
+    "chart_line": 74,
+    "columns": {
+     "x": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.0, 100.0]",
+       "kind": "literal",
+       "values": [
+        0.0,
+        100.0
+       ]
+      },
+      "method": "literal"
+     },
+     "y": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.0, 100.0]",
+       "kind": "literal",
+       "values": [
+        0.0,
+        100.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 2
+   },
+   "data-dd961b24e86d966b5063c3a3f7e89482": {
+    "chart_line": 83,
+    "columns": {
+     "t": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "t"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "x": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [2.0]",
+       "kind": "literal",
+       "values": [
+        2.0
+       ]
+      },
+      "method": "literal"
+     },
+     "y": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [97.0]",
+       "kind": "literal",
+       "values": [
+        97.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "filter",
+    "line": 9,
+    "pred": "NODES_REQUESTED > 0"
+   },
+   {
+    "column": "log_nodes",
+    "kind": "derive_column",
+    "line": 10,
+    "lineage": "LOG1P(NODES_REQUESTED) WHERE NODES_REQUESTED > 0"
+   },
+   {
+    "column": "log_runtime",
+    "kind": "derive_column",
+    "line": 11,
+    "lineage": "LOG1P(RUNTIME_SECONDS) WHERE NODES_REQUESTED > 0"
+   },
+   {
+    "column": "pct_nodes",
+    "kind": "derive_column",
+    "line": 34,
+    "lineage": "·/735559.0(100.0*·(·-0.5(RANK(LOG1P(NODES_REQUESTED))))) WHERE NODES_REQUESTED > 0"
+   },
+   {
+    "column": "pct_runtime",
+    "kind": "derive_column",
+    "line": 35,
+    "lineage": "·/735559.0(100.0*·(·-0.5(RANK(LOG1P(RUNTIME_SECONDS))))) WHERE NODES_REQUESTED > 0"
+   },
+   {
+    "column": "bx",
+    "kind": "derive_column",
+    "line": 40,
+    "lineage": "·/735559.0(100.0*·(·-0.5(RANK(LOG1P(NODES_REQUESTED))))) WHERE NODES_REQUESTED > 0"
+   },
+   {
+    "column": "by",
+    "kind": "derive_column",
+    "line": 41,
+    "lineage": "·/735559.0(100.0*·(·-0.5(RANK(LOG1P(RUNTIME_SECONDS))))) WHERE NODES_REQUESTED > 0"
+   },
+   {
+    "by": [
+     "NODES_REQUESTED",
+     "RUNTIME_SECONDS"
+    ],
+    "kind": "groupby",
+    "line": 43
+   },
+   {
+    "by": [
+     "NODES_REQUESTED",
+     "RUNTIME_SECONDS"
+    ],
+    "kind": "aggregate",
+    "line": 43,
+    "op": "COUNT"
+   },
+   {
+    "column": "pct_of_jobs",
+    "kind": "derive_column",
+    "line": 44,
+    "lineage": "COUNT(·/735559.0(100.0*·(?))) WHERE NODES_REQUESTED > 0"
+   },
+   {
+    "by": [
+     "NODES_REQUESTED"
+    ],
+    "kind": "groupby",
+    "line": 48
+   },
+   {
+    "by": [
+     "NODES_REQUESTED"
+    ],
+    "kind": "aggregate",
+    "line": 48,
+    "op": "MEAN"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-2bd44c4fdcfc0c3731e12a68aaeb3b33",
+    "field": "nodes_rank_pct",
+    "lineage": {
+     "coverage": 1.0,
+     "line": 54,
+     "lineage": {
+      "agg": "COUNT",
+      "columns": [
+       "NODES_REQUESTED"
+      ],
+      "describe": "COUNT(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(NODES_REQUESTED)))))) WHERE NODES_REQUESTED > 0",
+      "detail": {
+       "by": [
+        null
+       ]
+      },
+      "filters": [
+       "NODES_REQUESTED > 0"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P",
+       "RANK",
+       "·-0.5",
+       "100.0*·",
+       "·/735559.0"
+      ]
+     },
+     "method": "carried"
+    },
+    "role": "distribution",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-2bd44c4fdcfc0c3731e12a68aaeb3b33",
+    "field": "runtime_rank_pct",
+    "lineage": {
+     "coverage": 1.0,
+     "line": 54,
+     "lineage": {
+      "agg": "COUNT",
+      "columns": [
+       "RUNTIME_SECONDS"
+      ],
+      "describe": "COUNT(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(RUNTIME_SECONDS)))))) WHERE NODES_REQUESTED > 0",
+      "detail": {
+       "by": [
+        null
+       ]
+      },
+      "filters": [
+       "NODES_REQUESTED > 0"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P",
+       "RANK",
+       "·-0.5",
+       "100.0*·",
+       "·/735559.0"
+      ]
+     },
+     "method": "carried"
+    },
+    "role": "distribution",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-657e202746b20e9f78fb7b5c08590918",
+    "field": "x",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.0, 100.0]",
+      "kind": "literal",
+      "values": [
+       0.0,
+       100.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "estimate",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-657e202746b20e9f78fb7b5c08590918",
+    "field": "y",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.0, 100.0]",
+      "kind": "literal",
+      "values": [
+       0.0,
+       100.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "estimate",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-1cbd27b958705e5f3ff10a712b7da311",
+    "field": "nodes_rank_pct",
+    "lineage": {
+     "coverage": 1.0,
+     "line": 67,
+     "lineage": {
+      "agg": "MEAN",
+      "columns": [
+       "RUNTIME_SECONDS"
+      ],
+      "describe": "MEAN(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(RUNTIME_SECONDS)))))) WHERE NODES_REQUESTED > 0",
+      "detail": {
+       "by": [
+        null
+       ]
+      },
+      "filters": [
+       "NODES_REQUESTED > 0"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P",
+       "RANK",
+       "·-0.5",
+       "100.0*·",
+       "·/735559.0"
+      ]
+     },
+     "method": "carried"
+    },
+    "role": "estimate",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-1cbd27b958705e5f3ff10a712b7da311",
+    "field": "mean_runtime_rank_pct",
+    "lineage": {
+     "coverage": 1.0,
+     "line": 67,
+     "lineage": {
+      "agg": "MEAN",
+      "columns": [
+       "RUNTIME_SECONDS"
+      ],
+      "describe": "MEAN(·/735559.0(100.0*·(·-0.5(RANK(LOG1P(RUNTIME_SECONDS)))))) WHERE NODES_REQUESTED > 0",
+      "detail": {
+       "by": [
+        null
+       ]
+      },
+      "filters": [
+       "NODES_REQUESTED > 0"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "LOG1P",
+       "RANK",
+       "·-0.5",
+       "100.0*·",
+       "·/735559.0"
+      ]
+     },
+     "method": "carried"
+    },
+    "role": "estimate",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-dd961b24e86d966b5063c3a3f7e89482",
+    "field": "x",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [2.0]",
+      "kind": "literal",
+      "values": [
+       2.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "text",
+    "unit": "$.layer[3]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-dd961b24e86d966b5063c3a3f7e89482",
+    "field": "y",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [97.0]",
+      "kind": "literal",
+      "values": [
+       97.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "text",
+    "unit": "$.layer[3]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.1,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 8,
+     "tests": [],
+     "text": "---- Prepare data ----"
+    },
+    {
+     "leaked": false,
+     "line": 13,
+     "tests": [
+      "pearson",
+      "spearman"
+     ],
+     "text": "---- Spearman rank correlation (computed via ranks + Pearson formula) ----"
+    },
+    {
+     "leaked": false,
+     "line": 19,
+     "tests": [
+      "spearman"
+     ],
+     "text": "t-approximation for the significance of Spearman's rho (large-sample)"
+    },
+    {
+     "leaked": false,
+     "line": 22,
+     "tests": [],
+     "text": "Two-sided p-value from the normal approximation of the t distribution (n is huge)"
+    },
+    {
+     "leaked": false,
+     "line": 23,
+     "tests": [],
+     "text": "survival function of standard normal via erf-free complementary approach"
+    },
+    {
+     "leaked": false,
+     "line": 25,
+     "tests": [],
+     "text": "two-sided normal approximation"
+    },
+    {
+     "leaked": false,
+     "line": 27,
+     "tests": [],
+     "text": "Fisher z-transform 99% CI for rho"
+    },
+    {
+     "leaked": false,
+     "line": 30,
+     "tests": [],
+     "text": "99% two-sided"
+    },
+    {
+     "leaked": false,
+     "line": 33,
+     "tests": [],
+     "text": "---- Binned rank-rank surface for plotting ----"
+    },
+    {
+     "leaked": false,
+     "line": 47,
+     "tests": [],
+     "text": "Mean runtime-rank percentile within each node-rank bin (monotone trend line)"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 13,
+     "tests": [
+      "pearson",
+      "spearman"
+     ],
+     "text": "---- Spearman rank correlation (computed via ranks + Pearson formula) ----"
+    },
+    {
+     "leaked": false,
+     "line": 19,
+     "tests": [
+      "spearman"
+     ],
+     "text": "t-approximation for the significance of Spearman's rho (large-sample)"
+    },
+    {
+     "leaked": false,
+     "line": 89,
+     "tests": [
+      "spearman"
+     ],
+     "text": "Spearman rank association: nodes requested vs. runtime (NODES_REQUESTED > 0)"
+    }
+   ]
+  },
+  "tests": [],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Spearman rank association: nodes requested vs. runtime (NODES_REQUESTED > 0)"
+    },
+    {
+     "source": "color.title@$.layer[0]",
+     "text": "% of jobs"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Rank percentile of log1p(NODES_REQUESTED)"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "Rank percentile of log1p(RUNTIME_SECONDS)"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[0]",
+     "text": "Node rank pct"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[1]",
+     "text": "Runtime rank pct"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[2]",
+     "text": "Jobs"
+    },
+    {
+     "source": "title@$.layer[2].encoding.tooltip[1]",
+     "text": "Mean runtime rank pct"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "Spearman rho = 0.243   99% CI [0.240, 0.246]   n = 735,559   p < 1e-300   -> SUPPORTED (positive, p < 0.01)"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "fallback: last data view",
+     "title": "Spearman rank association: nodes requested vs. runtime (NODES_REQUESTED > 0)",
+     "units": [
+      {
+       "data": "data-2bd44c4fdcfc0c3731e12a68aaeb3b33",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "pct_of_jobs",
+         "title": "% of jobs",
+         "type": "quantitative"
+        },
+        "tooltip": [
+         {
+          "field": "nodes_rank_pct",
+          "title": "Node rank pct",
+          "type": "quantitative"
+         },
+         {
+          "field": "runtime_rank_pct",
+          "title": "Runtime rank pct",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_jobs",
+          "title": "Jobs",
+          "type": "quantitative"
+         },
+         {
+          "field": "pct_of_jobs",
+          "format": ".3f",
+          "title": "% of jobs",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "bin": {
+          "extent": [
+           0,
+           100
+          ],
+          "step": 4.0
+         },
+         "field": "nodes_rank_pct",
+         "title": "Rank percentile of log1p(NODES_REQUESTED)",
+         "type": "quantitative"
+        },
+        "y": {
+         "bin": {
+          "extent": [
+           0,
+           100
+          ],
+          "step": 4.0
+         },
+         "field": "runtime_rank_pct",
+         "title": "Rank percentile of log1p(RUNTIME_SECONDS)",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rect",
+       "n_rows": 250,
+       "path": "$.layer[0]",
+       "role": "distribution"
+      },
+      {
+       "data": "data-657e202746b20e9f78fb7b5c08590918",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "y",
+         "type": "quantitative"
+        }
+       },
+       "mark": "line",
+       "n_rows": 2,
+       "path": "$.layer[1]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-1cbd27b958705e5f3ff10a712b7da311",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "nodes_rank_pct",
+          "title": "Node rank pct",
+          "type": "quantitative"
+         },
+         {
+          "field": "mean_runtime_rank_pct",
+          "format": ".1f",
+          "title": "Mean runtime rank pct",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "nodes_rank_pct",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "mean_runtime_rank_pct",
+         "type": "quantitative"
+        }
+       },
+       "mark": "line",
+       "n_rows": 10,
+       "path": "$.layer[2]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-dd961b24e86d966b5063c3a3f7e89482",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "t",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "y",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[3]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-1cbd27b958705e5f3ff10a712b7da311:mean_runtime_rank_pct": {
+   "status": "computed"
+  },
+  "data:data-1cbd27b958705e5f3ff10a712b7da311:nodes_rank_pct": {
+   "status": "computed"
+  },
+  "data:data-2bd44c4fdcfc0c3731e12a68aaeb3b33:n_jobs": {
+   "status": "computed"
+  },
+  "data:data-2bd44c4fdcfc0c3731e12a68aaeb3b33:nodes_rank_pct": {
+   "status": "computed"
+  },
+  "data:data-2bd44c4fdcfc0c3731e12a68aaeb3b33:pct_of_jobs": {
+   "status": "computed"
+  },
+  "data:data-2bd44c4fdcfc0c3731e12a68aaeb3b33:runtime_rank_pct": {
+   "status": "computed"
+  },
+  "data:data-657e202746b20e9f78fb7b5c08590918:x": {
+   "status": "literal"
+  },
+  "data:data-657e202746b20e9f78fb7b5c08590918:y": {
+   "status": "literal"
+  },
+  "data:data-dd961b24e86d966b5063c3a3f7e89482:x": {
+   "status": "literal"
+  },
+  "data:data-dd961b24e86d966b5063c3a3f7e89482:y": {
+   "status": "literal"
+  },
+  "text:data-dd961b24e86d966b5063c3a3f7e89482:t": {
+   "status": "computed",
+   "values": [
+    [
+     0.24,
+     "unknown"
+    ],
+    [
+     0.243,
+     "computed"
+    ],
+    [
+     0.246,
+     "computed"
+    ],
+    [
+     99.0,
+     "computed"
+    ],
+    [
+     559.0,
+     "unknown"
+    ],
+    [
+     735.0,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-1cbd27b958705e5f3ff10a712b7da311:mean_runtime_rank_pct": {
+   "kind": "exact",
+   "n": 10
+  },
+  "data:data-1cbd27b958705e5f3ff10a712b7da311:nodes_rank_pct": {
+   "kind": "exact",
+   "n": 10
+  },
+  "data:data-2bd44c4fdcfc0c3731e12a68aaeb3b33:n_jobs": {
+   "kind": "exact",
+   "n": 250
+  },
+  "data:data-2bd44c4fdcfc0c3731e12a68aaeb3b33:nodes_rank_pct": {
+   "kind": "exact",
+   "n": 250
+  },
+  "data:data-2bd44c4fdcfc0c3731e12a68aaeb3b33:pct_of_jobs": {
+   "kind": "exact",
+   "n": 250
+  },
+  "data:data-2bd44c4fdcfc0c3731e12a68aaeb3b33:runtime_rank_pct": {
+   "kind": "exact",
+   "n": 250
+  },
+  "data:data-657e202746b20e9f78fb7b5c08590918:x": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-657e202746b20e9f78fb7b5c08590918:y": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-dd961b24e86d966b5063c3a3f7e89482:x": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-dd961b24e86d966b5063c3a3f7e89482:y": {
+   "kind": "exact",
+   "n": 1
+  },
+  "text:data-dd961b24e86d966b5063c3a3f7e89482:t": {
+   "kind": "rounded",
+   "n": 6
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Spearman rank association: nodes requested vs. runtime (NODES_REQUESTED > 0)"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "% of jobs"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Rank percentile of log1p(NODES_REQUESTED)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Rank percentile of log1p(RUNTIME_SECONDS)"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[0]",
+    "text": "Node rank pct"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "Runtime rank pct"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "Jobs"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[1]",
+    "text": "Mean runtime rank pct"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "Spearman rho = 0.243   99% CI [0.240, 0.246]   n = 735,559   p < 1e-300   -> SUPPORTED (positive, p < 0.01)"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Spearman rank association: nodes requested vs. runtime (NODES_REQUESTED > 0)",
+    "units": [
+     {
+      "data": "data-2bd44c4fdcfc0c3731e12a68aaeb3b33",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "pct_of_jobs",
+        "title": "% of jobs",
+        "type": "quantitative"
+       },
+       "tooltip": [
+        {
+         "field": "nodes_rank_pct",
+         "title": "Node rank pct",
+         "type": "quantitative"
+        },
+        {
+         "field": "runtime_rank_pct",
+         "title": "Runtime rank pct",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_jobs",
+         "title": "Jobs",
+         "type": "quantitative"
+        },
+        {
+         "field": "pct_of_jobs",
+         "format": ".3f",
+         "title": "% of jobs",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "bin": {
+         "extent": [
+          0,
+          100
+         ],
+         "step": 4.0
+        },
+        "field": "nodes_rank_pct",
+        "title": "Rank percentile of log1p(NODES_REQUESTED)",
+        "type": "quantitative"
+       },
+       "y": {
+        "bin": {
+         "extent": [
+          0,
+          100
+         ],
+         "step": 4.0
+        },
+        "field": "runtime_rank_pct",
+        "title": "Rank percentile of log1p(RUNTIME_SECONDS)",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rect",
+      "n_rows": 250,
+      "path": "$.layer[0]",
+      "role": "distribution"
+     },
+     {
+      "data": "data-657e202746b20e9f78fb7b5c08590918",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      },
+      "mark": "line",
+      "n_rows": 2,
+      "path": "$.layer[1]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-1cbd27b958705e5f3ff10a712b7da311",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "nodes_rank_pct",
+         "title": "Node rank pct",
+         "type": "quantitative"
+        },
+        {
+         "field": "mean_runtime_rank_pct",
+         "format": ".1f",
+         "title": "Mean runtime rank pct",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "nodes_rank_pct",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "mean_runtime_rank_pct",
+        "type": "quantitative"
+       }
+      },
+      "mark": "line",
+      "n_rows": 10,
+      "path": "$.layer[2]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-dd961b24e86d966b5063c3a3f7e89482",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "t",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[3]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-1cbd27b958705e5f3ff10a712b7da311": "data-1cbd27b958705e5f3ff10a712b7da311",
+  "data-2bd44c4fdcfc0c3731e12a68aaeb3b33": "data-2bd44c4fdcfc0c3731e12a68aaeb3b33",
+  "data-657e202746b20e9f78fb7b5c08590918": "data-657e202746b20e9f78fb7b5c08590918",
+  "data-dd961b24e86d966b5063c3a3f7e89482": "data-dd961b24e86d966b5063c3a3f7e89482"
+ },
+ "tables": {
+  "data-1cbd27b958705e5f3ff10a712b7da311": {
+   "columns": {
+    "mean_runtime_rank_pct": "number",
+    "nodes_rank_pct": "number"
+   },
+   "n_rows": 10
+  },
+  "data-2bd44c4fdcfc0c3731e12a68aaeb3b33": {
+   "columns": {
+    "n_jobs": "number",
+    "nodes_rank_pct": "number",
+    "pct_of_jobs": "number",
+    "runtime_rank_pct": "number"
+   },
+   "n_rows": 250
+  },
+  "data-657e202746b20e9f78fb7b5c08590918": {
+   "columns": {
+    "x": "number",
+    "y": "number"
+   },
+   "n_rows": 2
+  },
+  "data-dd961b24e86d966b5063c3a3f7e89482": {
+   "columns": {
+    "t": "str",
+    "x": "number",
+    "y": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Spearman rank association: nodes requested vs. runtime (NODES_REQUESTED > 0)",
+   "value": 0.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[3]",
+   "text": "Spearman rho = 0.243   99% CI [0.240, 0.246]   n = 735,559   p < 1e-300   -> SUPPORTED (positive, p < 0.01)",
+   "value": 0.243
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Spearman rho = 0.243   99% CI [0.240, 0.246]   n = 735,559   p < 1e-300   -> SUPPORTED (positive, p < 0.01)",
+   "value": 99.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[3]",
+   "text": "Spearman rho = 0.243   99% CI [0.240, 0.246]   n = 735,559   p < 1e-300   -> SUPPORTED (positive, p < 0.01)",
+   "value": 0.24
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[3]",
+   "text": "Spearman rho = 0.243   99% CI [0.240, 0.246]   n = 735,559   p < 1e-300   -> SUPPORTED (positive, p < 0.01)",
+   "value": 0.246
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Spearman rho = 0.243   99% CI [0.240, 0.246]   n = 735,559   p < 1e-300   -> SUPPORTED (positive, p < 0.01)",
+   "value": 735.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Spearman rho = 0.243   99% CI [0.240, 0.246]   n = 735,559   p < 1e-300   -> SUPPORTED (positive, p < 0.01)",
+   "value": 559.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Spearman rho = 0.243   99% CI [0.240, 0.246]   n = 735,559   p < 1e-300   -> SUPPORTED (positive, p < 0.01)",
+   "value": 1e-300
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[3]",
+   "text": "Spearman rho = 0.243   99% CI [0.240, 0.246]   n = 735,559   p < 1e-300   -> SUPPORTED (positive, p < 0.01)",
+   "value": 0.01
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Spearman rank association: nodes requested vs. runtime (NODES_REQUESTED > 0)",
+   "value": 0.0
+  }
+ ],
+ "traced": true
+}

@@ -1,0 +1,1276 @@
+{
+ "calls": [],
+ "code_literals": [
+  -20000.0,
+  -560.0,
+  -180.0,
+  -110.0,
+  -100.0,
+  -97.5,
+  -10.0,
+  -8.0,
+  -5.0,
+  -4.0,
+  -3.0,
+  -2.5,
+  -2.0,
+  -1.0,
+  -0.8,
+  0.0,
+  0.8,
+  1.0,
+  2.0,
+  2.5,
+  3.0,
+  4.0,
+  5.0,
+  8.0,
+  10.0,
+  97.5,
+  100.0,
+  110.0,
+  180.0,
+  560.0,
+  20000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT([EXIT_CODE != 0](EXIT_CODE)) BY ALLOCATION_AWARD_CATEGORY=ALCC@L12": {
+    "agg": "COUNT",
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE)) BY ALLOCATION_AWARD_CATEGORY=ALCC",
+    "filters": [],
+    "groups": 4,
+    "kind": "aggregate",
+    "line": 12,
+    "n": 4
+   },
+   "computed:1:aggregate:MEAN(?)@L34": {
+    "agg": "MEAN",
+    "columns": [],
+    "describe": "MEAN(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 34,
+    "n": 1
+   },
+   "computed:2:aggregate:MEAN(?)@L38": {
+    "agg": "MEAN",
+    "columns": [],
+    "describe": "MEAN(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 38,
+    "n": 3
+   },
+   "computed:3:aggregate:MEAN(?)@L46": {
+    "agg": "MEAN",
+    "columns": [],
+    "describe": "MEAN(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 46,
+    "n": 1
+   },
+   "computed:4:aggregate:PERCENTILE(?, 2.5)@L39": {
+    "agg": "PERCENTILE",
+    "columns": [],
+    "describe": "PERCENTILE(?, 2.5)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 39,
+    "n": 3
+   },
+   "computed:5:aggregate:PERCENTILE(?, 97.5)@L40": {
+    "agg": "PERCENTILE",
+    "columns": [],
+    "describe": "PERCENTILE(?, 97.5)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 40,
+    "n": 3
+   },
+   "computed:6:aggregate:SUM([EXIT_CODE != 0](EXIT_CODE)) BY ALLOCATION_AWARD_CATEGORY=ALCC@L12": {
+    "agg": "SUM",
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "SUM([EXIT_CODE != 0](EXIT_CODE)) BY ALLOCATION_AWARD_CATEGORY=ALCC",
+    "filters": [],
+    "groups": 4,
+    "kind": "aggregate",
+    "line": 12,
+    "n": 4
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "Aurora",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "08caab132205288f810264326feabd9326d76ff4d6c8ba995899522b4d600149",
+  "dataset_rows": 735560,
+  "script": "f552ad79f0208515f566bdc0c9959c00531251b7ab64306c8271df5f088b02e0",
+  "spec": "ee933a49c8cb0724210f48d781b7db418364b240cbe887ba8303f357ae228de2",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H04",
+ "legacy": {
+  "datasets": {
+   "data-23d1de8f6fdef12c9f9bd74afd652fbe": {
+    "chart_line": 67,
+    "columns": {
+     "v": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.0]",
+       "kind": "literal",
+       "values": [
+        0.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-2a78d35747db036c0dd84a9db8c0e2b8": {
+    "chart_line": 70,
+    "columns": {
+     "v": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [-2.0, 2.0]",
+       "kind": "literal",
+       "values": [
+        -2.0,
+        2.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 2
+   },
+   "data-4a16552ddf884bf7f4041bbb8e786593": {
+    "chart_line": 54,
+    "columns": {
+     "Category": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "Category"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "Label": {
+      "coverage": 0.0,
+      "line": 47,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "line": 47,
+        "name": "Label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "Lower 95": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 39,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [],
+       "describe": "PERCENTILE(?, 2.5)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 2.5,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "Posterior mean diff pp": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 38,
+      "lineage": {
+       "agg": "MEAN",
+       "columns": [],
+       "describe": "MEAN(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "Prob abs diff ge 2pp": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [1.0]",
+       "kind": "literal",
+       "values": [
+        1.0
+       ]
+      },
+      "method": "literal"
+     },
+     "Upper 95": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 40,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [],
+       "describe": "PERCENTILE(?, 97.5)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 97.5,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "n": {
+      "coverage": 1.0,
+      "group_keys": [
+       "ALLOCATION_AWARD_CATEGORY"
+      ],
+      "group_values": [
+       "ALCC",
+       "INCITE",
+       "UNKNOWN"
+      ],
+      "line": 12,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+       "detail": {
+        "by": [
+         "ALLOCATION_AWARD_CATEGORY"
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[EXIT_CODE != 0]"
+       ]
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 3
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "fail",
+    "kind": "derive_column",
+    "line": 8,
+    "lineage": "EXIT_CODE"
+   },
+   {
+    "by": [
+     "ALLOCATION_AWARD_CATEGORY"
+    ],
+    "kind": "groupby",
+    "line": 11
+   },
+   {
+    "by": [
+     "ALLOCATION_AWARD_CATEGORY"
+    ],
+    "kind": "aggregate",
+    "line": 12,
+    "op": "COUNT,SUM"
+   },
+   {
+    "kind": "filter",
+    "line": 15,
+    "pred": "[EXIT_CODE != 0](EXIT_CODE) >= 5"
+   },
+   {
+    "kind": "random",
+    "line": 21,
+    "of": null,
+    "op": "beta"
+   },
+   {
+    "kind": "random",
+    "line": 21,
+    "of": null,
+    "op": "beta"
+   },
+   {
+    "kind": "random",
+    "line": 21,
+    "of": null,
+    "op": "beta"
+   },
+   {
+    "kind": "random",
+    "line": 21,
+    "of": null,
+    "op": "beta"
+   },
+   {
+    "kind": "filter",
+    "line": 42,
+    "pred": "ALLOCATION_AWARD_CATEGORY = 'ALCC'"
+   },
+   {
+    "kind": "filter",
+    "line": 42,
+    "pred": "ALLOCATION_AWARD_CATEGORY = 'INCITE'"
+   },
+   {
+    "kind": "filter",
+    "line": 42,
+    "pred": "ALLOCATION_AWARD_CATEGORY = 'UNKNOWN'"
+   },
+   {
+    "column": "Label",
+    "kind": "derive_column",
+    "line": 47,
+    "lineage": "?"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-4a16552ddf884bf7f4041bbb8e786593",
+    "field": "Lower 95",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 39,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [],
+      "describe": "PERCENTILE(?, 2.5)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 2.5,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-4a16552ddf884bf7f4041bbb8e786593",
+    "field": "Upper 95",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 40,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [],
+      "describe": "PERCENTILE(?, 97.5)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 97.5,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-4a16552ddf884bf7f4041bbb8e786593",
+    "field": "Posterior mean diff pp",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 38,
+     "lineage": {
+      "agg": "MEAN",
+      "columns": [],
+      "describe": "MEAN(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-23d1de8f6fdef12c9f9bd74afd652fbe",
+    "field": "v",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.0]",
+      "kind": "literal",
+      "values": [
+       0.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-2a78d35747db036c0dd84a9db8c0e2b8",
+    "field": "v",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [-2.0, 2.0]",
+      "kind": "literal",
+      "values": [
+       -2.0,
+       2.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference-series",
+    "unit": "$.layer[3]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-4a16552ddf884bf7f4041bbb8e786593",
+    "field": "Upper 95",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 40,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [],
+      "describe": "PERCENTILE(?, 97.5)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 97.5,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[4]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": true,
+  "seconds": 0.04,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 6,
+     "tests": [],
+     "text": "---- Data prep -------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 15,
+     "tests": [],
+     "text": "keep categories with enough data"
+    },
+    {
+     "leaked": false,
+     "line": 17,
+     "tests": [
+      "binomial"
+     ],
+     "text": "---- Bayesian binomial model: Beta(1,1) prior -> Beta(1+y, 1+n-y) posterior --"
+    },
+    {
+     "leaked": false,
+     "line": 33,
+     "tests": [],
+     "text": "percentage points"
+    },
+    {
+     "leaked": false,
+     "line": 51,
+     "tests": [],
+     "text": "---- Visualization ---------------------------------------------------------"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 17,
+     "tests": [
+      "binomial"
+     ],
+     "text": "---- Bayesian binomial model: Beta(1,1) prior -> Beta(1+y, 1+n-y) posterior --"
+    },
+    {
+     "leaked": false,
+     "line": 82,
+     "tests": [
+      "binomial"
+     ],
+     "text": "Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary"
+    },
+    {
+     "leaked": false,
+     "line": 84,
+     "tests": [
+      "binomial"
+     ],
+     "text": "Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval."
+    }
+   ]
+  },
+  "tests": [],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval. Red dashed lines mark the +/-2 percentage-point threshold. Posterior P(at least one category differs from Discretionary by >= 2 pp) = 1.000 -> hypothesis SUPPORTED (threshold 0.80)"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Posterior difference in failure rate vs Discretionary (percentage points)"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "Allocation award category"
+    },
+    {
+     "source": "text-mark@$.layer[4]",
+     "text": "P(|diff|>=2pp) = 1.000  (n=160,245)"
+    },
+    {
+     "source": "text-mark@$.layer[4]",
+     "text": "P(|diff|>=2pp) = 1.000  (n=39,522)"
+    },
+    {
+     "source": "text-mark@$.layer[4]",
+     "text": "P(|diff|>=2pp) = 1.000  (n=27)"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval. Red dashed lines mark the +/-2 percentage-point threshold. Posterior P(at least one category differs from Discretionary by >= 2 pp) = 1.000 -> hypothesis SUPPORTED (threshold 0.80)",
+     "units": [
+      {
+       "data": "data-4a16552ddf884bf7f4041bbb8e786593",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "Category",
+          "type": "nominal"
+         },
+         {
+          "field": "Posterior mean diff pp",
+          "type": "quantitative"
+         },
+         {
+          "field": "Lower 95",
+          "type": "quantitative"
+         },
+         {
+          "field": "Upper 95",
+          "type": "quantitative"
+         },
+         {
+          "field": "Prob abs diff ge 2pp",
+          "type": "quantitative"
+         },
+         {
+          "field": "n",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "Lower 95",
+         "title": "Posterior difference in failure rate vs Discretionary (percentage points)",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "Upper 95"
+        },
+        "y": {
+         "field": "Category",
+         "title": "Allocation award category",
+         "type": "nominal"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 3,
+       "path": "$.layer[0]",
+       "role": "interval"
+      },
+      {
+       "data": "data-4a16552ddf884bf7f4041bbb8e786593",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "Category",
+          "type": "nominal"
+         },
+         {
+          "field": "Posterior mean diff pp",
+          "type": "quantitative"
+         },
+         {
+          "field": "Prob abs diff ge 2pp",
+          "type": "quantitative"
+         },
+         {
+          "field": "n",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "Posterior mean diff pp",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "Category",
+         "title": "Allocation award category",
+         "type": "nominal"
+        }
+       },
+       "mark": "point",
+       "n_rows": 3,
+       "path": "$.layer[1]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-23d1de8f6fdef12c9f9bd74afd652fbe",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "v",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[2]",
+       "role": "reference"
+      },
+      {
+       "data": "data-2a78d35747db036c0dd84a9db8c0e2b8",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "v",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 2,
+       "path": "$.layer[3]",
+       "role": "reference-series"
+      },
+      {
+       "data": "data-4a16552ddf884bf7f4041bbb8e786593",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "Label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "Upper 95",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "Category",
+         "title": "Allocation award category",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 3,
+       "path": "$.layer[4]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-2a78d35747db036c0dd84a9db8c0e2b8:v": {
+   "status": "literal"
+  },
+  "data:data-4a16552ddf884bf7f4041bbb8e786593:Lower 95": {
+   "status": "computed"
+  },
+  "data:data-4a16552ddf884bf7f4041bbb8e786593:Posterior mean diff pp": {
+   "status": "computed"
+  },
+  "data:data-4a16552ddf884bf7f4041bbb8e786593:Prob abs diff ge 2pp": {
+   "status": "literal"
+  },
+  "data:data-4a16552ddf884bf7f4041bbb8e786593:Upper 95": {
+   "status": "computed"
+  },
+  "data:data-4a16552ddf884bf7f4041bbb8e786593:n": {
+   "status": "computed"
+  },
+  "text:data-4a16552ddf884bf7f4041bbb8e786593:Label": {
+   "status": "computed",
+   "values": [
+    [
+     1.0,
+     "computed"
+    ],
+    [
+     1.0,
+     "computed"
+    ],
+    [
+     1.0,
+     "computed"
+    ],
+    [
+     27.0,
+     "computed"
+    ],
+    [
+     39.0,
+     "unknown"
+    ],
+    [
+     160.0,
+     "computed"
+    ],
+    [
+     245.0,
+     "unknown"
+    ],
+    [
+     522.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "computed",
+   "values": [
+    [
+     0.8,
+     "literal"
+    ],
+    [
+     0.8,
+     "literal"
+    ],
+    [
+     1.0,
+     "computed"
+    ],
+    [
+     1.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-2a78d35747db036c0dd84a9db8c0e2b8:v": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-4a16552ddf884bf7f4041bbb8e786593:Lower 95": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-4a16552ddf884bf7f4041bbb8e786593:Posterior mean diff pp": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-4a16552ddf884bf7f4041bbb8e786593:Prob abs diff ge 2pp": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-4a16552ddf884bf7f4041bbb8e786593:Upper 95": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-4a16552ddf884bf7f4041bbb8e786593:n": {
+   "kind": "exact",
+   "n": 3
+  },
+  "text:data-4a16552ddf884bf7f4041bbb8e786593:Label": {
+   "kind": "rounded",
+   "n": 8
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 6
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval. Red dashed lines mark the +/-2 percentage-point threshold. Posterior P(at least one category differs from Discretionary by >= 2 pp) = 1.000 -> hypothesis SUPPORTED (threshold 0.80)"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Posterior difference in failure rate vs Discretionary (percentage points)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Allocation award category"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "P(|diff|>=2pp) = 1.000  (n=160,245)"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "P(|diff|>=2pp) = 1.000  (n=39,522)"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "P(|diff|>=2pp) = 1.000  (n=27)"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval. Red dashed lines mark the +/-2 percentage-point threshold. Posterior P(at least one category differs from Discretionary by >= 2 pp) = 1.000 -> hypothesis SUPPORTED (threshold 0.80)",
+    "units": [
+     {
+      "data": "data-4a16552ddf884bf7f4041bbb8e786593",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "Category",
+         "type": "nominal"
+        },
+        {
+         "field": "Posterior mean diff pp",
+         "type": "quantitative"
+        },
+        {
+         "field": "Lower 95",
+         "type": "quantitative"
+        },
+        {
+         "field": "Upper 95",
+         "type": "quantitative"
+        },
+        {
+         "field": "Prob abs diff ge 2pp",
+         "type": "quantitative"
+        },
+        {
+         "field": "n",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "Lower 95",
+        "title": "Posterior difference in failure rate vs Discretionary (percentage points)",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "Upper 95"
+       },
+       "y": {
+        "field": "Category",
+        "title": "Allocation award category",
+        "type": "nominal"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 3,
+      "path": "$.layer[0]",
+      "role": "interval"
+     },
+     {
+      "data": "data-4a16552ddf884bf7f4041bbb8e786593",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "Category",
+         "type": "nominal"
+        },
+        {
+         "field": "Posterior mean diff pp",
+         "type": "quantitative"
+        },
+        {
+         "field": "Prob abs diff ge 2pp",
+         "type": "quantitative"
+        },
+        {
+         "field": "n",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "Posterior mean diff pp",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "Category",
+        "title": "Allocation award category",
+        "type": "nominal"
+       }
+      },
+      "mark": "point",
+      "n_rows": 3,
+      "path": "$.layer[1]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-23d1de8f6fdef12c9f9bd74afd652fbe",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "v",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[2]",
+      "role": "reference"
+     },
+     {
+      "data": "data-2a78d35747db036c0dd84a9db8c0e2b8",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "v",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 2,
+      "path": "$.layer[3]",
+      "role": "reference-series"
+     },
+     {
+      "data": "data-4a16552ddf884bf7f4041bbb8e786593",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "Label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "Upper 95",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "Category",
+        "title": "Allocation award category",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 3,
+      "path": "$.layer[4]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-23d1de8f6fdef12c9f9bd74afd652fbe": "data-23d1de8f6fdef12c9f9bd74afd652fbe",
+  "data-2a78d35747db036c0dd84a9db8c0e2b8": "data-2a78d35747db036c0dd84a9db8c0e2b8",
+  "data-4a16552ddf884bf7f4041bbb8e786593": "data-4a16552ddf884bf7f4041bbb8e786593"
+ },
+ "tables": {
+  "data-23d1de8f6fdef12c9f9bd74afd652fbe": {
+   "columns": {
+    "v": "number"
+   },
+   "n_rows": 1
+  },
+  "data-2a78d35747db036c0dd84a9db8c0e2b8": {
+   "columns": {
+    "v": "number"
+   },
+   "n_rows": 2
+  },
+  "data-4a16552ddf884bf7f4041bbb8e786593": {
+   "columns": {
+    "Category": "str",
+    "Label": "str",
+    "Lower 95": "number",
+    "Posterior mean diff pp": "number",
+    "Prob abs diff ge 2pp": "number",
+    "Upper 95": "number",
+    "n": "number"
+   },
+   "n_rows": 3
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval. Red dashed lines mark the +",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval. Red dashed lines mark the +",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval. Red dashed lines mark the +",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval. Red dashed lines mark the +",
+   "value": -2.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval. Red dashed lines mark the +",
+   "value": 2.0
+  },
+  {
+   "decimals": 3,
+   "source": "title@$",
+   "text": "Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval. Red dashed lines mark the +",
+   "value": 1.0
+  },
+  {
+   "decimals": 2,
+   "source": "title@$",
+   "text": "Bayesian binomial model: job failure rate (EXIT_CODE != 0) vs Discretionary Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval. Red dashed lines mark the +",
+   "value": 0.8
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "P(|diff|>=2pp) = 1.000  (n=160,245)",
+   "value": 2.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[4]",
+   "text": "P(|diff|>=2pp) = 1.000  (n=160,245)",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "P(|diff|>=2pp) = 1.000  (n=160,245)",
+   "value": 160.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "P(|diff|>=2pp) = 1.000  (n=160,245)",
+   "value": 245.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "P(|diff|>=2pp) = 1.000  (n=39,522)",
+   "value": 2.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[4]",
+   "text": "P(|diff|>=2pp) = 1.000  (n=39,522)",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "P(|diff|>=2pp) = 1.000  (n=39,522)",
+   "value": 39.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "P(|diff|>=2pp) = 1.000  (n=39,522)",
+   "value": 522.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "P(|diff|>=2pp) = 1.000  (n=27)",
+   "value": 2.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[4]",
+   "text": "P(|diff|>=2pp) = 1.000  (n=27)",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "P(|diff|>=2pp) = 1.000  (n=27)",
+   "value": 27.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval.",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Beta(1,1)-Binomial posteriors; points = posterior mean difference, bars = 95% credible interval.",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Red dashed lines mark the +/-2 percentage-point threshold.",
+   "value": -2.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Posterior P(at least one category differs from Discretionary by >= 2 pp) = 1.000 -> hypothesis SUPPORTED (threshold 0.80)",
+   "value": 2.0
+  },
+  {
+   "decimals": 3,
+   "source": "subtitle",
+   "text": "Posterior P(at least one category differs from Discretionary by >= 2 pp) = 1.000 -> hypothesis SUPPORTED (threshold 0.80)",
+   "value": 1.0
+  },
+  {
+   "decimals": 2,
+   "source": "subtitle",
+   "text": "Posterior P(at least one category differs from Discretionary by >= 2 pp) = 1.000 -> hypothesis SUPPORTED (threshold 0.80)",
+   "value": 0.8
+  }
+ ],
+ "traced": true
+}

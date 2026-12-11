@@ -1,0 +1,1552 @@
+{
+ "calls": [
+  {
+   "args": [
+    "LOG1P(?)"
+   ],
+   "columns": null,
+   "family": "hidden_markov_model",
+   "formula": null,
+   "groups": null,
+   "interval": false,
+   "kind": "model",
+   "kwargs": null,
+   "line": 43,
+   "module": "statsmodels.tsa.regime_switching.markov_regression",
+   "name": "MarkovRegression",
+   "outputs": null
+  }
+ ],
+ "code_literals": [
+  -760.0,
+  -230.0,
+  -110.0,
+  -50.0,
+  -40.0,
+  -28.0,
+  -20.0,
+  -11.0,
+  -10.0,
+  -5.0,
+  -4.0,
+  -2.0,
+  -1.96,
+  -1.0,
+  -0.5,
+  -0.15,
+  -1e-300,
+  0.0,
+  1e-300,
+  0.15,
+  0.5,
+  1.0,
+  1.96,
+  2.0,
+  4.0,
+  5.0,
+  10.0,
+  11.0,
+  20.0,
+  28.0,
+  40.0,
+  50.0,
+  110.0,
+  230.0,
+  760.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(LOG1P(?))@L33": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(LOG1P(?))",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 33,
+    "n": 1
+   },
+   "computed:1:aggregate:MEDIAN(queue_wait) BY None=0@L19": {
+    "agg": "MEDIAN",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "MEDIAN(queue_wait) BY None=0",
+    "filters": [],
+    "groups": 32,
+    "kind": "aggregate",
+    "line": 19,
+    "n": 32
+   },
+   "computed:2:aggregate:VARIANCE(LOG1P(?))@L39": {
+    "agg": "VARIANCE",
+    "columns": [],
+    "describe": "VARIANCE(LOG1P(?))",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 39,
+    "n": 1
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "f8cdacf3c86154bc3041eb7004f2434d1b6fdfa82f6d6284ae756457a6d2c81d",
+  "spec": "75fb48410ac4900443c4d19de47d750d650cff5267c2e5fc895d081a7a5a2967",
+  "spec_file": "vega_lite_baked.json"
+ },
+ "hyp_id": "H32",
+ "legacy": {
+  "datasets": {},
+  "error": "LinAlgError: SVD did not converge",
+  "events": [
+   {
+    "column": "queue_wait",
+    "kind": "derive_column",
+    "line": 13,
+    "lineage": "queue_wait"
+   },
+   {
+    "column": "date",
+    "kind": "derive_column",
+    "line": 15,
+    "lineage": "submit_time"
+   },
+   {
+    "by": [
+     "submit_time"
+    ],
+    "kind": "groupby",
+    "line": 18
+   },
+   {
+    "by": [
+     "submit_time"
+    ],
+    "kind": "aggregate",
+    "line": 19,
+    "op": "MEDIAN"
+   },
+   {
+    "column": "y",
+    "kind": "derive_column",
+    "line": 31,
+    "lineage": "LOG1P(?)"
+   },
+   {
+    "arg_columns": [
+     []
+    ],
+    "args": [
+     "LOG1P(?)"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 43,
+    "module": "statsmodels.tsa.regime_switching.markov_regression",
+    "name": "MarkovRegression",
+    "variables": {}
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-9fc6840f88fdbf9c4e7024475f340a12",
+    "field": "y",
+    "lineage": null,
+    "role": "estimate",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-9fc6840f88fdbf9c4e7024475f340a12",
+    "field": "y",
+    "lineage": null,
+    "role": "estimate",
+    "unit": "$.vconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-cd17803aeee481acd6a8fbc875ce0a0b",
+    "field": "WAIC",
+    "lineage": null,
+    "role": "estimate",
+    "unit": "$.vconcat[1].layer[0]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-cd17803aeee481acd6a8fbc875ce0a0b",
+    "field": "WAIC",
+    "lineage": null,
+    "role": "text",
+    "unit": "$.vconcat[1].layer[1]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-014888bc3544cdcb3f2fa68888401f65",
+    "field": "x",
+    "lineage": null,
+    "role": "reference",
+    "unit": "$.vconcat[1].layer[2]",
+    "view": 1
+   }
+  ],
+  "render_failed": true,
+  "resampling": false,
+  "seconds": 0.02,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 10,
+     "tests": [],
+     "text": "1. Build the daily series: median queue_wait per submission day"
+    },
+    {
+     "leaked": false,
+     "line": 11,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 24,
+     "tests": [],
+     "text": "regular daily grid, interpolate small gaps"
+    },
+    {
+     "leaked": false,
+     "line": 30,
+     "tests": [],
+     "text": "log transform (waits are strongly right-skewed)"
+    },
+    {
+     "leaked": false,
+     "line": 35,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 36,
+     "tests": [
+      "hmm"
+     ],
+     "text": "2. Fit 1-regime (Gaussian iid) baseline and 2-regime HMM"
+    },
+    {
+     "leaked": false,
+     "line": 37,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 39,
+     "tests": [],
+     "text": "MLE variance"
+    },
+    {
+     "leaked": false,
+     "line": 40,
+     "tests": [],
+     "text": "mean + variance"
+    },
+    {
+     "leaked": false,
+     "line": 46,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 47,
+     "tests": [
+      "waic"
+     ],
+     "text": "3. Pointwise log-likelihood -> WAIC-style information criterion"
+    },
+    {
+     "leaked": false,
+     "line": 48,
+     "tests": [],
+     "text": "(plug-in / \"WAIC1\"-flavoured: -2*sum(log p_i) + 2*p_eff,"
+    },
+    {
+     "leaked": false,
+     "line": 49,
+     "tests": [],
+     "text": "with p_eff approximated by the number of estimated parameters"
+    },
+    {
+     "leaked": false,
+     "line": 50,
+     "tests": [],
+     "text": "via an effective-parameter penalty from the pointwise lppd)"
+    },
+    {
+     "leaked": false,
+     "line": 51,
+     "tests": [],
+     "text": "--------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 53,
+     "tests": [
+      "hmm"
+     ],
+     "text": "marginal (filtered-predicted) density per observation from the HMM"
+    },
+    {
+     "leaked": false,
+     "line": 71,
+     "tests": [
+      "waic"
+     ],
+     "text": "WAIC approximated as -2*lppd + 2*p_eff with p_eff = number of free parameters"
+    },
+    {
+     "leaked": false,
+     "line": 76,
+     "tests": [
+      "waic"
+     ],
+     "text": "Standard error of the WAIC difference from pointwise contributions"
+    },
+    {
+     "leaked": false,
+     "line": 77,
+     "tests": [
+      "waic"
+     ],
+     "text": "per-day WAIC contribution difference"
+    },
+    {
+     "leaked": false,
+     "line": 81,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 82,
+     "tests": [],
+     "text": "4. Assemble plotting data"
+    },
+    {
+     "leaked": false,
+     "line": 83,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 93,
+     "tests": [],
+     "text": "Panel A data: observed series coloured by inferred regime"
+    },
+    {
+     "leaked": false,
+     "line": 96,
+     "tests": [
+      "waic"
+     ],
+     "text": "Panel B data: WAIC comparison"
+    },
+    {
+     "leaked": false,
+     "line": 107,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 108,
+     "tests": [],
+     "text": "5. Chart (layer first, then concat -- no faceting of layers)"
+    },
+    {
+     "leaked": false,
+     "line": 109,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 36,
+     "tests": [
+      "hmm"
+     ],
+     "text": "2. Fit 1-regime (Gaussian iid) baseline and 2-regime HMM"
+    },
+    {
+     "leaked": false,
+     "line": 47,
+     "tests": [
+      "waic"
+     ],
+     "text": "3. Pointwise log-likelihood -> WAIC-style information criterion"
+    },
+    {
+     "leaked": false,
+     "line": 53,
+     "tests": [
+      "hmm"
+     ],
+     "text": "marginal (filtered-predicted) density per observation from the HMM"
+    },
+    {
+     "leaked": false,
+     "line": 71,
+     "tests": [
+      "waic"
+     ],
+     "text": "WAIC approximated as -2*lppd + 2*p_eff with p_eff = number of free parameters"
+    },
+    {
+     "leaked": false,
+     "line": 76,
+     "tests": [
+      "waic"
+     ],
+     "text": "Standard error of the WAIC difference from pointwise contributions"
+    },
+    {
+     "leaked": false,
+     "line": 77,
+     "tests": [
+      "waic"
+     ],
+     "text": "per-day WAIC contribution difference"
+    },
+    {
+     "leaked": false,
+     "line": 96,
+     "tests": [
+      "waic"
+     ],
+     "text": "Panel B data: WAIC comparison"
+    },
+    {
+     "leaked": false,
+     "line": 98,
+     "tests": [
+      "hmm"
+     ],
+     "text": "2 regime HMM"
+    },
+    {
+     "leaked": false,
+     "line": 99,
+     "tests": [
+      "waic"
+     ],
+     "text": "WAIC"
+    },
+    {
+     "leaked": false,
+     "line": 131,
+     "tests": [
+      "hmm"
+     ],
+     "text": "A. Daily median queue wait with smoothed 2-regime HMM state probabilities"
+    },
+    {
+     "leaked": false,
+     "line": 135,
+     "tests": [
+      "waic"
+     ],
+     "text": "WAIC:Q"
+    },
+    {
+     "leaked": false,
+     "line": 135,
+     "tests": [
+      "waic"
+     ],
+     "text": "WAIC (lower = better)"
+    },
+    {
+     "leaked": false,
+     "line": 139,
+     "tests": [
+      "hmm"
+     ],
+     "text": "2 regime HMM"
+    },
+    {
+     "leaked": false,
+     "line": 142,
+     "tests": [
+      "waic"
+     ],
+     "text": "WAIC:Q"
+    },
+    {
+     "leaked": false,
+     "line": 147,
+     "tests": [
+      "waic"
+     ],
+     "text": "WAIC:Q"
+    },
+    {
+     "leaked": false,
+     "line": 148,
+     "tests": [
+      "hmm"
+     ],
+     "text": "2 regime HMM"
+    },
+    {
+     "leaked": false,
+     "line": 149,
+     "tests": [
+      "waic"
+     ],
+     "text": "WAIC:Q"
+    },
+    {
+     "leaked": false,
+     "line": 152,
+     "tests": [
+      "waic"
+     ],
+     "text": "baseline WAIC needed for dWAIC = 10"
+    },
+    {
+     "leaked": false,
+     "line": 160,
+     "tests": [
+      "hmm",
+      "waic"
+     ],
+     "text": "B. WAIC comparison: two-regime HMM vs one-regime baseline"
+    },
+    {
+     "leaked": false,
+     "line": 165,
+     "tests": [
+      "hidden markov"
+     ],
+     "text": "Does a two-regime hidden Markov model beat a one-regime baseline for daily median queue wait?"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "arg_columns": [
+     []
+    ],
+    "args": [
+     "LOG1P(?)"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 43,
+    "module": "statsmodels.tsa.regime_switching.markov_regression",
+    "name": "MarkovRegression",
+    "variables": {}
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Does a two-regime hidden Markov model beat a one-regime baseline for daily median queue wait?"
+    },
+    {
+     "source": "title@$.vconcat[0]",
+     "text": "A. Daily median queue wait with smoothed 2-regime HMM state probabilities"
+    },
+    {
+     "source": "x.title@$.vconcat[0].layer[0]",
+     "text": "Submission date"
+    },
+    {
+     "source": "y.title@$.vconcat[0].layer[0]",
+     "text": "log(1 + daily median queue wait, s)"
+    },
+    {
+     "source": "color.title@$.vconcat[0].layer[1]",
+     "text": "P(high-wait regime)"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[1].encoding.tooltip[0]",
+     "text": "Date"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[1].encoding.tooltip[1]",
+     "text": "Median wait (s)"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[1].encoding.tooltip[2]",
+     "text": "P(high regime)"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[1].encoding.tooltip[3]",
+     "text": "Assigned regime"
+    },
+    {
+     "source": "title@$.vconcat[1]",
+     "text": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10"
+    },
+    {
+     "source": "x.title@$.vconcat[1].layer[0]",
+     "text": "WAIC (lower = better)"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[0].encoding.tooltip[2]",
+     "text": "parameters"
+    },
+    {
+     "source": "tooltip.title@$.vconcat[1].layer[2]",
+     "text": "Threshold"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "148.25221448253694"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "1005.6864373420021"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$.vconcat[0]",
+     "role": "C",
+     "role_reason": "context",
+     "title": "A. Daily median queue wait with smoothed 2-regime HMM state probabilities",
+     "units": [
+      {
+       "data": "data-9fc6840f88fdbf9c4e7024475f340a12",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "date",
+         "title": "Submission date",
+         "type": "temporal"
+        },
+        "y": {
+         "field": "y",
+         "title": "log(1 + daily median queue wait, s)",
+         "type": "quantitative"
+        }
+       },
+       "mark": "line",
+       "n_rows": 32,
+       "path": "$.vconcat[0].layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-9fc6840f88fdbf9c4e7024475f340a12",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "prob_high_regime",
+         "title": "P(high-wait regime)",
+         "type": "quantitative"
+        },
+        "tooltip": [
+         {
+          "field": "date",
+          "title": "Date",
+          "type": "temporal"
+         },
+         {
+          "field": "median_wait",
+          "format": ",.0f",
+          "title": "Median wait (s)",
+          "type": "quantitative"
+         },
+         {
+          "field": "prob_high_regime",
+          "format": ".2f",
+          "title": "P(high regime)",
+          "type": "quantitative"
+         },
+         {
+          "field": "regime",
+          "title": "Assigned regime",
+          "type": "nominal"
+         }
+        ],
+        "x": {
+         "field": "date",
+         "type": "temporal"
+        },
+        "y": {
+         "field": "y",
+         "type": "quantitative"
+        }
+       },
+       "mark": "point",
+       "n_rows": 32,
+       "path": "$.vconcat[0].layer[1]",
+       "role": "estimate"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 1,
+     "path": "$.vconcat[1]",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+     "units": [
+      {
+       "data": "data-cd17803aeee481acd6a8fbc875ce0a0b",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "model",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "model",
+          "type": "nominal"
+         },
+         {
+          "field": "WAIC",
+          "format": ".1f",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_params",
+          "title": "parameters",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "WAIC",
+         "title": "WAIC (lower = better)",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "model",
+         "title": null,
+         "type": "nominal"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 2,
+       "path": "$.vconcat[1].layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-cd17803aeee481acd6a8fbc875ce0a0b",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "WAIC",
+         "type": "quantitative"
+        },
+        "x": {
+         "field": "WAIC",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "model",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 2,
+       "path": "$.vconcat[1].layer[1]",
+       "role": "text"
+      },
+      {
+       "data": "data-014888bc3544cdcb3f2fa68888401f65",
+       "datum": {},
+       "encoding": {
+        "tooltip": {
+         "field": "lab",
+         "title": "Threshold",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[2]",
+       "role": "reference"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-014888bc3544cdcb3f2fa68888401f65:x": {
+   "status": "unknown"
+  },
+  "data:data-9fc6840f88fdbf9c4e7024475f340a12:median_wait": {
+   "status": "unknown"
+  },
+  "data:data-9fc6840f88fdbf9c4e7024475f340a12:prob_high_regime": {
+   "status": "unknown"
+  },
+  "data:data-9fc6840f88fdbf9c4e7024475f340a12:y": {
+   "status": "unknown"
+  },
+  "data:data-cd17803aeee481acd6a8fbc875ce0a0b:WAIC": {
+   "status": "unknown"
+  },
+  "data:data-cd17803aeee481acd6a8fbc875ce0a0b:n_params": {
+   "status": "unknown"
+  },
+  "text:data-014888bc3544cdcb3f2fa68888401f65:lab": {
+   "status": "literal",
+   "values": [
+    [
+     10.0,
+     "literal"
+    ]
+   ]
+  },
+  "text:data-9fc6840f88fdbf9c4e7024475f340a12:date": {
+   "status": "unknown",
+   "values": [
+    [
+     10.0,
+     "literal"
+    ],
+    [
+     11.0,
+     "literal"
+    ],
+    [
+     12.0,
+     "unknown"
+    ],
+    [
+     13.0,
+     "unknown"
+    ],
+    [
+     14.0,
+     "unknown"
+    ],
+    [
+     15.0,
+     "unknown"
+    ],
+    [
+     16.0,
+     "unknown"
+    ],
+    [
+     17.0,
+     "unknown"
+    ],
+    [
+     18.0,
+     "unknown"
+    ],
+    [
+     19.0,
+     "unknown"
+    ],
+    [
+     20.0,
+     "literal"
+    ],
+    [
+     21.0,
+     "unknown"
+    ],
+    [
+     22.0,
+     "unknown"
+    ],
+    [
+     23.0,
+     "unknown"
+    ],
+    [
+     24.0,
+     "unknown"
+    ],
+    [
+     25.0,
+     "unknown"
+    ],
+    [
+     26.0,
+     "unknown"
+    ],
+    [
+     27.0,
+     "unknown"
+    ],
+    [
+     28.0,
+     "literal"
+    ],
+    [
+     29.0,
+     "unknown"
+    ],
+    [
+     30.0,
+     "unknown"
+    ],
+    [
+     31.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "unknown",
+   "values": [
+    [
+     -978.5,
+     "unknown"
+    ],
+    [
+     -857.4,
+     "unknown"
+    ],
+    [
+     -736.3,
+     "unknown"
+    ],
+    [
+     10.0,
+     "literal"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     148.3,
+     "unknown"
+    ],
+    [
+     1005.7,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-014888bc3544cdcb3f2fa68888401f65:x": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-9fc6840f88fdbf9c4e7024475f340a12:median_wait": {
+   "kind": "exact",
+   "n": 32
+  },
+  "data:data-9fc6840f88fdbf9c4e7024475f340a12:prob_high_regime": {
+   "kind": "exact",
+   "n": 14
+  },
+  "data:data-9fc6840f88fdbf9c4e7024475f340a12:y": {
+   "kind": "exact",
+   "n": 32
+  },
+  "data:data-cd17803aeee481acd6a8fbc875ce0a0b:WAIC": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-cd17803aeee481acd6a8fbc875ce0a0b:n_params": {
+   "kind": "exact",
+   "n": 2
+  },
+  "text:data-014888bc3544cdcb3f2fa68888401f65:lab": {
+   "kind": "rounded",
+   "n": 1
+  },
+  "text:data-9fc6840f88fdbf9c4e7024475f340a12:date": {
+   "kind": "rounded",
+   "n": 54
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 7
+  }
+ },
+ "reproducibility": {
+  "detail": "render failed",
+  "status": "unknown"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Does a two-regime hidden Markov model beat a one-regime baseline for daily median queue wait?"
+   },
+   {
+    "source": "title@$.vconcat[0]",
+    "text": "A. Daily median queue wait with smoothed 2-regime HMM state probabilities"
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0]",
+    "text": "Submission date"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "log(1 + daily median queue wait, s)"
+   },
+   {
+    "source": "color.title@$.vconcat[0].layer[1]",
+    "text": "P(high-wait regime)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[1].encoding.tooltip[0]",
+    "text": "Date"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[1].encoding.tooltip[1]",
+    "text": "Median wait (s)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[1].encoding.tooltip[2]",
+    "text": "P(high regime)"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[1].encoding.tooltip[3]",
+    "text": "Assigned regime"
+   },
+   {
+    "source": "title@$.vconcat[1]",
+    "text": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10"
+   },
+   {
+    "source": "x.title@$.vconcat[1].layer[0]",
+    "text": "WAIC (lower = better)"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0].encoding.tooltip[2]",
+    "text": "parameters"
+   },
+   {
+    "source": "tooltip.title@$.vconcat[1].layer[2]",
+    "text": "Threshold"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "148.25221448253694"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "1005.6864373420021"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "A. Daily median queue wait with smoothed 2-regime HMM state probabilities",
+    "units": [
+     {
+      "data": "data-9fc6840f88fdbf9c4e7024475f340a12",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "date",
+        "title": "Submission date",
+        "type": "temporal"
+       },
+       "y": {
+        "field": "y",
+        "title": "log(1 + daily median queue wait, s)",
+        "type": "quantitative"
+       }
+      },
+      "mark": "line",
+      "n_rows": 32,
+      "path": "$.vconcat[0].layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-9fc6840f88fdbf9c4e7024475f340a12",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "prob_high_regime",
+        "title": "P(high-wait regime)",
+        "type": "quantitative"
+       },
+       "tooltip": [
+        {
+         "field": "date",
+         "title": "Date",
+         "type": "temporal"
+        },
+        {
+         "field": "median_wait",
+         "format": ",.0f",
+         "title": "Median wait (s)",
+         "type": "quantitative"
+        },
+        {
+         "field": "prob_high_regime",
+         "format": ".2f",
+         "title": "P(high regime)",
+         "type": "quantitative"
+        },
+        {
+         "field": "regime",
+         "title": "Assigned regime",
+         "type": "nominal"
+        }
+       ],
+       "x": {
+        "field": "date",
+        "type": "temporal"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      },
+      "mark": "point",
+      "n_rows": 32,
+      "path": "$.vconcat[0].layer[1]",
+      "role": "estimate"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+    "units": [
+     {
+      "data": "data-cd17803aeee481acd6a8fbc875ce0a0b",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "model",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "model",
+         "type": "nominal"
+        },
+        {
+         "field": "WAIC",
+         "format": ".1f",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_params",
+         "title": "parameters",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "WAIC",
+        "title": "WAIC (lower = better)",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "model",
+        "title": null,
+        "type": "nominal"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 2,
+      "path": "$.vconcat[1].layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-cd17803aeee481acd6a8fbc875ce0a0b",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "WAIC",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "WAIC",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "model",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 2,
+      "path": "$.vconcat[1].layer[1]",
+      "role": "text"
+     },
+     {
+      "data": "data-014888bc3544cdcb3f2fa68888401f65",
+      "datum": {},
+      "encoding": {
+       "tooltip": {
+        "field": "lab",
+        "title": "Threshold",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[2]",
+      "role": "reference"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {},
+ "tables": {
+  "data-014888bc3544cdcb3f2fa68888401f65": {
+   "columns": {
+    "lab": "str",
+    "x": "number"
+   },
+   "n_rows": 1
+  },
+  "data-9fc6840f88fdbf9c4e7024475f340a12": {
+   "columns": {
+    "date": "str",
+    "median_wait": "number",
+    "prob_high_regime": "number",
+    "regime": "str",
+    "y": "number"
+   },
+   "n_rows": 32
+  },
+  "data-cd17803aeee481acd6a8fbc875ce0a0b": {
+   "columns": {
+    "WAIC": "number",
+    "model": "str",
+    "n_params": "number"
+   },
+   "n_rows": 2
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[0]",
+   "text": "A. Daily median queue wait with smoothed 2-regime HMM state probabilities",
+   "value": 2.0
+  },
+  {
+   "decimals": 0,
+   "source": "y.title@$.vconcat[0].layer[0]",
+   "text": "log(1 + daily median queue wait, s)",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[1]",
+   "text": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": 1.0
+  },
+  {
+   "decimals": 1,
+   "source": "title@$.vconcat[1]",
+   "text": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": 148.3
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[1]",
+   "text": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": 2.0
+  },
+  {
+   "decimals": 1,
+   "source": "title@$.vconcat[1]",
+   "text": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": 1005.7
+  },
+  {
+   "decimals": 1,
+   "source": "title@$.vconcat[1]",
+   "text": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": -857.4
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[1]",
+   "text": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": 95.0
+  },
+  {
+   "decimals": 1,
+   "source": "title@$.vconcat[1]",
+   "text": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": -978.5
+  },
+  {
+   "decimals": 1,
+   "source": "title@$.vconcat[1]",
+   "text": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": -736.3
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.vconcat[1]",
+   "text": "B. WAIC comparison: two-regime HMM vs one-regime baseline WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": 10.0
+  },
+  {
+   "decimals": 14,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "148.25221448253694",
+   "value": 148.25221448253694
+  },
+  {
+   "decimals": 13,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "1005.6864373420021",
+   "value": 1005.6864373420021
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "log(1 + daily median queue wait, s)",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "A. Daily median queue wait with smoothed 2-regime HMM state probabilities",
+   "value": 2.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": 1.0
+  },
+  {
+   "decimals": 1,
+   "source": "subtitle",
+   "text": "WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": 148.3
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": 2.0
+  },
+  {
+   "decimals": 1,
+   "source": "subtitle",
+   "text": "WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": 1005.7
+  },
+  {
+   "decimals": 1,
+   "source": "subtitle",
+   "text": "WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": -857.4
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": 95.0
+  },
+  {
+   "decimals": 1,
+   "source": "subtitle",
+   "text": "WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": -978.5
+  },
+  {
+   "decimals": 1,
+   "source": "subtitle",
+   "text": "WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": -736.3
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "WAIC(1) = 148.3   WAIC(2) = 1005.7   dWAIC = -857.4 (95% CI -978.5 to -736.3)   ->   NOT SUPPORTED: dWAIC < 10",
+   "value": 10.0
+  }
+ ],
+ "traced": true
+}

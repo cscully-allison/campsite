@@ -1,0 +1,2670 @@
+{
+ "calls": [
+  {
+   "args": [
+    365953,
+    551516
+   ],
+   "columns": [],
+   "family": null,
+   "formula": null,
+   "groups": [],
+   "interval": true,
+   "kind": "test",
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "line": 33,
+   "module": "statsmodels.stats.proportion",
+   "name": "proportion_confint",
+   "outputs": {
+    "out0": 0.6622919896711481,
+    "out1": 0.6647859981721393
+   }
+  },
+  {
+   "args": [
+    117346,
+    184041
+   ],
+   "columns": [],
+   "family": null,
+   "formula": null,
+   "groups": [],
+   "interval": true,
+   "kind": "test",
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "line": 33,
+   "module": "statsmodels.stats.proportion",
+   "name": "proportion_confint",
+   "outputs": {
+    "out0": 0.6354089484459351,
+    "out1": 0.639801155779306
+   }
+  }
+ ],
+ "code_literals": [
+  -20000.0,
+  -5400.0,
+  -1000.0,
+  -100.0,
+  -97.5,
+  -12.0,
+  -11.0,
+  -6.0,
+  -5.0,
+  -4.0,
+  -3.0,
+  -2.5,
+  -2.0,
+  -1.55,
+  -1.5,
+  -1.0,
+  -0.8,
+  -0.55,
+  -0.5,
+  -0.25,
+  -0.05,
+  0.0,
+  0.05,
+  0.25,
+  0.5,
+  0.55,
+  0.8,
+  1.0,
+  1.5,
+  1.55,
+  2.0,
+  2.5,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  11.0,
+  12.0,
+  97.5,
+  100.0,
+  1000.0,
+  5400.0,
+  20000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(RUNTIME_SECONDS,WALLTIME_SECONDS) WHERE (WALLTIME_SECONDS > 0) AND (?) AND@L24": {
+    "agg": "COUNT",
+    "columns": [
+     "RUNTIME_SECONDS",
+     "WALLTIME_SECONDS"
+    ],
+    "describe": "COUNT(RUNTIME_SECONDS,WALLTIME_SECONDS) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> BY Group=Walltime < 5400s",
+    "filters": [
+     "(WALLTIME_SECONDS > 0) AND (?)",
+     "<mask>"
+    ],
+    "groups": 2,
+    "kind": "aggregate",
+    "line": 24,
+    "n": 2
+   },
+   "computed:1:aggregate:COUNT(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> BY Group=Walltime < 540@L51": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> BY Group=Walltime < 5400s, bin_start=0.0",
+    "filters": [
+     "(WALLTIME_SECONDS > 0) AND (?)",
+     "<mask>"
+    ],
+    "groups": 53,
+    "kind": "aggregate",
+    "line": 51,
+    "n": 52
+   },
+   "computed:2:aggregate:MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?@L25": {
+    "agg": "MEDIAN",
+    "columns": [
+     "RUNTIME_SECONDS",
+     "WALLTIME_SECONDS"
+    ],
+    "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> BY Group=Walltime < 5400s",
+    "filters": [
+     "(WALLTIME_SECONDS > 0) AND (?)",
+     "<mask>"
+    ],
+    "groups": 2,
+    "kind": "aggregate",
+    "line": 25,
+    "n": 2
+   },
+   "computed:3:aggregate:PERCENTILE(MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS @L30": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "RUNTIME_SECONDS",
+     "WALLTIME_SECONDS"
+    ],
+    "describe": "PERCENTILE(MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> BY Group=Walltime < 5400s [resampled]) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> BY Group=Walltime < 5400s [resampled]",
+    "filters": [
+     "(WALLTIME_SECONDS > 0) AND (?)",
+     "<mask>"
+    ],
+    "groups": 2,
+    "kind": "aggregate",
+    "line": 30,
+    "n": 4
+   },
+   "computed:4:test:out0(?)@L33": {
+    "agg": "out0",
+    "columns": [],
+    "describe": "out0(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 33,
+    "n": 2
+   },
+   "computed:5:test:out1(?)@L33": {
+    "agg": "out1",
+    "columns": [],
+    "describe": "out1(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 33,
+    "n": 2
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "Aurora",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "08caab132205288f810264326feabd9326d76ff4d6c8ba995899522b4d600149",
+  "dataset_rows": 735560,
+  "script": "d370e6f367bb88b6b42c12cfadfffd6966649273fda38841814dce47084a1fc2",
+  "spec": "21cea7b73c2ccb568213685e10ddd55b718f6006ce98ca111bb5eaa56a795ad5",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H15",
+ "legacy": {
+  "datasets": {
+   "data-4144c671d4336707deae5c439f1baebc": {
+    "chart_line": 58,
+    "columns": {
+     "Group": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "Group"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "bin_end": {
+      "coverage": 0.038,
+      "group_keys": [
+       "Group",
+       "bin_start"
+      ],
+      "group_values": [
+       "Walltime < 5400s"
+      ],
+      "line": 51,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+       "detail": {
+        "by": [
+         "Group",
+         "bin_start"
+        ]
+       },
+       "filters": [
+        "(WALLTIME_SECONDS > 0) AND (?)",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "bin_start": {
+      "coverage": 0.038,
+      "group_keys": [
+       "Group",
+       "bin_start"
+      ],
+      "group_values": [
+       "Walltime < 5400s"
+      ],
+      "line": 51,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+       "detail": {
+        "by": [
+         "Group",
+         "bin_start"
+        ]
+       },
+       "filters": [
+        "(WALLTIME_SECONDS > 0) AND (?)",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_high": {
+      "coverage": 1.0,
+      "group_keys": [
+       "Group"
+      ],
+      "group_values": [
+       "Walltime < 5400s",
+       "Walltime >= 5400s"
+      ],
+      "line": 30,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "RUNTIME_SECONDS",
+        "WALLTIME_SECONDS"
+       ],
+       "describe": "PERCENTILE(MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+       "filters": [
+        "(WALLTIME_SECONDS > 0) AND (?)",
+        "<mask>"
+       ],
+       "group": [],
+       "inner": {
+        "agg": "MEDIAN",
+        "columns": [
+         "RUNTIME_SECONDS",
+         "WALLTIME_SECONDS"
+        ],
+        "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+        "detail": {
+         "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+        },
+        "filters": [
+         "(WALLTIME_SECONDS > 0) AND (?)",
+         "<mask>"
+        ],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": true,
+        "transform": []
+       },
+       "kind": "aggregate",
+       "q": 97.5,
+       "resampled": true,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_low": {
+      "coverage": 1.0,
+      "group_keys": [
+       "Group"
+      ],
+      "group_values": [
+       "Walltime < 5400s",
+       "Walltime >= 5400s"
+      ],
+      "line": 30,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "RUNTIME_SECONDS",
+        "WALLTIME_SECONDS"
+       ],
+       "describe": "PERCENTILE(MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+       "filters": [
+        "(WALLTIME_SECONDS > 0) AND (?)",
+        "<mask>"
+       ],
+       "group": [],
+       "inner": {
+        "agg": "MEDIAN",
+        "columns": [
+         "RUNTIME_SECONDS",
+         "WALLTIME_SECONDS"
+        ],
+        "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+        "detail": {
+         "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+        },
+        "filters": [
+         "(WALLTIME_SECONDS > 0) AND (?)",
+         "<mask>"
+        ],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": true,
+        "transform": []
+       },
+       "kind": "aggregate",
+       "q": 2.5,
+       "resampled": true,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "count": {
+      "coverage": 1.0,
+      "group_keys": [
+       "Group",
+       "bin_start"
+      ],
+      "group_values": [
+       "Walltime < 5400s",
+       "Walltime >= 5400s"
+      ],
+      "line": 51,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+       "detail": {
+        "by": [
+         "Group",
+         "bin_start"
+        ]
+       },
+       "filters": [
+        "(WALLTIME_SECONDS > 0) AND (?)",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "median_frac": {
+      "coverage": 1.0,
+      "group_keys": [
+       "Group"
+      ],
+      "group_values": [
+       "Walltime < 5400s",
+       "Walltime >= 5400s"
+      ],
+      "line": 25,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [
+        "RUNTIME_SECONDS",
+        "WALLTIME_SECONDS"
+       ],
+       "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+       "detail": {
+        "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+       },
+       "filters": [
+        "(WALLTIME_SECONDS > 0) AND (?)",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "share_pct": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "share_pct"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 53
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "filter",
+    "line": 12,
+    "pred": "(WALLTIME_SECONDS > 0) AND (?)"
+   },
+   {
+    "column": "frac",
+    "kind": "derive_column",
+    "line": 13,
+    "lineage": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+   },
+   {
+    "kind": "filter",
+    "line": 14,
+    "pred": "<mask>"
+   },
+   {
+    "column": "frac_clipped",
+    "kind": "derive_column",
+    "line": 15,
+    "lineage": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+   },
+   {
+    "false": "Walltime < 5400s",
+    "kind": "label",
+    "line": 16,
+    "pred": "WALLTIME_SECONDS >= 5400",
+    "true": "Walltime >= 5400s"
+   },
+   {
+    "column": "Group",
+    "kind": "derive_column",
+    "line": 16,
+    "lineage": "?"
+   },
+   {
+    "by": [
+     "Group"
+    ],
+    "kind": "groupby",
+    "line": 22
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": "(RUNTIME_SECONDS / WALLTIME_SECONDS)",
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 29,
+    "of": "(RUNTIME_SECONDS / WALLTIME_SECONDS)",
+    "op": "MEDIAN",
+    "resampled": true
+   },
+   {
+    "args": [
+     365953,
+     551516
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 33,
+    "module": "statsmodels.stats.proportion",
+    "name": "proportion_confint",
+    "outputs": {
+     "out0": 0.6622919896711481,
+     "out1": 0.6647859981721393
+    }
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": "(RUNTIME_SECONDS / WALLTIME_SECONDS)",
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 29,
+    "of": "(RUNTIME_SECONDS / WALLTIME_SECONDS)",
+    "op": "MEDIAN",
+    "resampled": true
+   },
+   {
+    "args": [
+     117346,
+     184041
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 33,
+    "module": "statsmodels.stats.proportion",
+    "name": "proportion_confint",
+    "outputs": {
+     "out0": 0.6354089484459351,
+     "out1": 0.639801155779306
+    }
+   },
+   {
+    "column": "label",
+    "kind": "derive_column",
+    "line": 40,
+    "lineage": "(? + ?)"
+   },
+   {
+    "column": "bin_start",
+    "kind": "derive_column",
+    "line": 48,
+    "lineage": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+   },
+   {
+    "by": [
+     "Group",
+     "RUNTIME_SECONDS"
+    ],
+    "kind": "groupby",
+    "line": 51
+   },
+   {
+    "by": [
+     "Group",
+     "RUNTIME_SECONDS"
+    ],
+    "kind": "aggregate",
+    "line": 51,
+    "op": "COUNT"
+   },
+   {
+    "column": "bin_end",
+    "kind": "derive_column",
+    "line": 52,
+    "lineage": "·+0.05(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>"
+   },
+   {
+    "by": [
+     "Group"
+    ],
+    "kind": "groupby",
+    "line": 53
+   },
+   {
+    "column": "share_pct",
+    "kind": "derive_column",
+    "line": 54,
+    "lineage": "(100.0*·(?) / ?)"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-4144c671d4336707deae5c439f1baebc",
+    "field": "bin_start",
+    "lineage": {
+     "coverage": 0.038,
+     "group_keys": [
+      "Group",
+      "bin_start"
+     ],
+     "group_values": [
+      "Walltime < 5400s"
+     ],
+     "line": 51,
+     "lineage": {
+      "agg": "COUNT",
+      "columns": [],
+      "describe": "COUNT(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+      "detail": {
+       "by": [
+        "Group",
+        "bin_start"
+       ]
+      },
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "distribution",
+    "unit": "$.spec.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-4144c671d4336707deae5c439f1baebc",
+    "field": "share_pct",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "share_pct"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "distribution",
+    "unit": "$.spec.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-4144c671d4336707deae5c439f1baebc",
+    "field": "bin_end",
+    "lineage": {
+     "coverage": 0.038,
+     "group_keys": [
+      "Group",
+      "bin_start"
+     ],
+     "group_values": [
+      "Walltime < 5400s"
+     ],
+     "line": 51,
+     "lineage": {
+      "agg": "COUNT",
+      "columns": [],
+      "describe": "COUNT(?) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+      "detail": {
+       "by": [
+        "Group",
+        "bin_start"
+       ]
+      },
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "distribution",
+    "unit": "$.spec.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-4144c671d4336707deae5c439f1baebc",
+    "field": "ci_low",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "Group"
+     ],
+     "group_values": [
+      "Walltime < 5400s",
+      "Walltime >= 5400s"
+     ],
+     "line": 30,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "RUNTIME_SECONDS",
+       "WALLTIME_SECONDS"
+      ],
+      "describe": "PERCENTILE(MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "inner": {
+       "agg": "MEDIAN",
+       "columns": [
+        "RUNTIME_SECONDS",
+        "WALLTIME_SECONDS"
+       ],
+       "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+       "detail": {
+        "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+       },
+       "filters": [
+        "(WALLTIME_SECONDS > 0) AND (?)",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": true,
+       "transform": []
+      },
+      "kind": "aggregate",
+      "q": 2.5,
+      "resampled": true,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.spec.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-4144c671d4336707deae5c439f1baebc",
+    "field": "ci_high",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "Group"
+     ],
+     "group_values": [
+      "Walltime < 5400s",
+      "Walltime >= 5400s"
+     ],
+     "line": 30,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "RUNTIME_SECONDS",
+       "WALLTIME_SECONDS"
+      ],
+      "describe": "PERCENTILE(MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "inner": {
+       "agg": "MEDIAN",
+       "columns": [
+        "RUNTIME_SECONDS",
+        "WALLTIME_SECONDS"
+       ],
+       "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask> [resampled]",
+       "detail": {
+        "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+       },
+       "filters": [
+        "(WALLTIME_SECONDS > 0) AND (?)",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": true,
+       "transform": []
+      },
+      "kind": "aggregate",
+      "q": 97.5,
+      "resampled": true,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.spec.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-4144c671d4336707deae5c439f1baebc",
+    "field": "median_frac",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "Group"
+     ],
+     "group_values": [
+      "Walltime < 5400s",
+      "Walltime >= 5400s"
+     ],
+     "line": 25,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "RUNTIME_SECONDS",
+       "WALLTIME_SECONDS"
+      ],
+      "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE (WALLTIME_SECONDS > 0) AND (?) AND <mask>",
+      "detail": {
+       "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+      },
+      "filters": [
+       "(WALLTIME_SECONDS > 0) AND (?)",
+       "<mask>"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "reference-series",
+    "unit": "$.spec.layer[2]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": true,
+  "seconds": 0.52,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 10,
+     "tests": [],
+     "text": "---- Build analysis frame -------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 19,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "---- Median + bootstrap CI of the median for each group -------------------"
+    },
+    {
+     "leaked": false,
+     "line": 26,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "bootstrap CI for the median"
+    },
+    {
+     "leaked": false,
+     "line": 31,
+     "tests": [],
+     "text": "sign-test style: proportion of jobs with frac < 0.50 and its CI"
+    },
+    {
+     "leaked": false,
+     "line": 46,
+     "tests": [],
+     "text": "---- Histogram of runtime fraction per group (density, shared data) -------"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 19,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "---- Median + bootstrap CI of the median for each group -------------------"
+    },
+    {
+     "leaked": false,
+     "line": 26,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "bootstrap CI for the median"
+    },
+    {
+     "leaked": false,
+     "line": 96,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     365953,
+     551516
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 33,
+    "module": "statsmodels.stats.proportion",
+    "name": "proportion_confint",
+    "outputs": {
+     "out0": 0.6622919896711481,
+     "out1": 0.6647859981721393
+    }
+   },
+   {
+    "args": [
+     117346,
+     184041
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 33,
+    "module": "statsmodels.stats.proportion",
+    "name": "proportion_confint",
+    "outputs": {
+     "out0": 0.6354089484459351,
+     "out1": 0.639801155779306
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)"
+    },
+    {
+     "source": "x.title@$.spec.layer[0]",
+     "text": "Runtime fraction = RUNTIME_SECONDS / WALLTIME_SECONDS (clipped at 1.5)"
+    },
+    {
+     "source": "y.title@$.spec.layer[0]",
+     "text": "Share of jobs in group (%)"
+    },
+    {
+     "source": "title@$.spec.layer[2].encoding.tooltip[0]",
+     "text": "Median fraction"
+    },
+    {
+     "source": "title@$.spec.layer[2].encoding.tooltip[1]",
+     "text": "CI low"
+    },
+    {
+     "source": "title@$.spec.layer[2].encoding.tooltip[2]",
+     "text": "CI high"
+    },
+    {
+     "source": "text-mark@$.spec.layer[4]",
+     "text": "0.132  (95% CI 0.127–0.135);  66.4% below 0.50;  n=551516"
+    },
+    {
+     "source": "text-mark@$.spec.layer[4]",
+     "text": "0.212  (95% CI 0.203–0.224);  63.8% below 0.50;  n=184041"
+    }
+   ],
+   "views": [
+    {
+     "facet": [
+      "Group"
+     ],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)",
+     "units": [
+      {
+       "data": "data-4144c671d4336707deae5c439f1baebc",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "Group",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "Group",
+          "type": "nominal"
+         },
+         {
+          "field": "bin_start",
+          "type": "quantitative"
+         },
+         {
+          "field": "bin_end",
+          "type": "quantitative"
+         },
+         {
+          "field": "count",
+          "type": "quantitative"
+         },
+         {
+          "field": "share_pct",
+          "format": ".2f",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "bin_start",
+         "title": "Runtime fraction = RUNTIME_SECONDS / WALLTIME_SECONDS (clipped at 1.5)",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "bin_end"
+        },
+        "y": {
+         "field": "share_pct",
+         "title": "Share of jobs in group (%)",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 53,
+       "path": "$.spec.layer[0]",
+       "role": "distribution"
+      },
+      {
+       "data": "data-4144c671d4336707deae5c439f1baebc",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "ci_low",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "ci_high"
+        }
+       },
+       "mark": "rect",
+       "n_rows": 53,
+       "path": "$.spec.layer[1]",
+       "role": "interval"
+      },
+      {
+       "data": "data-4144c671d4336707deae5c439f1baebc",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "median_frac",
+          "format": ".3f",
+          "title": "Median fraction",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_low",
+          "format": ".3f",
+          "title": "CI low",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_high",
+          "format": ".3f",
+          "title": "CI high",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "median_frac",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 53,
+       "path": "$.spec.layer[2]",
+       "role": "reference-series"
+      },
+      {
+       "data": "data-4144c671d4336707deae5c439f1baebc",
+       "datum": {
+        "x": 0.5
+       },
+       "encoding": {
+        "x": {}
+       },
+       "mark": "rule",
+       "n_rows": 53,
+       "path": "$.spec.layer[3]",
+       "role": "reference"
+      },
+      {
+       "data": "data-4144c671d4336707deae5c439f1baebc",
+       "datum": {
+        "x": 0.55,
+        "y": 12
+       },
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {},
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 53,
+       "path": "$.spec.layer[4]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "const:datum": {
+   "status": "literal",
+   "values": [
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.55,
+     "literal"
+    ],
+    [
+     12.0,
+     "computed"
+    ]
+   ]
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:bin_end": {
+   "status": "computed"
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:bin_start": {
+   "status": "computed"
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:ci_high": {
+   "status": "computed"
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:ci_low": {
+   "status": "computed"
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:count": {
+   "status": "computed"
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:median_frac": {
+   "status": "computed"
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:share_pct": {
+   "status": "unknown"
+  },
+  "text:data-4144c671d4336707deae5c439f1baebc:Group": {
+   "status": "literal",
+   "values": [
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ]
+   ]
+  },
+  "text:data-4144c671d4336707deae5c439f1baebc:label": {
+   "status": "computed",
+   "values": [
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.127,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.132,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.135,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.203,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.224,
+     "computed"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "literal",
+   "values": [
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     1.5,
+     "literal"
+    ],
+    [
+     95.0,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "const:datum": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:bin_end": {
+   "kind": "exact",
+   "n": 53
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:bin_start": {
+   "kind": "exact",
+   "n": 51
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:ci_high": {
+   "kind": "exact",
+   "n": 53
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:ci_low": {
+   "kind": "exact",
+   "n": 53
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:count": {
+   "kind": "exact",
+   "n": 53
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:median_frac": {
+   "kind": "exact",
+   "n": 53
+  },
+  "data:data-4144c671d4336707deae5c439f1baebc:share_pct": {
+   "kind": "exact",
+   "n": 53
+  },
+  "text:data-4144c671d4336707deae5c439f1baebc:Group": {
+   "kind": "rounded",
+   "n": 53
+  },
+  "text:data-4144c671d4336707deae5c439f1baebc:label": {
+   "kind": "rounded",
+   "n": 371
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 4
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)"
+   },
+   {
+    "source": "x.title@$.spec.layer[0]",
+    "text": "Runtime fraction = RUNTIME_SECONDS / WALLTIME_SECONDS (clipped at 1.5)"
+   },
+   {
+    "source": "y.title@$.spec.layer[0]",
+    "text": "Share of jobs in group (%)"
+   },
+   {
+    "source": "title@$.spec.layer[2].encoding.tooltip[0]",
+    "text": "Median fraction"
+   },
+   {
+    "source": "title@$.spec.layer[2].encoding.tooltip[1]",
+    "text": "CI low"
+   },
+   {
+    "source": "title@$.spec.layer[2].encoding.tooltip[2]",
+    "text": "CI high"
+   },
+   {
+    "source": "text-mark@$.spec.layer[4]",
+    "text": "0.132  (95% CI 0.127–0.135);  66.4% below 0.50;  n=551516"
+   },
+   {
+    "source": "text-mark@$.spec.layer[4]",
+    "text": "0.212  (95% CI 0.203–0.224);  63.8% below 0.50;  n=184041"
+   }
+  ],
+  "views": [
+   {
+    "facet": [
+     "Group"
+    ],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)",
+    "units": [
+     {
+      "data": "data-4144c671d4336707deae5c439f1baebc",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Group",
+         "type": "nominal"
+        },
+        {
+         "field": "bin_start",
+         "type": "quantitative"
+        },
+        {
+         "field": "bin_end",
+         "type": "quantitative"
+        },
+        {
+         "field": "count",
+         "type": "quantitative"
+        },
+        {
+         "field": "share_pct",
+         "format": ".2f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "bin_start",
+        "title": "Runtime fraction = RUNTIME_SECONDS / WALLTIME_SECONDS (clipped at 1.5)",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "bin_end"
+       },
+       "y": {
+        "field": "share_pct",
+        "title": "Share of jobs in group (%)",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 53,
+      "path": "$.spec.layer[0]",
+      "role": "distribution"
+     },
+     {
+      "data": "data-4144c671d4336707deae5c439f1baebc",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "ci_high"
+       }
+      },
+      "mark": "rect",
+      "n_rows": 53,
+      "path": "$.spec.layer[1]",
+      "role": "interval"
+     },
+     {
+      "data": "data-4144c671d4336707deae5c439f1baebc",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "median_frac",
+         "format": ".3f",
+         "title": "Median fraction",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".3f",
+         "title": "CI low",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".3f",
+         "title": "CI high",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "median_frac",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 53,
+      "path": "$.spec.layer[2]",
+      "role": "reference-series"
+     },
+     {
+      "data": "data-4144c671d4336707deae5c439f1baebc",
+      "datum": {
+       "x": 0.5
+      },
+      "encoding": {
+       "x": {}
+      },
+      "mark": "rule",
+      "n_rows": 53,
+      "path": "$.spec.layer[3]",
+      "role": "reference"
+     },
+     {
+      "data": "data-4144c671d4336707deae5c439f1baebc",
+      "datum": {
+       "x": 0.55,
+       "y": 12
+      },
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 53,
+      "path": "$.spec.layer[4]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-4144c671d4336707deae5c439f1baebc": "data-4144c671d4336707deae5c439f1baebc"
+ },
+ "tables": {
+  "data-4144c671d4336707deae5c439f1baebc": {
+   "columns": {
+    "Group": "str",
+    "bin_end": "number",
+    "bin_start": "number",
+    "ci_high": "number",
+    "ci_low": "number",
+    "count": "number",
+    "label": "str",
+    "median_frac": "number",
+    "share_pct": "number"
+   },
+   "n_rows": 53
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 2,
+   "source": "title@$",
+   "text": "Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)",
+   "value": 0.5
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)",
+   "value": 95.0
+  },
+  {
+   "decimals": 1,
+   "source": "x.title@$.spec.layer[0]",
+   "text": "Runtime fraction = RUNTIME_SECONDS / WALLTIME_SECONDS (clipped at 1.5)",
+   "value": 1.5
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.132  (95% CI 0.127–0.135);  66.4% below 0.50;  n=551516",
+   "value": 0.132
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.132  (95% CI 0.127–0.135);  66.4% below 0.50;  n=551516",
+   "value": 95.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.132  (95% CI 0.127–0.135);  66.4% below 0.50;  n=551516",
+   "value": 0.127
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.132  (95% CI 0.127–0.135);  66.4% below 0.50;  n=551516",
+   "value": 0.135
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.132  (95% CI 0.127–0.135);  66.4% below 0.50;  n=551516",
+   "value": 66.4
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.132  (95% CI 0.127–0.135);  66.4% below 0.50;  n=551516",
+   "value": 0.5
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.132  (95% CI 0.127–0.135);  66.4% below 0.50;  n=551516",
+   "value": 551516.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.212  (95% CI 0.203–0.224);  63.8% below 0.50;  n=184041",
+   "value": 0.212
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.212  (95% CI 0.203–0.224);  63.8% below 0.50;  n=184041",
+   "value": 95.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.212  (95% CI 0.203–0.224);  63.8% below 0.50;  n=184041",
+   "value": 0.203
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.212  (95% CI 0.203–0.224);  63.8% below 0.50;  n=184041",
+   "value": 0.224
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.212  (95% CI 0.203–0.224);  63.8% below 0.50;  n=184041",
+   "value": 63.8
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.212  (95% CI 0.203–0.224);  63.8% below 0.50;  n=184041",
+   "value": 0.5
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.spec.layer[4]",
+   "text": "0.212  (95% CI 0.203–0.224);  63.8% below 0.50;  n=184041",
+   "value": 184041.0
+  },
+  {
+   "decimals": 1,
+   "source": "title",
+   "text": "Runtime fraction = RUNTIME_SECONDS / WALLTIME_SECONDS (clipped at 1.5)",
+   "value": 1.5
+  },
+  {
+   "decimals": 2,
+   "source": "title",
+   "text": "Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)",
+   "value": 0.5
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Median runtime fraction vs. the 0.50 threshold, by requested walltime (black dashed = 0.50, red = median with bootstrap 95% CI)",
+   "value": 95.0
+  }
+ ],
+ "traced": true
+}

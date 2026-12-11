@@ -1,0 +1,191 @@
+{
+ "anova": {
+  "closed": false,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "group comparison",
+  "variables": null
+ },
+ "bayesian_binomial": {
+  "closed": true,
+  "kind": "model",
+  "order_matters": true,
+  "structure": "regression",
+  "variables": "outcome + predictors"
+ },
+ "binomial_test": {
+  "closed": false,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "one-sample",
+  "variables": null
+ },
+ "chi_square_gof": {
+  "closed": true,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "group comparison",
+  "variables": "categorical variable; groups from conditions"
+ },
+ "gam": {
+  "closed": true,
+  "kind": "model",
+  "order_matters": true,
+  "structure": "regression",
+  "variables": "outcome + predictors"
+ },
+ "generalized_linear_model": {
+  "closed": false,
+  "kind": "model",
+  "order_matters": true,
+  "structure": "regression",
+  "variables": null
+ },
+ "hartigan_dip": {
+  "closed": true,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "one-sample",
+  "variables": "one variable"
+ },
+ "hidden_markov_model": {
+  "closed": true,
+  "kind": "model",
+  "order_matters": false,
+  "structure": "latent structure",
+  "variables": "outcome; predictors optional (covariates on transitions or emissions)"
+ },
+ "hill_estimator": {
+  "closed": true,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "one-sample",
+  "variables": "one variable"
+ },
+ "kendall_tau": {
+  "closed": false,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "symmetric",
+  "variables": null
+ },
+ "kolmogorov_smirnov": {
+  "closed": false,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "group comparison",
+  "variables": null
+ },
+ "kruskal_wallis": {
+  "closed": true,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "group comparison",
+  "variables": "measured variable; groups from conditions (partition-key)"
+ },
+ "likelihood_ratio_test": {
+  "closed": true,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "model comparison",
+  "variables": "the compared models' response"
+ },
+ "linear_model": {
+  "closed": true,
+  "kind": "model",
+  "order_matters": true,
+  "structure": "regression",
+  "variables": "outcome + predictors"
+ },
+ "logistic_regression": {
+  "closed": true,
+  "kind": "model",
+  "order_matters": true,
+  "structure": "regression",
+  "variables": "outcome + predictors"
+ },
+ "mann_whitney_u": {
+  "closed": true,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "group comparison",
+  "variables": "measured variable; arms from conditions (contrast-arm)"
+ },
+ "mixed_effects_model": {
+  "closed": false,
+  "kind": "model",
+  "order_matters": true,
+  "structure": "regression",
+  "variables": null
+ },
+ "mixture": {
+  "closed": true,
+  "kind": "model",
+  "order_matters": false,
+  "structure": "latent structure",
+  "variables": "outcome; predictors optional (mixture of regressions, covariate-dependent mixing)"
+ },
+ "pearson": {
+  "closed": false,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "symmetric",
+  "variables": null
+ },
+ "robust_regression": {
+  "closed": true,
+  "kind": "model",
+  "order_matters": true,
+  "structure": "regression",
+  "variables": "outcome + predictors"
+ },
+ "segmented_regression": {
+  "closed": true,
+  "kind": "model",
+  "order_matters": true,
+  "structure": "regression",
+  "variables": "outcome + predictors"
+ },
+ "sign_test": {
+  "closed": false,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "one-sample",
+  "variables": null
+ },
+ "spearman_rank": {
+  "closed": true,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "symmetric",
+  "variables": "two variables"
+ },
+ "t_test": {
+  "closed": false,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "group comparison",
+  "variables": null
+ },
+ "two_proportion_z": {
+  "closed": false,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "group comparison",
+  "variables": null
+ },
+ "wilcoxon_signed_rank": {
+  "closed": true,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "one-sample",
+  "variables": "one variable"
+ },
+ "z_test": {
+  "closed": false,
+  "kind": "test",
+  "order_matters": false,
+  "structure": "one-sample",
+  "variables": null
+ }
+}

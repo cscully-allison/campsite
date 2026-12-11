@@ -1,0 +1,37 @@
+# Architecture map: SI extraction and VIS verification
+
+Status as of tag `pre-verification` (2026-12-09). From this tag, the legacy v2 / v2llm evaluation
+(`results/run_20260825_combined/eval/{v2,v2llm}_codebook_*.json`) reproduces exactly, offline.
+
+All paths are relative to `campsite/campsite_lib/extract/`.
+
+| Role (verification plan) | Module(s) | Notes |
+|---|---|---|
+| IR extractor | `ir_extractor.py` (`extract_ir`), `ir_comments.py` (LLM comment channel) | Deterministic rules over the IR AST with LET bindings resolved. Output goes through `codebook.canonical_fields`. Used as the c1 IR reference. |
+| Runtime tracer | `vis_trace.py` (`run_traced` → `Trace`) | Patches pandas/altair; proxies numpy/scipy/statsmodels. Records `Lin` lineage per value (columns, filters, group, agg, transform), test/model calls (`_test_wrap`, `_wrap_instance`). `Trace.values` and the executed spec are **not** persisted. |
+| Vega-Lite spec reader | `vis_views.py` (`build_view_tree`), `vis_static.py` (comments, test mentions, IR leakage) | Leaf views with layer roles (estimate / interval / reference / distribution / text) and texts. |
+| Evidence bundle (legacy) | `vis_facts.py` (`build_vis_facts`, `facts_for_run`) → `<art>/vis_facts.json` | Keys: `render_failed, error, seconds, views, datasets, plotted, events, tests, resampling, static`. No schema version, IDs or hashes. GPU Node is traced on a 5M-row sample. |
+| VIS field rules (SI inversion) | `vis_fields.py` (`extract_vis`) | The deterministic v2 extractor: vis facts → SI values. Retired in phase 5 of the plan (behind `--legacy-vis-extraction`). |
+| LLM VIS coder (SI inversion) | `vis_coder.py` (`code_vis`, `build_examples`, `CODER_FIELDS`) | v2llm. Cached in `<art>/vis_coder.json`. To go behind `--llm-compat-tier`. |
+| Codebook and comparator | `codebook.py` (`normalize`, `to_canonical`, `ROOT_FUNCTIONS`, `MODEL_FAMILIES`, `_FAMILY_PATTERNS`, `TEST_FAMILIES`), `values.py` (`parse_expr`, `canonicalize`), `compare.py` (`StructuralComparator`), `orientation.py` | `parse_expr` is lenient (never raises). The family mapping lives in two overlapping tables. |
+| Ground truth | `ground_truth.py`, `build_nl_gt.py` → `nl_ground_truth.json`, `gt_split.json` | NL reference = the standardized sheet. Reviewed IR/VIS codes = comparisons + `corrections.json` + `gt_overrides.json` (run_20260825_combined only). |
+| Extensional verifier (prototype) | `si_exec.py` (polars executor), `si_verify.py` (target–decoy matching, relaxations) | Frozen as the prototype record (pass/fail/abstain on `qty.root` and `conditions`); reports in `eval/verify_{dev,test}.json`. |
+| Verification (new) | `verify/` | Phases 1–4: `reference.py`, `lint.py`, `executor.py`, `families.py`, `facts.py`, `verifier.py`, `specialize.py` (open-slot detectors), `additions.py` (phase 4b), `witness.py`, `run.py`, `derivability.py`. |
+| Pipeline / evaluation drivers | `run.py` (post-hoc extraction), `evaluate.py` (`EXTRACTORS`: displayed / v2 / v2llm), `check.py` (widget path) | All three still use `extract_vis` / `code_vis`. Unchanged until phase 5. |
+
+## Data flow today (legacy)
+
+```
+visualization.py ──run_traced──► Trace ──build_vis_facts──► vis_facts.json ──extract_vis / code_vis──► si_vis.json
+ir.txt ──parse_hypothesis──► AST ──extract_ir──► si_ir.json
+si_nl.json / si_ir.json / si_vis.json ──StructuralComparator──► comparisons, violations
+```
+
+## Data flow after phases 1–4
+
+```
+nl_ground_truth.json ──load_nl_references──► Reference (nl)
+ir.txt ──extract_ir + canonical_fields──► Reference (ir)
+visualization.py + vega_lite.json ──build_facts──► verification/facts/<cond>/<hyp>.json  (hashed store)
+Reference + facts + dataset ──verify──► verdicts.jsonl + witnesses.jsonl (regenerable)
+```

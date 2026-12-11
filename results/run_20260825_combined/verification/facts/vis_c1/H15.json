@@ -1,0 +1,7824 @@
+{
+ "calls": [],
+ "code_literals": [
+  -5400.0,
+  -1000.0,
+  -700.0,
+  -380.0,
+  -97.5,
+  -60.0,
+  -12.0,
+  -11.0,
+  -10.0,
+  -8.0,
+  -6.0,
+  -5.0,
+  -4.0,
+  -3.0,
+  -2.5,
+  -2.0,
+  -1.5,
+  -0.8,
+  -0.5,
+  -0.25,
+  0.0,
+  0.25,
+  0.5,
+  0.8,
+  1.5,
+  2.0,
+  2.5,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  8.0,
+  10.0,
+  11.0,
+  12.0,
+  60.0,
+  97.5,
+  380.0,
+  700.0,
+  1000.0,
+  5400.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(?) WHERE WALLTIME_SECONDS > 0 AND WALLTIME_SECONDS >= 5400 AND <mask>@L20": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE WALLTIME_SECONDS > 0 AND WALLTIME_SECONDS >= 5400 AND <mask>",
+    "filters": [
+     "WALLTIME_SECONDS > 0",
+     "WALLTIME_SECONDS >= 5400",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 20,
+    "n": 1
+   },
+   "computed:1:aggregate:MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE WALLTIME_SECONDS > 0 AND WALL@L19": {
+    "agg": "MEDIAN",
+    "columns": [
+     "RUNTIME_SECONDS",
+     "WALLTIME_SECONDS"
+    ],
+    "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE WALLTIME_SECONDS > 0 AND WALLTIME_SECONDS >= 5400 AND <mask>",
+    "filters": [
+     "WALLTIME_SECONDS > 0",
+     "WALLTIME_SECONDS >= 5400",
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 19,
+    "n": 1
+   },
+   "computed:2:aggregate:MEDIAN(?)@L28": {
+    "agg": "MEDIAN",
+    "columns": [],
+    "describe": "MEDIAN(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 28,
+    "n": 254
+   },
+   "computed:3:aggregate:PERCENTILE(?, 2.5)@L30": {
+    "agg": "PERCENTILE",
+    "columns": [],
+    "describe": "PERCENTILE(?, 2.5)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 30,
+    "n": 2
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "Aurora",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "08caab132205288f810264326feabd9326d76ff4d6c8ba995899522b4d600149",
+  "dataset_rows": 735560,
+  "script": "16106291b13619284e04f0c37b67e85340a209b8a58580c634fff00aa57aadb6",
+  "spec": "26fb9bffe6e3a29663f52e5693f3c83b63301c71da1606631b9d8449fa794e2e",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H15",
+ "legacy": {
+  "datasets": {
+   "data-ac01549892836e4763748cd84a48ccd6": {
+    "chart_line": 46,
+    "columns": {
+     "RUNTIME_SECONDS": {
+      "coverage": 1.0,
+      "line": 46,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "RUNTIME_SECONDS"
+       ],
+       "describe": "RUNTIME_SECONDS WHERE WALLTIME_SECONDS > 0 AND WALLTIME_SECONDS >= 5400 AND <mask>",
+       "filters": [
+        "WALLTIME_SECONDS > 0",
+        "WALLTIME_SECONDS >= 5400",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "WALLTIME_SECONDS": {
+      "coverage": 1.0,
+      "line": 46,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "WALLTIME_SECONDS"
+       ],
+       "describe": "WALLTIME_SECONDS WHERE WALLTIME_SECONDS > 0 AND WALLTIME_SECONDS >= 5400 AND <mask>",
+       "filters": [
+        "WALLTIME_SECONDS > 0",
+        "WALLTIME_SECONDS >= 5400",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "frac": {
+      "coverage": 0.008,
+      "group_keys": [],
+      "group_values": [],
+      "line": 28,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [],
+       "describe": "MEDIAN(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "frac_display": {
+      "coverage": 0.008,
+      "group_keys": [],
+      "group_values": [],
+      "line": 28,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [],
+       "describe": "MEDIAN(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 184041
+   },
+   "data-af7d20fca937cc934a278817e6a930a3": {
+    "chart_line": 55,
+    "columns": {
+     "ci_high": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 28,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [],
+       "describe": "MEDIAN(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_low": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 30,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [],
+       "describe": "PERCENTILE(?, 2.5)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 2.5,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "median_frac": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 19,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [
+        "RUNTIME_SECONDS",
+        "WALLTIME_SECONDS"
+       ],
+       "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE WALLTIME_SECONDS > 0 AND WALLTIME_SECONDS >= 5400 AND <mask>",
+       "detail": {
+        "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+       },
+       "filters": [
+        "WALLTIME_SECONDS > 0",
+        "WALLTIME_SECONDS >= 5400",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "n_jobs": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 20,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(?) WHERE WALLTIME_SECONDS > 0 AND WALLTIME_SECONDS >= 5400 AND <mask>",
+       "filters": [
+        "WALLTIME_SECONDS > 0",
+        "WALLTIME_SECONDS >= 5400",
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "threshold": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.5]",
+       "kind": "literal",
+       "values": [
+        0.5
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "filter",
+    "line": 10,
+    "pred": "WALLTIME_SECONDS > 0"
+   },
+   {
+    "column": "frac",
+    "kind": "derive_column",
+    "line": 11,
+    "lineage": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+   },
+   {
+    "kind": "filter",
+    "line": 14,
+    "pred": "WALLTIME_SECONDS >= 5400"
+   },
+   {
+    "kind": "filter",
+    "line": 15,
+    "pred": "<mask>"
+   },
+   {
+    "column": "frac_display",
+    "kind": "derive_column",
+    "line": 17,
+    "lineage": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": null,
+    "op": "integers"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-ac01549892836e4763748cd84a48ccd6",
+    "field": "frac_display",
+    "lineage": {
+     "coverage": 0.008,
+     "group_keys": [],
+     "group_values": [],
+     "line": 28,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [],
+      "describe": "MEDIAN(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "distribution",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-af7d20fca937cc934a278817e6a930a3",
+    "field": "ci_low",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 30,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [],
+      "describe": "PERCENTILE(?, 2.5)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 2.5,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-af7d20fca937cc934a278817e6a930a3",
+    "field": "ci_high",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 28,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [],
+      "describe": "MEDIAN(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-af7d20fca937cc934a278817e6a930a3",
+    "field": "threshold",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.5]",
+      "kind": "literal",
+      "values": [
+       0.5
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-af7d20fca937cc934a278817e6a930a3",
+    "field": "median_frac",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 19,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "RUNTIME_SECONDS",
+       "WALLTIME_SECONDS"
+      ],
+      "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE WALLTIME_SECONDS > 0 AND WALLTIME_SECONDS >= 5400 AND <mask>",
+      "detail": {
+       "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+      },
+      "filters": [
+       "WALLTIME_SECONDS > 0",
+       "WALLTIME_SECONDS >= 5400",
+       "<mask>"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "reference",
+    "unit": "$.layer[3]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-af7d20fca937cc934a278817e6a930a3",
+    "field": "threshold",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.5]",
+      "kind": "literal",
+      "values": [
+       0.5
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "text",
+    "unit": "$.layer[4]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-af7d20fca937cc934a278817e6a930a3",
+    "field": "median_frac",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 19,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "RUNTIME_SECONDS",
+       "WALLTIME_SECONDS"
+      ],
+      "describe": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS)) WHERE WALLTIME_SECONDS > 0 AND WALLTIME_SECONDS >= 5400 AND <mask>",
+      "detail": {
+       "expr": "(RUNTIME_SECONDS / WALLTIME_SECONDS)"
+      },
+      "filters": [
+       "WALLTIME_SECONDS > 0",
+       "WALLTIME_SECONDS >= 5400",
+       "<mask>"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[5]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": true,
+  "seconds": 1.83,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 8,
+     "tests": [],
+     "text": "---- Build the subject: fraction of requested walltime actually used ----"
+    },
+    {
+     "leaked": true,
+     "line": 13,
+     "tests": [],
+     "text": "---- Apply the WHERE predicate: WALLTIME_SECONDS >= 5400 ----"
+    },
+    {
+     "leaked": false,
+     "line": 16,
+     "tests": [],
+     "text": "clip extreme overruns for display purposes (keep raw for median)"
+    },
+    {
+     "leaked": false,
+     "line": 22,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "---- Bootstrap 95% CI for the median ----"
+    }
+   ],
+   "leaked_lines": [
+    13,
+    49,
+    103,
+    104
+   ],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 22,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "---- Bootstrap 95% CI for the median ----"
+    }
+   ]
+  },
+  "tests": [],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Median walltime utilization of long-walltime jobs (WALLTIME_SECONDS >= 5400) Hypothesis: MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS) < 0.50  |  x-axis clipped at 1.5 for display; median/CI use unclipped values"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Used fraction of requested walltime  (RUNTIME_SECONDS / WALLTIME_SECONDS)"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "Number of jobs"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[0]",
+     "text": "jobs"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[1]",
+     "text": "fraction bin"
+    },
+    {
+     "source": "title@$.layer[2].encoding.tooltip[0]",
+     "text": "hypothesized bound (0.50)"
+    },
+    {
+     "source": "title@$.layer[3].encoding.tooltip[0]",
+     "text": "observed median"
+    },
+    {
+     "source": "title@$.layer[3].encoding.tooltip[1]",
+     "text": "CI low"
+    },
+    {
+     "source": "title@$.layer[3].encoding.tooltip[2]",
+     "text": "CI high"
+    },
+    {
+     "source": "text-mark@$.layer[4]",
+     "text": "hypothesized bound 0.50"
+    },
+    {
+     "source": "text-mark@$.layer[5]",
+     "text": "0.211875"
+    },
+    {
+     "source": "text-mark@$.layer[6]",
+     "text": "median = 0.212  (95% CI 0.208-0.216), n = 184,041  ->  SUPPORTED"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Median walltime utilization of long-walltime jobs (WALLTIME_SECONDS >= 5400) Hypothesis: MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS) < 0.50  |  x-axis clipped at 1.5 for display; median/CI use unclipped values",
+     "units": [
+      {
+       "data": "data-ac01549892836e4763748cd84a48ccd6",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "aggregate": "count",
+          "title": "jobs",
+          "type": "quantitative"
+         },
+         {
+          "bin": {
+           "maxbins": 60
+          },
+          "field": "frac_display",
+          "title": "fraction bin",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "bin": {
+          "maxbins": 60
+         },
+         "field": "frac_display",
+         "title": "Used fraction of requested walltime  (RUNTIME_SECONDS / WALLTIME_SECONDS)",
+         "type": "quantitative"
+        },
+        "y": {
+         "aggregate": "count",
+         "title": "Number of jobs",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 184041,
+       "path": "$.layer[0]",
+       "role": "distribution"
+      },
+      {
+       "data": "data-af7d20fca937cc934a278817e6a930a3",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "ci_low",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "ci_high"
+        }
+       },
+       "mark": "rect",
+       "n_rows": 1,
+       "path": "$.layer[1]",
+       "role": "interval"
+      },
+      {
+       "data": "data-af7d20fca937cc934a278817e6a930a3",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "threshold",
+          "title": "hypothesized bound (0.50)",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "threshold",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[2]",
+       "role": "reference"
+      },
+      {
+       "data": "data-af7d20fca937cc934a278817e6a930a3",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "median_frac",
+          "format": ".3f",
+          "title": "observed median",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_low",
+          "format": ".3f",
+          "title": "CI low",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_high",
+          "format": ".3f",
+          "title": "CI high",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "median_frac",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[3]",
+       "role": "reference"
+      },
+      {
+       "data": "data-af7d20fca937cc934a278817e6a930a3",
+       "datum": {
+        "text": "hypothesized bound 0.50",
+        "y": 10
+       },
+       "encoding": {
+        "text": {},
+        "x": {
+         "field": "threshold",
+         "type": "quantitative"
+        },
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[4]",
+       "role": "text"
+      },
+      {
+       "data": "data-af7d20fca937cc934a278817e6a930a3",
+       "datum": {
+        "y": 10
+       },
+       "encoding": {
+        "text": {
+         "field": "median_frac",
+         "type": "quantitative"
+        },
+        "x": {
+         "field": "median_frac",
+         "type": "quantitative"
+        },
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[5]",
+       "role": "text"
+      },
+      {
+       "data": "data-af7d20fca937cc934a278817e6a930a3",
+       "datum": {
+        "x": 5,
+        "y": -10
+       },
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {},
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[6]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "agg:data-ac01549892836e4763748cd84a48ccd6:count()": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:max(RUNTIME_SECONDS)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:max(WALLTIME_SECONDS)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:max(frac)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:max(frac_display)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:mean(RUNTIME_SECONDS)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:mean(WALLTIME_SECONDS)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:mean(frac)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:mean(frac_display)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:median(RUNTIME_SECONDS)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:median(WALLTIME_SECONDS)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:median(frac)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:median(frac_display)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:min(WALLTIME_SECONDS)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:sum(RUNTIME_SECONDS)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:sum(WALLTIME_SECONDS)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:sum(frac)": {
+   "status": "computed"
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:sum(frac_display)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:count()": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:count()|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(ci_high)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(ci_high)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(ci_low)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(ci_low)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(median_frac)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(median_frac)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(n_jobs)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(threshold)": {
+   "status": "literal"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(threshold)|label": {
+   "status": "literal"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(ci_high)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(ci_high)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(ci_low)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(ci_low)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(median_frac)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(median_frac)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(n_jobs)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(n_jobs)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(threshold)": {
+   "status": "literal"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(threshold)|label": {
+   "status": "literal"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(ci_high)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(ci_high)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(ci_low)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(ci_low)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(median_frac)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(median_frac)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(n_jobs)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(n_jobs)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(threshold)": {
+   "status": "literal"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(threshold)|label": {
+   "status": "literal"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(ci_high)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(ci_high)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(ci_low)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(ci_low)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(median_frac)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(median_frac)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(n_jobs)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(threshold)": {
+   "status": "literal"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(threshold)|label": {
+   "status": "literal"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(ci_high)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(ci_high)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(ci_low)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(ci_low)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(median_frac)": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(median_frac)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(n_jobs)|label": {
+   "status": "computed"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(threshold)": {
+   "status": "literal"
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(threshold)|label": {
+   "status": "literal"
+  },
+  "const:datum": {
+   "status": "literal",
+   "values": [
+    [
+     -10.0,
+     "literal"
+    ],
+    [
+     5.0,
+     "literal"
+    ],
+    [
+     10.0,
+     "literal"
+    ],
+    [
+     10.0,
+     "literal"
+    ]
+   ]
+  },
+  "data:data-ac01549892836e4763748cd84a48ccd6:RUNTIME_SECONDS": {
+   "status": "computed"
+  },
+  "data:data-ac01549892836e4763748cd84a48ccd6:WALLTIME_SECONDS": {
+   "status": "computed"
+  },
+  "data:data-ac01549892836e4763748cd84a48ccd6:frac": {
+   "status": "computed"
+  },
+  "data:data-ac01549892836e4763748cd84a48ccd6:frac_display": {
+   "status": "computed"
+  },
+  "data:data-af7d20fca937cc934a278817e6a930a3:ci_high": {
+   "status": "computed"
+  },
+  "data:data-af7d20fca937cc934a278817e6a930a3:ci_low": {
+   "status": "computed"
+  },
+  "data:data-af7d20fca937cc934a278817e6a930a3:median_frac": {
+   "status": "computed"
+  },
+  "data:data-af7d20fca937cc934a278817e6a930a3:n_jobs": {
+   "status": "computed"
+  },
+  "data:data-af7d20fca937cc934a278817e6a930a3:threshold": {
+   "status": "literal"
+  },
+  "text:data-af7d20fca937cc934a278817e6a930a3:label": {
+   "status": "computed",
+   "values": [
+    [
+     0.208,
+     "computed"
+    ],
+    [
+     0.212,
+     "computed"
+    ],
+    [
+     0.216,
+     "computed"
+    ],
+    [
+     41.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     184.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "literal",
+   "values": [
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     0.5,
+     "literal"
+    ],
+    [
+     1.5,
+     "literal"
+    ],
+    [
+     5400.0,
+     "literal"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "agg:data-ac01549892836e4763748cd84a48ccd6:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:max(RUNTIME_SECONDS)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:max(WALLTIME_SECONDS)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:max(frac)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:max(frac_display)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:mean(RUNTIME_SECONDS)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:mean(WALLTIME_SECONDS)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:mean(frac)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:mean(frac_display)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:median(RUNTIME_SECONDS)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:median(WALLTIME_SECONDS)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:median(frac)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:median(frac_display)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:min(WALLTIME_SECONDS)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:sum(RUNTIME_SECONDS)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:sum(WALLTIME_SECONDS)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:sum(frac)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ac01549892836e4763748cd84a48ccd6:sum(frac_display)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:count()|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(ci_high)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(ci_high)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(ci_low)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(ci_low)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(median_frac)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(median_frac)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(n_jobs)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(threshold)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:max(threshold)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(ci_high)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(ci_high)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(ci_low)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(ci_low)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(median_frac)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(median_frac)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(n_jobs)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(n_jobs)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(threshold)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:mean(threshold)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(ci_high)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(ci_high)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(ci_low)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(ci_low)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(median_frac)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(median_frac)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(n_jobs)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(n_jobs)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(threshold)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:median(threshold)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(ci_high)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(ci_high)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(ci_low)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(ci_low)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(median_frac)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(median_frac)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(n_jobs)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(threshold)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:min(threshold)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(ci_high)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(ci_high)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(ci_low)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(ci_low)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(median_frac)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(median_frac)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(n_jobs)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(threshold)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-af7d20fca937cc934a278817e6a930a3:sum(threshold)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "const:datum": {
+   "kind": "exact",
+   "n": 4
+  },
+  "data:data-ac01549892836e4763748cd84a48ccd6:RUNTIME_SECONDS": {
+   "kind": "exact",
+   "n": 181670
+  },
+  "data:data-ac01549892836e4763748cd84a48ccd6:WALLTIME_SECONDS": {
+   "kind": "exact",
+   "n": 184041
+  },
+  "data:data-ac01549892836e4763748cd84a48ccd6:frac": {
+   "kind": "exact",
+   "n": 181670
+  },
+  "data:data-ac01549892836e4763748cd84a48ccd6:frac_display": {
+   "kind": "exact",
+   "n": 181670
+  },
+  "data:data-af7d20fca937cc934a278817e6a930a3:ci_high": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-af7d20fca937cc934a278817e6a930a3:ci_low": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-af7d20fca937cc934a278817e6a930a3:median_frac": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-af7d20fca937cc934a278817e6a930a3:n_jobs": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-af7d20fca937cc934a278817e6a930a3:threshold": {
+   "kind": "exact",
+   "n": 1
+  },
+  "text:data-af7d20fca937cc934a278817e6a930a3:label": {
+   "kind": "rounded",
+   "n": 6
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 4
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Median walltime utilization of long-walltime jobs (WALLTIME_SECONDS >= 5400) Hypothesis: MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS) < 0.50  |  x-axis clipped at 1.5 for display; median/CI use unclipped values"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Used fraction of requested walltime  (RUNTIME_SECONDS / WALLTIME_SECONDS)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Number of jobs"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[0]",
+    "text": "jobs"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "fraction bin"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[0]",
+    "text": "hypothesized bound (0.50)"
+   },
+   {
+    "source": "title@$.layer[3].encoding.tooltip[0]",
+    "text": "observed median"
+   },
+   {
+    "source": "title@$.layer[3].encoding.tooltip[1]",
+    "text": "CI low"
+   },
+   {
+    "source": "title@$.layer[3].encoding.tooltip[2]",
+    "text": "CI high"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "hypothesized bound 0.50"
+   },
+   {
+    "source": "text-mark@$.layer[5]",
+    "text": "0.211875"
+   },
+   {
+    "source": "text-mark@$.layer[6]",
+    "text": "median = 0.212  (95% CI 0.208-0.216), n = 184,041  ->  SUPPORTED"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Median walltime utilization of long-walltime jobs (WALLTIME_SECONDS >= 5400) Hypothesis: MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS) < 0.50  |  x-axis clipped at 1.5 for display; median/CI use unclipped values",
+    "units": [
+     {
+      "data": "data-ac01549892836e4763748cd84a48ccd6",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "aggregate": "count",
+         "title": "jobs",
+         "type": "quantitative"
+        },
+        {
+         "bin": {
+          "maxbins": 60
+         },
+         "field": "frac_display",
+         "title": "fraction bin",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "bin": {
+         "maxbins": 60
+        },
+        "field": "frac_display",
+        "title": "Used fraction of requested walltime  (RUNTIME_SECONDS / WALLTIME_SECONDS)",
+        "type": "quantitative"
+       },
+       "y": {
+        "aggregate": "count",
+        "title": "Number of jobs",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 184041,
+      "path": "$.layer[0]",
+      "role": "distribution"
+     },
+     {
+      "data": "data-af7d20fca937cc934a278817e6a930a3",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "ci_high"
+       }
+      },
+      "mark": "rect",
+      "n_rows": 1,
+      "path": "$.layer[1]",
+      "role": "interval"
+     },
+     {
+      "data": "data-af7d20fca937cc934a278817e6a930a3",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "threshold",
+         "title": "hypothesized bound (0.50)",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "threshold",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[2]",
+      "role": "reference"
+     },
+     {
+      "data": "data-af7d20fca937cc934a278817e6a930a3",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "median_frac",
+         "format": ".3f",
+         "title": "observed median",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".3f",
+         "title": "CI low",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".3f",
+         "title": "CI high",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "median_frac",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[3]",
+      "role": "reference"
+     },
+     {
+      "data": "data-af7d20fca937cc934a278817e6a930a3",
+      "datum": {
+       "text": "hypothesized bound 0.50",
+       "y": 10
+      },
+      "encoding": {
+       "text": {},
+       "x": {
+        "field": "threshold",
+        "type": "quantitative"
+       },
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[4]",
+      "role": "text"
+     },
+     {
+      "data": "data-af7d20fca937cc934a278817e6a930a3",
+      "datum": {
+       "y": 10
+      },
+      "encoding": {
+       "text": {
+        "field": "median_frac",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "median_frac",
+        "type": "quantitative"
+       },
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[5]",
+      "role": "text"
+     },
+     {
+      "data": "data-af7d20fca937cc934a278817e6a930a3",
+      "datum": {
+       "x": 5,
+       "y": -10
+      },
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[6]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-ac01549892836e4763748cd84a48ccd6": "data-ac01549892836e4763748cd84a48ccd6",
+  "data-af7d20fca937cc934a278817e6a930a3": "data-af7d20fca937cc934a278817e6a930a3"
+ },
+ "tables": {
+  "data-ac01549892836e4763748cd84a48ccd6": {
+   "columns": {
+    "RUNTIME_SECONDS": "number",
+    "WALLTIME_SECONDS": "number",
+    "frac": "number",
+    "frac_display": "number"
+   },
+   "n_rows": 184041
+  },
+  "data-af7d20fca937cc934a278817e6a930a3": {
+   "columns": {
+    "ci_high": "number",
+    "ci_low": "number",
+    "label": "str",
+    "median_frac": "number",
+    "n_jobs": "number",
+    "threshold": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Median walltime utilization of long-walltime jobs (WALLTIME_SECONDS >= 5400) Hypothesis: MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS) < 0.50  |  x-axis clipped at 1.5 for display; median/CI use unclippe",
+   "value": 5400.0
+  },
+  {
+   "decimals": 2,
+   "source": "title@$",
+   "text": "Median walltime utilization of long-walltime jobs (WALLTIME_SECONDS >= 5400) Hypothesis: MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS) < 0.50  |  x-axis clipped at 1.5 for display; median/CI use unclippe",
+   "value": 0.5
+  },
+  {
+   "decimals": 1,
+   "source": "title@$",
+   "text": "Median walltime utilization of long-walltime jobs (WALLTIME_SECONDS >= 5400) Hypothesis: MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS) < 0.50  |  x-axis clipped at 1.5 for display; median/CI use unclippe",
+   "value": 1.5
+  },
+  {
+   "decimals": 2,
+   "source": "title@$.layer[2].encoding.tooltip[0]",
+   "text": "hypothesized bound (0.50)",
+   "value": 0.5
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[4]",
+   "text": "hypothesized bound 0.50",
+   "value": 0.5
+  },
+  {
+   "decimals": 6,
+   "source": "text-mark@$.layer[5]",
+   "text": "0.211875",
+   "value": 0.211875
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 0.212  (95% CI 0.208-0.216), n = 184,041  ->  SUPPORTED",
+   "value": 0.212
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 0.212  (95% CI 0.208-0.216), n = 184,041  ->  SUPPORTED",
+   "value": 95.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 0.212  (95% CI 0.208-0.216), n = 184,041  ->  SUPPORTED",
+   "value": 0.208
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 0.212  (95% CI 0.208-0.216), n = 184,041  ->  SUPPORTED",
+   "value": 0.216
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 0.212  (95% CI 0.208-0.216), n = 184,041  ->  SUPPORTED",
+   "value": 184.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[6]",
+   "text": "median = 0.212  (95% CI 0.208-0.216), n = 184,041  ->  SUPPORTED",
+   "value": 41.0
+  },
+  {
+   "decimals": 2,
+   "source": "title",
+   "text": "hypothesized bound (0.50)",
+   "value": 0.5
+  },
+  {
+   "decimals": 2,
+   "source": "subtitle",
+   "text": "Hypothesis: MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS) < 0.50  |  x-axis clipped at 1.5 for display; median/CI use unclipped values",
+   "value": 0.5
+  },
+  {
+   "decimals": 1,
+   "source": "subtitle",
+   "text": "Hypothesis: MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS) < 0.50  |  x-axis clipped at 1.5 for display; median/CI use unclipped values",
+   "value": 1.5
+  }
+ ],
+ "traced": true
+}

@@ -1,0 +1,1115 @@
+{
+ "calls": [
+  {
+   "args": [
+    "?"
+   ],
+   "columns": [],
+   "family": "sign_test",
+   "formula": null,
+   "groups": [],
+   "interval": false,
+   "kind": "test",
+   "kwargs": {
+    "mu0": 0
+   },
+   "line": 49,
+   "module": "statsmodels.stats.descriptivestats",
+   "name": "sign_test",
+   "outputs": {
+    "out0": 16.5,
+    "out1": 0.6501918647768371
+   }
+  }
+ ],
+ "code_literals": [
+  -650.0,
+  -380.0,
+  -99.5,
+  -60.0,
+  -48.0,
+  -40.0,
+  -24.0,
+  -11.0,
+  -6.0,
+  -5.0,
+  -4.0,
+  -3.0,
+  -2.0,
+  -1.0,
+  -0.5,
+  -0.01,
+  0.0,
+  0.01,
+  0.5,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  11.0,
+  24.0,
+  40.0,
+  48.0,
+  60.0,
+  99.5,
+  380.0,
+  650.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:BIN_EDGE(?)@L62": {
+    "agg": "BIN_EDGE",
+    "columns": [],
+    "describe": "BIN_EDGE(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 62,
+    "n": 61
+   },
+   "computed:1:aggregate:HISTOGRAM_COUNT(?)@L62": {
+    "agg": "HISTOGRAM_COUNT",
+    "columns": [],
+    "describe": "HISTOGRAM_COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 62,
+    "n": 37
+   },
+   "computed:2:aggregate:MEDIAN(?)@L53": {
+    "agg": "MEDIAN",
+    "columns": [],
+    "describe": "MEDIAN(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 53,
+    "n": 1
+   },
+   "computed:3:aggregate:PERCENTILE(?, 0.5)@L58": {
+    "agg": "PERCENTILE",
+    "columns": [],
+    "describe": "PERCENTILE(?, 0.5)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 58,
+    "n": 2
+   },
+   "computed:4:test:out0(?)@L49": {
+    "agg": "out0",
+    "columns": [],
+    "describe": "out0(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 49,
+    "n": 1
+   },
+   "computed:5:test:out1(?)@L49": {
+    "agg": "out1",
+    "columns": [],
+    "describe": "out1(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 49,
+    "n": 1
+   }
+  },
+  "sampled": true,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "GPU Node",
+  "sample": 5000000
+ },
+ "hashes": {
+  "dataset": "953ca41667e4f25928d26d9105d0a3fa96b4aaca8c3d5055ae22d9cad37bc427",
+  "dataset_rows": 158246524,
+  "script": "3a86145c40f186b9dd7cf97b478afd64a3b70f12cfd3fbddd1f09cbb7235ea19",
+  "spec": "de1a0e03240d93241c5263f468415180c83a174353164361d57786a1cd4980dd",
+  "spec_file": "vega_lite_baked.json"
+ },
+ "hyp_id": "H10",
+ "legacy": {
+  "datasets": {
+   "data-240e6f864089c5d226ff996ed5f0ce18": {
+    "chart_line": 100,
+    "columns": {
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "x": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 58,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [],
+       "describe": "PERCENTILE(?, 0.5)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 0.5,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "y": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 62,
+      "lineage": {
+       "agg": "HISTOGRAM_COUNT",
+       "columns": [],
+       "describe": "HISTOGRAM_COUNT(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-3bfdea4dade6505acd9d1f7789178bf9": {
+    "chart_line": 84,
+    "columns": {
+     "count": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 62,
+      "lineage": {
+       "agg": "HISTOGRAM_COUNT",
+       "columns": [],
+       "describe": "HISTOGRAM_COUNT(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "diff_end": {
+      "coverage": 0.983,
+      "group_keys": [],
+      "group_values": [],
+      "line": 62,
+      "lineage": {
+       "agg": "BIN_EDGE",
+       "columns": [],
+       "describe": "BIN_EDGE(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "diff_start": {
+      "coverage": 0.983,
+      "group_keys": [],
+      "group_values": [],
+      "line": 62,
+      "lineage": {
+       "agg": "BIN_EDGE",
+       "columns": [],
+       "describe": "BIN_EDGE(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 60
+   },
+   "data-607572362988bc563b64a56678238d16": {
+    "chart_line": 94,
+    "columns": {
+     "zero": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.0]",
+       "kind": "literal",
+       "values": [
+        0.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-dc36c8db8b3e9cfef0ce04e6f9af8dc9": {
+    "chart_line": 96,
+    "columns": {
+     "median_diff": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.0]",
+       "kind": "literal",
+       "values": [
+        0.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "filter",
+    "line": 8,
+    "pred": "HOST = 'x3001c0s1b0n0'"
+   },
+   {
+    "column": "TIMESTAMP_dt",
+    "kind": "derive_column",
+    "line": 11,
+    "lineage": "TIMESTAMP WHERE HOST = 'x3001c0s1b0n0'"
+   },
+   {
+    "args": [
+     "?"
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "mu0": 0
+    },
+    "line": 49,
+    "module": "statsmodels.stats.descriptivestats",
+    "name": "sign_test",
+    "outputs": {
+     "out0": 16.5,
+     "out1": 0.6501918647768371
+    }
+   },
+   {
+    "kind": "histogram",
+    "line": 62,
+    "of": "?"
+   },
+   {
+    "false": "decrease",
+    "kind": "label",
+    "line": 68,
+    "pred": "None >= 0",
+    "true": "increase"
+   },
+   {
+    "column": "sign_group",
+    "kind": "derive_column",
+    "line": 68,
+    "lineage": "?"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-3bfdea4dade6505acd9d1f7789178bf9",
+    "field": "diff_start",
+    "lineage": {
+     "coverage": 0.983,
+     "group_keys": [],
+     "group_values": [],
+     "line": 62,
+     "lineage": {
+      "agg": "BIN_EDGE",
+      "columns": [],
+      "describe": "BIN_EDGE(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-3bfdea4dade6505acd9d1f7789178bf9",
+    "field": "count",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 62,
+     "lineage": {
+      "agg": "HISTOGRAM_COUNT",
+      "columns": [],
+      "describe": "HISTOGRAM_COUNT(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-3bfdea4dade6505acd9d1f7789178bf9",
+    "field": "diff_end",
+    "lineage": {
+     "coverage": 0.983,
+     "group_keys": [],
+     "group_values": [],
+     "line": 62,
+     "lineage": {
+      "agg": "BIN_EDGE",
+      "columns": [],
+      "describe": "BIN_EDGE(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-607572362988bc563b64a56678238d16",
+    "field": "zero",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.0]",
+      "kind": "literal",
+      "values": [
+       0.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-dc36c8db8b3e9cfef0ce04e6f9af8dc9",
+    "field": "median_diff",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.0]",
+      "kind": "literal",
+      "values": [
+       0.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-240e6f864089c5d226ff996ed5f0ce18",
+    "field": "x",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 58,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [],
+      "describe": "PERCENTILE(?, 0.5)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": 0.5,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[3]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-240e6f864089c5d226ff996ed5f0ce18",
+    "field": "y",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 62,
+     "lineage": {
+      "agg": "HISTOGRAM_COUNT",
+      "columns": [],
+      "describe": "HISTOGRAM_COUNT(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[3]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.33,
+  "static": {
+   "comments": [
+    {
+     "leaked": true,
+     "line": 6,
+     "tests": [],
+     "text": "---- Subset: WHERE HOST = \"x3001c0s1b0n0\" ----"
+    },
+    {
+     "leaked": false,
+     "line": 10,
+     "tests": [],
+     "text": "order by time so the paired (lag-1) structure is meaningful"
+    },
+    {
+     "leaked": false,
+     "line": 16,
+     "tests": [],
+     "text": "---- Paired samples: consecutive observations (the unspecified 'th' pairing) ----"
+    },
+    {
+     "leaked": false,
+     "line": 21,
+     "tests": [
+      "signed rank",
+      "signed-rank",
+      "wilcoxon"
+     ],
+     "text": "---- Wilcoxon signed-rank test (normal approximation on signed ranks) ----"
+    },
+    {
+     "leaked": false,
+     "line": 31,
+     "tests": [],
+     "text": "tie correction on absolute-difference ranks"
+    },
+    {
+     "leaked": false,
+     "line": 36,
+     "tests": [],
+     "text": "two-sided p-value via normal approximation"
+    },
+    {
+     "leaked": false,
+     "line": 40,
+     "tests": [],
+     "text": "normal survival function without external libs (erfc via math)"
+    },
+    {
+     "leaked": false,
+     "line": 47,
+     "tests": [],
+     "text": "secondary, non-parametric cross-check using statsmodels sign test"
+    },
+    {
+     "leaked": false,
+     "line": 57,
+     "tests": [],
+     "text": "---- Build histogram data of paired differences ----"
+    }
+   ],
+   "leaked_lines": [
+    6
+   ],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 21,
+     "tests": [
+      "signed rank",
+      "signed-rank",
+      "wilcoxon"
+     ],
+     "text": "---- Wilcoxon signed-rank test (normal approximation on signed ranks) ----"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     "?"
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "mu0": 0
+    },
+    "line": 49,
+    "module": "statsmodels.stats.descriptivestats",
+    "name": "sign_test",
+    "outputs": {
+     "out0": 16.5,
+     "out1": 0.6501918647768371
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Paired differences of GPU_TEMPERATURE_AVG on x3001c0s1b0n0: is the signed-rank p < 0.01?"
+    },
+    {
+     "source": "color.title@$.layer[0]",
+     "text": "Direction"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Paired difference in GPU_TEMPERATURE_AVG (later - earlier), degC"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "Number of paired samples"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTHESIS p < 0.01  ->  NOT SUPPORTED"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "hypothesis/test title",
+     "title": "Paired differences of GPU_TEMPERATURE_AVG on x3001c0s1b0n0: is the signed-rank p < 0.01?",
+     "units": [
+      {
+       "data": "data-3bfdea4dade6505acd9d1f7789178bf9",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "sign_group",
+         "title": "Direction",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "diff_start",
+          "type": "quantitative"
+         },
+         {
+          "field": "diff_end",
+          "type": "quantitative"
+         },
+         {
+          "field": "count",
+          "type": "quantitative"
+         },
+         {
+          "field": "sign_group",
+          "type": "nominal"
+         }
+        ],
+        "x": {
+         "field": "diff_start",
+         "title": "Paired difference in GPU_TEMPERATURE_AVG (later - earlier), degC",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "diff_end"
+        },
+        "y": {
+         "field": "count",
+         "title": "Number of paired samples",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 60,
+       "path": "$.layer[0]",
+       "role": "interval"
+      },
+      {
+       "data": "data-607572362988bc563b64a56678238d16",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "zero",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[1]",
+       "role": "reference"
+      },
+      {
+       "data": "data-dc36c8db8b3e9cfef0ce04e6f9af8dc9",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "median_diff",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "median_diff",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[2]",
+       "role": "reference"
+      },
+      {
+       "data": "data-240e6f864089c5d226ff996ed5f0ce18",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "y",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[3]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-1e06caa1a0f0a9f96bbbec772ea29328:x": {
+   "status": "computed"
+  },
+  "data:data-1e06caa1a0f0a9f96bbbec772ea29328:y": {
+   "status": "computed"
+  },
+  "data:data-a61abb9a49995e531c36392344572a87:count": {
+   "status": "computed"
+  },
+  "data:data-a61abb9a49995e531c36392344572a87:diff_end": {
+   "status": "computed"
+  },
+  "data:data-a61abb9a49995e531c36392344572a87:diff_start": {
+   "status": "computed"
+  },
+  "text:data-1e06caa1a0f0a9f96bbbec772ea29328:label": {
+   "status": "unknown",
+   "values": [
+    [
+     0.105,
+     "unknown"
+    ],
+    [
+     0.913,
+     "unknown"
+    ],
+    [
+     0.916,
+     "unknown"
+    ],
+    [
+     84.0,
+     "unknown"
+    ],
+    [
+     92.0,
+     "unknown"
+    ],
+    [
+     762.0,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-1e06caa1a0f0a9f96bbbec772ea29328:x": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-1e06caa1a0f0a9f96bbbec772ea29328:y": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-a61abb9a49995e531c36392344572a87:count": {
+   "kind": "exact",
+   "n": 39
+  },
+  "data:data-a61abb9a49995e531c36392344572a87:diff_end": {
+   "kind": "exact",
+   "n": 60
+  },
+  "data:data-a61abb9a49995e531c36392344572a87:diff_start": {
+   "kind": "exact",
+   "n": 60
+  },
+  "text:data-1e06caa1a0f0a9f96bbbec772ea29328:label": {
+   "kind": "rounded",
+   "n": 6
+  }
+ },
+ "reproducibility": {
+  "detail": "traced on a row sample; not comparable to the stored spec",
+  "status": "sampled"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Paired differences of GPU_TEMPERATURE_AVG on x3001c0s1b0n0: is the signed-rank p < 0.01?"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "Direction"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Paired difference in GPU_TEMPERATURE_AVG (later - earlier), degC"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Number of paired samples"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 92   nonzero = 84\nW = 1,762   z = 0.105   p = 0.916\nsign-test p = 0.913\nmedian paired diff = 0.0000 degC\nHYPOTHESIS p < 0.01  ->  NOT SUPPORTED"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "hypothesis/test title",
+    "title": "Paired differences of GPU_TEMPERATURE_AVG on x3001c0s1b0n0: is the signed-rank p < 0.01?",
+    "units": [
+     {
+      "data": "data-a61abb9a49995e531c36392344572a87",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "sign_group",
+        "title": "Direction",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "diff_start",
+         "type": "quantitative"
+        },
+        {
+         "field": "diff_end",
+         "type": "quantitative"
+        },
+        {
+         "field": "count",
+         "type": "quantitative"
+        },
+        {
+         "field": "sign_group",
+         "type": "nominal"
+        }
+       ],
+       "x": {
+        "field": "diff_start",
+        "title": "Paired difference in GPU_TEMPERATURE_AVG (later - earlier), degC",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "diff_end"
+       },
+       "y": {
+        "field": "count",
+        "title": "Number of paired samples",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 60,
+      "path": "$.layer[0]",
+      "role": "interval"
+     },
+     {
+      "data": "data-607572362988bc563b64a56678238d16",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "zero",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[1]",
+      "role": "reference"
+     },
+     {
+      "data": "data-dc36c8db8b3e9cfef0ce04e6f9af8dc9",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "median_diff",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "median_diff",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[2]",
+      "role": "reference"
+     },
+     {
+      "data": "data-1e06caa1a0f0a9f96bbbec772ea29328",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[3]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-240e6f864089c5d226ff996ed5f0ce18": "data-1e06caa1a0f0a9f96bbbec772ea29328",
+  "data-3bfdea4dade6505acd9d1f7789178bf9": "data-a61abb9a49995e531c36392344572a87",
+  "data-607572362988bc563b64a56678238d16": "data-607572362988bc563b64a56678238d16",
+  "data-dc36c8db8b3e9cfef0ce04e6f9af8dc9": "data-dc36c8db8b3e9cfef0ce04e6f9af8dc9"
+ },
+ "tables": {
+  "data-1e06caa1a0f0a9f96bbbec772ea29328": {
+   "columns": {
+    "label": "str",
+    "x": "number",
+    "y": "number"
+   },
+   "n_rows": 1
+  },
+  "data-607572362988bc563b64a56678238d16": {
+   "columns": {
+    "zero": "number"
+   },
+   "n_rows": 1
+  },
+  "data-a61abb9a49995e531c36392344572a87": {
+   "columns": {
+    "count": "number",
+    "diff_end": "number",
+    "diff_start": "number",
+    "sign_group": "str"
+   },
+   "n_rows": 60
+  },
+  "data-dc36c8db8b3e9cfef0ce04e6f9af8dc9": {
+   "columns": {
+    "median_diff": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 2,
+   "source": "title@$",
+   "text": "Paired differences of GPU_TEMPERATURE_AVG on x3001c0s1b0n0: is the signed-rank p < 0.01?",
+   "value": 0.01
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTH",
+   "value": 8.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTH",
+   "value": 875.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTH",
+   "value": 4.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTH",
+   "value": 979.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTH",
+   "value": 6.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTH",
+   "value": 160.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTH",
+   "value": 9.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[3]",
+   "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTH",
+   "value": 0.384
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[3]",
+   "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTH",
+   "value": 0.701
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[3]",
+   "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTH",
+   "value": 0.65
+  },
+  {
+   "decimals": 4,
+   "source": "text-mark@$.layer[3]",
+   "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTH",
+   "value": 0.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[3]",
+   "text": "Wilcoxon signed-rank (paired consecutive samples), HOST=x3001c0s1b0n0\nn pairs = 8,875   nonzero = 4,979\nW = 6,160,009   z = 0.384   p = 0.701\nsign-test p = 0.65\nmedian paired diff = 0.0000 degC\nHYPOTH",
+   "value": 0.01
+  },
+  {
+   "decimals": 2,
+   "source": "title",
+   "text": "Paired differences of GPU_TEMPERATURE_AVG on x3001c0s1b0n0: is the signed-rank p < 0.01?",
+   "value": 0.01
+  }
+ ],
+ "traced": true
+}

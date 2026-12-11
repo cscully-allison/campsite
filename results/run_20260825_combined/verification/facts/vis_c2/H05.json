@@ -1,0 +1,1517 @@
+{
+ "calls": [
+  {
+   "args": [
+    "?"
+   ],
+   "columns": null,
+   "family": null,
+   "formula": null,
+   "groups": null,
+   "interval": false,
+   "kind": "model",
+   "kwargs": null,
+   "line": 47,
+   "module": "statsmodels.stats.contingency_tables",
+   "name": "Table",
+   "outputs": null
+  },
+  {
+   "args": [],
+   "columns": [],
+   "family": "chi_square_gof",
+   "formula": null,
+   "groups": [],
+   "interval": false,
+   "kind": "test",
+   "kwargs": null,
+   "line": 47,
+   "module": "statsmodels",
+   "name": "Table.test_nominal_association",
+   "outputs": {
+    "pvalue": 0.0,
+    "statistic": 1917.6056270618615
+   }
+  }
+ ],
+ "code_literals": [
+  -50000.0,
+  -3600.0,
+  -1000.0,
+  -520.0,
+  -220.0,
+  -97.5,
+  -6.0,
+  -2.5,
+  -2.0,
+  -1.0,
+  -0.001,
+  0.0,
+  0.001,
+  1.0,
+  2.0,
+  2.5,
+  6.0,
+  97.5,
+  220.0,
+  520.0,
+  1000.0,
+  3600.0,
+  50000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (@L23": {
+    "agg": "COUNT",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "COUNT(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'standard'",
+    "filters": [
+     "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+     "queue_wait >= 0",
+     "partition = 'standard'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 23,
+    "n": 4
+   },
+   "computed:1:aggregate:COUNT(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (@L32": {
+    "agg": "COUNT",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "COUNT(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'standard'",
+    "filters": [
+     "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+     "queue_wait >= 0",
+     "partition = 'standard'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 32,
+    "n": 3
+   },
+   "computed:2:aggregate:MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND @L36": {
+    "agg": "MEDIAN",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'standard'",
+    "filters": [
+     "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+     "queue_wait >= 0",
+     "partition = 'standard'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 36,
+    "n": 4
+   },
+   "computed:3:aggregate:MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND @L45": {
+    "agg": "MEDIAN",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0",
+    "filters": [
+     "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+     "queue_wait >= 0"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 45,
+    "n": 1
+   },
+   "computed:4:aggregate:PERCENTILE(MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-@L37": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "PERCENTILE(MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'standard' [resampled]) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'standard' [resampled]",
+    "filters": [
+     "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+     "queue_wait >= 0",
+     "partition = 'standard'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 37,
+    "n": 4
+   },
+   "computed:5:aggregate:PERCENTILE(MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-@L38": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "PERCENTILE(MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'standard' [resampled]) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'standard' [resampled]",
+    "filters": [
+     "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+     "queue_wait >= 0",
+     "partition = 'standard'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 38,
+    "n": 4
+   },
+   "computed:6:test:pvalue(?)@LNone": {
+    "agg": "pvalue",
+    "columns": [],
+    "describe": "pvalue(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": null,
+    "n": 1
+   },
+   "computed:7:test:statistic(?)@LNone": {
+    "agg": "statistic",
+    "columns": [],
+    "describe": "statistic(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": null,
+    "n": 1
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "1407714c30661d48ac065cbd5fd5c264629f7f75f98f873be64eb49096be6586",
+  "spec": "3edcc54c8d7a42dc8adde0b697550157587945676459556deb3a5b4d38a8ab1b",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H05",
+ "legacy": {
+  "datasets": {
+   "data-238c9c4b38414f52c9e1179189d0e277": {
+    "chart_line": 59,
+    "columns": {
+     "ci_high_hours": {
+      "coverage": 0.25,
+      "group_keys": [],
+      "line": 38,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "arithmetic": "/3600",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "PERCENTILE(MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]",
+       "filters": [
+        "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+        "queue_wait >= 0",
+        "partition = 'shared'"
+       ],
+       "group": [],
+       "inner": {
+        "agg": "MEDIAN",
+        "columns": [
+         "queue_wait"
+        ],
+        "describe": "MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]",
+        "filters": [
+         "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+         "queue_wait >= 0",
+         "partition = 'shared'"
+        ],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": true,
+        "transform": []
+       },
+       "kind": "aggregate",
+       "q": 97.5,
+       "resampled": true,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     },
+     "ci_low_hours": {
+      "coverage": 0.25,
+      "group_keys": [],
+      "line": 37,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "arithmetic": "/3600",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "PERCENTILE(MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]",
+       "filters": [
+        "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+        "queue_wait >= 0",
+        "partition = 'shared'"
+       ],
+       "group": [],
+       "inner": {
+        "agg": "MEDIAN",
+        "columns": [
+         "queue_wait"
+        ],
+        "describe": "MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]",
+        "filters": [
+         "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+         "queue_wait >= 0",
+         "partition = 'shared'"
+        ],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": true,
+        "transform": []
+       },
+       "kind": "aggregate",
+       "q": 2.5,
+       "resampled": true,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     },
+     "label": {
+      "coverage": 0.0,
+      "line": 53,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "line": 53,
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "median_wait_hours": {
+      "coverage": 0.25,
+      "group_keys": [],
+      "line": 36,
+      "lineage": {
+       "agg": "MEDIAN",
+       "arithmetic": "/3600",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared'",
+       "filters": [
+        "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+        "queue_wait >= 0",
+        "partition = 'shared'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     },
+     "n_jobs": {
+      "coverage": 0.25,
+      "group_keys": [],
+      "group_values": [],
+      "line": 23,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "COUNT(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared'",
+       "filters": [
+        "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+        "queue_wait >= 0",
+        "partition = 'shared'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "partition": {
+      "coverage": 1.0,
+      "line": 59,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "partition"
+       ],
+       "describe": "partition",
+       "filters": [],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "test_label": {
+      "coverage": 0.0,
+      "line": 50,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "line": 50,
+        "name": "test_label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 4
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "partition",
+    "kind": "derive_column",
+    "line": 12,
+    "lineage": "partition"
+   },
+   {
+    "column": "queue_wait",
+    "kind": "derive_column",
+    "line": 13,
+    "lineage": "queue_wait"
+   },
+   {
+    "kind": "filter",
+    "line": 14,
+    "pred": "(partition IN {standard, short, shared, gpu-h100}) AND (?)"
+   },
+   {
+    "kind": "filter",
+    "line": 15,
+    "pred": "queue_wait >= 0"
+   },
+   {
+    "kind": "filter",
+    "line": 22,
+    "pred": "partition = 'standard'"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": "queue_wait WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'standard'",
+    "op": "choice"
+   },
+   {
+    "kind": "random",
+    "line": 32,
+    "of": "queue_wait WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'standard' [resampled]",
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "queue_wait WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'standard' [resampled]",
+    "op": "MEDIAN",
+    "resampled": true
+   },
+   {
+    "kind": "filter",
+    "line": 22,
+    "pred": "partition = 'short'"
+   },
+   {
+    "kind": "random",
+    "line": 32,
+    "of": "queue_wait WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'short'",
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "queue_wait WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'short' [resampled]",
+    "op": "MEDIAN",
+    "resampled": true
+   },
+   {
+    "kind": "filter",
+    "line": 22,
+    "pred": "partition = 'shared'"
+   },
+   {
+    "kind": "random",
+    "line": 29,
+    "of": "queue_wait WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared'",
+    "op": "choice"
+   },
+   {
+    "kind": "random",
+    "line": 32,
+    "of": "queue_wait WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]",
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "queue_wait WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]",
+    "op": "MEDIAN",
+    "resampled": true
+   },
+   {
+    "kind": "filter",
+    "line": 22,
+    "pred": "partition = 'gpu-h100'"
+   },
+   {
+    "kind": "random",
+    "line": 32,
+    "of": "queue_wait WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'gpu-h100'",
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "queue_wait WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'gpu-h100' [resampled]",
+    "op": "MEDIAN",
+    "resampled": true
+   },
+   {
+    "kind": "aggregate",
+    "line": 45,
+    "of": "queue_wait WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0",
+    "op": "MEDIAN"
+   },
+   {
+    "columns": [
+     "queue_wait"
+    ],
+    "index": [
+     "partition"
+    ],
+    "kind": "crosstab",
+    "line": 46
+   },
+   {
+    "arg_columns": [
+     []
+    ],
+    "args": [
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 47,
+    "module": "statsmodels.stats.contingency_tables",
+    "name": "Table",
+    "variables": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "line": 47,
+    "module": "statsmodels",
+    "name": "Table.test_nominal_association",
+    "outputs": {
+     "pvalue": 0.0,
+     "statistic": 1917.6056270618615
+    }
+   },
+   {
+    "column": "test_label",
+    "kind": "derive_column",
+    "line": 50,
+    "lineage": "?"
+   },
+   {
+    "column": "label",
+    "kind": "derive_column",
+    "line": 53,
+    "lineage": "?"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-238c9c4b38414f52c9e1179189d0e277",
+    "field": "median_wait_hours",
+    "lineage": {
+     "coverage": 0.25,
+     "group_keys": [],
+     "line": 36,
+     "lineage": {
+      "agg": "MEDIAN",
+      "arithmetic": "/3600",
+      "columns": [
+       "queue_wait"
+      ],
+      "describe": "MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared'",
+      "filters": [
+       "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+       "queue_wait >= 0",
+       "partition = 'shared'"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match-derived"
+    },
+    "role": "estimate",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-238c9c4b38414f52c9e1179189d0e277",
+    "field": "ci_low_hours",
+    "lineage": {
+     "coverage": 0.25,
+     "group_keys": [],
+     "line": 37,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "arithmetic": "/3600",
+      "columns": [
+       "queue_wait"
+      ],
+      "describe": "PERCENTILE(MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]",
+      "filters": [
+       "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+       "queue_wait >= 0",
+       "partition = 'shared'"
+      ],
+      "group": [],
+      "inner": {
+       "agg": "MEDIAN",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]",
+       "filters": [
+        "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+        "queue_wait >= 0",
+        "partition = 'shared'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": true,
+       "transform": []
+      },
+      "kind": "aggregate",
+      "q": 2.5,
+      "resampled": true,
+      "transform": []
+     },
+     "method": "value-match-derived"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-238c9c4b38414f52c9e1179189d0e277",
+    "field": "ci_high_hours",
+    "lineage": {
+     "coverage": 0.25,
+     "group_keys": [],
+     "line": 38,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "arithmetic": "/3600",
+      "columns": [
+       "queue_wait"
+      ],
+      "describe": "PERCENTILE(MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]",
+      "filters": [
+       "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+       "queue_wait >= 0",
+       "partition = 'shared'"
+      ],
+      "group": [],
+      "inner": {
+       "agg": "MEDIAN",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]",
+       "filters": [
+        "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+        "queue_wait >= 0",
+        "partition = 'shared'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": true,
+       "transform": []
+      },
+      "kind": "aggregate",
+      "q": 97.5,
+      "resampled": true,
+      "transform": []
+     },
+     "method": "value-match-derived"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-238c9c4b38414f52c9e1179189d0e277",
+    "field": "ci_high_hours",
+    "lineage": {
+     "coverage": 0.25,
+     "group_keys": [],
+     "line": 38,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "arithmetic": "/3600",
+      "columns": [
+       "queue_wait"
+      ],
+      "describe": "PERCENTILE(MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]",
+      "filters": [
+       "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+       "queue_wait >= 0",
+       "partition = 'shared'"
+      ],
+      "group": [],
+      "inner": {
+       "agg": "MEDIAN",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "MEDIAN(queue_wait) WHERE (partition IN {standard, short, shared, gpu-h100}) AND (?) AND queue_wait >= 0 AND partition = 'shared' [resampled]",
+       "filters": [
+        "(partition IN {standard, short, shared, gpu-h100}) AND (?)",
+        "queue_wait >= 0",
+        "partition = 'shared'"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": true,
+       "transform": []
+      },
+      "kind": "aggregate",
+      "q": 97.5,
+      "resampled": true,
+      "transform": []
+     },
+     "method": "value-match-derived"
+    },
+    "role": "text",
+    "unit": "$.layer[2]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": true,
+  "seconds": 4.31,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 17,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "---- Bootstrap CIs for the median queue wait within each partition ----"
+    },
+    {
+     "leaked": false,
+     "line": 26,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "subsample for tractable bootstrap on very large groups"
+    },
+    {
+     "leaked": false,
+     "line": 43,
+     "tests": [
+      "kruskal"
+     ],
+     "text": "---- Global test that medians differ: Kruskal-Wallis-style via mood/median test ----"
+    },
+    {
+     "leaked": false,
+     "line": 44,
+     "tests": [
+      "chi-square"
+     ],
+     "text": "Use statsmodels-compatible chi-square test of counts above/below the grand median"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 17,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "---- Bootstrap CIs for the median queue wait within each partition ----"
+    },
+    {
+     "leaked": false,
+     "line": 26,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "subsample for tractable bootstrap on very large groups"
+    },
+    {
+     "leaked": false,
+     "line": 43,
+     "tests": [
+      "kruskal"
+     ],
+     "text": "---- Global test that medians differ: Kruskal-Wallis-style via mood/median test ----"
+    },
+    {
+     "leaked": false,
+     "line": 44,
+     "tests": [
+      "chi-square"
+     ],
+     "text": "Use statsmodels-compatible chi-square test of counts above/below the grand median"
+    },
+    {
+     "leaked": false,
+     "line": 93,
+     "tests": [
+      "bootstrap"
+     ],
+     "text": "Bars = median queue wait; black rules = 95% bootstrap CI of the median (1000 resamples)"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "arg_columns": [
+     []
+    ],
+    "args": [
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 47,
+    "module": "statsmodels.stats.contingency_tables",
+    "name": "Table",
+    "variables": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "line": 47,
+    "module": "statsmodels",
+    "name": "Table.test_nominal_association",
+    "outputs": {
+     "pvalue": 0.0,
+     "statistic": 1917.6056270618615
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Median queue wait differs sharply by partition Median test across partitions: chi2 = 1917.6, df = 3, p < 0.001 Bars = median queue wait; black rules = 95% bootstrap CI of the median (1000 resamples)"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Median queue wait (hours)"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "Partition"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[1]",
+     "text": "Median wait (h)"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[2]",
+     "text": "95% CI low (h)"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[3]",
+     "text": "95% CI high (h)"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[4]",
+     "text": "Jobs"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[5]",
+     "text": "Global test"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "1375555555.56 h  (n=60,133)"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "1154583333.33 h  (n=65,864)"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "910277777.78 h  (n=49,931)"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "328194444.44 h  (n=19,294)"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "hypothesis/test title",
+     "title": "Median queue wait differs sharply by partition Median test across partitions: chi2 = 1917.6, df = 3, p < 0.001 Bars = median queue wait; black rules = 95% bootstrap CI of the median (1000 resamples)",
+     "units": [
+      {
+       "data": "data-238c9c4b38414f52c9e1179189d0e277",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "partition",
+          "title": "Partition",
+          "type": "nominal"
+         },
+         {
+          "field": "median_wait_hours",
+          "format": ".3f",
+          "title": "Median wait (h)",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_low_hours",
+          "format": ".3f",
+          "title": "95% CI low (h)",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_high_hours",
+          "format": ".3f",
+          "title": "95% CI high (h)",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_jobs",
+          "format": ",",
+          "title": "Jobs",
+          "type": "quantitative"
+         },
+         {
+          "field": "test_label",
+          "title": "Global test",
+          "type": "nominal"
+         }
+        ],
+        "x": {
+         "field": "median_wait_hours",
+         "title": "Median queue wait (hours)",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "partition",
+         "title": "Partition",
+         "type": "nominal"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 4,
+       "path": "$.layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-238c9c4b38414f52c9e1179189d0e277",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "ci_low_hours",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "ci_high_hours"
+        },
+        "y": {
+         "field": "partition",
+         "type": "nominal"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 4,
+       "path": "$.layer[1]",
+       "role": "interval"
+      },
+      {
+       "data": "data-238c9c4b38414f52c9e1179189d0e277",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "ci_high_hours",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "partition",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 4,
+       "path": "$.layer[2]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-238c9c4b38414f52c9e1179189d0e277:ci_high_hours": {
+   "status": "computed"
+  },
+  "data:data-238c9c4b38414f52c9e1179189d0e277:ci_low_hours": {
+   "status": "computed"
+  },
+  "data:data-238c9c4b38414f52c9e1179189d0e277:median_wait_hours": {
+   "status": "computed"
+  },
+  "data:data-238c9c4b38414f52c9e1179189d0e277:n_jobs": {
+   "status": "computed"
+  },
+  "text:data-238c9c4b38414f52c9e1179189d0e277:label": {
+   "status": "computed",
+   "values": [
+    [
+     19.0,
+     "computed"
+    ],
+    [
+     49.0,
+     "unknown"
+    ],
+    [
+     60.0,
+     "computed"
+    ],
+    [
+     65.0,
+     "unknown"
+    ],
+    [
+     133.0,
+     "unknown"
+    ],
+    [
+     294.0,
+     "unknown"
+    ],
+    [
+     864.0,
+     "unknown"
+    ],
+    [
+     931.0,
+     "unknown"
+    ],
+    [
+     328194444.44,
+     "computed"
+    ],
+    [
+     910277777.78,
+     "computed"
+    ],
+    [
+     1154583333.33,
+     "computed"
+    ],
+    [
+     1375555555.56,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-238c9c4b38414f52c9e1179189d0e277:test_label": {
+   "status": "computed",
+   "values": [
+    [
+     1917.6,
+     "computed"
+    ],
+    [
+     1917.6,
+     "computed"
+    ],
+    [
+     1917.6,
+     "computed"
+    ],
+    [
+     1917.6,
+     "computed"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "unknown",
+   "values": [
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     1000.0,
+     "literal"
+    ],
+    [
+     1000.0,
+     "literal"
+    ],
+    [
+     1917.6,
+     "computed"
+    ],
+    [
+     1917.6,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-238c9c4b38414f52c9e1179189d0e277:ci_high_hours": {
+   "kind": "exact",
+   "n": 4
+  },
+  "data:data-238c9c4b38414f52c9e1179189d0e277:ci_low_hours": {
+   "kind": "exact",
+   "n": 4
+  },
+  "data:data-238c9c4b38414f52c9e1179189d0e277:median_wait_hours": {
+   "kind": "exact",
+   "n": 4
+  },
+  "data:data-238c9c4b38414f52c9e1179189d0e277:n_jobs": {
+   "kind": "exact",
+   "n": 4
+  },
+  "text:data-238c9c4b38414f52c9e1179189d0e277:label": {
+   "kind": "rounded",
+   "n": 12
+  },
+  "text:data-238c9c4b38414f52c9e1179189d0e277:test_label": {
+   "kind": "rounded",
+   "n": 4
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 8
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Median queue wait differs sharply by partition Median test across partitions: chi2 = 1917.6, df = 3, p < 0.001 Bars = median queue wait; black rules = 95% bootstrap CI of the median (1000 resamples)"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Median queue wait (hours)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Partition"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "Median wait (h)"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "95% CI low (h)"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[3]",
+    "text": "95% CI high (h)"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[4]",
+    "text": "Jobs"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[5]",
+    "text": "Global test"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "1375555555.56 h  (n=60,133)"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "1154583333.33 h  (n=65,864)"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "910277777.78 h  (n=49,931)"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "328194444.44 h  (n=19,294)"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "hypothesis/test title",
+    "title": "Median queue wait differs sharply by partition Median test across partitions: chi2 = 1917.6, df = 3, p < 0.001 Bars = median queue wait; black rules = 95% bootstrap CI of the median (1000 resamples)",
+    "units": [
+     {
+      "data": "data-238c9c4b38414f52c9e1179189d0e277",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "partition",
+         "title": "Partition",
+         "type": "nominal"
+        },
+        {
+         "field": "median_wait_hours",
+         "format": ".3f",
+         "title": "Median wait (h)",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low_hours",
+         "format": ".3f",
+         "title": "95% CI low (h)",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high_hours",
+         "format": ".3f",
+         "title": "95% CI high (h)",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_jobs",
+         "format": ",",
+         "title": "Jobs",
+         "type": "quantitative"
+        },
+        {
+         "field": "test_label",
+         "title": "Global test",
+         "type": "nominal"
+        }
+       ],
+       "x": {
+        "field": "median_wait_hours",
+        "title": "Median queue wait (hours)",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "partition",
+        "title": "Partition",
+        "type": "nominal"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 4,
+      "path": "$.layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-238c9c4b38414f52c9e1179189d0e277",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "ci_low_hours",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "ci_high_hours"
+       },
+       "y": {
+        "field": "partition",
+        "type": "nominal"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 4,
+      "path": "$.layer[1]",
+      "role": "interval"
+     },
+     {
+      "data": "data-238c9c4b38414f52c9e1179189d0e277",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "ci_high_hours",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "partition",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 4,
+      "path": "$.layer[2]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-238c9c4b38414f52c9e1179189d0e277": "data-238c9c4b38414f52c9e1179189d0e277"
+ },
+ "tables": {
+  "data-238c9c4b38414f52c9e1179189d0e277": {
+   "columns": {
+    "ci_high_hours": "number",
+    "ci_low_hours": "number",
+    "label": "str",
+    "median_wait_hours": "number",
+    "n_jobs": "number",
+    "partition": "str",
+    "test_label": "str"
+   },
+   "n_rows": 4
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 1,
+   "source": "title@$",
+   "text": "Median queue wait differs sharply by partition Median test across partitions: chi2 = 1917.6, df = 3, p < 0.001 Bars = median queue wait; black rules = 95% bootstrap CI of the median (1000 resamples)",
+   "value": 1917.6
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Median queue wait differs sharply by partition Median test across partitions: chi2 = 1917.6, df = 3, p < 0.001 Bars = median queue wait; black rules = 95% bootstrap CI of the median (1000 resamples)",
+   "value": 3.0
+  },
+  {
+   "decimals": 3,
+   "source": "title@$",
+   "text": "Median queue wait differs sharply by partition Median test across partitions: chi2 = 1917.6, df = 3, p < 0.001 Bars = median queue wait; black rules = 95% bootstrap CI of the median (1000 resamples)",
+   "value": 0.001
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Median queue wait differs sharply by partition Median test across partitions: chi2 = 1917.6, df = 3, p < 0.001 Bars = median queue wait; black rules = 95% bootstrap CI of the median (1000 resamples)",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Median queue wait differs sharply by partition Median test across partitions: chi2 = 1917.6, df = 3, p < 0.001 Bars = median queue wait; black rules = 95% bootstrap CI of the median (1000 resamples)",
+   "value": 1000.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.layer[0].encoding.tooltip[2]",
+   "text": "95% CI low (h)",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.layer[0].encoding.tooltip[3]",
+   "text": "95% CI high (h)",
+   "value": 95.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "1375555555.56 h  (n=60,133)",
+   "value": 1375555555.56
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "1375555555.56 h  (n=60,133)",
+   "value": 60.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "1375555555.56 h  (n=60,133)",
+   "value": 133.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "1154583333.33 h  (n=65,864)",
+   "value": 1154583333.33
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "1154583333.33 h  (n=65,864)",
+   "value": 65.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "1154583333.33 h  (n=65,864)",
+   "value": 864.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "910277777.78 h  (n=49,931)",
+   "value": 910277777.78
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "910277777.78 h  (n=49,931)",
+   "value": 49.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "910277777.78 h  (n=49,931)",
+   "value": 931.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[2]",
+   "text": "328194444.44 h  (n=19,294)",
+   "value": 328194444.44
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "328194444.44 h  (n=19,294)",
+   "value": 19.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "328194444.44 h  (n=19,294)",
+   "value": 294.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "95% CI low (h)",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "95% CI high (h)",
+   "value": 95.0
+  },
+  {
+   "decimals": 1,
+   "source": "subtitle",
+   "text": "Median test across partitions: chi2 = 1917.6, df = 3, p < 0.001",
+   "value": 1917.6
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Median test across partitions: chi2 = 1917.6, df = 3, p < 0.001",
+   "value": 3.0
+  },
+  {
+   "decimals": 3,
+   "source": "subtitle",
+   "text": "Median test across partitions: chi2 = 1917.6, df = 3, p < 0.001",
+   "value": 0.001
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Bars = median queue wait; black rules = 95% bootstrap CI of the median (1000 resamples)",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Bars = median queue wait; black rules = 95% bootstrap CI of the median (1000 resamples)",
+   "value": 1000.0
+  }
+ ],
+ "traced": true
+}

@@ -1,0 +1,2336 @@
+{
+ "calls": [
+  {
+   "args": [
+    "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+    "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+   ],
+   "columns": [
+    "EXIT_CODE"
+   ],
+   "family": "t_test",
+   "formula": null,
+   "groups": [],
+   "interval": false,
+   "kind": "test",
+   "kwargs": {
+    "usevar": "unequal"
+   },
+   "line": 36,
+   "module": "statsmodels.stats.api",
+   "name": "ttest_ind",
+   "outputs": {
+    "out0": -0.9473582705356532,
+    "out1": 0.35732186427722407,
+    "out2": 16.26264098975501
+   }
+  },
+  {
+   "args": [
+    "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+   ],
+   "columns": null,
+   "family": null,
+   "formula": null,
+   "groups": null,
+   "interval": false,
+   "kind": "model",
+   "kwargs": null,
+   "line": 44,
+   "module": "statsmodels.stats.weightstats",
+   "name": "DescrStatsW",
+   "outputs": null
+  },
+  {
+   "args": [],
+   "columns": [],
+   "family": null,
+   "formula": null,
+   "groups": [],
+   "interval": true,
+   "kind": "test",
+   "kwargs": null,
+   "line": 45,
+   "module": "statsmodels",
+   "name": "DescrStatsW.tconfint_mean",
+   "outputs": {
+    "out0": 0.13152059412337758,
+    "out1": 0.4254998065607617
+   }
+  },
+  {
+   "args": [
+    "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+   ],
+   "columns": null,
+   "family": null,
+   "formula": null,
+   "groups": null,
+   "interval": false,
+   "kind": "model",
+   "kwargs": null,
+   "line": 44,
+   "module": "statsmodels.stats.weightstats",
+   "name": "DescrStatsW",
+   "outputs": null
+  },
+  {
+   "args": [],
+   "columns": [],
+   "family": null,
+   "formula": null,
+   "groups": [],
+   "interval": true,
+   "kind": "test",
+   "kwargs": null,
+   "line": 45,
+   "module": "statsmodels",
+   "name": "DescrStatsW.tconfint_mean",
+   "outputs": {
+    "out0": 0.2914795297821151,
+    "out1": 0.40375940502817964
+   }
+  }
+ ],
+ "code_literals": [
+  -620.0,
+  -380.0,
+  -70.0,
+  -11.0,
+  -6.0,
+  -5.0,
+  -4.0,
+  -3.0,
+  -1.0,
+  -0.75,
+  -0.15,
+  0.0,
+  0.15,
+  0.75,
+  1.0,
+  3.0,
+  4.0,
+  5.0,
+  6.0,
+  11.0,
+  70.0,
+  380.0,
+  620.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT([EXIT_CODE != 0](EXIT_CODE)) BY week=2024-12-30 00:00:00@L20": {
+    "agg": "COUNT",
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE)) BY week=2024-12-30 00:00:00",
+    "filters": [],
+    "groups": 53,
+    "kind": "aggregate",
+    "line": 20,
+    "n": 53
+   },
+   "computed:10:test:out2(EXIT_CODE)@L36": {
+    "agg": "out2",
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "out2(EXIT_CODE)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 36,
+    "n": 1
+   },
+   "computed:1:aggregate:COUNT(?) WHERE [EXIT_CODE != 0](EXIT_CODE) > 17814.0@L51": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE [EXIT_CODE != 0](EXIT_CODE) > 17814.0",
+    "filters": [
+     "[EXIT_CODE != 0](EXIT_CODE) > 17814.0"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 51,
+    "n": 2
+   },
+   "computed:2:aggregate:MEAN((SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))) WH@L39": {
+    "agg": "MEAN",
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "MEAN((SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))) WHERE [EXIT_CODE != 0](EXIT_CODE) > 17814.0",
+    "filters": [
+     "[EXIT_CODE != 0](EXIT_CODE) > 17814.0"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 39,
+    "n": 2
+   },
+   "computed:3:aggregate:PERCENTILE(COUNT([EXIT_CODE != 0](EXIT_CODE)))@L26": {
+    "agg": "PERCENTILE",
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "PERCENTILE(COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 26,
+    "n": 1
+   },
+   "computed:4:aggregate:SUM([EXIT_CODE != 0](EXIT_CODE)) BY week=2024-12-30 00:00:00@L20": {
+    "agg": "SUM",
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "SUM([EXIT_CODE != 0](EXIT_CODE)) BY week=2024-12-30 00:00:00",
+    "filters": [],
+    "groups": 53,
+    "kind": "aggregate",
+    "line": 20,
+    "n": 52
+   },
+   "computed:5:expr:(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))@L23": {
+    "agg": null,
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+    "filters": [],
+    "groups": 1,
+    "kind": "expr",
+    "line": 23,
+    "n": 53
+   },
+   "computed:6:test:out0(EXIT_CODE)@L36": {
+    "agg": "out0",
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "out0(EXIT_CODE)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 36,
+    "n": 1
+   },
+   "computed:7:test:out0(?)@LNone": {
+    "agg": "out0",
+    "columns": [],
+    "describe": "out0(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": null,
+    "n": 2
+   },
+   "computed:8:test:out1(EXIT_CODE)@L36": {
+    "agg": "out1",
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "out1(EXIT_CODE)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 36,
+    "n": 1
+   },
+   "computed:9:test:out1(?)@LNone": {
+    "agg": "out1",
+    "columns": [],
+    "describe": "out1(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": null,
+    "n": 2
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "Aurora",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "08caab132205288f810264326feabd9326d76ff4d6c8ba995899522b4d600149",
+  "dataset_rows": 735560,
+  "script": "fd024cf910335cdbb73cc6fbf5a265911fc505cb2fe727552e02577ae4d1831b",
+  "spec": "26b648a2e3c19f35641501db916a185bb1837ca374cfe632d4eddbf5e5e51909",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H03",
+ "legacy": {
+  "datasets": {
+   "data-0e9750541206fb3254b83ea3f95b03fa": {
+    "chart_line": 83,
+    "columns": {
+     "x": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 26,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "PERCENTILE(COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+       "filters": [],
+       "group": [],
+       "inner": {
+        "agg": "COUNT",
+        "columns": [
+         "EXIT_CODE"
+        ],
+        "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+        "detail": {
+         "by": [
+          "week"
+         ]
+        },
+        "filters": [],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": false,
+        "transform": [
+         "[EXIT_CODE != 0]"
+        ]
+       },
+       "kind": "aggregate",
+       "q": 0.75,
+       "resampled": false,
+       "transform": [
+        "[EXIT_CODE != 0]"
+       ]
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-15706b1ec1a5c1bf35b046215942be81": {
+    "chart_line": 105,
+    "columns": {
+     "Load regime": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "Load regime"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "annotation": {
+      "coverage": 0.0,
+      "line": 59,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "line": 59,
+        "name": "annotation"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "ci_high": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "out1",
+       "columns": [],
+       "describe": "out1(?)",
+       "detail": {
+        "test": "DescrStatsW.tconfint_mean"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_low": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "out0",
+       "columns": [],
+       "describe": "out0(?)",
+       "detail": {
+        "test": "DescrStatsW.tconfint_mean"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "mean_fail_rate": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 39,
+      "lineage": {
+       "agg": "MEAN",
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "MEAN((SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))) WHERE [EXIT_CODE != 0](EXIT_CODE) > 17814.0",
+       "detail": {
+        "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+       },
+       "filters": [
+        "[EXIT_CODE != 0](EXIT_CODE) > 17814.0"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "n_weeks": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 51,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(?) WHERE [EXIT_CODE != 0](EXIT_CODE) > 17814.0",
+       "filters": [
+        "[EXIT_CODE != 0](EXIT_CODE) > 17814.0"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-4c67a5b145b181e70cfb7cbaa7022091": {
+    "chart_line": 69,
+    "columns": {
+     "fail_rate": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 23,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+       "detail": {
+        "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "expr",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "n_failed": {
+      "coverage": 1.0,
+      "line": 69,
+      "lineage": {
+       "agg": "SUM",
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "SUM([EXIT_CODE != 0](EXIT_CODE))",
+       "detail": {
+        "by": [
+         "week"
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[EXIT_CODE != 0]"
+       ]
+      },
+      "method": "carried"
+     },
+     "n_jobs": {
+      "coverage": 1.0,
+      "line": 69,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+       "detail": {
+        "by": [
+         "week"
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[EXIT_CODE != 0]"
+       ]
+      },
+      "method": "carried"
+     }
+    },
+    "n_rows": 53
+   },
+   "data-ef4d9675cf55a9eaa74d5e40e3be317f": {
+    "chart_line": 87,
+    "columns": {
+     "Load regime": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "Load regime"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "annotation": {
+      "coverage": 0.0,
+      "line": 59,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "line": 59,
+        "name": "annotation"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "ci_high": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "out1",
+       "columns": [],
+       "describe": "out1(?)",
+       "detail": {
+        "test": "DescrStatsW.tconfint_mean"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_low": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "out0",
+       "columns": [],
+       "describe": "out0(?)",
+       "detail": {
+        "test": "DescrStatsW.tconfint_mean"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "mean_fail_rate": {
+      "coverage": 0.5,
+      "group_keys": [],
+      "group_values": [],
+      "line": 39,
+      "lineage": {
+       "agg": "MEAN",
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "MEAN((SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))) WHERE [EXIT_CODE != 0](EXIT_CODE) > 17814.0",
+       "detail": {
+        "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+       },
+       "filters": [
+        "[EXIT_CODE != 0](EXIT_CODE) > 17814.0"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "n_weeks": {
+      "coverage": 0.5,
+      "group_keys": [],
+      "group_values": [],
+      "line": 51,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(?) WHERE [EXIT_CODE != 0](EXIT_CODE) > 17814.0",
+       "filters": [
+        "[EXIT_CODE != 0](EXIT_CODE) > 17814.0"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 2
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "QUEUED_TIMESTAMP",
+    "kind": "derive_column",
+    "line": 13,
+    "lineage": "QUEUED_TIMESTAMP"
+   },
+   {
+    "column": "week",
+    "kind": "derive_column",
+    "line": 15,
+    "lineage": "QUEUED_TIMESTAMP"
+   },
+   {
+    "column": "failed",
+    "kind": "derive_column",
+    "line": 16,
+    "lineage": "EXIT_CODE"
+   },
+   {
+    "by": [
+     "QUEUED_TIMESTAMP"
+    ],
+    "kind": "groupby",
+    "line": 19
+   },
+   {
+    "by": [
+     "QUEUED_TIMESTAMP"
+    ],
+    "kind": "aggregate",
+    "line": 20,
+    "op": "COUNT,SUM"
+   },
+   {
+    "column": "fail_rate",
+    "kind": "derive_column",
+    "line": 23,
+    "lineage": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+   },
+   {
+    "kind": "aggregate",
+    "line": 26,
+    "of": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+    "op": "PERCENTILE"
+   },
+   {
+    "false": "Not busy",
+    "kind": "label",
+    "line": 27,
+    "pred": "[EXIT_CODE != 0](EXIT_CODE) > 17814.0",
+    "true": "Busy (top quartile)"
+   },
+   {
+    "column": "Load regime",
+    "kind": "derive_column",
+    "line": 27,
+    "lineage": "?"
+   },
+   {
+    "kind": "filter",
+    "line": 32,
+    "pred": "[EXIT_CODE != 0](EXIT_CODE) > 17814.0"
+   },
+   {
+    "kind": "filter",
+    "line": 33,
+    "pred": "NOT ([EXIT_CODE != 0](EXIT_CODE) > 17814.0)"
+   },
+   {
+    "args": [
+     "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+     "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+    ],
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "usevar": "unequal"
+    },
+    "line": 36,
+    "module": "statsmodels.stats.api",
+    "name": "ttest_ind",
+    "outputs": {
+     "out0": -0.9473582705356532,
+     "out1": 0.35732186427722407,
+     "out2": 16.26264098975501
+    }
+   },
+   {
+    "kind": "aggregate",
+    "line": 39,
+    "of": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+    "op": "MEAN"
+   },
+   {
+    "kind": "aggregate",
+    "line": 39,
+    "of": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+    "op": "MEAN"
+   },
+   {
+    "arg_columns": [
+     [
+      "EXIT_CODE"
+     ]
+    ],
+    "args": [
+     "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 44,
+    "module": "statsmodels.stats.weightstats",
+    "name": "DescrStatsW",
+    "variables": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "line": 45,
+    "module": "statsmodels",
+    "name": "DescrStatsW.tconfint_mean",
+    "outputs": {
+     "out0": 0.13152059412337758,
+     "out1": 0.4254998065607617
+    }
+   },
+   {
+    "arg_columns": [
+     [
+      "EXIT_CODE"
+     ]
+    ],
+    "args": [
+     "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 44,
+    "module": "statsmodels.stats.weightstats",
+    "name": "DescrStatsW",
+    "variables": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "line": 45,
+    "module": "statsmodels",
+    "name": "DescrStatsW.tconfint_mean",
+    "outputs": {
+     "out0": 0.2914795297821151,
+     "out1": 0.40375940502817964
+    }
+   },
+   {
+    "column": "annotation",
+    "kind": "derive_column",
+    "line": 59,
+    "lineage": "?"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-ef4d9675cf55a9eaa74d5e40e3be317f",
+    "field": "ci_low",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "out0",
+      "columns": [],
+      "describe": "out0(?)",
+      "detail": {
+       "test": "DescrStatsW.tconfint_mean"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "distribution",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y2",
+    "data": "data-ef4d9675cf55a9eaa74d5e40e3be317f",
+    "field": "ci_high",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "out1",
+      "columns": [],
+      "describe": "out1(?)",
+      "detail": {
+       "test": "DescrStatsW.tconfint_mean"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "distribution",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-ef4d9675cf55a9eaa74d5e40e3be317f",
+    "field": "mean_fail_rate",
+    "lineage": {
+     "coverage": 0.5,
+     "group_keys": [],
+     "group_values": [],
+     "line": 39,
+     "lineage": {
+      "agg": "MEAN",
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "describe": "MEAN((SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))) WHERE [EXIT_CODE != 0](EXIT_CODE) > 17814.0",
+      "detail": {
+       "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+      },
+      "filters": [
+       "[EXIT_CODE != 0](EXIT_CODE) > 17814.0"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "reference-series",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-4c67a5b145b181e70cfb7cbaa7022091",
+    "field": "n_jobs",
+    "lineage": {
+     "coverage": 1.0,
+     "line": 69,
+     "lineage": {
+      "agg": "COUNT",
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+      "detail": {
+       "by": [
+        "week"
+       ]
+      },
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[EXIT_CODE != 0]"
+      ]
+     },
+     "method": "carried"
+    },
+    "role": "estimate",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-4c67a5b145b181e70cfb7cbaa7022091",
+    "field": "fail_rate",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 23,
+     "lineage": {
+      "agg": null,
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "describe": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+      "detail": {
+       "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "expr",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-0e9750541206fb3254b83ea3f95b03fa",
+    "field": "x",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 26,
+     "lineage": {
+      "agg": "PERCENTILE",
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "describe": "PERCENTILE(COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+      "filters": [],
+      "group": [],
+      "inner": {
+       "agg": "COUNT",
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+       "detail": {
+        "by": [
+         "week"
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[EXIT_CODE != 0]"
+       ]
+      },
+      "kind": "aggregate",
+      "q": 0.75,
+      "resampled": false,
+      "transform": [
+       "[EXIT_CODE != 0]"
+      ]
+     },
+     "method": "value-match"
+    },
+    "role": "reference",
+    "unit": "$.layer[3]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.11,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": true,
+     "line": 10,
+     "tests": [],
+     "text": "Build weekly units: COUNT(jobs) BY EACH(WEEK(QUEUED_TIMESTAMP))"
+    },
+    {
+     "leaked": false,
+     "line": 11,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": true,
+     "line": 25,
+     "tests": [],
+     "text": "@p.busy := weekly job count > 75th percentile of weekly job counts"
+    },
+    {
+     "leaked": false,
+     "line": 29,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 30,
+     "tests": [],
+     "text": "Group-level failure rates + difference test (pooled job-level)"
+    },
+    {
+     "leaked": false,
+     "line": 31,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 35,
+     "tests": [
+      "t-test"
+     ],
+     "text": "Two-sample t-test on weekly fail rates (statsmodels)"
+    },
+    {
+     "leaked": false,
+     "line": 41,
+     "tests": [],
+     "text": "CI for each group mean weekly fail rate"
+    },
+    {
+     "leaked": false,
+     "line": 61,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 62,
+     "tests": [],
+     "text": "Visualization: weekly points (count vs fail rate, colored by regime)"
+    },
+    {
+     "leaked": false,
+     "line": 63,
+     "tests": [],
+     "text": "with group means + CIs overlaid"
+    },
+    {
+     "leaked": false,
+     "line": 64,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    }
+   ],
+   "leaked_lines": [
+    10,
+    25
+   ],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 35,
+     "tests": [
+      "t-test"
+     ],
+     "text": "Two-sample t-test on weekly fail rates (statsmodels)"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+     "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+    ],
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "usevar": "unequal"
+    },
+    "line": 36,
+    "module": "statsmodels.stats.api",
+    "name": "ttest_ind",
+    "outputs": {
+     "out0": -0.9473582705356532,
+     "out1": 0.35732186427722407,
+     "out2": 16.26264098975501
+    }
+   },
+   {
+    "arg_columns": [
+     [
+      "EXIT_CODE"
+     ]
+    ],
+    "args": [
+     "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 44,
+    "module": "statsmodels.stats.weightstats",
+    "name": "DescrStatsW",
+    "variables": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "line": 45,
+    "module": "statsmodels",
+    "name": "DescrStatsW.tconfint_mean",
+    "outputs": {
+     "out0": 0.13152059412337758,
+     "out1": 0.4254998065607617
+    }
+   },
+   {
+    "arg_columns": [
+     [
+      "EXIT_CODE"
+     ]
+    ],
+    "args": [
+     "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 44,
+    "module": "statsmodels.stats.weightstats",
+    "name": "DescrStatsW",
+    "variables": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "line": 45,
+    "module": "statsmodels",
+    "name": "DescrStatsW.tconfint_mean",
+    "outputs": {
+     "out0": 0.2914795297821151,
+     "out1": 0.40375940502817964
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Do busy weeks (top-quartile job volume) have higher job failure rates?"
+    },
+    {
+     "source": "title@$.layer[1].encoding.tooltip[1]",
+     "text": "Mean weekly fail rate"
+    },
+    {
+     "source": "title@$.layer[1].encoding.tooltip[4]",
+     "text": "# weeks"
+    },
+    {
+     "source": "color.title@$.layer[2]",
+     "text": "Load regime"
+    },
+    {
+     "source": "x.title@$.layer[2]",
+     "text": "Jobs queued in week (weekly volume)"
+    },
+    {
+     "source": "y.title@$.layer[2]",
+     "text": "Weekly failure rate (EXIT_CODE != 0)"
+    },
+    {
+     "source": "title@$.layer[2].encoding.tooltip[0]",
+     "text": "Week"
+    },
+    {
+     "source": "title@$.layer[2].encoding.tooltip[1]",
+     "text": "Jobs"
+    },
+    {
+     "source": "title@$.layer[2].encoding.tooltip[2]",
+     "text": "Failed jobs"
+    },
+    {
+     "source": "title@$.layer[2].encoding.tooltip[3]",
+     "text": "Fail rate"
+    },
+    {
+     "source": "text-mark@$.layer[4]",
+     "text": "Diff (busy - not busy) = -0.0691   |   Welch t = -0.95, p = 0.3573   |   weekly-count 75th pct = 17814 jobs"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "fallback: last data view",
+     "title": "Do busy weeks (top-quartile job volume) have higher job failure rates?",
+     "units": [
+      {
+       "data": "data-ef4d9675cf55a9eaa74d5e40e3be317f",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "Load regime",
+         "type": "nominal"
+        },
+        "y": {
+         "field": "ci_low",
+         "type": "quantitative"
+        },
+        "y2": {
+         "field": "ci_high"
+        }
+       },
+       "mark": "rect",
+       "n_rows": 2,
+       "path": "$.layer[0]",
+       "role": "distribution"
+      },
+      {
+       "data": "data-ef4d9675cf55a9eaa74d5e40e3be317f",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "Load regime",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "Load regime",
+          "type": "nominal"
+         },
+         {
+          "field": "mean_fail_rate",
+          "format": ".4f",
+          "title": "Mean weekly fail rate",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_low",
+          "format": ".4f",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_high",
+          "format": ".4f",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_weeks",
+          "title": "# weeks",
+          "type": "quantitative"
+         }
+        ],
+        "y": {
+         "field": "mean_fail_rate",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 2,
+       "path": "$.layer[1]",
+       "role": "reference-series"
+      },
+      {
+       "data": "data-4c67a5b145b181e70cfb7cbaa7022091",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "Load regime",
+         "title": "Load regime",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "week",
+          "title": "Week",
+          "type": "temporal"
+         },
+         {
+          "field": "n_jobs",
+          "title": "Jobs",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_failed",
+          "title": "Failed jobs",
+          "type": "quantitative"
+         },
+         {
+          "field": "fail_rate",
+          "format": ".3f",
+          "title": "Fail rate",
+          "type": "quantitative"
+         },
+         {
+          "field": "Load regime",
+          "type": "nominal"
+         }
+        ],
+        "x": {
+         "field": "n_jobs",
+         "title": "Jobs queued in week (weekly volume)",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "fail_rate",
+         "title": "Weekly failure rate (EXIT_CODE != 0)",
+         "type": "quantitative"
+        }
+       },
+       "mark": "point",
+       "n_rows": 53,
+       "path": "$.layer[2]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-0e9750541206fb3254b83ea3f95b03fa",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[3]",
+       "role": "reference"
+      },
+      {
+       "data": "data-15706b1ec1a5c1bf35b046215942be81",
+       "datum": {
+        "x": 5,
+        "y": 5
+       },
+       "encoding": {
+        "text": {
+         "field": "annotation",
+         "type": "nominal"
+        },
+        "x": {},
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[4]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "const:datum": {
+   "status": "literal",
+   "values": [
+    [
+     5.0,
+     "literal"
+    ],
+    [
+     5.0,
+     "literal"
+    ]
+   ]
+  },
+  "data:data-0e9750541206fb3254b83ea3f95b03fa:x": {
+   "status": "computed"
+  },
+  "data:data-15706b1ec1a5c1bf35b046215942be81:ci_high": {
+   "status": "computed"
+  },
+  "data:data-15706b1ec1a5c1bf35b046215942be81:ci_low": {
+   "status": "computed"
+  },
+  "data:data-15706b1ec1a5c1bf35b046215942be81:mean_fail_rate": {
+   "status": "computed"
+  },
+  "data:data-15706b1ec1a5c1bf35b046215942be81:n_weeks": {
+   "status": "computed"
+  },
+  "data:data-4c67a5b145b181e70cfb7cbaa7022091:fail_rate": {
+   "status": "computed"
+  },
+  "data:data-4c67a5b145b181e70cfb7cbaa7022091:n_failed": {
+   "status": "computed"
+  },
+  "data:data-4c67a5b145b181e70cfb7cbaa7022091:n_jobs": {
+   "status": "computed"
+  },
+  "data:data-ef4d9675cf55a9eaa74d5e40e3be317f:ci_high": {
+   "status": "computed"
+  },
+  "data:data-ef4d9675cf55a9eaa74d5e40e3be317f:ci_low": {
+   "status": "computed"
+  },
+  "data:data-ef4d9675cf55a9eaa74d5e40e3be317f:mean_fail_rate": {
+   "status": "computed"
+  },
+  "data:data-ef4d9675cf55a9eaa74d5e40e3be317f:n_weeks": {
+   "status": "computed"
+  },
+  "text:data-15706b1ec1a5c1bf35b046215942be81:annotation": {
+   "status": "computed",
+   "values": [
+    [
+     -0.95,
+     "computed"
+    ],
+    [
+     75.0,
+     "unknown"
+    ],
+    [
+     17814.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-4c67a5b145b181e70cfb7cbaa7022091:week": {
+   "status": "computed",
+   "values": [
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     14.0,
+     "computed"
+    ],
+    [
+     14.0,
+     "computed"
+    ],
+    [
+     15.0,
+     "computed"
+    ],
+    [
+     15.0,
+     "computed"
+    ],
+    [
+     16.0,
+     "computed"
+    ],
+    [
+     17.0,
+     "computed"
+    ],
+    [
+     17.0,
+     "computed"
+    ],
+    [
+     17.0,
+     "computed"
+    ],
+    [
+     18.0,
+     "computed"
+    ],
+    [
+     19.0,
+     "computed"
+    ],
+    [
+     20.0,
+     "computed"
+    ],
+    [
+     20.0,
+     "computed"
+    ],
+    [
+     21.0,
+     "computed"
+    ],
+    [
+     21.0,
+     "computed"
+    ],
+    [
+     22.0,
+     "computed"
+    ],
+    [
+     22.0,
+     "computed"
+    ],
+    [
+     23.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     24.0,
+     "computed"
+    ],
+    [
+     25.0,
+     "computed"
+    ],
+    [
+     26.0,
+     "computed"
+    ],
+    [
+     27.0,
+     "computed"
+    ],
+    [
+     27.0,
+     "computed"
+    ],
+    [
+     28.0,
+     "computed"
+    ],
+    [
+     28.0,
+     "computed"
+    ],
+    [
+     29.0,
+     "computed"
+    ],
+    [
+     29.0,
+     "computed"
+    ],
+    [
+     30.0,
+     "computed"
+    ],
+    [
+     30.0,
+     "computed"
+    ],
+    [
+     31.0,
+     "computed"
+    ],
+    [
+     2024.0,
+     "computed"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:data-ef4d9675cf55a9eaa74d5e40e3be317f:annotation": {
+   "status": "computed",
+   "values": [
+    [
+     -0.95,
+     "computed"
+    ],
+    [
+     -0.95,
+     "computed"
+    ],
+    [
+     75.0,
+     "unknown"
+    ],
+    [
+     75.0,
+     "unknown"
+    ],
+    [
+     17814.0,
+     "computed"
+    ],
+    [
+     17814.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "const:datum": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-0e9750541206fb3254b83ea3f95b03fa:x": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-15706b1ec1a5c1bf35b046215942be81:ci_high": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-15706b1ec1a5c1bf35b046215942be81:ci_low": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-15706b1ec1a5c1bf35b046215942be81:mean_fail_rate": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-15706b1ec1a5c1bf35b046215942be81:n_weeks": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-4c67a5b145b181e70cfb7cbaa7022091:fail_rate": {
+   "kind": "exact",
+   "n": 53
+  },
+  "data:data-4c67a5b145b181e70cfb7cbaa7022091:n_failed": {
+   "kind": "exact",
+   "n": 53
+  },
+  "data:data-4c67a5b145b181e70cfb7cbaa7022091:n_jobs": {
+   "kind": "exact",
+   "n": 53
+  },
+  "data:data-ef4d9675cf55a9eaa74d5e40e3be317f:ci_high": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-ef4d9675cf55a9eaa74d5e40e3be317f:ci_low": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-ef4d9675cf55a9eaa74d5e40e3be317f:mean_fail_rate": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-ef4d9675cf55a9eaa74d5e40e3be317f:n_weeks": {
+   "kind": "exact",
+   "n": 2
+  },
+  "text:data-15706b1ec1a5c1bf35b046215942be81:annotation": {
+   "kind": "rounded",
+   "n": 3
+  },
+  "text:data-4c67a5b145b181e70cfb7cbaa7022091:week": {
+   "kind": "rounded",
+   "n": 105
+  },
+  "text:data-ef4d9675cf55a9eaa74d5e40e3be317f:annotation": {
+   "kind": "rounded",
+   "n": 6
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Do busy weeks (top-quartile job volume) have higher job failure rates?"
+   },
+   {
+    "source": "title@$.layer[1].encoding.tooltip[1]",
+    "text": "Mean weekly fail rate"
+   },
+   {
+    "source": "title@$.layer[1].encoding.tooltip[4]",
+    "text": "# weeks"
+   },
+   {
+    "source": "color.title@$.layer[2]",
+    "text": "Load regime"
+   },
+   {
+    "source": "x.title@$.layer[2]",
+    "text": "Jobs queued in week (weekly volume)"
+   },
+   {
+    "source": "y.title@$.layer[2]",
+    "text": "Weekly failure rate (EXIT_CODE != 0)"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[0]",
+    "text": "Week"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[1]",
+    "text": "Jobs"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[2]",
+    "text": "Failed jobs"
+   },
+   {
+    "source": "title@$.layer[2].encoding.tooltip[3]",
+    "text": "Fail rate"
+   },
+   {
+    "source": "text-mark@$.layer[4]",
+    "text": "Diff (busy - not busy) = -0.0691   |   Welch t = -0.95, p = 0.3573   |   weekly-count 75th pct = 17814 jobs"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Do busy weeks (top-quartile job volume) have higher job failure rates?",
+    "units": [
+     {
+      "data": "data-ef4d9675cf55a9eaa74d5e40e3be317f",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Load regime",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "y2": {
+        "field": "ci_high"
+       }
+      },
+      "mark": "rect",
+      "n_rows": 2,
+      "path": "$.layer[0]",
+      "role": "distribution"
+     },
+     {
+      "data": "data-ef4d9675cf55a9eaa74d5e40e3be317f",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Load regime",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Load regime",
+         "type": "nominal"
+        },
+        {
+         "field": "mean_fail_rate",
+         "format": ".4f",
+         "title": "Mean weekly fail rate",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_weeks",
+         "title": "# weeks",
+         "type": "quantitative"
+        }
+       ],
+       "y": {
+        "field": "mean_fail_rate",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 2,
+      "path": "$.layer[1]",
+      "role": "reference-series"
+     },
+     {
+      "data": "data-4c67a5b145b181e70cfb7cbaa7022091",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Load regime",
+        "title": "Load regime",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "week",
+         "title": "Week",
+         "type": "temporal"
+        },
+        {
+         "field": "n_jobs",
+         "title": "Jobs",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_failed",
+         "title": "Failed jobs",
+         "type": "quantitative"
+        },
+        {
+         "field": "fail_rate",
+         "format": ".3f",
+         "title": "Fail rate",
+         "type": "quantitative"
+        },
+        {
+         "field": "Load regime",
+         "type": "nominal"
+        }
+       ],
+       "x": {
+        "field": "n_jobs",
+        "title": "Jobs queued in week (weekly volume)",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "fail_rate",
+        "title": "Weekly failure rate (EXIT_CODE != 0)",
+        "type": "quantitative"
+       }
+      },
+      "mark": "point",
+      "n_rows": 53,
+      "path": "$.layer[2]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-0e9750541206fb3254b83ea3f95b03fa",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[3]",
+      "role": "reference"
+     },
+     {
+      "data": "data-15706b1ec1a5c1bf35b046215942be81",
+      "datum": {
+       "x": 5,
+       "y": 5
+      },
+      "encoding": {
+       "text": {
+        "field": "annotation",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[4]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-0e9750541206fb3254b83ea3f95b03fa": "data-0e9750541206fb3254b83ea3f95b03fa",
+  "data-15706b1ec1a5c1bf35b046215942be81": "data-15706b1ec1a5c1bf35b046215942be81",
+  "data-4c67a5b145b181e70cfb7cbaa7022091": "data-4c67a5b145b181e70cfb7cbaa7022091",
+  "data-ef4d9675cf55a9eaa74d5e40e3be317f": "data-ef4d9675cf55a9eaa74d5e40e3be317f"
+ },
+ "tables": {
+  "data-0e9750541206fb3254b83ea3f95b03fa": {
+   "columns": {
+    "x": "number"
+   },
+   "n_rows": 1
+  },
+  "data-15706b1ec1a5c1bf35b046215942be81": {
+   "columns": {
+    "Load regime": "str",
+    "annotation": "str",
+    "ci_high": "number",
+    "ci_low": "number",
+    "mean_fail_rate": "number",
+    "n_weeks": "number"
+   },
+   "n_rows": 1
+  },
+  "data-4c67a5b145b181e70cfb7cbaa7022091": {
+   "columns": {
+    "Load regime": "str",
+    "fail_rate": "number",
+    "n_failed": "number",
+    "n_jobs": "number",
+    "week": "str"
+   },
+   "n_rows": 53
+  },
+  "data-ef4d9675cf55a9eaa74d5e40e3be317f": {
+   "columns": {
+    "Load regime": "str",
+    "annotation": "str",
+    "ci_high": "number",
+    "ci_low": "number",
+    "mean_fail_rate": "number",
+    "n_weeks": "number"
+   },
+   "n_rows": 2
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "y.title@$.layer[2]",
+   "text": "Weekly failure rate (EXIT_CODE != 0)",
+   "value": 0.0
+  },
+  {
+   "decimals": 4,
+   "source": "text-mark@$.layer[4]",
+   "text": "Diff (busy - not busy) = -0.0691   |   Welch t = -0.95, p = 0.3573   |   weekly-count 75th pct = 17814 jobs",
+   "value": -0.0691
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.layer[4]",
+   "text": "Diff (busy - not busy) = -0.0691   |   Welch t = -0.95, p = 0.3573   |   weekly-count 75th pct = 17814 jobs",
+   "value": -0.95
+  },
+  {
+   "decimals": 4,
+   "source": "text-mark@$.layer[4]",
+   "text": "Diff (busy - not busy) = -0.0691   |   Welch t = -0.95, p = 0.3573   |   weekly-count 75th pct = 17814 jobs",
+   "value": 0.3573
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "Diff (busy - not busy) = -0.0691   |   Welch t = -0.95, p = 0.3573   |   weekly-count 75th pct = 17814 jobs",
+   "value": 75.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[4]",
+   "text": "Diff (busy - not busy) = -0.0691   |   Welch t = -0.95, p = 0.3573   |   weekly-count 75th pct = 17814 jobs",
+   "value": 17814.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Weekly failure rate (EXIT_CODE != 0)",
+   "value": 0.0
+  }
+ ],
+ "traced": true
+}

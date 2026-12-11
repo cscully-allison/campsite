@@ -1,0 +1,4377 @@
+{
+ "calls": [],
+ "code_literals": [
+  -520.0,
+  -260.0,
+  -95.0,
+  -70.0,
+  -28.0,
+  -12.0,
+  -5.0,
+  -4.0,
+  -2.5,
+  -2.0,
+  -1.0,
+  -0.75,
+  -0.4,
+  -0.02,
+  0.0,
+  0.02,
+  0.4,
+  0.75,
+  1.0,
+  2.0,
+  2.5,
+  4.0,
+  5.0,
+  12.0,
+  28.0,
+  70.0,
+  95.0,
+  260.0,
+  520.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(?)@L29": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 29,
+    "n": 1
+   },
+   "computed:1:aggregate:MEAN([median_util <= 5](?))@L31": {
+    "agg": "MEAN",
+    "columns": [],
+    "describe": "MEAN([median_util <= 5](?))",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 31,
+    "n": 1
+   },
+   "computed:2:aggregate:MEAN([median_util >= 95](?))@L32": {
+    "agg": "MEAN",
+    "columns": [],
+    "describe": "MEAN([median_util >= 95](?))",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 32,
+    "n": 1
+   },
+   "computed:3:aggregate:MEAN(?)@L30": {
+    "agg": "MEAN",
+    "columns": [],
+    "describe": "MEAN(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 30,
+    "n": 1
+   },
+   "computed:4:aggregate:MEDIAN(GPU_UTILIZATION_AVG) BY HOST=polaris-adminvm-01, HOUR=2023-09-20 13:00:00@L16": {
+    "agg": "MEDIAN",
+    "columns": [
+     "GPU_UTILIZATION_AVG"
+    ],
+    "describe": "MEDIAN(GPU_UTILIZATION_AVG) BY HOST=polaris-adminvm-01, HOUR=2023-09-20 13:00:00",
+    "filters": [],
+    "groups": 1306212,
+    "kind": "aggregate",
+    "line": 16,
+    "n": 801
+   }
+  },
+  "sampled": true,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "GPU Node",
+  "sample": 5000000
+ },
+ "hashes": {
+  "dataset": "953ca41667e4f25928d26d9105d0a3fa96b4aaca8c3d5055ae22d9cad37bc427",
+  "dataset_rows": 158246524,
+  "script": "788d09b2f9ca36ffd69fefe8c4045e1f5f2e7f1ef418570dd5e7a059a6f68108",
+  "spec": "0b6c940089041df89ad1d17d9a7f2aec7e8dd702c8ad226a8c3454451742af6a",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H35",
+ "legacy": {
+  "datasets": {
+   "data-a18a4af3b5bc4cbdff5929e1d334afff": {
+    "chart_line": 112,
+    "columns": {
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "x": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "line": 30,
+      "lineage": {
+       "agg": "MEAN",
+       "arithmetic": "+0.02",
+       "columns": [],
+       "describe": "MEAN(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-ade157bd5606eea3f22bd60f55fdc434": {
+    "chart_line": 59,
+    "columns": {
+     "cut": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [5.0, 95.0]",
+       "kind": "literal",
+       "values": [
+        5.0,
+        95.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 2
+   },
+   "data-bc7612810d91f9305ac8fef426202ff8": {
+    "chart_line": 76,
+    "columns": {
+     "Cell type": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "Cell type"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "fraction": {
+      "coverage": 0.5,
+      "group_keys": [],
+      "group_values": [],
+      "line": 31,
+      "lineage": {
+       "agg": "MEAN",
+       "columns": [],
+       "describe": "MEAN([median_util <= 5](?))",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[median_util <= 5]"
+       ]
+      },
+      "method": "value-match"
+     },
+     "n_cells": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 29,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "order": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.0, 1.0]",
+       "kind": "literal",
+       "values": [
+        0.0,
+        1.0
+       ]
+      },
+      "method": "literal"
+     },
+     "total_edge_fraction": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 30,
+      "lineage": {
+       "agg": "MEAN",
+       "columns": [],
+       "describe": "MEAN(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 2
+   },
+   "data-c8672c59711a480a73b1ad7c3232ab8c": {
+    "chart_line": 41,
+    "columns": {
+     "Cell type": {
+      "coverage": 0.0,
+      "line": 24,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "line": 24,
+        "name": "Cell type"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "HOST": {
+      "coverage": 1.0,
+      "line": 41,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "HOST"
+       ],
+       "describe": "HOST",
+       "filters": [],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "is_edge": {
+      "coverage": 0.0,
+      "line": 23,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "line": 23,
+        "name": "is_edge"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "median_util": {
+      "coverage": 1.0,
+      "group_keys": [
+       "HOST",
+       "HOUR"
+      ],
+      "group_values": [
+       "polaris-adminvm-01",
+       "polaris-gateway-08",
+       "x3001c0s19b1n0",
+       "x3001c0s7b0n0",
+       "x3001c0s7b1n0",
+       "x3002c0s13b0n0",
+       "x3002c0s1b0n0",
+       "x3002c0s25b1n0",
+       "x3002c0s31b0n0",
+       "x3002c0s31b1n0",
+       "x3002c0s7b1n0"
+      ],
+      "line": 16,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [
+        "GPU_UTILIZATION_AVG"
+       ],
+       "describe": "MEDIAN(GPU_UTILIZATION_AVG)",
+       "detail": {
+        "by": [
+         "HOST",
+         "HOUR"
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 1306212
+   },
+   "data-dc430144638c138a77ed6adbd954c53b": {
+    "chart_line": 96,
+    "columns": {
+     "thr": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.4]",
+       "kind": "literal",
+       "values": [
+        0.4
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "TIMESTAMP",
+    "kind": "derive_column",
+    "line": 9,
+    "lineage": "TIMESTAMP"
+   },
+   {
+    "column": "HOUR",
+    "kind": "derive_column",
+    "line": 11,
+    "lineage": "TIMESTAMP"
+   },
+   {
+    "by": [
+     "HOST",
+     "TIMESTAMP"
+    ],
+    "kind": "groupby",
+    "line": 15
+   },
+   {
+    "by": [
+     "HOST",
+     "TIMESTAMP"
+    ],
+    "kind": "aggregate",
+    "line": 16,
+    "op": "MEDIAN"
+   },
+   {
+    "column": "is_idle_edge",
+    "kind": "derive_column",
+    "line": 21,
+    "lineage": "?"
+   },
+   {
+    "column": "is_sat_edge",
+    "kind": "derive_column",
+    "line": 22,
+    "lineage": "?"
+   },
+   {
+    "column": "is_edge",
+    "kind": "derive_column",
+    "line": 23,
+    "lineage": "?"
+   },
+   {
+    "column": "Cell type",
+    "kind": "derive_column",
+    "line": 24,
+    "lineage": "?"
+   },
+   {
+    "kind": "aggregate",
+    "line": 30,
+    "of": "?",
+    "op": "MEAN"
+   },
+   {
+    "kind": "aggregate",
+    "line": 31,
+    "of": "[median_util <= 5](?)",
+    "op": "MEAN"
+   },
+   {
+    "kind": "aggregate",
+    "line": 32,
+    "of": "[median_util >= 95](?)",
+    "op": "MEAN"
+   },
+   {
+    "column": "total_edge_fraction",
+    "kind": "derive_column",
+    "line": 72,
+    "lineage": "?"
+   },
+   {
+    "column": "n_cells",
+    "kind": "derive_column",
+    "line": 73,
+    "lineage": "?"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-c8672c59711a480a73b1ad7c3232ab8c",
+    "field": "median_util",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [
+      "HOST",
+      "HOUR"
+     ],
+     "group_values": [
+      "polaris-adminvm-01",
+      "polaris-gateway-08",
+      "x3001c0s19b1n0",
+      "x3001c0s7b0n0",
+      "x3001c0s7b1n0",
+      "x3002c0s13b0n0",
+      "x3002c0s1b0n0",
+      "x3002c0s25b1n0",
+      "x3002c0s31b0n0",
+      "x3002c0s31b1n0",
+      "x3002c0s7b1n0"
+     ],
+     "line": 16,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "GPU_UTILIZATION_AVG"
+      ],
+      "describe": "MEDIAN(GPU_UTILIZATION_AVG)",
+      "detail": {
+       "by": [
+        "HOST",
+        "HOUR"
+       ]
+      },
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "distribution",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-ade157bd5606eea3f22bd60f55fdc434",
+    "field": "cut",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [5.0, 95.0]",
+      "kind": "literal",
+      "values": [
+       5.0,
+       95.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference-series",
+    "unit": "$.vconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": "sum",
+    "channel": "x",
+    "data": "data-bc7612810d91f9305ac8fef426202ff8",
+    "field": "fraction",
+    "lineage": {
+     "coverage": 0.5,
+     "group_keys": [],
+     "group_values": [],
+     "line": 31,
+     "lineage": {
+      "agg": "MEAN",
+      "columns": [],
+      "describe": "MEAN([median_util <= 5](?))",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[median_util <= 5]"
+      ]
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[1].layer[0]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-dc430144638c138a77ed6adbd954c53b",
+    "field": "thr",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.4]",
+      "kind": "literal",
+      "values": [
+       0.4
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.vconcat[1].layer[1]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-a18a4af3b5bc4cbdff5929e1d334afff",
+    "field": "x",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "line": 30,
+     "lineage": {
+      "agg": "MEAN",
+      "arithmetic": "+0.02",
+      "columns": [],
+      "describe": "MEAN(?)",
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match-derived"
+    },
+    "role": "text",
+    "unit": "$.vconcat[1].layer[2]",
+    "view": 1
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 6.85,
+  "static": {
+   "comments": [
+    {
+     "leaked": true,
+     "line": 13,
+     "tests": [],
+     "text": "@e.hh := MEDIAN(GPU_UTILIZATION_AVG) BY EACH(HOST) X EACH(HOUR(TIMESTAMP))"
+    },
+    {
+     "leaked": true,
+     "line": 20,
+     "tests": [],
+     "text": "@e.edge := @e.hh WHERE @e.hh <= 5 OR @e.hh >= 95"
+    },
+    {
+     "leaked": false,
+     "line": 39,
+     "tests": [],
+     "text": "---- Panel 1: distribution of host-hour median utilization ----"
+    },
+    {
+     "leaked": false,
+     "line": 66,
+     "tests": [],
+     "text": "---- Panel 2: observed edge fraction vs. 0.4 threshold ----"
+    }
+   ],
+   "leaked_lines": [
+    13,
+    20,
+    91
+   ],
+   "test_mentions": []
+  },
+  "tests": [],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Are host-hour median GPU utilizations concentrated at the extremes (>= 40% of cells)?"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0]",
+     "text": "Distribution of host-hour median GPU utilization"
+    },
+    {
+     "source": "color.title@$.vconcat[0].layer[0]",
+     "text": "Cell type"
+    },
+    {
+     "source": "x.title@$.vconcat[0].layer[0]",
+     "text": "Median GPU_UTILIZATION_AVG per HOST x HOUR cell"
+    },
+    {
+     "source": "y.title@$.vconcat[0].layer[0]",
+     "text": "Number of host-hour cells"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[1]",
+     "text": "cells"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[0].encoding.tooltip[2]",
+     "text": "median util bin"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[0]",
+     "text": "Observed edge fraction  COUNT(@e.edge)/COUNT(@e.hh)  vs. hypothesized >= 0.40"
+    },
+    {
+     "source": "x.title@$.vconcat[1].layer[0]",
+     "text": "Fraction of host-hour cells"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[0].encoding.tooltip[1]",
+     "text": "component fraction"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[0].encoding.tooltip[2]",
+     "text": "total edge fraction"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[0].encoding.tooltip[3]",
+     "text": "total host-hour cells"
+    },
+    {
+     "source": "tooltip.title@$.vconcat[1].layer[1]",
+     "text": "threshold"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[2]",
+     "text": "edge fraction = 0.611  (>=) 0.40  -> hypothesis SUPPORTED"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$.vconcat[0]",
+     "role": "C",
+     "role_reason": "context",
+     "title": "",
+     "units": [
+      {
+       "data": "data-c8672c59711a480a73b1ad7c3232ab8c",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "Cell type",
+         "title": "Cell type",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "Cell type",
+          "type": "nominal"
+         },
+         {
+          "aggregate": "count",
+          "title": "cells",
+          "type": "quantitative"
+         },
+         {
+          "bin": {
+           "step": 2.5
+          },
+          "field": "median_util",
+          "title": "median util bin",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "bin": {
+          "step": 2.5
+         },
+         "field": "median_util",
+         "title": "Median GPU_UTILIZATION_AVG per HOST x HOUR cell",
+         "type": "quantitative"
+        },
+        "y": {
+         "aggregate": "count",
+         "title": "Number of host-hour cells",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 1306212,
+       "path": "$.vconcat[0].layer[0]",
+       "role": "distribution"
+      },
+      {
+       "data": "data-ade157bd5606eea3f22bd60f55fdc434",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "cut",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 2,
+       "path": "$.vconcat[0].layer[1]",
+       "role": "reference-series"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 1,
+     "path": "$.vconcat[1]",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "",
+     "units": [
+      {
+       "data": "data-bc7612810d91f9305ac8fef426202ff8",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "Cell type",
+         "title": "Cell type",
+         "type": "nominal"
+        },
+        "order": {
+         "field": "order",
+         "type": "quantitative"
+        },
+        "tooltip": [
+         {
+          "field": "Cell type",
+          "type": "nominal"
+         },
+         {
+          "field": "fraction",
+          "format": ".3f",
+          "title": "component fraction",
+          "type": "quantitative"
+         },
+         {
+          "field": "total_edge_fraction",
+          "format": ".3f",
+          "title": "total edge fraction",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_cells",
+          "title": "total host-hour cells",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "aggregate": "sum",
+         "field": "fraction",
+         "title": "Fraction of host-hour cells",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 2,
+       "path": "$.vconcat[1].layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-dc430144638c138a77ed6adbd954c53b",
+       "datum": {},
+       "encoding": {
+        "tooltip": {
+         "field": "thr",
+         "title": "threshold",
+         "type": "quantitative"
+        },
+        "x": {
+         "field": "thr",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[1]",
+       "role": "reference"
+      },
+      {
+       "data": "data-a18a4af3b5bc4cbdff5929e1d334afff",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.vconcat[1].layer[2]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:count()": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:count()|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:max(fraction)": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:max(fraction)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:max(n_cells)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:max(order)|Cell type": {
+   "status": "literal"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:max(total_edge_fraction)": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:max(total_edge_fraction)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(fraction)": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(fraction)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(n_cells)": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(n_cells)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(order)": {
+   "status": "literal"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(order)|Cell type": {
+   "status": "literal"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(total_edge_fraction)": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(total_edge_fraction)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(fraction)": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(fraction)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(n_cells)": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(n_cells)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(order)": {
+   "status": "literal"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(order)|Cell type": {
+   "status": "literal"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(total_edge_fraction)": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(total_edge_fraction)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:min(fraction)": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:min(fraction)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:min(n_cells)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:min(order)|Cell type": {
+   "status": "literal"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:min(total_edge_fraction)": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:min(total_edge_fraction)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:sum(fraction)": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:sum(fraction)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:sum(n_cells)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:sum(order)|Cell type": {
+   "status": "literal"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:sum(total_edge_fraction)": {
+   "status": "computed"
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:sum(total_edge_fraction)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:count()": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:count()|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:count()|is_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:count()|is_idle_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:count()|is_sat_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:max(median_util)": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:max(median_util)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:max(median_util)|is_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:max(median_util)|is_idle_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:max(median_util)|is_sat_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:mean(median_util)": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:mean(median_util)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:mean(median_util)|is_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:mean(median_util)|is_idle_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:mean(median_util)|is_sat_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:median(median_util)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:median(median_util)|is_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:median(median_util)|is_idle_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:median(median_util)|is_sat_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:min(median_util)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:min(median_util)|is_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:min(median_util)|is_idle_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:min(median_util)|is_sat_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:sum(median_util)": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:sum(median_util)|Cell type": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:sum(median_util)|is_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:sum(median_util)|is_idle_edge": {
+   "status": "computed"
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:sum(median_util)|is_sat_edge": {
+   "status": "computed"
+  },
+  "agg:data-ade157bd5606eea3f22bd60f55fdc434:count()": {
+   "status": "computed"
+  },
+  "agg:data-ade157bd5606eea3f22bd60f55fdc434:max(cut)": {
+   "status": "literal"
+  },
+  "agg:data-ade157bd5606eea3f22bd60f55fdc434:mean(cut)": {
+   "status": "literal"
+  },
+  "agg:data-ade157bd5606eea3f22bd60f55fdc434:median(cut)": {
+   "status": "literal"
+  },
+  "agg:data-ade157bd5606eea3f22bd60f55fdc434:min(cut)": {
+   "status": "literal"
+  },
+  "agg:data-ade157bd5606eea3f22bd60f55fdc434:sum(cut)": {
+   "status": "literal"
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:count()": {
+   "status": "computed"
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:count()|label": {
+   "status": "computed"
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:max(x)": {
+   "status": "computed"
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:max(x)|label": {
+   "status": "computed"
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:mean(x)": {
+   "status": "computed"
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:mean(x)|label": {
+   "status": "computed"
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:median(x)": {
+   "status": "computed"
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:median(x)|label": {
+   "status": "computed"
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:min(x)": {
+   "status": "computed"
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:min(x)|label": {
+   "status": "computed"
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:sum(x)": {
+   "status": "computed"
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:sum(x)|label": {
+   "status": "computed"
+  },
+  "agg:data-dc430144638c138a77ed6adbd954c53b:count()": {
+   "status": "computed"
+  },
+  "agg:data-dc430144638c138a77ed6adbd954c53b:max(thr)": {
+   "status": "literal"
+  },
+  "agg:data-dc430144638c138a77ed6adbd954c53b:mean(thr)": {
+   "status": "literal"
+  },
+  "agg:data-dc430144638c138a77ed6adbd954c53b:median(thr)": {
+   "status": "literal"
+  },
+  "agg:data-dc430144638c138a77ed6adbd954c53b:min(thr)": {
+   "status": "literal"
+  },
+  "agg:data-dc430144638c138a77ed6adbd954c53b:sum(thr)": {
+   "status": "literal"
+  },
+  "data:data-57efbfb38956bf78d96307f8a4c61951:fraction": {
+   "status": "computed"
+  },
+  "data:data-57efbfb38956bf78d96307f8a4c61951:n_cells": {
+   "status": "computed"
+  },
+  "data:data-57efbfb38956bf78d96307f8a4c61951:order": {
+   "status": "literal"
+  },
+  "data:data-57efbfb38956bf78d96307f8a4c61951:total_edge_fraction": {
+   "status": "computed"
+  },
+  "data:data-59c19f96315d7ee8f4efa79771515cf3:median_util": {
+   "status": "computed"
+  },
+  "data:data-ade157bd5606eea3f22bd60f55fdc434:cut": {
+   "status": "literal"
+  },
+  "data:data-b2aeb81baf40880f4475e13c89772922:x": {
+   "status": "computed"
+  },
+  "data:data-dc430144638c138a77ed6adbd954c53b:thr": {
+   "status": "literal"
+  },
+  "text:data-57efbfb38956bf78d96307f8a4c61951:Cell type": {
+   "status": "computed",
+   "values": [
+    [
+     95.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-59c19f96315d7ee8f4efa79771515cf3:Cell type": {
+   "sampled_every": 329,
+   "status": "computed",
+   "values": [
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-59c19f96315d7ee8f4efa79771515cf3:HOST": {
+   "sampled_every": 4,
+   "status": "computed",
+   "values": [
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     11.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-59c19f96315d7ee8f4efa79771515cf3:HOUR": {
+   "sampled_every": 1798,
+   "status": "computed",
+   "values": [
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ],
+    [
+     10.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-b2aeb81baf40880f4475e13c89772922:label": {
+   "status": "computed",
+   "values": [
+    [
+     0.4,
+     "computed"
+    ],
+    [
+     0.626,
+     "computed"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "computed",
+   "values": [
+    [
+     0.4,
+     "computed"
+    ],
+    [
+     40.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:count()|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:max(fraction)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:max(fraction)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:max(n_cells)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:max(order)|Cell type": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:max(total_edge_fraction)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:max(total_edge_fraction)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(fraction)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(fraction)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(n_cells)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(n_cells)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(order)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(order)|Cell type": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(total_edge_fraction)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:mean(total_edge_fraction)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(fraction)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(fraction)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(n_cells)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(n_cells)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(order)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(order)|Cell type": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(total_edge_fraction)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:median(total_edge_fraction)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:min(fraction)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:min(fraction)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:min(n_cells)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:min(order)|Cell type": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:min(total_edge_fraction)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:min(total_edge_fraction)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:sum(fraction)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:sum(fraction)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:sum(n_cells)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:sum(order)|Cell type": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:sum(total_edge_fraction)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-57efbfb38956bf78d96307f8a4c61951:sum(total_edge_fraction)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:count()|Cell type": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:count()|is_edge": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:count()|is_idle_edge": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:count()|is_sat_edge": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:max(median_util)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:max(median_util)|Cell type": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:max(median_util)|is_edge": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:max(median_util)|is_idle_edge": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:max(median_util)|is_sat_edge": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:mean(median_util)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:mean(median_util)|Cell type": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:mean(median_util)|is_edge": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:mean(median_util)|is_idle_edge": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:mean(median_util)|is_sat_edge": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:median(median_util)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:median(median_util)|is_edge": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:median(median_util)|is_idle_edge": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:median(median_util)|is_sat_edge": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:min(median_util)|Cell type": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:min(median_util)|is_edge": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:min(median_util)|is_idle_edge": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:min(median_util)|is_sat_edge": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:sum(median_util)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:sum(median_util)|Cell type": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:sum(median_util)|is_edge": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:sum(median_util)|is_idle_edge": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-59c19f96315d7ee8f4efa79771515cf3:sum(median_util)|is_sat_edge": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-ade157bd5606eea3f22bd60f55fdc434:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ade157bd5606eea3f22bd60f55fdc434:max(cut)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ade157bd5606eea3f22bd60f55fdc434:mean(cut)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ade157bd5606eea3f22bd60f55fdc434:median(cut)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ade157bd5606eea3f22bd60f55fdc434:min(cut)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-ade157bd5606eea3f22bd60f55fdc434:sum(cut)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:count()|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:max(x)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:max(x)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:mean(x)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:mean(x)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:median(x)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:median(x)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:min(x)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:min(x)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:sum(x)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-b2aeb81baf40880f4475e13c89772922:sum(x)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-dc430144638c138a77ed6adbd954c53b:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-dc430144638c138a77ed6adbd954c53b:max(thr)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-dc430144638c138a77ed6adbd954c53b:mean(thr)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-dc430144638c138a77ed6adbd954c53b:median(thr)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-dc430144638c138a77ed6adbd954c53b:min(thr)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-dc430144638c138a77ed6adbd954c53b:sum(thr)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-57efbfb38956bf78d96307f8a4c61951:fraction": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-57efbfb38956bf78d96307f8a4c61951:n_cells": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-57efbfb38956bf78d96307f8a4c61951:order": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-57efbfb38956bf78d96307f8a4c61951:total_edge_fraction": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-59c19f96315d7ee8f4efa79771515cf3:median_util": {
+   "kind": "exact",
+   "n": 671663
+  },
+  "data:data-ade157bd5606eea3f22bd60f55fdc434:cut": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-b2aeb81baf40880f4475e13c89772922:x": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-dc430144638c138a77ed6adbd954c53b:thr": {
+   "kind": "exact",
+   "n": 1
+  },
+  "text:data-57efbfb38956bf78d96307f8a4c61951:Cell type": {
+   "kind": "rounded",
+   "n": 1
+  },
+  "text:data-59c19f96315d7ee8f4efa79771515cf3:Cell type": {
+   "kind": "rounded",
+   "n": 658318
+  },
+  "text:data-59c19f96315d7ee8f4efa79771515cf3:HOST": {
+   "kind": "rounded",
+   "n": 8692
+  },
+  "text:data-59c19f96315d7ee8f4efa79771515cf3:HOUR": {
+   "kind": "rounded",
+   "n": 3597059
+  },
+  "text:data-b2aeb81baf40880f4475e13c89772922:label": {
+   "kind": "rounded",
+   "n": 2
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 2
+  }
+ },
+ "reproducibility": {
+  "detail": "traced on a row sample; not comparable to the stored spec",
+  "status": "sampled"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Are host-hour median GPU utilizations concentrated at the extremes (>= 40% of cells)?"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0]",
+    "text": "Distribution of host-hour median GPU utilization"
+   },
+   {
+    "source": "color.title@$.vconcat[0].layer[0]",
+    "text": "Cell type"
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0]",
+    "text": "Median GPU_UTILIZATION_AVG per HOST x HOUR cell"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "Number of host-hour cells"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[1]",
+    "text": "cells"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[0].encoding.tooltip[2]",
+    "text": "median util bin"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0]",
+    "text": "Observed edge fraction  COUNT(@e.edge)/COUNT(@e.hh)  vs. hypothesized >= 0.40"
+   },
+   {
+    "source": "x.title@$.vconcat[1].layer[0]",
+    "text": "Fraction of host-hour cells"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0].encoding.tooltip[1]",
+    "text": "component fraction"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0].encoding.tooltip[2]",
+    "text": "total edge fraction"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0].encoding.tooltip[3]",
+    "text": "total host-hour cells"
+   },
+   {
+    "source": "tooltip.title@$.vconcat[1].layer[1]",
+    "text": "threshold"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[2]",
+    "text": "edge fraction = 0.626  (>=) 0.40  -> hypothesis SUPPORTED"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "",
+    "units": [
+     {
+      "data": "data-59c19f96315d7ee8f4efa79771515cf3",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Cell type",
+        "title": "Cell type",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Cell type",
+         "type": "nominal"
+        },
+        {
+         "aggregate": "count",
+         "title": "cells",
+         "type": "quantitative"
+        },
+        {
+         "bin": {
+          "step": 2.5
+         },
+         "field": "median_util",
+         "title": "median util bin",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "bin": {
+         "step": 2.5
+        },
+        "field": "median_util",
+        "title": "Median GPU_UTILIZATION_AVG per HOST x HOUR cell",
+        "type": "quantitative"
+       },
+       "y": {
+        "aggregate": "count",
+        "title": "Number of host-hour cells",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 1369489,
+      "path": "$.vconcat[0].layer[0]",
+      "role": "distribution"
+     },
+     {
+      "data": "data-ade157bd5606eea3f22bd60f55fdc434",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "cut",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 2,
+      "path": "$.vconcat[0].layer[1]",
+      "role": "reference-series"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "",
+    "units": [
+     {
+      "data": "data-57efbfb38956bf78d96307f8a4c61951",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Cell type",
+        "title": "Cell type",
+        "type": "nominal"
+       },
+       "order": {
+        "field": "order",
+        "type": "quantitative"
+       },
+       "tooltip": [
+        {
+         "field": "Cell type",
+         "type": "nominal"
+        },
+        {
+         "field": "fraction",
+         "format": ".3f",
+         "title": "component fraction",
+         "type": "quantitative"
+        },
+        {
+         "field": "total_edge_fraction",
+         "format": ".3f",
+         "title": "total edge fraction",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_cells",
+         "title": "total host-hour cells",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "aggregate": "sum",
+        "field": "fraction",
+        "title": "Fraction of host-hour cells",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 2,
+      "path": "$.vconcat[1].layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-dc430144638c138a77ed6adbd954c53b",
+      "datum": {},
+      "encoding": {
+       "tooltip": {
+        "field": "thr",
+        "title": "threshold",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "thr",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[1]",
+      "role": "reference"
+     },
+     {
+      "data": "data-b2aeb81baf40880f4475e13c89772922",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.vconcat[1].layer[2]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-a18a4af3b5bc4cbdff5929e1d334afff": "data-b2aeb81baf40880f4475e13c89772922",
+  "data-ade157bd5606eea3f22bd60f55fdc434": "data-ade157bd5606eea3f22bd60f55fdc434",
+  "data-bc7612810d91f9305ac8fef426202ff8": "data-57efbfb38956bf78d96307f8a4c61951",
+  "data-c8672c59711a480a73b1ad7c3232ab8c": "data-59c19f96315d7ee8f4efa79771515cf3",
+  "data-dc430144638c138a77ed6adbd954c53b": "data-dc430144638c138a77ed6adbd954c53b"
+ },
+ "tables": {
+  "data-57efbfb38956bf78d96307f8a4c61951": {
+   "columns": {
+    "Cell type": "str",
+    "fraction": "number",
+    "n_cells": "number",
+    "order": "number",
+    "total_edge_fraction": "number"
+   },
+   "n_rows": 2
+  },
+  "data-59c19f96315d7ee8f4efa79771515cf3": {
+   "columns": {
+    "Cell type": "str",
+    "HOST": "str",
+    "HOUR": "str",
+    "is_edge": "bool",
+    "is_idle_edge": "bool",
+    "is_sat_edge": "bool",
+    "median_util": "number"
+   },
+   "n_rows": 1369489
+  },
+  "data-ade157bd5606eea3f22bd60f55fdc434": {
+   "columns": {
+    "cut": "number"
+   },
+   "n_rows": 2
+  },
+  "data-b2aeb81baf40880f4475e13c89772922": {
+   "columns": {
+    "label": "str",
+    "x": "number"
+   },
+   "n_rows": 1
+  },
+  "data-dc430144638c138a77ed6adbd954c53b": {
+   "columns": {
+    "thr": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Are host-hour median GPU utilizations concentrated at the extremes (>= 40% of cells)?",
+   "value": 40.0
+  },
+  {
+   "decimals": 2,
+   "source": "title@$.vconcat[1].layer[0]",
+   "text": "Observed edge fraction  COUNT(@e.edge)/COUNT(@e.hh)  vs. hypothesized >= 0.40",
+   "value": 0.4
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.vconcat[1].layer[2]",
+   "text": "edge fraction = 0.611  (>=) 0.40  -> hypothesis SUPPORTED",
+   "value": 0.611
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.vconcat[1].layer[2]",
+   "text": "edge fraction = 0.611  (>=) 0.40  -> hypothesis SUPPORTED",
+   "value": 0.4
+  },
+  {
+   "decimals": 2,
+   "source": "title",
+   "text": "Observed edge fraction  COUNT(@e.edge)/COUNT(@e.hh)  vs. hypothesized >= 0.40",
+   "value": 0.4
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Are host-hour median GPU utilizations concentrated at the extremes (>= 40% of cells)?",
+   "value": 40.0
+  }
+ ],
+ "traced": true
+}

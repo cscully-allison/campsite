@@ -1,0 +1,1869 @@
+{
+ "calls": [
+  {
+   "args": [
+    "queue_wait WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006",
+    "queue_wait WHERE state_simple = 'COMPLETED' AND cpu_eff >= 0.922936"
+   ],
+   "columns": [
+    "queue_wait"
+   ],
+   "family": "mann_whitney_u",
+   "formula": null,
+   "groups": [],
+   "interval": false,
+   "kind": "test",
+   "kwargs": {
+    "use_t": false
+   },
+   "line": 24,
+   "module": "statsmodels.stats.nonparametric",
+   "name": "rank_compare_2indep",
+   "outputs": {
+    "pvalue": 0.0,
+    "statistic": -223.71844838961292
+   }
+  }
+ ],
+ "code_literals": [
+  -620.0,
+  -400.0,
+  -340.0,
+  -30.0,
+  -11.0,
+  -5.0,
+  -4.0,
+  -2.0,
+  -1.0,
+  -0.922936,
+  -0.030006,
+  -0.01,
+  0.0,
+  0.01,
+  0.030006,
+  0.922936,
+  1.0,
+  2.0,
+  4.0,
+  5.0,
+  11.0,
+  30.0,
+  340.0,
+  400.0,
+  620.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006@L31": {
+    "agg": "COUNT",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "cpu_eff <= 0.030006"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 31,
+    "n": 2
+   },
+   "computed:1:aggregate:COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006@L41": {
+    "agg": "COUNT",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "cpu_eff <= 0.030006"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 41,
+    "n": 2
+   },
+   "computed:2:aggregate:COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006@L42": {
+    "agg": "COUNT",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "cpu_eff <= 0.030006"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 42,
+    "n": 2
+   },
+   "computed:3:aggregate:COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006@L43": {
+    "agg": "COUNT",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "COUNT(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "cpu_eff <= 0.030006"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 43,
+    "n": 2
+   },
+   "computed:4:aggregate:MEDIAN(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006@L34": {
+    "agg": "MEDIAN",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "MEDIAN(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "cpu_eff <= 0.030006"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 34,
+    "n": 1
+   },
+   "computed:5:aggregate:MEDIAN(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff >= 0.922936@L35": {
+    "agg": "MEDIAN",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "MEDIAN(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff >= 0.922936",
+    "filters": [
+     "state_simple = 'COMPLETED'",
+     "cpu_eff >= 0.922936"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 35,
+    "n": 1
+   },
+   "computed:6:test:pvalue(queue_wait)@L24": {
+    "agg": "pvalue",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "pvalue(queue_wait)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 24,
+    "n": 1
+   },
+   "computed:7:test:statistic(queue_wait)@L24": {
+    "agg": "statistic",
+    "columns": [
+     "queue_wait"
+    ],
+    "describe": "statistic(queue_wait)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 24,
+    "n": 1
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "64945cd75de79ea0c05a6c96c50ebc006a767356b72d331ac8a921cd7a9c10f3",
+  "spec": "fabfdf9e9bfd9f1792e3cd721c3ab5a15255f56df32f1c76aaf240b8dcdfce97",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H18",
+ "legacy": {
+  "datasets": {
+   "data-191046a271ace476ef635b22339c56a4": {
+    "chart_line": 72,
+    "columns": {
+     "group": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "group"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "queue_wait_sec": {
+      "coverage": 0.5,
+      "group_keys": [],
+      "group_values": [],
+      "line": 34,
+      "lineage": {
+       "agg": "MEDIAN",
+       "columns": [
+        "queue_wait"
+       ],
+       "describe": "MEDIAN(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006",
+       "filters": [
+        "state_simple = 'COMPLETED'",
+        "cpu_eff <= 0.030006"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 2
+   },
+   "data-6144786f8dad2194272bdcd17cda9983": {
+    "chart_line": 84,
+    "columns": {
+     "t": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "t"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-e1deb08f4277d6a70fbf8f765dff0896": {
+    "chart_line": 58,
+    "columns": {
+     "ecdf": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "ecdf"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "group": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "group"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "queue_wait_sec": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "CLIP(?)",
+       "detail": {
+        "name": "queue_wait_sec"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "CLIP"
+       ]
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 800
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "cpu_eff",
+    "kind": "derive_column",
+    "line": 11,
+    "lineage": "cpu_eff"
+   },
+   {
+    "column": "queue_wait",
+    "kind": "derive_column",
+    "line": 12,
+    "lineage": "queue_wait"
+   },
+   {
+    "column": "state_simple",
+    "kind": "derive_column",
+    "line": 13,
+    "lineage": "state_simple"
+   },
+   {
+    "kind": "filter",
+    "line": 15,
+    "pred": "state_simple = 'COMPLETED'"
+   },
+   {
+    "kind": "filter",
+    "line": 20,
+    "pred": "cpu_eff <= 0.030006"
+   },
+   {
+    "kind": "filter",
+    "line": 21,
+    "pred": "cpu_eff >= 0.922936"
+   },
+   {
+    "args": [
+     "queue_wait WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006",
+     "queue_wait WHERE state_simple = 'COMPLETED' AND cpu_eff >= 0.922936"
+    ],
+    "columns": [
+     "queue_wait"
+    ],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "use_t": false
+    },
+    "line": 24,
+    "module": "statsmodels.stats.nonparametric",
+    "name": "rank_compare_2indep",
+    "outputs": {
+     "pvalue": 0.0,
+     "statistic": -223.71844838961292
+    }
+   },
+   {
+    "column": "queue_wait_sec",
+    "kind": "derive_column",
+    "line": 51,
+    "lineage": "CLIP(?)"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-e1deb08f4277d6a70fbf8f765dff0896",
+    "field": "queue_wait_sec",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "CLIP(?)",
+      "detail": {
+       "name": "queue_wait_sec"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "CLIP"
+      ]
+     },
+     "method": "derived"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-e1deb08f4277d6a70fbf8f765dff0896",
+    "field": "ecdf",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "ecdf"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-191046a271ace476ef635b22339c56a4",
+    "field": "queue_wait_sec",
+    "lineage": {
+     "coverage": 0.5,
+     "group_keys": [],
+     "group_values": [],
+     "line": 34,
+     "lineage": {
+      "agg": "MEDIAN",
+      "columns": [
+       "queue_wait"
+      ],
+      "describe": "MEDIAN(queue_wait) WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006",
+      "filters": [
+       "state_simple = 'COMPLETED'",
+       "cpu_eff <= 0.030006"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "reference-series",
+    "unit": "$.vconcat[0].layer[1]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.03,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "---- Prepare data -------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 23,
+     "tests": [
+      "mann-whitney"
+     ],
+     "text": "---- Mann-Whitney U style rank test via statsmodels ---------------------"
+    },
+    {
+     "leaked": false,
+     "line": 27,
+     "tests": [],
+     "text": "Probability a random \"low\" job waits longer than a random \"high\" job"
+    },
+    {
+     "leaked": false,
+     "line": 28,
+     "tests": [],
+     "text": "P(x_low < x_high) + 0.5 P(ties)"
+    },
+    {
+     "leaked": false,
+     "line": 32,
+     "tests": [
+      "mann-whitney"
+     ],
+     "text": "Mann-Whitney U (low vs high)"
+    },
+    {
+     "leaked": false,
+     "line": 38,
+     "tests": [],
+     "text": "---- Empirical CDFs (thinned for plotting) ------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 51,
+     "tests": [],
+     "text": "for log scale"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 23,
+     "tests": [
+      "mann-whitney"
+     ],
+     "text": "---- Mann-Whitney U style rank test via statsmodels ---------------------"
+    },
+    {
+     "leaked": false,
+     "line": 32,
+     "tests": [
+      "mann-whitney"
+     ],
+     "text": "Mann-Whitney U (low vs high)"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     "queue_wait WHERE state_simple = 'COMPLETED' AND cpu_eff <= 0.030006",
+     "queue_wait WHERE state_simple = 'COMPLETED' AND cpu_eff >= 0.922936"
+    ],
+    "columns": [
+     "queue_wait"
+    ],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "use_t": false
+    },
+    "line": 24,
+    "module": "statsmodels.stats.nonparametric",
+    "name": "rank_compare_2indep",
+    "outputs": {
+     "pvalue": 0.0,
+     "statistic": -223.71844838961292
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$.vconcat[0]",
+     "text": "Queue wait distributions for COMPLETED jobs: lowest vs highest CPU-efficiency quartile"
+    },
+    {
+     "source": "color.title@$.vconcat[0].layer[0]",
+     "text": "CPU efficiency group"
+    },
+    {
+     "source": "x.title@$.vconcat[0].layer[0]",
+     "text": "Queue wait (seconds, log scale)"
+    },
+    {
+     "source": "y.title@$.vconcat[0].layer[0]",
+     "text": "Empirical CDF"
+    },
+    {
+     "source": "title@$.vconcat[0].layer[1].encoding.tooltip[1]",
+     "text": "median wait (s)"
+    },
+    {
+     "source": "text-mark@$.vconcat[1]",
+     "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$.vconcat[0]",
+     "role": "C",
+     "role_reason": "context",
+     "title": "Queue wait distributions for COMPLETED jobs: lowest vs highest CPU-efficiency quartile",
+     "units": [
+      {
+       "data": "data-e1deb08f4277d6a70fbf8f765dff0896",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "group",
+         "title": "CPU efficiency group",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "group",
+          "type": "nominal"
+         },
+         {
+          "field": "queue_wait_sec",
+          "format": ",.0f",
+          "type": "quantitative"
+         },
+         {
+          "field": "ecdf",
+          "format": ".3f",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "queue_wait_sec",
+         "title": "Queue wait (seconds, log scale)",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "ecdf",
+         "title": "Empirical CDF",
+         "type": "quantitative"
+        }
+       },
+       "mark": "line",
+       "n_rows": 800,
+       "path": "$.vconcat[0].layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-191046a271ace476ef635b22339c56a4",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "group",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "group",
+          "type": "nominal"
+         },
+         {
+          "field": "queue_wait_sec",
+          "format": ",.0f",
+          "title": "median wait (s)",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "queue_wait_sec",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 2,
+       "path": "$.vconcat[0].layer[1]",
+       "role": "reference-series"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 1,
+     "path": "$.vconcat[1]",
+     "role": "T",
+     "role_reason": "text marks only",
+     "title": "",
+     "units": [
+      {
+       "data": "data-6144786f8dad2194272bdcd17cda9983",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "t",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.vconcat[1]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-191046a271ace476ef635b22339c56a4:queue_wait_sec": {
+   "status": "computed"
+  },
+  "data:data-e1deb08f4277d6a70fbf8f765dff0896:ecdf": {
+   "status": "unknown"
+  },
+  "data:data-e1deb08f4277d6a70fbf8f765dff0896:queue_wait_sec": {
+   "status": "unknown"
+  },
+  "text:data-191046a271ace476ef635b22339c56a4:group": {
+   "status": "unknown",
+   "values": [
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     107.0,
+     "unknown"
+    ],
+    [
+     185.0,
+     "unknown"
+    ],
+    [
+     704.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:data-6144786f8dad2194272bdcd17cda9983:t": {
+   "status": "unknown",
+   "values": [
+    [
+     -223.72,
+     "computed"
+    ],
+    [
+     0.8,
+     "unknown"
+    ],
+    [
+     19.0,
+     "unknown"
+    ],
+    [
+     311.0,
+     "unknown"
+    ],
+    [
+     450.0,
+     "unknown"
+    ],
+    [
+     500.0,
+     "unknown"
+    ],
+    [
+     607.0,
+     "unknown"
+    ],
+    [
+     687.0,
+     "unknown"
+    ],
+    [
+     946.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:data-e1deb08f4277d6a70fbf8f765dff0896:group": {
+   "status": "unknown",
+   "values": [
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ],
+    [
+     34.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-191046a271ace476ef635b22339c56a4:queue_wait_sec": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-e1deb08f4277d6a70fbf8f765dff0896:ecdf": {
+   "kind": "exact",
+   "n": 800
+  },
+  "data:data-e1deb08f4277d6a70fbf8f765dff0896:queue_wait_sec": {
+   "kind": "exact",
+   "n": 800
+  },
+  "text:data-191046a271ace476ef635b22339c56a4:group": {
+   "kind": "rounded",
+   "n": 4
+  },
+  "text:data-6144786f8dad2194272bdcd17cda9983:t": {
+   "kind": "rounded",
+   "n": 9
+  },
+  "text:data-e1deb08f4277d6a70fbf8f765dff0896:group": {
+   "kind": "rounded",
+   "n": 1600
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$.vconcat[0]",
+    "text": "Queue wait distributions for COMPLETED jobs: lowest vs highest CPU-efficiency quartile"
+   },
+   {
+    "source": "color.title@$.vconcat[0].layer[0]",
+    "text": "CPU efficiency group"
+   },
+   {
+    "source": "x.title@$.vconcat[0].layer[0]",
+    "text": "Queue wait (seconds, log scale)"
+   },
+   {
+    "source": "y.title@$.vconcat[0].layer[0]",
+    "text": "Empirical CDF"
+   },
+   {
+    "source": "title@$.vconcat[0].layer[1].encoding.tooltip[1]",
+    "text": "median wait (s)"
+   },
+   {
+    "source": "text-mark@$.vconcat[1]",
+    "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "Queue wait distributions for COMPLETED jobs: lowest vs highest CPU-efficiency quartile",
+    "units": [
+     {
+      "data": "data-e1deb08f4277d6a70fbf8f765dff0896",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "group",
+        "title": "CPU efficiency group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "group",
+         "type": "nominal"
+        },
+        {
+         "field": "queue_wait_sec",
+         "format": ",.0f",
+         "type": "quantitative"
+        },
+        {
+         "field": "ecdf",
+         "format": ".3f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "queue_wait_sec",
+        "title": "Queue wait (seconds, log scale)",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "ecdf",
+        "title": "Empirical CDF",
+        "type": "quantitative"
+       }
+      },
+      "mark": "line",
+      "n_rows": 800,
+      "path": "$.vconcat[0].layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-191046a271ace476ef635b22339c56a4",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "group",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "group",
+         "type": "nominal"
+        },
+        {
+         "field": "queue_wait_sec",
+         "format": ",.0f",
+         "title": "median wait (s)",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "queue_wait_sec",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 2,
+      "path": "$.vconcat[0].layer[1]",
+      "role": "reference-series"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "T",
+    "role_reason": "text marks only",
+    "title": "",
+    "units": [
+     {
+      "data": "data-6144786f8dad2194272bdcd17cda9983",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "t",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.vconcat[1]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-191046a271ace476ef635b22339c56a4": "data-191046a271ace476ef635b22339c56a4",
+  "data-6144786f8dad2194272bdcd17cda9983": "data-6144786f8dad2194272bdcd17cda9983",
+  "data-e1deb08f4277d6a70fbf8f765dff0896": "data-e1deb08f4277d6a70fbf8f765dff0896"
+ },
+ "tables": {
+  "data-191046a271ace476ef635b22339c56a4": {
+   "columns": {
+    "group": "str",
+    "queue_wait_sec": "number"
+   },
+   "n_rows": 2
+  },
+  "data-6144786f8dad2194272bdcd17cda9983": {
+   "columns": {
+    "t": "str"
+   },
+   "n_rows": 1
+  },
+  "data-e1deb08f4277d6a70fbf8f765dff0896": {
+   "columns": {
+    "ecdf": "number",
+    "group": "str",
+    "queue_wait_sec": "number"
+   },
+   "n_rows": 800
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": 2.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": 946.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": 311.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": 450.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": -223.72
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": 0.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": 0.01
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": 0.8
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": 687.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": 19.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": 607.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[1]",
+   "text": "Mann-Whitney (rank) test: U = 2,946,311,450   z = -223.72   p = 0   ->   REJECT H0 at alpha = 0.01    |    P(wait_low > wait_high) = 0.800    |    medians: 687,000,000,000s vs 19,607,500,000,000s",
+   "value": 500.0
+  }
+ ],
+ "traced": true
+}

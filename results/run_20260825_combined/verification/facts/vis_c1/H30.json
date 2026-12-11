@@ -1,0 +1,1316 @@
+{
+ "calls": [
+  {
+   "args": [
+    "?"
+   ],
+   "columns": null,
+   "family": null,
+   "formula": null,
+   "groups": null,
+   "interval": false,
+   "kind": "model",
+   "kwargs": null,
+   "line": 31,
+   "module": "statsmodels.stats.contingency_tables",
+   "name": "Table",
+   "outputs": null
+  },
+  {
+   "args": [],
+   "columns": [],
+   "family": "chi_square_gof",
+   "formula": null,
+   "groups": [],
+   "interval": false,
+   "kind": "test",
+   "kwargs": null,
+   "line": 31,
+   "module": "statsmodels",
+   "name": "Table.test_nominal_association",
+   "outputs": {
+    "pvalue": 0.0,
+    "statistic": 2392.7948344490287
+   }
+  }
+ ],
+ "code_literals": [
+  -480.0,
+  -200.0,
+  -30.0,
+  -12.0,
+  -10.0,
+  -9.0,
+  -5.0,
+  -4.0,
+  -3.0,
+  -1.0,
+  -0.6,
+  -0.01,
+  0.0,
+  0.01,
+  0.6,
+  1.0,
+  3.0,
+  4.0,
+  5.0,
+  9.0,
+  10.0,
+  12.0,
+  30.0,
+  200.0,
+  480.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(?)@L58": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 58,
+    "n": 1
+   },
+   "computed:1:test:pvalue(?)@LNone": {
+    "agg": "pvalue",
+    "columns": [],
+    "describe": "pvalue(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": null,
+    "n": 1
+   },
+   "computed:2:test:statistic(?)@LNone": {
+    "agg": "statistic",
+    "columns": [],
+    "describe": "statistic(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": null,
+    "n": 1
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "5b78e6e6a50f2088c02cbe092c1887ff3478f67769e4170bee48dbc5d4b86fa9",
+  "spec": "d485487cd4160b1ca6674992ee380d23630389e104435db07049740c134dfaf9",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H30",
+ "legacy": {
+  "datasets": {
+   "data-d5ae6f9d55247834399d1e9cee2ff5ed": {
+    "chart_line": 110,
+    "columns": {
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-d66feb9f0911e2563fd49148da604457": {
+    "chart_line": 61,
+    "columns": {
+     "expected_share": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "expected_share"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "month": {
+      "coverage": 0.5,
+      "group_keys": [],
+      "line": 58,
+      "lineage": {
+       "agg": "COUNT",
+       "arithmetic": "-12",
+       "columns": [],
+       "describe": "COUNT(?)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     },
+     "n_jobs": {
+      "coverage": 0.071,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "pvalue",
+       "columns": [],
+       "describe": "pvalue(?)",
+       "detail": {
+        "test": "Table.test_nominal_association"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "observed_share": {
+      "coverage": 0.071,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "pvalue",
+       "columns": [],
+       "describe": "pvalue(?)",
+       "detail": {
+        "test": "Table.test_nominal_association"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "overall_share": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "overall_share"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "state_simple": {
+      "coverage": 1.0,
+      "line": 61,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "state_simple",
+       "filters": [],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "std_residual": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "std_residual"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 14
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "month",
+    "kind": "derive_column",
+    "line": 19,
+    "lineage": "?"
+   },
+   {
+    "column": "state_simple",
+    "kind": "derive_column",
+    "line": 21,
+    "lineage": "?"
+   },
+   {
+    "column": "month",
+    "kind": "derive_column",
+    "line": 24,
+    "lineage": "?"
+   },
+   {
+    "columns": [
+     "state_simple"
+    ],
+    "index": [
+     "month"
+    ],
+    "kind": "crosstab",
+    "line": 27
+   },
+   {
+    "kind": "filter",
+    "line": 28,
+    "pred": "None > 0"
+   },
+   {
+    "arg_columns": [
+     []
+    ],
+    "args": [
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 31,
+    "module": "statsmodels.stats.contingency_tables",
+    "name": "Table",
+    "variables": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "line": 31,
+    "module": "statsmodels",
+    "name": "Table.test_nominal_association",
+    "outputs": {
+     "pvalue": 0.0,
+     "statistic": 2392.7948344490287
+    }
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-d66feb9f0911e2563fd49148da604457",
+    "field": "observed_share",
+    "lineage": {
+     "coverage": 0.071,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "pvalue",
+      "columns": [],
+      "describe": "pvalue(?)",
+      "detail": {
+       "test": "Table.test_nominal_association"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.vconcat[2].layer[0]",
+    "view": 2
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-d66feb9f0911e2563fd49148da604457",
+    "field": "overall_share",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "overall_share"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "reference-series",
+    "unit": "$.vconcat[2].layer[1]",
+    "view": 2
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.25,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "--- Robustly obtain month and state_simple columns -------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 26,
+     "tests": [],
+     "text": "--- Contingency table: month x state_simple --------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 30,
+     "tests": [
+      "chi-square"
+     ],
+     "text": "--- Chi-square test of independence (statsmodels) --------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 39,
+     "tests": [],
+     "text": "--- Long form for plotting -------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 60,
+     "tests": [],
+     "text": "--- Panel 1: standardized residual heatmap ---------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 84,
+     "tests": [],
+     "text": "--- Panel 2: observed monthly state composition vs overall baseline --------"
+    },
+    {
+     "leaked": false,
+     "line": 103,
+     "tests": [],
+     "text": "--- Panel 3: test verdict --------------------------------------------------"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 30,
+     "tests": [
+      "chi-square"
+     ],
+     "text": "--- Chi-square test of independence (statsmodels) --------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 65,
+     "tests": [
+      "pearson"
+     ],
+     "text": "Std. Pearson residual"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "arg_columns": [
+     []
+    ],
+    "args": [
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 31,
+    "module": "statsmodels.stats.contingency_tables",
+    "name": "Table",
+    "variables": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "line": 31,
+    "module": "statsmodels",
+    "name": "Table.test_nominal_association",
+    "outputs": {
+     "pvalue": 0.0,
+     "statistic": 2392.7948344490287
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Is job-state composition independent of submission month?"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[0]",
+     "text": "Deviation from independence: month x state_simple"
+    },
+    {
+     "source": "color.title@$.vconcat[1].layer[0]",
+     "text": "Std. Pearson residual"
+    },
+    {
+     "source": "x.title@$.vconcat[1].layer[0]",
+     "text": "Month (submission)"
+    },
+    {
+     "source": "y.title@$.vconcat[1].layer[0]",
+     "text": "Job state"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[0].encoding.tooltip[3]",
+     "text": "observed share"
+    },
+    {
+     "source": "title@$.vconcat[1].layer[0].encoding.tooltip[4]",
+     "text": "expected share"
+    },
+    {
+     "source": "title@$.vconcat[2].layer[0]",
+     "text": "Observed state mix by month (dashed = pooled expectation)"
+    },
+    {
+     "source": "y.title@$.vconcat[2].layer[0]",
+     "text": "Share of jobs within month"
+    },
+    {
+     "source": "text-mark@$.vconcat[0]",
+     "text": "Chi-square test of independence (month x state_simple):  chi2 = 2,392.8,  df = 6,  p = 0   |   H: p < 0.01 -> SUPPORTED"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "1.9814781066745955"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "-2.894254839243243"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "0.3500919453359185"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "2.1243629501026007"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "0.044144493664161025"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "0.04175758468785509"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "0.4170459876153343"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "-23.351193812548264"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "34.10802545151419"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "-4.125740698427872"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "-25.03505378583005"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "-0.5202311465548499"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "-0.4921020575021319"
+    },
+    {
+     "source": "text-mark@$.vconcat[1].layer[1]",
+     "text": "-4.914776324172889"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$.vconcat[0]",
+     "role": "T",
+     "role_reason": "text marks only",
+     "title": "",
+     "units": [
+      {
+       "data": "data-d5ae6f9d55247834399d1e9cee2ff5ed",
+       "datum": {
+        "x": 0,
+        "y": 10
+       },
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {},
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.vconcat[0]",
+       "role": "text"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 1,
+     "path": "$.vconcat[1]",
+     "role": "D",
+     "role_reason": "diagnostic title or fields",
+     "title": "",
+     "units": [
+      {
+       "data": "data-d66feb9f0911e2563fd49148da604457",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "std_residual",
+         "title": "Std. Pearson residual",
+         "type": "quantitative"
+        },
+        "tooltip": [
+         {
+          "field": "month",
+          "type": "ordinal"
+         },
+         {
+          "field": "state_simple",
+          "type": "nominal"
+         },
+         {
+          "field": "n_jobs",
+          "format": ",",
+          "type": "quantitative"
+         },
+         {
+          "field": "observed_share",
+          "format": ".3f",
+          "title": "observed share",
+          "type": "quantitative"
+         },
+         {
+          "field": "expected_share",
+          "format": ".3f",
+          "title": "expected share",
+          "type": "quantitative"
+         },
+         {
+          "field": "std_residual",
+          "format": ".2f",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "month",
+         "title": "Month (submission)",
+         "type": "ordinal"
+        },
+        "y": {
+         "field": "state_simple",
+         "title": "Job state",
+         "type": "nominal"
+        }
+       },
+       "mark": "rect",
+       "n_rows": 14,
+       "path": "$.vconcat[1].layer[0]",
+       "role": "distribution"
+      },
+      {
+       "data": "data-d66feb9f0911e2563fd49148da604457",
+       "datum": {
+        "color": "black"
+       },
+       "encoding": {
+        "color": {},
+        "text": {
+         "field": "std_residual",
+         "type": "quantitative"
+        },
+        "x": {
+         "field": "month",
+         "type": "ordinal"
+        },
+        "y": {
+         "field": "state_simple",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 14,
+       "path": "$.vconcat[1].layer[1]",
+       "role": "text"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 2,
+     "path": "$.vconcat[2]",
+     "role": "C",
+     "role_reason": "context",
+     "title": "",
+     "units": [
+      {
+       "data": "data-d66feb9f0911e2563fd49148da604457",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "state_simple",
+         "title": "Job state",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "month",
+          "type": "ordinal"
+         },
+         {
+          "field": "state_simple",
+          "type": "nominal"
+         },
+         {
+          "field": "observed_share",
+          "format": ".3f",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_jobs",
+          "format": ",",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "month",
+         "title": "Month (submission)",
+         "type": "ordinal"
+        },
+        "y": {
+         "field": "observed_share",
+         "title": "Share of jobs within month",
+         "type": "quantitative"
+        }
+       },
+       "mark": "line",
+       "n_rows": 14,
+       "path": "$.vconcat[2].layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-d66feb9f0911e2563fd49148da604457",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "state_simple",
+         "type": "nominal"
+        },
+        "y": {
+         "field": "overall_share",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 14,
+       "path": "$.vconcat[2].layer[1]",
+       "role": "reference-series"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "const:datum": {
+   "status": "literal",
+   "values": [
+    [
+     10.0,
+     "literal"
+    ]
+   ]
+  },
+  "data:data-d66feb9f0911e2563fd49148da604457:expected_share": {
+   "status": "unknown"
+  },
+  "data:data-d66feb9f0911e2563fd49148da604457:month": {
+   "status": "computed"
+  },
+  "data:data-d66feb9f0911e2563fd49148da604457:n_jobs": {
+   "status": "computed"
+  },
+  "data:data-d66feb9f0911e2563fd49148da604457:observed_share": {
+   "status": "computed"
+  },
+  "data:data-d66feb9f0911e2563fd49148da604457:overall_share": {
+   "status": "unknown"
+  },
+  "data:data-d66feb9f0911e2563fd49148da604457:std_residual": {
+   "status": "unknown"
+  },
+  "text:data-d5ae6f9d55247834399d1e9cee2ff5ed:label": {
+   "status": "unknown",
+   "values": [
+    [
+     392.8,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "const:datum": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-d66feb9f0911e2563fd49148da604457:expected_share": {
+   "kind": "exact",
+   "n": 14
+  },
+  "data:data-d66feb9f0911e2563fd49148da604457:month": {
+   "kind": "exact",
+   "n": 14
+  },
+  "data:data-d66feb9f0911e2563fd49148da604457:n_jobs": {
+   "kind": "exact",
+   "n": 13
+  },
+  "data:data-d66feb9f0911e2563fd49148da604457:observed_share": {
+   "kind": "exact",
+   "n": 13
+  },
+  "data:data-d66feb9f0911e2563fd49148da604457:overall_share": {
+   "kind": "exact",
+   "n": 14
+  },
+  "data:data-d66feb9f0911e2563fd49148da604457:std_residual": {
+   "kind": "exact",
+   "n": 14
+  },
+  "text:data-d5ae6f9d55247834399d1e9cee2ff5ed:label": {
+   "kind": "rounded",
+   "n": 1
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Is job-state composition independent of submission month?"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0]",
+    "text": "Deviation from independence: month x state_simple"
+   },
+   {
+    "source": "color.title@$.vconcat[1].layer[0]",
+    "text": "Std. Pearson residual"
+   },
+   {
+    "source": "x.title@$.vconcat[1].layer[0]",
+    "text": "Month (submission)"
+   },
+   {
+    "source": "y.title@$.vconcat[1].layer[0]",
+    "text": "Job state"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0].encoding.tooltip[3]",
+    "text": "observed share"
+   },
+   {
+    "source": "title@$.vconcat[1].layer[0].encoding.tooltip[4]",
+    "text": "expected share"
+   },
+   {
+    "source": "title@$.vconcat[2].layer[0]",
+    "text": "Observed state mix by month (dashed = pooled expectation)"
+   },
+   {
+    "source": "y.title@$.vconcat[2].layer[0]",
+    "text": "Share of jobs within month"
+   },
+   {
+    "source": "text-mark@$.vconcat[0]",
+    "text": "Chi-square test of independence (month x state_simple):  chi2 = 2,392.8,  df = 6,  p = 0   |   H: p < 0.01 -> SUPPORTED"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "1.9814781066745955"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "-2.894254839243243"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "0.3500919453359185"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "2.1243629501026007"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "0.044144493664161025"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "0.04175758468785509"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "0.4170459876153343"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "-23.351193812548264"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "34.10802545151419"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "-4.125740698427872"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "-25.03505378583005"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "-0.5202311465548499"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "-0.4921020575021319"
+   },
+   {
+    "source": "text-mark@$.vconcat[1].layer[1]",
+    "text": "-4.914776324172889"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$.vconcat[0]",
+    "role": "T",
+    "role_reason": "text marks only",
+    "title": "",
+    "units": [
+     {
+      "data": "data-d5ae6f9d55247834399d1e9cee2ff5ed",
+      "datum": {
+       "x": 0,
+       "y": 10
+      },
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.vconcat[0]",
+      "role": "text"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 1,
+    "path": "$.vconcat[1]",
+    "role": "D",
+    "role_reason": "diagnostic title or fields",
+    "title": "",
+    "units": [
+     {
+      "data": "data-d66feb9f0911e2563fd49148da604457",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "std_residual",
+        "title": "Std. Pearson residual",
+        "type": "quantitative"
+       },
+       "tooltip": [
+        {
+         "field": "month",
+         "type": "ordinal"
+        },
+        {
+         "field": "state_simple",
+         "type": "nominal"
+        },
+        {
+         "field": "n_jobs",
+         "format": ",",
+         "type": "quantitative"
+        },
+        {
+         "field": "observed_share",
+         "format": ".3f",
+         "title": "observed share",
+         "type": "quantitative"
+        },
+        {
+         "field": "expected_share",
+         "format": ".3f",
+         "title": "expected share",
+         "type": "quantitative"
+        },
+        {
+         "field": "std_residual",
+         "format": ".2f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "month",
+        "title": "Month (submission)",
+        "type": "ordinal"
+       },
+       "y": {
+        "field": "state_simple",
+        "title": "Job state",
+        "type": "nominal"
+       }
+      },
+      "mark": "rect",
+      "n_rows": 14,
+      "path": "$.vconcat[1].layer[0]",
+      "role": "distribution"
+     },
+     {
+      "data": "data-d66feb9f0911e2563fd49148da604457",
+      "datum": {
+       "color": "black"
+      },
+      "encoding": {
+       "color": {},
+       "text": {
+        "field": "std_residual",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "month",
+        "type": "ordinal"
+       },
+       "y": {
+        "field": "state_simple",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 14,
+      "path": "$.vconcat[1].layer[1]",
+      "role": "text"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 2,
+    "path": "$.vconcat[2]",
+    "role": "C",
+    "role_reason": "context",
+    "title": "",
+    "units": [
+     {
+      "data": "data-d66feb9f0911e2563fd49148da604457",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "state_simple",
+        "title": "Job state",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "month",
+         "type": "ordinal"
+        },
+        {
+         "field": "state_simple",
+         "type": "nominal"
+        },
+        {
+         "field": "observed_share",
+         "format": ".3f",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_jobs",
+         "format": ",",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "month",
+        "title": "Month (submission)",
+        "type": "ordinal"
+       },
+       "y": {
+        "field": "observed_share",
+        "title": "Share of jobs within month",
+        "type": "quantitative"
+       }
+      },
+      "mark": "line",
+      "n_rows": 14,
+      "path": "$.vconcat[2].layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-d66feb9f0911e2563fd49148da604457",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "state_simple",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "overall_share",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 14,
+      "path": "$.vconcat[2].layer[1]",
+      "role": "reference-series"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-d5ae6f9d55247834399d1e9cee2ff5ed": "data-d5ae6f9d55247834399d1e9cee2ff5ed",
+  "data-d66feb9f0911e2563fd49148da604457": "data-d66feb9f0911e2563fd49148da604457"
+ },
+ "tables": {
+  "data-d5ae6f9d55247834399d1e9cee2ff5ed": {
+   "columns": {
+    "label": "str"
+   },
+   "n_rows": 1
+  },
+  "data-d66feb9f0911e2563fd49148da604457": {
+   "columns": {
+    "expected_share": "number",
+    "month": "number",
+    "n_jobs": "number",
+    "observed_share": "number",
+    "overall_share": "number",
+    "state_simple": "str",
+    "std_residual": "number"
+   },
+   "n_rows": 14
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[0]",
+   "text": "Chi-square test of independence (month x state_simple):  chi2 = 2,392.8,  df = 6,  p = 0   |   H: p < 0.01 -> SUPPORTED",
+   "value": 2.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.vconcat[0]",
+   "text": "Chi-square test of independence (month x state_simple):  chi2 = 2,392.8,  df = 6,  p = 0   |   H: p < 0.01 -> SUPPORTED",
+   "value": 392.8
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[0]",
+   "text": "Chi-square test of independence (month x state_simple):  chi2 = 2,392.8,  df = 6,  p = 0   |   H: p < 0.01 -> SUPPORTED",
+   "value": 6.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.vconcat[0]",
+   "text": "Chi-square test of independence (month x state_simple):  chi2 = 2,392.8,  df = 6,  p = 0   |   H: p < 0.01 -> SUPPORTED",
+   "value": 0.0
+  },
+  {
+   "decimals": 2,
+   "source": "text-mark@$.vconcat[0]",
+   "text": "Chi-square test of independence (month x state_simple):  chi2 = 2,392.8,  df = 6,  p = 0   |   H: p < 0.01 -> SUPPORTED",
+   "value": 0.01
+  },
+  {
+   "decimals": 16,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "1.9814781066745955",
+   "value": 1.9814781066745955
+  },
+  {
+   "decimals": 15,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "-2.894254839243243",
+   "value": -2.894254839243243
+  },
+  {
+   "decimals": 16,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "0.3500919453359185",
+   "value": 0.3500919453359185
+  },
+  {
+   "decimals": 16,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "2.1243629501026007",
+   "value": 2.1243629501026007
+  },
+  {
+   "decimals": 18,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "0.044144493664161025",
+   "value": 0.044144493664161025
+  },
+  {
+   "decimals": 17,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "0.04175758468785509",
+   "value": 0.04175758468785509
+  },
+  {
+   "decimals": 16,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "0.4170459876153343",
+   "value": 0.4170459876153343
+  },
+  {
+   "decimals": 15,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "-23.351193812548264",
+   "value": -23.351193812548264
+  },
+  {
+   "decimals": 14,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "34.10802545151419",
+   "value": 34.10802545151419
+  },
+  {
+   "decimals": 15,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "-4.125740698427872",
+   "value": -4.125740698427872
+  },
+  {
+   "decimals": 14,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "-25.03505378583005",
+   "value": -25.03505378583005
+  },
+  {
+   "decimals": 16,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "-0.5202311465548499",
+   "value": -0.5202311465548499
+  },
+  {
+   "decimals": 16,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "-0.4921020575021319",
+   "value": -0.4921020575021319
+  },
+  {
+   "decimals": 15,
+   "source": "text-mark@$.vconcat[1].layer[1]",
+   "text": "-4.914776324172889",
+   "value": -4.914776324172889
+  }
+ ],
+ "traced": true
+}

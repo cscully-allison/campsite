@@ -1,0 +1,2635 @@
+{
+ "calls": [],
+ "code_literals": [
+  -200000.0,
+  -340.0,
+  -320.0,
+  -300.0,
+  -20.0,
+  -13.0,
+  -12.0,
+  -10.0,
+  -8.0,
+  -5.0,
+  -2.0,
+  -1.0,
+  -0.5,
+  -1e-06,
+  -1e-07,
+  -1e-10,
+  0.0,
+  1e-10,
+  1e-07,
+  1e-06,
+  0.5,
+  1.0,
+  2.0,
+  5.0,
+  8.0,
+  10.0,
+  12.0,
+  13.0,
+  20.0,
+  300.0,
+  320.0,
+  340.0,
+  200000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(?)@L15": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 15,
+    "n": 1
+   },
+   "computed:1:aggregate:COUNT(?)@L16": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 16,
+    "n": 1
+   },
+   "computed:2:aggregate:SUM(?)@L31": {
+    "agg": "SUM",
+    "columns": [],
+    "describe": "SUM(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 31,
+    "n": 221
+   }
+  },
+  "sampled": true,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "GPU Node",
+  "sample": 5000000
+ },
+ "hashes": {
+  "dataset": "953ca41667e4f25928d26d9105d0a3fa96b4aaca8c3d5055ae22d9cad37bc427",
+  "dataset_rows": 158246524,
+  "script": "8e6cb45672b47d99b11d07dee9e3c3dfb8ab47aff9d46d250164265ab10bf03c",
+  "spec": "5cb56cb3fab06c699e886c6a8520e372f6c86ef3acbac7cd412ddb956b054a6c",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H36",
+ "legacy": {
+  "datasets": {
+   "data-00ce4e0cf267b2b3b16488b6c7eaf490": {
+    "chart_line": 107,
+    "columns": {
+     "BIC": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "BIC"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "BIC_label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "MAP(?)",
+       "detail": {
+        "name": "BIC"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "MAP"
+       ]
+      },
+      "method": "derived"
+     },
+     "LogLikelihood": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "LogLikelihood"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "Model": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "Model"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "n_parameters": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "n_parameters"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "n_samples": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [200000.0]",
+       "kind": "literal",
+       "values": [
+        200000.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 2
+   },
+   "data-d2d5826e306a39d1b3667b31722789a6": {
+    "chart_line": 127,
+    "columns": {
+     "txt": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "txt"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "kind": "random",
+    "line": 16,
+    "of": null,
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "random",
+    "line": 52,
+    "of": null,
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "random",
+    "line": 52,
+    "of": null,
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "random",
+    "line": 52,
+    "of": null,
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "random",
+    "line": 52,
+    "of": null,
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "random",
+    "line": 52,
+    "of": null,
+    "op": "choice"
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "kind": "aggregate_array",
+    "line": 32,
+    "of": "?",
+    "op": "SUM",
+    "resampled": false
+   },
+   {
+    "column": "BIC_label",
+    "kind": "derive_column",
+    "line": 101,
+    "lineage": "MAP(?)"
+   },
+   {
+    "column": "n_samples",
+    "kind": "derive_column",
+    "line": 102,
+    "lineage": "?"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-00ce4e0cf267b2b3b16488b6c7eaf490",
+    "field": "BIC",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "BIC"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "estimate",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-00ce4e0cf267b2b3b16488b6c7eaf490",
+    "field": "BIC",
+    "lineage": {
+     "coverage": 0.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "?",
+      "detail": {
+       "name": "BIC"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "derived",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "derived"
+    },
+    "role": "text",
+    "unit": "$.layer[1]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": true,
+  "seconds": 1.6,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 6,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 7,
+     "tests": [],
+     "text": "Data prep: standardized 3-D feature space"
+    },
+    {
+     "leaked": false,
+     "line": 8,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 12,
+     "tests": [],
+     "text": "subsample for tractable EM on a very large table (deterministic)"
+    },
+    {
+     "leaked": false,
+     "line": 20,
+     "tests": [],
+     "text": "standardize"
+    },
+    {
+     "leaked": false,
+     "line": 24,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 25,
+     "tests": [],
+     "text": "Log-likelihoods"
+    },
+    {
+     "leaked": false,
+     "line": 26,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 39,
+     "tests": [],
+     "text": "--- 1-component model (closed form MLE) ---"
+    },
+    {
+     "leaked": false,
+     "line": 43,
+     "tests": [],
+     "text": "mean + full covariance"
+    },
+    {
+     "leaked": false,
+     "line": 47,
+     "tests": [
+      "mixture"
+     ],
+     "text": "--- 2-component Gaussian mixture via EM (full covariances) ---"
+    },
+    {
+     "leaked": false,
+     "line": 51,
+     "tests": [],
+     "text": "k-means-ish init: random distinct points as means"
+    },
+    {
+     "leaked": false,
+     "line": 57,
+     "tests": [],
+     "text": "E-step"
+    },
+    {
+     "leaked": false,
+     "line": 64,
+     "tests": [],
+     "text": "M-step"
+    },
+    {
+     "leaked": false,
+     "line": 78,
+     "tests": [],
+     "text": "multiple restarts, keep best log-likelihood"
+    },
+    {
+     "leaked": false,
+     "line": 86,
+     "tests": [],
+     "text": "means + covs + 1 free weight"
+    },
+    {
+     "leaked": false,
+     "line": 89,
+     "tests": [],
+     "text": "positive => 2-comp better"
+    },
+    {
+     "leaked": false,
+     "line": 92,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 93,
+     "tests": [],
+     "text": "Chart data"
+    },
+    {
+     "leaked": false,
+     "line": 94,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 47,
+     "tests": [
+      "mixture"
+     ],
+     "text": "--- 2-component Gaussian mixture via EM (full covariances) ---"
+    },
+    {
+     "leaked": false,
+     "line": 96,
+     "tests": [
+      "mixture"
+     ],
+     "text": "2-component Gaussian mixture"
+    },
+    {
+     "leaked": false,
+     "line": 97,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC"
+    },
+    {
+     "leaked": false,
+     "line": 101,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC"
+    },
+    {
+     "leaked": false,
+     "line": 110,
+     "tests": [
+      "mixture"
+     ],
+     "text": "2-component Gaussian mixture"
+    },
+    {
+     "leaked": false,
+     "line": 112,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC:Q"
+    },
+    {
+     "leaked": false,
+     "line": 112,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC (lower is better)"
+    },
+    {
+     "leaked": false,
+     "line": 116,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC:Q"
+    },
+    {
+     "leaked": false,
+     "line": 122,
+     "tests": [
+      "mixture"
+     ],
+     "text": "2-component Gaussian mixture"
+    },
+    {
+     "leaked": false,
+     "line": 123,
+     "tests": [
+      "bic"
+     ],
+     "text": "BIC:Q"
+    },
+    {
+     "leaked": false,
+     "line": 136,
+     "tests": [
+      "mixture"
+     ],
+     "text": "Two-component Gaussian mixture vs. single Gaussian on standardized "
+    }
+   ]
+  },
+  "tests": [],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Two-component Gaussian mixture vs. single Gaussian on standardized GPU utilization, power, and temperature"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "BIC (lower is better)"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "1,186,802"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "-705,502"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "ΔBIC (1-comp − 2-comp) = 1,892,304  →  SUPPORTED (threshold ≥ 10);  n = 200,000"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "fallback: last data view",
+     "title": "Two-component Gaussian mixture vs. single Gaussian on standardized GPU utilization, power, and temperature",
+     "units": [
+      {
+       "data": "data-00ce4e0cf267b2b3b16488b6c7eaf490",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "Model",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "Model",
+          "type": "nominal"
+         },
+         {
+          "field": "BIC",
+          "format": ",.1f",
+          "type": "quantitative"
+         },
+         {
+          "field": "LogLikelihood",
+          "format": ",.1f",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_parameters",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_samples",
+          "format": ",",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "Model",
+         "title": null,
+         "type": "nominal"
+        },
+        "y": {
+         "field": "BIC",
+         "title": "BIC (lower is better)",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 2,
+       "path": "$.layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-00ce4e0cf267b2b3b16488b6c7eaf490",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "BIC_label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "Model",
+         "type": "nominal"
+        },
+        "y": {
+         "field": "BIC",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 2,
+       "path": "$.layer[1]",
+       "role": "text"
+      },
+      {
+       "data": "data-d2d5826e306a39d1b3667b31722789a6",
+       "datum": {
+        "x": 5,
+        "y": -10
+       },
+       "encoding": {
+        "text": {
+         "field": "txt",
+         "type": "nominal"
+        },
+        "x": {},
+        "y": {}
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[2]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "const:datum": {
+   "status": "literal",
+   "values": [
+    [
+     -10.0,
+     "literal"
+    ],
+    [
+     5.0,
+     "literal"
+    ]
+   ]
+  },
+  "data:data-1bcdd0425dded9e567082c116a00b1c4:BIC": {
+   "status": "unknown"
+  },
+  "data:data-1bcdd0425dded9e567082c116a00b1c4:LogLikelihood": {
+   "status": "unknown"
+  },
+  "data:data-1bcdd0425dded9e567082c116a00b1c4:n_parameters": {
+   "status": "unknown"
+  },
+  "data:data-1bcdd0425dded9e567082c116a00b1c4:n_samples": {
+   "status": "literal"
+  },
+  "text:data-1bcdd0425dded9e567082c116a00b1c4:BIC_label": {
+   "status": "unknown",
+   "values": [
+    [
+     -705.0,
+     "computed"
+    ],
+    [
+     184.0,
+     "unknown"
+    ],
+    [
+     274.0,
+     "unknown"
+    ],
+    [
+     781.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:data-6c1a20659ba663ea546b0cf81c29531b:txt": {
+   "status": "unknown",
+   "values": [
+    [
+     10.0,
+     "literal"
+    ],
+    [
+     55.0,
+     "unknown"
+    ],
+    [
+     200.0,
+     "unknown"
+    ],
+    [
+     890.0,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "const:datum": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-1bcdd0425dded9e567082c116a00b1c4:BIC": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-1bcdd0425dded9e567082c116a00b1c4:LogLikelihood": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-1bcdd0425dded9e567082c116a00b1c4:n_parameters": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-1bcdd0425dded9e567082c116a00b1c4:n_samples": {
+   "kind": "exact",
+   "n": 2
+  },
+  "text:data-1bcdd0425dded9e567082c116a00b1c4:BIC_label": {
+   "kind": "rounded",
+   "n": 4
+  },
+  "text:data-6c1a20659ba663ea546b0cf81c29531b:txt": {
+   "kind": "rounded",
+   "n": 4
+  }
+ },
+ "reproducibility": {
+  "detail": "traced on a row sample; not comparable to the stored spec",
+  "status": "sampled"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Two-component Gaussian mixture vs. single Gaussian on standardized GPU utilization, power, and temperature"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "BIC (lower is better)"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "1,184,274"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "-705,781"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "ΔBIC (1-comp − 2-comp) = 1,890,055  →  SUPPORTED (threshold ≥ 10);  n = 200,000"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Two-component Gaussian mixture vs. single Gaussian on standardized GPU utilization, power, and temperature",
+    "units": [
+     {
+      "data": "data-1bcdd0425dded9e567082c116a00b1c4",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Model",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Model",
+         "type": "nominal"
+        },
+        {
+         "field": "BIC",
+         "format": ",.1f",
+         "type": "quantitative"
+        },
+        {
+         "field": "LogLikelihood",
+         "format": ",.1f",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_parameters",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_samples",
+         "format": ",",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "Model",
+        "title": null,
+        "type": "nominal"
+       },
+       "y": {
+        "field": "BIC",
+        "title": "BIC (lower is better)",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 2,
+      "path": "$.layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-1bcdd0425dded9e567082c116a00b1c4",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "BIC_label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "Model",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "BIC",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 2,
+      "path": "$.layer[1]",
+      "role": "text"
+     },
+     {
+      "data": "data-6c1a20659ba663ea546b0cf81c29531b",
+      "datum": {
+       "x": 5,
+       "y": -10
+      },
+      "encoding": {
+       "text": {
+        "field": "txt",
+        "type": "nominal"
+       },
+       "x": {},
+       "y": {}
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[2]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-00ce4e0cf267b2b3b16488b6c7eaf490": "data-1bcdd0425dded9e567082c116a00b1c4",
+  "data-d2d5826e306a39d1b3667b31722789a6": "data-6c1a20659ba663ea546b0cf81c29531b"
+ },
+ "tables": {
+  "data-1bcdd0425dded9e567082c116a00b1c4": {
+   "columns": {
+    "BIC": "number",
+    "BIC_label": "str",
+    "LogLikelihood": "number",
+    "Model": "str",
+    "n_parameters": "number",
+    "n_samples": "number"
+   },
+   "n_rows": 2
+  },
+  "data-6c1a20659ba663ea546b0cf81c29531b": {
+   "columns": {
+    "txt": "str"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[1]",
+   "text": "1,186,802",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[1]",
+   "text": "1,186,802",
+   "value": 186.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[1]",
+   "text": "1,186,802",
+   "value": 802.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[1]",
+   "text": "-705,502",
+   "value": -705.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[1]",
+   "text": "-705,502",
+   "value": 502.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "ΔBIC (1-comp − 2-comp) = 1,892,304  →  SUPPORTED (threshold ≥ 10);  n = 200,000",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "ΔBIC (1-comp − 2-comp) = 1,892,304  →  SUPPORTED (threshold ≥ 10);  n = 200,000",
+   "value": 2.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "ΔBIC (1-comp − 2-comp) = 1,892,304  →  SUPPORTED (threshold ≥ 10);  n = 200,000",
+   "value": 892.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "ΔBIC (1-comp − 2-comp) = 1,892,304  →  SUPPORTED (threshold ≥ 10);  n = 200,000",
+   "value": 304.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "ΔBIC (1-comp − 2-comp) = 1,892,304  →  SUPPORTED (threshold ≥ 10);  n = 200,000",
+   "value": 10.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "ΔBIC (1-comp − 2-comp) = 1,892,304  →  SUPPORTED (threshold ≥ 10);  n = 200,000",
+   "value": 200.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "ΔBIC (1-comp − 2-comp) = 1,892,304  →  SUPPORTED (threshold ≥ 10);  n = 200,000",
+   "value": 0.0
+  }
+ ],
+ "traced": true
+}

@@ -1,0 +1,934 @@
+{
+ "calls": [
+  {
+   "args": [
+    "?"
+   ],
+   "columns": null,
+   "family": null,
+   "formula": null,
+   "groups": null,
+   "interval": false,
+   "kind": "model",
+   "kwargs": null,
+   "line": 30,
+   "module": "statsmodels.stats.contingency_tables",
+   "name": "Table",
+   "outputs": null
+  },
+  {
+   "args": [],
+   "columns": [],
+   "family": "chi_square_gof",
+   "formula": null,
+   "groups": [],
+   "interval": false,
+   "kind": "test",
+   "kwargs": null,
+   "line": 31,
+   "module": "statsmodels",
+   "name": "Table.test_nominal_association",
+   "outputs": {
+    "pvalue": 0.0,
+    "statistic": 2392.7948344490287
+   }
+  }
+ ],
+ "code_literals": [
+  -520.0,
+  -240.0,
+  -9.0,
+  -1.0,
+  -0.55,
+  -0.01,
+  0.0,
+  0.01,
+  0.55,
+  1.0,
+  9.0,
+  240.0,
+  520.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:test:pvalue(?)@LNone": {
+    "agg": "pvalue",
+    "columns": [],
+    "describe": "pvalue(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": null,
+    "n": 1
+   },
+   "computed:1:test:statistic(?)@LNone": {
+    "agg": "statistic",
+    "columns": [],
+    "describe": "statistic(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": null,
+    "n": 1
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "93ed1f6ed333360f38d29c5f02774e458169e5fac4b55d17419f33113c5b2ea6",
+  "spec": "53764d8bfe1bcd3528d76db532f2a7946dba3f0c4cea2893d7e3a10c0f4163b1",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H30",
+ "legacy": {
+  "datasets": {
+   "data-8686ed40a0977797d8b6d0b9878503f0": {
+    "chart_line": 59,
+    "columns": {
+     "expected": {
+      "coverage": 0.0,
+      "line": 51,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "line": 51,
+        "name": "expected"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "month": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "month"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "observed": {
+      "coverage": 0.071,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "pvalue",
+       "columns": [],
+       "describe": "pvalue(?)",
+       "detail": {
+        "test": "Table.test_nominal_association"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "state_simple": {
+      "coverage": 1.0,
+      "line": 59,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "state_simple",
+       "filters": [],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "std_residual": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "std_residual"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "std_residual_label": {
+      "coverage": 0.143,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "pvalue",
+       "columns": [],
+       "describe": "pvalue(?)",
+       "detail": {
+        "test": "Table.test_nominal_association"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 14
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "state_simple",
+    "kind": "derive_column",
+    "line": 9,
+    "lineage": "state_simple"
+   },
+   {
+    "column": "month",
+    "kind": "derive_column",
+    "line": 21,
+    "lineage": "?"
+   },
+   {
+    "column": "month",
+    "kind": "derive_column",
+    "line": 23,
+    "lineage": "?"
+   },
+   {
+    "columns": [
+     "state_simple"
+    ],
+    "index": [
+     "month"
+    ],
+    "kind": "crosstab",
+    "line": 26
+   },
+   {
+    "arg_columns": [
+     []
+    ],
+    "args": [
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 30,
+    "module": "statsmodels.stats.contingency_tables",
+    "name": "Table",
+    "variables": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "line": 31,
+    "module": "statsmodels",
+    "name": "Table.test_nominal_association",
+    "outputs": {
+     "pvalue": 0.0,
+     "statistic": 2392.7948344490287
+    }
+   },
+   {
+    "column": "month",
+    "kind": "derive_column",
+    "line": 50,
+    "lineage": "?"
+   },
+   {
+    "column": "expected",
+    "kind": "derive_column",
+    "line": 51,
+    "lineage": "?"
+   },
+   {
+    "column": "std_residual_label",
+    "kind": "derive_column",
+    "line": 52,
+    "lineage": "?"
+   }
+  ],
+  "plotted": [],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.17,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 7,
+     "tests": [],
+     "text": "--- Build a clean working frame, deriving `month` from submit_time if needed ---"
+    },
+    {
+     "leaked": false,
+     "line": 13,
+     "tests": [],
+     "text": "dictionary/pyarrow dtypes -> plain numeric"
+    },
+    {
+     "leaked": false,
+     "line": 25,
+     "tests": [],
+     "text": "--- Contingency table: months x states ---"
+    },
+    {
+     "leaked": false,
+     "line": 29,
+     "tests": [
+      "chi-square"
+     ],
+     "text": "--- Chi-square test (statsmodels) ---"
+    },
+    {
+     "leaked": false,
+     "line": 36,
+     "tests": [],
+     "text": "Expected counts under a stationary (month-invariant) state distribution"
+    },
+    {
+     "leaked": false,
+     "line": 39,
+     "tests": [
+      "pearson"
+     ],
+     "text": "Standardized Pearson residuals"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 29,
+     "tests": [
+      "chi-square"
+     ],
+     "text": "--- Chi-square test (statsmodels) ---"
+    },
+    {
+     "leaked": false,
+     "line": 39,
+     "tests": [
+      "pearson"
+     ],
+     "text": "Standardized Pearson residuals"
+    },
+    {
+     "leaked": false,
+     "line": 65,
+     "tests": [
+      "pearson"
+     ],
+     "text": "Std. Pearson residual"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "arg_columns": [
+     []
+    ],
+    "args": [
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 30,
+    "module": "statsmodels.stats.contingency_tables",
+    "name": "Table",
+    "variables": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "line": 31,
+    "module": "statsmodels",
+    "name": "Table.test_nominal_association",
+    "outputs": {
+     "pvalue": 0.0,
+     "statistic": 2392.7948344490287
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Monthly job-state composition vs. a stationary state distribution Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01 Cells: (observed - expected)/sqrt(expected); expected = month total x overall state proportion"
+    },
+    {
+     "source": "color.title@$.layer[0]",
+     "text": "Std. Pearson residual"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Month (2025)"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "Job state (state_simple)"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "2.0"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "-23.4"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "-2.9"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "34.1"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "0.3"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "-4.1"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "2.1"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "-25.0"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "0.0"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "-0.5"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "0.4"
+    },
+    {
+     "source": "text-mark@$.layer[1]",
+     "text": "-4.9"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "fallback: last data view",
+     "title": "Monthly job-state composition vs. a stationary state distribution Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01 Cells: (observed - expected)/sqrt(expected); expected = month total x overall state proportion",
+     "units": [
+      {
+       "data": "data-8686ed40a0977797d8b6d0b9878503f0",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "std_residual",
+         "title": "Std. Pearson residual",
+         "type": "quantitative"
+        },
+        "tooltip": [
+         {
+          "field": "month",
+          "type": "ordinal"
+         },
+         {
+          "field": "state_simple",
+          "type": "nominal"
+         },
+         {
+          "field": "observed",
+          "type": "quantitative"
+         },
+         {
+          "field": "expected",
+          "type": "quantitative"
+         },
+         {
+          "field": "std_residual",
+          "format": ".2f",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "month",
+         "title": "Month (2025)",
+         "type": "ordinal"
+        },
+        "y": {
+         "field": "state_simple",
+         "title": "Job state (state_simple)",
+         "type": "nominal"
+        }
+       },
+       "mark": "rect",
+       "n_rows": 14,
+       "path": "$.layer[0]",
+       "role": "distribution"
+      },
+      {
+       "data": "data-8686ed40a0977797d8b6d0b9878503f0",
+       "datum": {
+        "color": "black"
+       },
+       "encoding": {
+        "color": {},
+        "text": {
+         "field": "std_residual_label",
+         "type": "quantitative"
+        },
+        "x": {
+         "field": "month",
+         "type": "ordinal"
+        },
+        "y": {
+         "field": "state_simple",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 14,
+       "path": "$.layer[1]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-8686ed40a0977797d8b6d0b9878503f0:expected": {
+   "status": "unknown"
+  },
+  "data:data-8686ed40a0977797d8b6d0b9878503f0:month": {
+   "status": "unknown"
+  },
+  "data:data-8686ed40a0977797d8b6d0b9878503f0:observed": {
+   "status": "computed"
+  },
+  "data:data-8686ed40a0977797d8b6d0b9878503f0:std_residual": {
+   "status": "unknown"
+  },
+  "data:data-8686ed40a0977797d8b6d0b9878503f0:std_residual_label": {
+   "status": "computed"
+  },
+  "text:spec": {
+   "status": "unknown",
+   "values": [
+    [
+     393.0,
+     "unknown"
+    ],
+    [
+     393.0,
+     "unknown"
+    ],
+    [
+     2025.0,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-8686ed40a0977797d8b6d0b9878503f0:expected": {
+   "kind": "exact",
+   "n": 14
+  },
+  "data:data-8686ed40a0977797d8b6d0b9878503f0:month": {
+   "kind": "exact",
+   "n": 14
+  },
+  "data:data-8686ed40a0977797d8b6d0b9878503f0:observed": {
+   "kind": "exact",
+   "n": 13
+  },
+  "data:data-8686ed40a0977797d8b6d0b9878503f0:std_residual": {
+   "kind": "exact",
+   "n": 14
+  },
+  "data:data-8686ed40a0977797d8b6d0b9878503f0:std_residual_label": {
+   "kind": "exact",
+   "n": 12
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 3
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Monthly job-state composition vs. a stationary state distribution Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01 Cells: (observed - expected)/sqrt(expected); expected = month total x overall state proportion"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "Std. Pearson residual"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Month (2025)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Job state (state_simple)"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "2.0"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "-23.4"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "-2.9"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "34.1"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "0.3"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "-4.1"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "2.1"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "-25.0"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "0.0"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "-0.5"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "0.4"
+   },
+   {
+    "source": "text-mark@$.layer[1]",
+    "text": "-4.9"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "fallback: last data view",
+    "title": "Monthly job-state composition vs. a stationary state distribution Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01 Cells: (observed - expected)/sqrt(expected); expected = month total x overall state proportion",
+    "units": [
+     {
+      "data": "data-8686ed40a0977797d8b6d0b9878503f0",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "std_residual",
+        "title": "Std. Pearson residual",
+        "type": "quantitative"
+       },
+       "tooltip": [
+        {
+         "field": "month",
+         "type": "ordinal"
+        },
+        {
+         "field": "state_simple",
+         "type": "nominal"
+        },
+        {
+         "field": "observed",
+         "type": "quantitative"
+        },
+        {
+         "field": "expected",
+         "type": "quantitative"
+        },
+        {
+         "field": "std_residual",
+         "format": ".2f",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "month",
+        "title": "Month (2025)",
+        "type": "ordinal"
+       },
+       "y": {
+        "field": "state_simple",
+        "title": "Job state (state_simple)",
+        "type": "nominal"
+       }
+      },
+      "mark": "rect",
+      "n_rows": 14,
+      "path": "$.layer[0]",
+      "role": "distribution"
+     },
+     {
+      "data": "data-8686ed40a0977797d8b6d0b9878503f0",
+      "datum": {
+       "color": "black"
+      },
+      "encoding": {
+       "color": {},
+       "text": {
+        "field": "std_residual_label",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "month",
+        "type": "ordinal"
+       },
+       "y": {
+        "field": "state_simple",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 14,
+      "path": "$.layer[1]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-8686ed40a0977797d8b6d0b9878503f0": "data-8686ed40a0977797d8b6d0b9878503f0"
+ },
+ "tables": {
+  "data-8686ed40a0977797d8b6d0b9878503f0": {
+   "columns": {
+    "expected": "number",
+    "month": "number",
+    "observed": "number",
+    "state_simple": "str",
+    "std_residual": "number",
+    "std_residual_label": "number"
+   },
+   "n_rows": 14
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Monthly job-state composition vs. a stationary state distribution Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01 Cells: (observed - expected)/sqrt(expected); expected ",
+   "value": 2.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Monthly job-state composition vs. a stationary state distribution Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01 Cells: (observed - expected)/sqrt(expected); expected ",
+   "value": 393.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Monthly job-state composition vs. a stationary state distribution Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01 Cells: (observed - expected)/sqrt(expected); expected ",
+   "value": 6.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Monthly job-state composition vs. a stationary state distribution Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01 Cells: (observed - expected)/sqrt(expected); expected ",
+   "value": 1e-300
+  },
+  {
+   "decimals": 2,
+   "source": "title@$",
+   "text": "Monthly job-state composition vs. a stationary state distribution Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01 Cells: (observed - expected)/sqrt(expected); expected ",
+   "value": 0.01
+  },
+  {
+   "decimals": 0,
+   "source": "x.title@$.layer[0]",
+   "text": "Month (2025)",
+   "value": 2025.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[1]",
+   "text": "2.0",
+   "value": 2.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[1]",
+   "text": "-23.4",
+   "value": -23.4
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[1]",
+   "text": "-2.9",
+   "value": -2.9
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[1]",
+   "text": "34.1",
+   "value": 34.1
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[1]",
+   "text": "0.3",
+   "value": 0.3
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[1]",
+   "text": "-4.1",
+   "value": -4.1
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[1]",
+   "text": "2.1",
+   "value": 2.1
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[1]",
+   "text": "-25.0",
+   "value": -25.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[1]",
+   "text": "0.0",
+   "value": 0.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[1]",
+   "text": "-0.5",
+   "value": -0.5
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[1]",
+   "text": "0.4",
+   "value": 0.4
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[1]",
+   "text": "-4.9",
+   "value": -4.9
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Month (2025)",
+   "value": 2025.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01",
+   "value": 2.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01",
+   "value": 393.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01",
+   "value": 6.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01",
+   "value": 1e-300
+  },
+  {
+   "decimals": 2,
+   "source": "subtitle",
+   "text": "Chi-square = 2,393, df = 6, p < 1e-300  ->  REJECT stationarity at alpha = 0.01",
+   "value": 0.01
+  }
+ ],
+ "traced": true
+}

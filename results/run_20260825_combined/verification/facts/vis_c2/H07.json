@@ -1,0 +1,1631 @@
+{
+ "calls": [
+  {
+   "args": [
+    "SUM([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}",
+    "COUNT([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+   ],
+   "columns": [
+    "state_simple"
+   ],
+   "family": null,
+   "formula": null,
+   "groups": [],
+   "interval": true,
+   "kind": "test",
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "line": 25,
+   "module": "statsmodels.stats.proportion",
+   "name": "proportion_confint",
+   "outputs": {}
+  },
+  {
+   "args": [
+    "?"
+   ],
+   "columns": null,
+   "family": null,
+   "formula": null,
+   "groups": null,
+   "interval": false,
+   "kind": "model",
+   "kwargs": null,
+   "line": 35,
+   "module": "statsmodels.stats.contingency_tables",
+   "name": "Table",
+   "outputs": null
+  },
+  {
+   "args": [],
+   "columns": [],
+   "family": "chi_square_gof",
+   "formula": null,
+   "groups": [],
+   "interval": false,
+   "kind": "test",
+   "kwargs": null,
+   "line": 35,
+   "module": "statsmodels",
+   "name": "Table.test_nominal_association",
+   "outputs": {
+    "pvalue": 0.0,
+    "statistic": 222.77150831191545
+   }
+  }
+ ],
+ "code_literals": [
+  -420.0,
+  -320.0,
+  -100.0,
+  -11.0,
+  -8.0,
+  -5.0,
+  -4.0,
+  -2.0,
+  -0.05,
+  -1e-300,
+  1e-300,
+  0.05,
+  2.0,
+  4.0,
+  5.0,
+  8.0,
+  11.0,
+  100.0,
+  320.0,
+  420.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(partition) BY partition=standard-stdby@L14": {
+    "agg": "COUNT",
+    "columns": [
+     "partition"
+    ],
+    "describe": "COUNT(partition) BY partition=standard-stdby",
+    "filters": [],
+    "groups": 24,
+    "kind": "aggregate",
+    "line": 14,
+    "n": 22
+   },
+   "computed:10:test:statistic(?)@LNone": {
+    "agg": "statistic",
+    "columns": [],
+    "describe": "statistic(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": null,
+    "n": 1
+   },
+   "computed:1:aggregate:COUNT([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-s@L20": {
+    "agg": "COUNT",
+    "columns": [
+     "state_simple"
+    ],
+    "describe": "COUNT([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short} BY partition=gpu-h100-stdby",
+    "filters": [
+     "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+    ],
+    "groups": 5,
+    "kind": "aggregate",
+    "line": 20,
+    "n": 5
+   },
+   "computed:2:aggregate:MEAN([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-st@L36": {
+    "agg": "MEAN",
+    "columns": [
+     "state_simple"
+    ],
+    "describe": "MEAN([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}",
+    "filters": [
+     "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 36,
+    "n": 1
+   },
+   "computed:3:aggregate:SUM([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-std@L20": {
+    "agg": "SUM",
+    "columns": [
+     "state_simple"
+    ],
+    "describe": "SUM([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short} BY partition=gpu-h100-stdby",
+    "filters": [
+     "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+    ],
+    "groups": 5,
+    "kind": "aggregate",
+    "line": 20,
+    "n": 5
+   },
+   "computed:4:expr:(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_F@L28": {
+    "agg": null,
+    "columns": [
+     "state_simple"
+    ],
+    "describe": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))",
+    "filters": [
+     "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+    ],
+    "groups": 1,
+    "kind": "expr",
+    "line": 28,
+    "n": 5
+   },
+   "computed:5:expr:(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_F@L22": {
+    "agg": null,
+    "columns": [
+     "state_simple"
+    ],
+    "describe": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))",
+    "filters": [
+     "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+    ],
+    "groups": 1,
+    "kind": "expr",
+    "line": 22,
+    "n": 5
+   },
+   "computed:6:expr:(COUNT([state_simple = 'NODE_FAIL'](state_simple)) - SUM([state_simple = 'NODE_F@L34": {
+    "agg": null,
+    "columns": [
+     "state_simple"
+    ],
+    "describe": "(COUNT([state_simple = 'NODE_FAIL'](state_simple)) - SUM([state_simple = 'NODE_FAIL'](state_simple)))",
+    "filters": [
+     "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+    ],
+    "groups": 1,
+    "kind": "expr",
+    "line": 34,
+    "n": 5
+   },
+   "computed:7:test:proportion_confint[0](state_simple)@L25": {
+    "agg": "proportion_confint[0]",
+    "columns": [
+     "state_simple"
+    ],
+    "describe": "proportion_confint[0](state_simple)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 25,
+    "n": 5
+   },
+   "computed:8:test:proportion_confint[1](state_simple)@L25": {
+    "agg": "proportion_confint[1]",
+    "columns": [
+     "state_simple"
+    ],
+    "describe": "proportion_confint[1](state_simple)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 25,
+    "n": 5
+   },
+   "computed:9:test:pvalue(?)@LNone": {
+    "agg": "pvalue",
+    "columns": [],
+    "describe": "pvalue(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": null,
+    "n": 1
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "3ed3804490de592bb6ee7c14b8a0aca29f2c1dc1f9d9bf2a9f8bd5573790dd60",
+  "spec": "c5575354e49f03abf0b2baa42aee7e26ccd63aac168f7f57dd40688d3f9a2d5e",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H07",
+ "legacy": {
+  "datasets": {
+   "data-6205ed611e1156367afd6b30dde4e3aa": {
+    "chart_line": 43,
+    "columns": {
+     "ci_high": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 25,
+      "lineage": {
+       "agg": "proportion_confint[1]",
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "proportion_confint[1](state_simple)",
+       "detail": {
+        "groups": [],
+        "test": "proportion_confint"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_high_pct": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "line": 25,
+      "lineage": {
+       "agg": "proportion_confint[1]",
+       "arithmetic": "*100",
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "proportion_confint[1](state_simple)",
+       "detail": {
+        "groups": [],
+        "test": "proportion_confint"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     },
+     "ci_low": {
+      "coverage": 0.8,
+      "group_keys": [],
+      "group_values": [],
+      "line": 25,
+      "lineage": {
+       "agg": "proportion_confint[0]",
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "proportion_confint[0](state_simple)",
+       "detail": {
+        "groups": [],
+        "test": "proportion_confint"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_low_pct": {
+      "coverage": 0.2,
+      "group_keys": [
+       "partition"
+      ],
+      "group_values": [
+       "short"
+      ],
+      "line": 20,
+      "lineage": {
+       "agg": "SUM",
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "SUM([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}",
+       "detail": {
+        "by": [
+         "partition"
+        ]
+       },
+       "filters": [
+        "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[state_simple = 'NODE_FAIL']"
+       ]
+      },
+      "method": "value-match"
+     },
+     "label": {
+      "coverage": 1.0,
+      "line": 43,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))",
+       "detail": {
+        "expr": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))"
+       },
+       "filters": [
+        "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+       ],
+       "group": [],
+       "kind": "expr",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "·*100.0",
+        "MAP"
+       ]
+      },
+      "method": "carried-expr"
+     },
+     "n_jobs": {
+      "coverage": 1.0,
+      "line": 43,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "COUNT([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}",
+       "detail": {
+        "by": [
+         "partition"
+        ]
+       },
+       "filters": [
+        "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[state_simple = 'NODE_FAIL']"
+       ]
+      },
+      "method": "carried"
+     },
+     "n_node_fail": {
+      "coverage": 1.0,
+      "line": 43,
+      "lineage": {
+       "agg": "SUM",
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "SUM([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}",
+       "detail": {
+        "by": [
+         "partition"
+        ]
+       },
+       "filters": [
+        "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[state_simple = 'NODE_FAIL']"
+       ]
+      },
+      "method": "carried"
+     },
+     "partition": {
+      "coverage": 1.0,
+      "line": 43,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "partition"
+       ],
+       "describe": "partition WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}",
+       "filters": [
+        "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+       ],
+       "group": [],
+       "kind": "data",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "carried"
+     },
+     "pct": {
+      "coverage": 0.8,
+      "group_keys": [],
+      "group_values": [],
+      "line": 28,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))",
+       "detail": {
+        "expr": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))"
+       },
+       "filters": [
+        "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+       ],
+       "group": [],
+       "kind": "expr",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "·*100.0"
+       ]
+      },
+      "method": "value-match"
+     },
+     "proportion": {
+      "coverage": 0.8,
+      "group_keys": [],
+      "group_values": [],
+      "line": 22,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))",
+       "detail": {
+        "expr": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))"
+       },
+       "filters": [
+        "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+       ],
+       "group": [],
+       "kind": "expr",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 5
+   },
+   "data-edc20cf974d945a15aed9ac77b641ce6": {
+    "chart_line": 68,
+    "columns": {
+     "y": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "line": 36,
+      "lineage": {
+       "agg": "MEAN",
+       "arithmetic": "*100",
+       "columns": [
+        "state_simple"
+       ],
+       "describe": "MEAN([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}",
+       "filters": [
+        "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[state_simple = 'NODE_FAIL']"
+       ]
+      },
+      "method": "value-match-derived"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "partition",
+    "kind": "derive_column",
+    "line": 11,
+    "lineage": "partition"
+   },
+   {
+    "column": "state_simple",
+    "kind": "derive_column",
+    "line": 12,
+    "lineage": "state_simple"
+   },
+   {
+    "kind": "aggregate",
+    "line": 14,
+    "of": "value_counts(partition)",
+    "op": "COUNT"
+   },
+   {
+    "kind": "filter",
+    "line": 15,
+    "pred": "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+   },
+   {
+    "column": "is_node_fail",
+    "kind": "derive_column",
+    "line": 17,
+    "lineage": "state_simple"
+   },
+   {
+    "by": [
+     "partition"
+    ],
+    "kind": "groupby",
+    "line": 19
+   },
+   {
+    "by": [
+     "partition"
+    ],
+    "kind": "aggregate",
+    "line": 20,
+    "op": "COUNT,SUM"
+   },
+   {
+    "column": "proportion",
+    "kind": "derive_column",
+    "line": 22,
+    "lineage": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))"
+   },
+   {
+    "args": [
+     "SUM([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}",
+     "COUNT([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+    ],
+    "columns": [
+     "state_simple"
+    ],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 25,
+    "module": "statsmodels.stats.proportion",
+    "name": "proportion_confint",
+    "outputs": {}
+   },
+   {
+    "column": "ci_low",
+    "kind": "derive_column",
+    "line": 26,
+    "lineage": "?"
+   },
+   {
+    "column": "ci_high",
+    "kind": "derive_column",
+    "line": 27,
+    "lineage": "?"
+   },
+   {
+    "column": "pct",
+    "kind": "derive_column",
+    "line": 28,
+    "lineage": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))"
+   },
+   {
+    "column": "ci_low_pct",
+    "kind": "derive_column",
+    "line": 29,
+    "lineage": "·*100.0(?) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+   },
+   {
+    "column": "ci_high_pct",
+    "kind": "derive_column",
+    "line": 30,
+    "lineage": "·*100.0(?) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+   },
+   {
+    "arg_columns": [
+     []
+    ],
+    "args": [
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 35,
+    "module": "statsmodels.stats.contingency_tables",
+    "name": "Table",
+    "variables": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "line": 35,
+    "module": "statsmodels",
+    "name": "Table.test_nominal_association",
+    "outputs": {
+     "pvalue": 0.0,
+     "statistic": 222.77150831191545
+    }
+   },
+   {
+    "kind": "aggregate",
+    "line": 36,
+    "of": "[state_simple = 'NODE_FAIL'](state_simple) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}",
+    "op": "MEAN"
+   },
+   {
+    "column": "label",
+    "kind": "derive_column",
+    "line": 41,
+    "lineage": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-6205ed611e1156367afd6b30dde4e3aa",
+    "field": "pct",
+    "lineage": {
+     "coverage": 0.8,
+     "group_keys": [],
+     "group_values": [],
+     "line": 28,
+     "lineage": {
+      "agg": null,
+      "columns": [
+       "state_simple"
+      ],
+      "describe": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))",
+      "detail": {
+       "expr": "(SUM([state_simple = 'NODE_FAIL'](state_simple)) / COUNT([state_simple = 'NODE_FAIL'](state_simple)))"
+      },
+      "filters": [
+       "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+      ],
+      "group": [],
+      "kind": "expr",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "·*100.0"
+      ]
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-6205ed611e1156367afd6b30dde4e3aa",
+    "field": "ci_low_pct",
+    "lineage": {
+     "coverage": 0.2,
+     "group_keys": [
+      "partition"
+     ],
+     "group_values": [
+      "short"
+     ],
+     "line": 20,
+     "lineage": {
+      "agg": "SUM",
+      "columns": [
+       "state_simple"
+      ],
+      "describe": "SUM([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}",
+      "detail": {
+       "by": [
+        "partition"
+       ]
+      },
+      "filters": [
+       "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[state_simple = 'NODE_FAIL']"
+      ]
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y2",
+    "data": "data-6205ed611e1156367afd6b30dde4e3aa",
+    "field": "ci_high_pct",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "line": 25,
+     "lineage": {
+      "agg": "proportion_confint[1]",
+      "arithmetic": "*100",
+      "columns": [
+       "state_simple"
+      ],
+      "describe": "proportion_confint[1](state_simple)",
+      "detail": {
+       "groups": [],
+       "test": "proportion_confint"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match-derived"
+    },
+    "role": "interval",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-6205ed611e1156367afd6b30dde4e3aa",
+    "field": "ci_high_pct",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "line": 25,
+     "lineage": {
+      "agg": "proportion_confint[1]",
+      "arithmetic": "*100",
+      "columns": [
+       "state_simple"
+      ],
+      "describe": "proportion_confint[1](state_simple)",
+      "detail": {
+       "groups": [],
+       "test": "proportion_confint"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match-derived"
+    },
+    "role": "text",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "y",
+    "data": "data-edc20cf974d945a15aed9ac77b641ce6",
+    "field": "y",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "line": 36,
+     "lineage": {
+      "agg": "MEAN",
+      "arithmetic": "*100",
+      "columns": [
+       "state_simple"
+      ],
+      "describe": "MEAN([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}",
+      "filters": [
+       "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+      ],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "[state_simple = 'NODE_FAIL']"
+      ]
+     },
+     "method": "value-match-derived"
+    },
+    "role": "reference",
+    "unit": "$.layer[3]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.06,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 7,
+     "tests": [],
+     "text": "noqa  (not used; avoid)"
+    },
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "--- Prepare data -----------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 24,
+     "tests": [],
+     "text": "Wilson 95% CIs for each partition proportion"
+    },
+    {
+     "leaked": false,
+     "line": 32,
+     "tests": [
+      "chi-square"
+     ],
+     "text": "Chi-square test of independence (partition x NODE_FAIL) via statsmodels"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 32,
+     "tests": [
+      "chi-square"
+     ],
+     "text": "Chi-square test of independence (partition x NODE_FAIL) via statsmodels"
+    },
+    {
+     "leaked": false,
+     "line": 37,
+     "tests": [
+      "chi-square",
+      "chi2"
+     ],
+     "text": "Chi-square test of independence: chi2 = %.1f, df = %d, p = %s"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     "SUM([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}",
+     "COUNT([state_simple = 'NODE_FAIL'](state_simple)) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short}"
+    ],
+    "columns": [
+     "state_simple"
+    ],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 25,
+    "module": "statsmodels.stats.proportion",
+    "name": "proportion_confint",
+    "outputs": {}
+   },
+   {
+    "arg_columns": [
+     []
+    ],
+    "args": [
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 35,
+    "module": "statsmodels.stats.contingency_tables",
+    "name": "Table",
+    "variables": {}
+   },
+   {
+    "args": [],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "line": 35,
+    "module": "statsmodels",
+    "name": "Table.test_nominal_association",
+    "outputs": {
+     "pvalue": 0.0,
+     "statistic": 222.77150831191545
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "NODE_FAIL rate differs by partition (top 5 partitions) Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300 Red dashed line = pooled NODE_FAIL rate (0.047%); black rules = Wilson 95% CIs"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Partition (top 5 by record count)"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "NODE_FAIL jobs (% of partition records)"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[0]",
+     "text": "Partition"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[1]",
+     "text": "Total jobs"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[2]",
+     "text": "NODE_FAIL jobs"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[3]",
+     "text": "NODE_FAIL %"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[4]",
+     "text": "95% CI low"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[5]",
+     "text": "95% CI high"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "0.151%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "0.010%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "0.000%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "0.067%"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "0.013%"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "reference rule + estimate on y",
+     "title": "NODE_FAIL rate differs by partition (top 5 partitions) Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300 Red dashed line = pooled NODE_FAIL rate (0.047%); black rules = Wilson 95% CIs",
+     "units": [
+      {
+       "data": "data-6205ed611e1156367afd6b30dde4e3aa",
+       "datum": {},
+       "encoding": {
+        "tooltip": [
+         {
+          "field": "partition",
+          "title": "Partition",
+          "type": "nominal"
+         },
+         {
+          "field": "n_jobs",
+          "format": ",",
+          "title": "Total jobs",
+          "type": "quantitative"
+         },
+         {
+          "field": "n_node_fail",
+          "format": ",",
+          "title": "NODE_FAIL jobs",
+          "type": "quantitative"
+         },
+         {
+          "field": "pct",
+          "format": ".4f",
+          "title": "NODE_FAIL %",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_low_pct",
+          "format": ".4f",
+          "title": "95% CI low",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_high_pct",
+          "format": ".4f",
+          "title": "95% CI high",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "partition",
+         "title": "Partition (top 5 by record count)",
+         "type": "nominal"
+        },
+        "y": {
+         "field": "pct",
+         "title": "NODE_FAIL jobs (% of partition records)",
+         "type": "quantitative"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 5,
+       "path": "$.layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-6205ed611e1156367afd6b30dde4e3aa",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "partition",
+         "type": "nominal"
+        },
+        "y": {
+         "field": "ci_low_pct",
+         "type": "quantitative"
+        },
+        "y2": {
+         "field": "ci_high_pct"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 5,
+       "path": "$.layer[1]",
+       "role": "interval"
+      },
+      {
+       "data": "data-6205ed611e1156367afd6b30dde4e3aa",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "partition",
+         "type": "nominal"
+        },
+        "y": {
+         "field": "ci_high_pct",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 5,
+       "path": "$.layer[2]",
+       "role": "text"
+      },
+      {
+       "data": "data-edc20cf974d945a15aed9ac77b641ce6",
+       "datum": {},
+       "encoding": {
+        "y": {
+         "field": "y",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[3]",
+       "role": "reference"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:ci_high": {
+   "status": "computed"
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:ci_high_pct": {
+   "status": "computed"
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:ci_low": {
+   "status": "computed"
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:ci_low_pct": {
+   "status": "computed"
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:n_jobs": {
+   "status": "computed"
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:n_node_fail": {
+   "status": "computed"
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:pct": {
+   "status": "computed"
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:proportion": {
+   "status": "computed"
+  },
+  "data:data-edc20cf974d945a15aed9ac77b641ce6:y": {
+   "status": "computed"
+  },
+  "text:data-6205ed611e1156367afd6b30dde4e3aa:label": {
+   "status": "computed",
+   "values": [
+    [
+     0.01,
+     "computed"
+    ],
+    [
+     0.013,
+     "computed"
+    ],
+    [
+     0.067,
+     "computed"
+    ],
+    [
+     0.151,
+     "computed"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "computed",
+   "values": [
+    [
+     0.047,
+     "computed"
+    ],
+    [
+     0.047,
+     "computed"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     222.8,
+     "computed"
+    ],
+    [
+     222.8,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:ci_high": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:ci_high_pct": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:ci_low": {
+   "kind": "exact",
+   "n": 4
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:ci_low_pct": {
+   "kind": "exact",
+   "n": 4
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:n_jobs": {
+   "kind": "exact",
+   "n": 5
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:n_node_fail": {
+   "kind": "exact",
+   "n": 4
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:pct": {
+   "kind": "exact",
+   "n": 4
+  },
+  "data:data-6205ed611e1156367afd6b30dde4e3aa:proportion": {
+   "kind": "exact",
+   "n": 4
+  },
+  "data:data-edc20cf974d945a15aed9ac77b641ce6:y": {
+   "kind": "exact",
+   "n": 1
+  },
+  "text:data-6205ed611e1156367afd6b30dde4e3aa:label": {
+   "kind": "rounded",
+   "n": 4
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 8
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "NODE_FAIL rate differs by partition (top 5 partitions) Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300 Red dashed line = pooled NODE_FAIL rate (0.047%); black rules = Wilson 95% CIs"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Partition (top 5 by record count)"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "NODE_FAIL jobs (% of partition records)"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[0]",
+    "text": "Partition"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "Total jobs"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "NODE_FAIL jobs"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[3]",
+    "text": "NODE_FAIL %"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[4]",
+    "text": "95% CI low"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[5]",
+    "text": "95% CI high"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "0.151%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "0.010%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "0.000%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "0.067%"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "0.013%"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on y",
+    "title": "NODE_FAIL rate differs by partition (top 5 partitions) Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300 Red dashed line = pooled NODE_FAIL rate (0.047%); black rules = Wilson 95% CIs",
+    "units": [
+     {
+      "data": "data-6205ed611e1156367afd6b30dde4e3aa",
+      "datum": {},
+      "encoding": {
+       "tooltip": [
+        {
+         "field": "partition",
+         "title": "Partition",
+         "type": "nominal"
+        },
+        {
+         "field": "n_jobs",
+         "format": ",",
+         "title": "Total jobs",
+         "type": "quantitative"
+        },
+        {
+         "field": "n_node_fail",
+         "format": ",",
+         "title": "NODE_FAIL jobs",
+         "type": "quantitative"
+        },
+        {
+         "field": "pct",
+         "format": ".4f",
+         "title": "NODE_FAIL %",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low_pct",
+         "format": ".4f",
+         "title": "95% CI low",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high_pct",
+         "format": ".4f",
+         "title": "95% CI high",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "partition",
+        "title": "Partition (top 5 by record count)",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "pct",
+        "title": "NODE_FAIL jobs (% of partition records)",
+        "type": "quantitative"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 5,
+      "path": "$.layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-6205ed611e1156367afd6b30dde4e3aa",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "partition",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "ci_low_pct",
+        "type": "quantitative"
+       },
+       "y2": {
+        "field": "ci_high_pct"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 5,
+      "path": "$.layer[1]",
+      "role": "interval"
+     },
+     {
+      "data": "data-6205ed611e1156367afd6b30dde4e3aa",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "partition",
+        "type": "nominal"
+       },
+       "y": {
+        "field": "ci_high_pct",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 5,
+      "path": "$.layer[2]",
+      "role": "text"
+     },
+     {
+      "data": "data-edc20cf974d945a15aed9ac77b641ce6",
+      "datum": {},
+      "encoding": {
+       "y": {
+        "field": "y",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[3]",
+      "role": "reference"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-6205ed611e1156367afd6b30dde4e3aa": "data-6205ed611e1156367afd6b30dde4e3aa",
+  "data-edc20cf974d945a15aed9ac77b641ce6": "data-edc20cf974d945a15aed9ac77b641ce6"
+ },
+ "tables": {
+  "data-6205ed611e1156367afd6b30dde4e3aa": {
+   "columns": {
+    "ci_high": "number",
+    "ci_high_pct": "number",
+    "ci_low": "number",
+    "ci_low_pct": "number",
+    "label": "str",
+    "n_jobs": "number",
+    "n_node_fail": "number",
+    "partition": "str",
+    "pct": "number",
+    "proportion": "number"
+   },
+   "n_rows": 5
+  },
+  "data-edc20cf974d945a15aed9ac77b641ce6": {
+   "columns": {
+    "y": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "NODE_FAIL rate differs by partition (top 5 partitions) Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300 Red dashed line = pooled NODE_FAIL rate (0.047%); black rules = Wilson 95% CI",
+   "value": 5.0
+  },
+  {
+   "decimals": 1,
+   "source": "title@$",
+   "text": "NODE_FAIL rate differs by partition (top 5 partitions) Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300 Red dashed line = pooled NODE_FAIL rate (0.047%); black rules = Wilson 95% CI",
+   "value": 222.8
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "NODE_FAIL rate differs by partition (top 5 partitions) Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300 Red dashed line = pooled NODE_FAIL rate (0.047%); black rules = Wilson 95% CI",
+   "value": 4.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "NODE_FAIL rate differs by partition (top 5 partitions) Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300 Red dashed line = pooled NODE_FAIL rate (0.047%); black rules = Wilson 95% CI",
+   "value": 1e-300
+  },
+  {
+   "decimals": 3,
+   "source": "title@$",
+   "text": "NODE_FAIL rate differs by partition (top 5 partitions) Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300 Red dashed line = pooled NODE_FAIL rate (0.047%); black rules = Wilson 95% CI",
+   "value": 0.047
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "NODE_FAIL rate differs by partition (top 5 partitions) Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300 Red dashed line = pooled NODE_FAIL rate (0.047%); black rules = Wilson 95% CI",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "x.title@$.layer[0]",
+   "text": "Partition (top 5 by record count)",
+   "value": 5.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.layer[0].encoding.tooltip[4]",
+   "text": "95% CI low",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.layer[0].encoding.tooltip[5]",
+   "text": "95% CI high",
+   "value": 95.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[2]",
+   "text": "0.151%",
+   "value": 0.151
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[2]",
+   "text": "0.010%",
+   "value": 0.01
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[2]",
+   "text": "0.000%",
+   "value": 0.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[2]",
+   "text": "0.067%",
+   "value": 0.067
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.layer[2]",
+   "text": "0.013%",
+   "value": 0.013
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "95% CI low",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "95% CI high",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Partition (top 5 by record count)",
+   "value": 5.0
+  },
+  {
+   "decimals": 1,
+   "source": "subtitle",
+   "text": "Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300",
+   "value": 222.8
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300",
+   "value": 4.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Chi-square test of independence: chi2 = 222.8, df = 4, p = < 1e-300",
+   "value": 1e-300
+  },
+  {
+   "decimals": 3,
+   "source": "subtitle",
+   "text": "Red dashed line = pooled NODE_FAIL rate (0.047%); black rules = Wilson 95% CIs",
+   "value": 0.047
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Red dashed line = pooled NODE_FAIL rate (0.047%); black rules = Wilson 95% CIs",
+   "value": 95.0
+  }
+ ],
+ "traced": true
+}

@@ -1,0 +1,2087 @@
+{
+ "calls": [
+  {
+   "args": [
+    17277,
+    39522
+   ],
+   "columns": [],
+   "family": null,
+   "formula": null,
+   "groups": [],
+   "interval": true,
+   "kind": "test",
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "line": 45,
+   "module": "statsmodels.stats.api",
+   "name": "proportion_confint",
+   "outputs": {
+    "out0": 0.4322649202644773,
+    "out1": 0.44204515596310096
+   }
+  },
+  {
+   "args": [
+    187907,
+    535766
+   ],
+   "columns": [],
+   "family": null,
+   "formula": null,
+   "groups": [],
+   "interval": true,
+   "kind": "test",
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "line": 45,
+   "module": "statsmodels.stats.api",
+   "name": "proportion_confint",
+   "outputs": {
+    "out0": 0.3494491640121336,
+    "out1": 0.35200472976345715
+   }
+  },
+  {
+   "args": [
+    44434,
+    160245
+   ],
+   "columns": [],
+   "family": null,
+   "formula": null,
+   "groups": [],
+   "interval": true,
+   "kind": "test",
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "line": 45,
+   "module": "statsmodels.stats.api",
+   "name": "proportion_confint",
+   "outputs": {
+    "out0": 0.27510144610038534,
+    "out1": 0.2794850373323712
+   }
+  }
+ ],
+ "code_literals": [
+  -40000.0,
+  -320.0,
+  -200.0,
+  -30.0,
+  -10.0,
+  -5.0,
+  -4.0,
+  -3.0,
+  -2.0,
+  -1.0,
+  -0.975,
+  -0.8,
+  -0.05,
+  -0.025,
+  -0.02,
+  0.0,
+  0.02,
+  0.025,
+  0.05,
+  0.8,
+  0.975,
+  1.0,
+  2.0,
+  3.0,
+  4.0,
+  5.0,
+  10.0,
+  30.0,
+  200.0,
+  320.0,
+  40000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT([EXIT_CODE != 0](EXIT_CODE)) BY ALLOCATION_AWARD_CATEGORY=ALCC@L17": {
+    "agg": "COUNT",
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE)) BY ALLOCATION_AWARD_CATEGORY=ALCC",
+    "filters": [],
+    "groups": 4,
+    "kind": "aggregate",
+    "line": 17,
+    "n": 4
+   },
+   "computed:1:aggregate:COUNT(?) WHERE [EXIT_CODE != 0](EXIT_CODE) >= 30 AND ALLOCATION_AWARD_CATEGORY =@L25": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE [EXIT_CODE != 0](EXIT_CODE) >= 30 AND ALLOCATION_AWARD_CATEGORY = 'Discretionary'",
+    "filters": [
+     "[EXIT_CODE != 0](EXIT_CODE) >= 30",
+     "ALLOCATION_AWARD_CATEGORY = 'Discretionary'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 25,
+    "n": 1
+   },
+   "computed:2:aggregate:COUNT(?) WHERE [EXIT_CODE != 0](EXIT_CODE) >= 30 AND ALLOCATION_AWARD_CATEGORY =@L26": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE [EXIT_CODE != 0](EXIT_CODE) >= 30 AND ALLOCATION_AWARD_CATEGORY = 'Discretionary'",
+    "filters": [
+     "[EXIT_CODE != 0](EXIT_CODE) >= 30",
+     "ALLOCATION_AWARD_CATEGORY = 'Discretionary'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 26,
+    "n": 1
+   },
+   "computed:3:aggregate:COUNT(?) WHERE [EXIT_CODE != 0](EXIT_CODE) >= 30 AND ALLOCATION_AWARD_CATEGORY =@L27": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE [EXIT_CODE != 0](EXIT_CODE) >= 30 AND ALLOCATION_AWARD_CATEGORY = 'Discretionary'",
+    "filters": [
+     "[EXIT_CODE != 0](EXIT_CODE) >= 30",
+     "ALLOCATION_AWARD_CATEGORY = 'Discretionary'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 27,
+    "n": 1
+   },
+   "computed:4:aggregate:PERCENTILE(?, 0.025)@L56": {
+    "agg": "PERCENTILE",
+    "columns": [],
+    "describe": "PERCENTILE(?, 0.025)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 56,
+    "n": 3
+   },
+   "computed:5:aggregate:PERCENTILE(?, 0.975)@L57": {
+    "agg": "PERCENTILE",
+    "columns": [],
+    "describe": "PERCENTILE(?, 0.975)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 57,
+    "n": 3
+   },
+   "computed:6:aggregate:SUM([EXIT_CODE != 0](EXIT_CODE)) BY ALLOCATION_AWARD_CATEGORY=ALCC@L17": {
+    "agg": "SUM",
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "SUM([EXIT_CODE != 0](EXIT_CODE)) BY ALLOCATION_AWARD_CATEGORY=ALCC",
+    "filters": [],
+    "groups": 4,
+    "kind": "aggregate",
+    "line": 17,
+    "n": 4
+   },
+   "computed:7:expr:(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))@L21": {
+    "agg": null,
+    "columns": [
+     "EXIT_CODE"
+    ],
+    "describe": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+    "filters": [
+     "[EXIT_CODE != 0](EXIT_CODE) >= 30"
+    ],
+    "groups": 1,
+    "kind": "expr",
+    "line": 21,
+    "n": 3
+   },
+   "computed:8:test:out0(?)@L45": {
+    "agg": "out0",
+    "columns": [],
+    "describe": "out0(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 45,
+    "n": 3
+   },
+   "computed:9:test:out1(?)@L45": {
+    "agg": "out1",
+    "columns": [],
+    "describe": "out1(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 45,
+    "n": 3
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "Aurora",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "08caab132205288f810264326feabd9326d76ff4d6c8ba995899522b4d600149",
+  "dataset_rows": 735560,
+  "script": "6218943c413e0c3f838076dd4ce50a30f4c7a506e4bcde2ee69b62c6b37ee246",
+  "spec": "ae3be3bfbb0a6f99c1572289410182d3bb2b90e512b6a91d262a519ce484e365",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H04",
+ "legacy": {
+  "datasets": {
+   "data-425a2d49e157a41e4e4d0ae44ba5ec84": {
+    "chart_line": 94,
+    "columns": {
+     "lab": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "lab"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "v": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 21,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+       "detail": {
+        "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+       },
+       "filters": [
+        "[EXIT_CODE != 0](EXIT_CODE) >= 30"
+       ],
+       "group": [],
+       "kind": "expr",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-8881f5143d9b36a50ff43925c4838cd9": {
+    "chart_line": 113,
+    "columns": {
+     "t": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.8]",
+       "kind": "literal",
+       "values": [
+        0.8
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-89d0e585bdee3bb8f9af731f1c2650c8": {
+    "chart_line": 84,
+    "columns": {
+     "Category": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "Category"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "ci_high": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 45,
+      "lineage": {
+       "agg": "out1",
+       "columns": [],
+       "describe": "out1(?)",
+       "detail": {
+        "groups": [],
+        "test": "proportion_confint"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_low": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 45,
+      "lineage": {
+       "agg": "out0",
+       "columns": [],
+       "describe": "out0(?)",
+       "detail": {
+        "groups": [],
+        "test": "proportion_confint"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "test",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "failures": {
+      "coverage": 1.0,
+      "group_keys": [
+       "ALLOCATION_AWARD_CATEGORY"
+      ],
+      "group_values": [
+       "ALCC",
+       "Discretionary",
+       "INCITE"
+      ],
+      "line": 17,
+      "lineage": {
+       "agg": "SUM",
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "SUM([EXIT_CODE != 0](EXIT_CODE))",
+       "detail": {
+        "by": [
+         "ALLOCATION_AWARD_CATEGORY"
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[EXIT_CODE != 0]"
+       ]
+      },
+      "method": "value-match"
+     },
+     "gap": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "gap"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "gap_ci_high": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 57,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [],
+       "describe": "PERCENTILE(?, 0.975)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 0.975,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "gap_ci_low": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 56,
+      "lineage": {
+       "agg": "PERCENTILE",
+       "columns": [],
+       "describe": "PERCENTILE(?, 0.025)",
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": 0.025,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "gap_post_mean": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "gap_post_mean"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "n_jobs": {
+      "coverage": 1.0,
+      "group_keys": [
+       "ALLOCATION_AWARD_CATEGORY"
+      ],
+      "group_values": [
+       "ALCC",
+       "Discretionary",
+       "INCITE"
+      ],
+      "line": 17,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "COUNT([EXIT_CODE != 0](EXIT_CODE))",
+       "detail": {
+        "by": [
+         "ALLOCATION_AWARD_CATEGORY"
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "[EXIT_CODE != 0]"
+       ]
+      },
+      "method": "value-match"
+     },
+     "post_prob_gap_ge_002": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.0, 1.0]",
+       "kind": "literal",
+       "values": [
+        0.0,
+        1.0
+       ]
+      },
+      "method": "literal"
+     },
+     "prob_label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "MAP(?)",
+       "detail": {
+        "name": "post_prob_gap_ge_002"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "MAP"
+       ]
+      },
+      "method": "derived"
+     },
+     "rate": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 21,
+      "lineage": {
+       "agg": null,
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+       "detail": {
+        "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+       },
+       "filters": [
+        "[EXIT_CODE != 0](EXIT_CODE) >= 30"
+       ],
+       "group": [],
+       "kind": "expr",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 3
+   },
+   "data-e44b12f48deba1b4e179e3edaa49c40c": {
+    "chart_line": 97,
+    "columns": {
+     "v": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "line": 21,
+      "lineage": {
+       "agg": null,
+       "arithmetic": "+0.02",
+       "columns": [
+        "EXIT_CODE"
+       ],
+       "describe": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+       "detail": {
+        "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+       },
+       "filters": [
+        "[EXIT_CODE != 0](EXIT_CODE) >= 30"
+       ],
+       "group": [],
+       "kind": "expr",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match-derived"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "FAILED",
+    "kind": "derive_column",
+    "line": 13,
+    "lineage": "EXIT_CODE"
+   },
+   {
+    "by": [
+     "ALLOCATION_AWARD_CATEGORY"
+    ],
+    "kind": "groupby",
+    "line": 16
+   },
+   {
+    "by": [
+     "ALLOCATION_AWARD_CATEGORY"
+    ],
+    "kind": "aggregate",
+    "line": 17,
+    "op": "COUNT,SUM"
+   },
+   {
+    "kind": "filter",
+    "line": 20,
+    "pred": "[EXIT_CODE != 0](EXIT_CODE) >= 30"
+   },
+   {
+    "column": "rate",
+    "kind": "derive_column",
+    "line": 21,
+    "lineage": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+   },
+   {
+    "kind": "filter",
+    "line": 24,
+    "pred": "ALLOCATION_AWARD_CATEGORY = 'Discretionary'"
+   },
+   {
+    "kind": "random",
+    "line": 36,
+    "of": null,
+    "op": "beta"
+   },
+   {
+    "kind": "random",
+    "line": 42,
+    "of": null,
+    "op": "beta"
+   },
+   {
+    "args": [
+     17277,
+     39522
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 45,
+    "module": "statsmodels.stats.api",
+    "name": "proportion_confint",
+    "outputs": {
+     "out0": 0.4322649202644773,
+     "out1": 0.44204515596310096
+    }
+   },
+   {
+    "kind": "random",
+    "line": 42,
+    "of": null,
+    "op": "beta"
+   },
+   {
+    "args": [
+     187907,
+     535766
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 45,
+    "module": "statsmodels.stats.api",
+    "name": "proportion_confint",
+    "outputs": {
+     "out0": 0.3494491640121336,
+     "out1": 0.35200472976345715
+    }
+   },
+   {
+    "kind": "random",
+    "line": 42,
+    "of": null,
+    "op": "beta"
+   },
+   {
+    "args": [
+     44434,
+     160245
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 45,
+    "module": "statsmodels.stats.api",
+    "name": "proportion_confint",
+    "outputs": {
+     "out0": 0.27510144610038534,
+     "out1": 0.2794850373323712
+    }
+   },
+   {
+    "false": "No  P<=0.80",
+    "kind": "label",
+    "line": 63,
+    "pred": "post_prob_gap_ge_002 > 0.8",
+    "true": "Yes  P>0.80"
+   },
+   {
+    "false": "['Yes  P>0.80' 'No  P<=0.80' 'No  P<=0.80']",
+    "kind": "label",
+    "line": 61,
+    "pred": "Category = 'Discretionary'",
+    "true": "Reference (Discretionary)"
+   },
+   {
+    "column": "Supports hypothesis",
+    "kind": "derive_column",
+    "line": 61,
+    "lineage": "?"
+   },
+   {
+    "column": "prob_label",
+    "kind": "derive_column",
+    "line": 65,
+    "lineage": "MAP(?)"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+    "field": "rate",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 21,
+     "lineage": {
+      "agg": null,
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "describe": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+      "detail": {
+       "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+      },
+      "filters": [
+       "[EXIT_CODE != 0](EXIT_CODE) >= 30"
+      ],
+      "group": [],
+      "kind": "expr",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.hconcat[0].layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+    "field": "ci_low",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 45,
+     "lineage": {
+      "agg": "out0",
+      "columns": [],
+      "describe": "out0(?)",
+      "detail": {
+       "groups": [],
+       "test": "proportion_confint"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.hconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+    "field": "ci_high",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 45,
+     "lineage": {
+      "agg": "out1",
+      "columns": [],
+      "describe": "out1(?)",
+      "detail": {
+       "groups": [],
+       "test": "proportion_confint"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "test",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.hconcat[0].layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-425a2d49e157a41e4e4d0ae44ba5ec84",
+    "field": "v",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 21,
+     "lineage": {
+      "agg": null,
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "describe": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+      "detail": {
+       "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+      },
+      "filters": [
+       "[EXIT_CODE != 0](EXIT_CODE) >= 30"
+      ],
+      "group": [],
+      "kind": "expr",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "reference",
+    "unit": "$.hconcat[0].layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-e44b12f48deba1b4e179e3edaa49c40c",
+    "field": "v",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "line": 21,
+     "lineage": {
+      "agg": null,
+      "arithmetic": "+0.02",
+      "columns": [
+       "EXIT_CODE"
+      ],
+      "describe": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))",
+      "detail": {
+       "expr": "(SUM([EXIT_CODE != 0](EXIT_CODE)) / COUNT([EXIT_CODE != 0](EXIT_CODE)))"
+      },
+      "filters": [
+       "[EXIT_CODE != 0](EXIT_CODE) >= 30"
+      ],
+      "group": [],
+      "kind": "expr",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match-derived"
+    },
+    "role": "reference",
+    "unit": "$.hconcat[0].layer[3]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+    "field": "post_prob_gap_ge_002",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.0, 1.0]",
+      "kind": "literal",
+      "values": [
+       0.0,
+       1.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "estimate",
+    "unit": "$.hconcat[1].layer[0]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-8881f5143d9b36a50ff43925c4838cd9",
+    "field": "t",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.8]",
+      "kind": "literal",
+      "values": [
+       0.8
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.hconcat[1].layer[1]",
+    "view": 1
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+    "field": "post_prob_gap_ge_002",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.0, 1.0]",
+      "kind": "literal",
+      "values": [
+       0.0,
+       1.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "text",
+    "unit": "$.hconcat[1].layer[2]",
+    "view": 1
+   }
+  ],
+  "render_failed": false,
+  "resampling": true,
+  "seconds": 0.05,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": true,
+     "line": 10,
+     "tests": [],
+     "text": "@e.rate := COUNT(*) WHERE EXIT_CODE != 0 / COUNT(*) per award category"
+    },
+    {
+     "leaked": false,
+     "line": 11,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 29,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 30,
+     "tests": [
+      "binomial"
+     ],
+     "text": "Bayesian binomial model: Beta(1,1) conjugate posterior for each"
+    },
+    {
+     "leaked": false,
+     "line": 31,
+     "tests": [],
+     "text": "category's failure rate; posterior probability that the gap versus"
+    },
+    {
+     "leaked": true,
+     "line": 32,
+     "tests": [],
+     "text": "Discretionary is >= 0.02 (Monte-Carlo from the posteriors)."
+    },
+    {
+     "leaked": false,
+     "line": 33,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 44,
+     "tests": [],
+     "text": "Wilson interval on the raw rate (statsmodels) for the observed-rate display"
+    },
+    {
+     "leaked": false,
+     "line": 83,
+     "tests": [],
+     "text": "Left panel: observed non-zero-exit rate per award category (Wilson 95% CI)"
+    },
+    {
+     "leaked": true,
+     "line": 105,
+     "tests": [],
+     "text": "Right panel: posterior probability that gap vs Discretionary >= 0.02"
+    }
+   ],
+   "leaked_lines": [
+    10,
+    32,
+    63,
+    69,
+    80,
+    105,
+    108,
+    126
+   ],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 30,
+     "tests": [
+      "binomial"
+     ],
+     "text": "Bayesian binomial model: Beta(1,1) conjugate posterior for each"
+    },
+    {
+     "leaked": false,
+     "line": 122,
+     "tests": [
+      "binomial"
+     ],
+     "text": "Bayesian binomial posterior probability (threshold 0.80)"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     17277,
+     39522
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 45,
+    "module": "statsmodels.stats.api",
+    "name": "proportion_confint",
+    "outputs": {
+     "out0": 0.4322649202644773,
+     "out1": 0.44204515596310096
+    }
+   },
+   {
+    "args": [
+     187907,
+     535766
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 45,
+    "module": "statsmodels.stats.api",
+    "name": "proportion_confint",
+    "outputs": {
+     "out0": 0.3494491640121336,
+     "out1": 0.35200472976345715
+    }
+   },
+   {
+    "args": [
+     44434,
+     160245
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 45,
+    "module": "statsmodels.stats.api",
+    "name": "proportion_confint",
+    "outputs": {
+     "out0": 0.27510144610038534,
+     "out1": 0.2794850373323712
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Does any allocation award category exceed Discretionary's job-failure rate by >= 2 points with posterior probability > 0.80?"
+    },
+    {
+     "source": "title@$.hconcat[0]",
+     "text": "Observed failure rate by award category (95% Wilson CI)"
+    },
+    {
+     "source": "x.title@$.hconcat[0].layer[0]",
+     "text": "Non-zero EXIT_CODE rate"
+    },
+    {
+     "source": "y.title@$.hconcat[0].layer[0]",
+     "text": "Allocation award category"
+    },
+    {
+     "source": "title@$.hconcat[0].layer[0].encoding.color.legend",
+     "text": "Posterior decision"
+    },
+    {
+     "source": "title@$.hconcat[0].layer[0].encoding.tooltip[2]",
+     "text": "failure rate"
+    },
+    {
+     "source": "title@$.hconcat[0].layer[0].encoding.tooltip[3]",
+     "text": "gap vs Discretionary"
+    },
+    {
+     "source": "title@$.hconcat[0].layer[0].encoding.tooltip[4]",
+     "text": "gap 95% low"
+    },
+    {
+     "source": "title@$.hconcat[0].layer[0].encoding.tooltip[5]",
+     "text": "gap 95% high"
+    },
+    {
+     "source": "title@$.hconcat[0].layer[0].encoding.tooltip[6]",
+     "text": "P(gap >= 0.02)"
+    },
+    {
+     "source": "title@$.hconcat[1]",
+     "text": "Bayesian binomial posterior probability (threshold 0.80)"
+    },
+    {
+     "source": "x.title@$.hconcat[1].layer[0]",
+     "text": "P(rate - Discretionary rate >= 0.02 | data)"
+    },
+    {
+     "source": "text-mark@$.hconcat[1].layer[2]",
+     "text": "1.000"
+    },
+    {
+     "source": "text-mark@$.hconcat[1].layer[2]",
+     "text": "0.000"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$.hconcat[0]",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Observed failure rate by award category (95% Wilson CI)",
+     "units": [
+      {
+       "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "Supports hypothesis",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "Category",
+          "type": "nominal"
+         },
+         {
+          "field": "n_jobs",
+          "format": ",",
+          "type": "quantitative"
+         },
+         {
+          "field": "rate",
+          "format": ".4f",
+          "title": "failure rate",
+          "type": "quantitative"
+         },
+         {
+          "field": "gap",
+          "format": ".4f",
+          "title": "gap vs Discretionary",
+          "type": "quantitative"
+         },
+         {
+          "field": "gap_ci_low",
+          "format": ".4f",
+          "title": "gap 95% low",
+          "type": "quantitative"
+         },
+         {
+          "field": "gap_ci_high",
+          "format": ".4f",
+          "title": "gap 95% high",
+          "type": "quantitative"
+         },
+         {
+          "field": "post_prob_gap_ge_002",
+          "format": ".3f",
+          "title": "P(gap >= 0.02)",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "rate",
+         "title": "Non-zero EXIT_CODE rate",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "Category",
+         "title": "Allocation award category",
+         "type": "nominal"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 3,
+       "path": "$.hconcat[0].layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "ci_low",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "ci_high"
+        },
+        "y": {
+         "field": "Category",
+         "type": "nominal"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 3,
+       "path": "$.hconcat[0].layer[1]",
+       "role": "interval"
+      },
+      {
+       "data": "data-425a2d49e157a41e4e4d0ae44ba5ec84",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "v",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.hconcat[0].layer[2]",
+       "role": "reference"
+      },
+      {
+       "data": "data-e44b12f48deba1b4e179e3edaa49c40c",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "v",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.hconcat[0].layer[3]",
+       "role": "reference"
+      }
+     ]
+    },
+    {
+     "facet": [],
+     "index": 1,
+     "path": "$.hconcat[1]",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Bayesian binomial posterior probability (threshold 0.80)",
+     "units": [
+      {
+       "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "Supports hypothesis",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "Category",
+          "type": "nominal"
+         },
+         {
+          "field": "n_jobs",
+          "format": ",",
+          "type": "quantitative"
+         },
+         {
+          "field": "rate",
+          "format": ".4f",
+          "title": "failure rate",
+          "type": "quantitative"
+         },
+         {
+          "field": "gap",
+          "format": ".4f",
+          "title": "gap vs Discretionary",
+          "type": "quantitative"
+         },
+         {
+          "field": "gap_ci_low",
+          "format": ".4f",
+          "title": "gap 95% low",
+          "type": "quantitative"
+         },
+         {
+          "field": "gap_ci_high",
+          "format": ".4f",
+          "title": "gap 95% high",
+          "type": "quantitative"
+         },
+         {
+          "field": "post_prob_gap_ge_002",
+          "format": ".3f",
+          "title": "P(gap >= 0.02)",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "post_prob_gap_ge_002",
+         "title": "P(rate - Discretionary rate >= 0.02 | data)",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "Category",
+         "title": null,
+         "type": "nominal"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 3,
+       "path": "$.hconcat[1].layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-8881f5143d9b36a50ff43925c4838cd9",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "t",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.hconcat[1].layer[1]",
+       "role": "reference"
+      },
+      {
+       "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "prob_label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "post_prob_gap_ge_002",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "Category",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 3,
+       "path": "$.hconcat[1].layer[2]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-425a2d49e157a41e4e4d0ae44ba5ec84:v": {
+   "status": "computed"
+  },
+  "data:data-8881f5143d9b36a50ff43925c4838cd9:t": {
+   "status": "literal"
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:ci_high": {
+   "status": "computed"
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:ci_low": {
+   "status": "computed"
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:failures": {
+   "status": "computed"
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:gap": {
+   "status": "unknown"
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:gap_ci_high": {
+   "status": "computed"
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:gap_ci_low": {
+   "status": "computed"
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:gap_post_mean": {
+   "status": "unknown"
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:n_jobs": {
+   "status": "computed"
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:post_prob_gap_ge_002": {
+   "status": "literal"
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:rate": {
+   "status": "computed"
+  },
+  "data:data-e44b12f48deba1b4e179e3edaa49c40c:v": {
+   "status": "computed"
+  },
+  "text:data-89d0e585bdee3bb8f9af731f1c2650c8:Supports hypothesis": {
+   "status": "literal",
+   "values": [
+    [
+     0.8,
+     "literal"
+    ],
+    [
+     0.8,
+     "literal"
+    ]
+   ]
+  },
+  "text:data-89d0e585bdee3bb8f9af731f1c2650c8:prob_label": {
+   "status": "computed",
+   "values": [
+    [
+     1.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "unknown",
+   "values": [
+    [
+     0.8,
+     "literal"
+    ],
+    [
+     0.8,
+     "literal"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ],
+    [
+     95.0,
+     "unknown"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-425a2d49e157a41e4e4d0ae44ba5ec84:v": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-8881f5143d9b36a50ff43925c4838cd9:t": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:ci_high": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:ci_low": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:failures": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:gap": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:gap_ci_high": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:gap_ci_low": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:gap_post_mean": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:n_jobs": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:post_prob_gap_ge_002": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-89d0e585bdee3bb8f9af731f1c2650c8:rate": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-e44b12f48deba1b4e179e3edaa49c40c:v": {
+   "kind": "exact",
+   "n": 1
+  },
+  "text:data-89d0e585bdee3bb8f9af731f1c2650c8:Supports hypothesis": {
+   "kind": "rounded",
+   "n": 2
+  },
+  "text:data-89d0e585bdee3bb8f9af731f1c2650c8:prob_label": {
+   "kind": "rounded",
+   "n": 1
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 7
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Does any allocation award category exceed Discretionary's job-failure rate by >= 2 points with posterior probability > 0.80?"
+   },
+   {
+    "source": "title@$.hconcat[0]",
+    "text": "Observed failure rate by award category (95% Wilson CI)"
+   },
+   {
+    "source": "x.title@$.hconcat[0].layer[0]",
+    "text": "Non-zero EXIT_CODE rate"
+   },
+   {
+    "source": "y.title@$.hconcat[0].layer[0]",
+    "text": "Allocation award category"
+   },
+   {
+    "source": "title@$.hconcat[0].layer[0].encoding.color.legend",
+    "text": "Posterior decision"
+   },
+   {
+    "source": "title@$.hconcat[0].layer[0].encoding.tooltip[2]",
+    "text": "failure rate"
+   },
+   {
+    "source": "title@$.hconcat[0].layer[0].encoding.tooltip[3]",
+    "text": "gap vs Discretionary"
+   },
+   {
+    "source": "title@$.hconcat[0].layer[0].encoding.tooltip[4]",
+    "text": "gap 95% low"
+   },
+   {
+    "source": "title@$.hconcat[0].layer[0].encoding.tooltip[5]",
+    "text": "gap 95% high"
+   },
+   {
+    "source": "title@$.hconcat[0].layer[0].encoding.tooltip[6]",
+    "text": "P(gap >= 0.02)"
+   },
+   {
+    "source": "title@$.hconcat[1]",
+    "text": "Bayesian binomial posterior probability (threshold 0.80)"
+   },
+   {
+    "source": "x.title@$.hconcat[1].layer[0]",
+    "text": "P(rate - Discretionary rate >= 0.02 | data)"
+   },
+   {
+    "source": "text-mark@$.hconcat[1].layer[2]",
+    "text": "1.000"
+   },
+   {
+    "source": "text-mark@$.hconcat[1].layer[2]",
+    "text": "0.000"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$.hconcat[0]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Observed failure rate by award category (95% Wilson CI)",
+    "units": [
+     {
+      "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Supports hypothesis",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Category",
+         "type": "nominal"
+        },
+        {
+         "field": "n_jobs",
+         "format": ",",
+         "type": "quantitative"
+        },
+        {
+         "field": "rate",
+         "format": ".4f",
+         "title": "failure rate",
+         "type": "quantitative"
+        },
+        {
+         "field": "gap",
+         "format": ".4f",
+         "title": "gap vs Discretionary",
+         "type": "quantitative"
+        },
+        {
+         "field": "gap_ci_low",
+         "format": ".4f",
+         "title": "gap 95% low",
+         "type": "quantitative"
+        },
+        {
+         "field": "gap_ci_high",
+         "format": ".4f",
+         "title": "gap 95% high",
+         "type": "quantitative"
+        },
+        {
+         "field": "post_prob_gap_ge_002",
+         "format": ".3f",
+         "title": "P(gap >= 0.02)",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "rate",
+        "title": "Non-zero EXIT_CODE rate",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "Category",
+        "title": "Allocation award category",
+        "type": "nominal"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 3,
+      "path": "$.hconcat[0].layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "ci_high"
+       },
+       "y": {
+        "field": "Category",
+        "type": "nominal"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 3,
+      "path": "$.hconcat[0].layer[1]",
+      "role": "interval"
+     },
+     {
+      "data": "data-425a2d49e157a41e4e4d0ae44ba5ec84",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "v",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.hconcat[0].layer[2]",
+      "role": "reference"
+     },
+     {
+      "data": "data-e44b12f48deba1b4e179e3edaa49c40c",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "v",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.hconcat[0].layer[3]",
+      "role": "reference"
+     }
+    ]
+   },
+   {
+    "facet": [],
+    "index": 1,
+    "path": "$.hconcat[1]",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Bayesian binomial posterior probability (threshold 0.80)",
+    "units": [
+     {
+      "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "Supports hypothesis",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "Category",
+         "type": "nominal"
+        },
+        {
+         "field": "n_jobs",
+         "format": ",",
+         "type": "quantitative"
+        },
+        {
+         "field": "rate",
+         "format": ".4f",
+         "title": "failure rate",
+         "type": "quantitative"
+        },
+        {
+         "field": "gap",
+         "format": ".4f",
+         "title": "gap vs Discretionary",
+         "type": "quantitative"
+        },
+        {
+         "field": "gap_ci_low",
+         "format": ".4f",
+         "title": "gap 95% low",
+         "type": "quantitative"
+        },
+        {
+         "field": "gap_ci_high",
+         "format": ".4f",
+         "title": "gap 95% high",
+         "type": "quantitative"
+        },
+        {
+         "field": "post_prob_gap_ge_002",
+         "format": ".3f",
+         "title": "P(gap >= 0.02)",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "post_prob_gap_ge_002",
+        "title": "P(rate - Discretionary rate >= 0.02 | data)",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "Category",
+        "title": null,
+        "type": "nominal"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 3,
+      "path": "$.hconcat[1].layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-8881f5143d9b36a50ff43925c4838cd9",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "t",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.hconcat[1].layer[1]",
+      "role": "reference"
+     },
+     {
+      "data": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "prob_label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "post_prob_gap_ge_002",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "Category",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 3,
+      "path": "$.hconcat[1].layer[2]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-425a2d49e157a41e4e4d0ae44ba5ec84": "data-425a2d49e157a41e4e4d0ae44ba5ec84",
+  "data-8881f5143d9b36a50ff43925c4838cd9": "data-8881f5143d9b36a50ff43925c4838cd9",
+  "data-89d0e585bdee3bb8f9af731f1c2650c8": "data-89d0e585bdee3bb8f9af731f1c2650c8",
+  "data-e44b12f48deba1b4e179e3edaa49c40c": "data-e44b12f48deba1b4e179e3edaa49c40c"
+ },
+ "tables": {
+  "data-425a2d49e157a41e4e4d0ae44ba5ec84": {
+   "columns": {
+    "lab": "str",
+    "v": "number"
+   },
+   "n_rows": 1
+  },
+  "data-8881f5143d9b36a50ff43925c4838cd9": {
+   "columns": {
+    "t": "number"
+   },
+   "n_rows": 1
+  },
+  "data-89d0e585bdee3bb8f9af731f1c2650c8": {
+   "columns": {
+    "Category": "str",
+    "Supports hypothesis": "str",
+    "ci_high": "number",
+    "ci_low": "number",
+    "failures": "number",
+    "gap": "number",
+    "gap_ci_high": "number",
+    "gap_ci_low": "number",
+    "gap_post_mean": "number",
+    "n_jobs": "number",
+    "post_prob_gap_ge_002": "number",
+    "prob_label": "str",
+    "rate": "number"
+   },
+   "n_rows": 3
+  },
+  "data-e44b12f48deba1b4e179e3edaa49c40c": {
+   "columns": {
+    "v": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Does any allocation award category exceed Discretionary's job-failure rate by >= 2 points with posterior probability > 0.80?",
+   "value": 2.0
+  },
+  {
+   "decimals": 2,
+   "source": "title@$",
+   "text": "Does any allocation award category exceed Discretionary's job-failure rate by >= 2 points with posterior probability > 0.80?",
+   "value": 0.8
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.hconcat[0]",
+   "text": "Observed failure rate by award category (95% Wilson CI)",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.hconcat[0].layer[0].encoding.tooltip[4]",
+   "text": "gap 95% low",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.hconcat[0].layer[0].encoding.tooltip[5]",
+   "text": "gap 95% high",
+   "value": 95.0
+  },
+  {
+   "decimals": 2,
+   "source": "title@$.hconcat[0].layer[0].encoding.tooltip[6]",
+   "text": "P(gap >= 0.02)",
+   "value": 0.02
+  },
+  {
+   "decimals": 2,
+   "source": "title@$.hconcat[1]",
+   "text": "Bayesian binomial posterior probability (threshold 0.80)",
+   "value": 0.8
+  },
+  {
+   "decimals": 2,
+   "source": "x.title@$.hconcat[1].layer[0]",
+   "text": "P(rate - Discretionary rate >= 0.02 | data)",
+   "value": 0.02
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.hconcat[1].layer[2]",
+   "text": "1.000",
+   "value": 1.0
+  },
+  {
+   "decimals": 3,
+   "source": "text-mark@$.hconcat[1].layer[2]",
+   "text": "0.000",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "gap 95% low",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "gap 95% high",
+   "value": 95.0
+  },
+  {
+   "decimals": 2,
+   "source": "title",
+   "text": "P(gap >= 0.02)",
+   "value": 0.02
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Observed failure rate by award category (95% Wilson CI)",
+   "value": 95.0
+  },
+  {
+   "decimals": 2,
+   "source": "title",
+   "text": "P(rate - Discretionary rate >= 0.02 | data)",
+   "value": 0.02
+  },
+  {
+   "decimals": 2,
+   "source": "title",
+   "text": "Bayesian binomial posterior probability (threshold 0.80)",
+   "value": 0.8
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Does any allocation award category exceed Discretionary's job-failure rate by >= 2 points with posterior probability > 0.80?",
+   "value": 2.0
+  },
+  {
+   "decimals": 2,
+   "source": "title",
+   "text": "Does any allocation award category exceed Discretionary's job-failure rate by >= 2 points with posterior probability > 0.80?",
+   "value": 0.8
+  }
+ ],
+ "traced": true
+}

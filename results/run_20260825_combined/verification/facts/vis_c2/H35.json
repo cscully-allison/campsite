@@ -1,0 +1,1939 @@
+{
+ "calls": [
+  {
+   "args": [
+    798745,
+    1306212
+   ],
+   "columns": [],
+   "family": null,
+   "formula": null,
+   "groups": [],
+   "interval": true,
+   "kind": "test",
+   "kwargs": {
+    "alpha": 0.05,
+    "method": "wilson"
+   },
+   "line": 37,
+   "module": "statsmodels.stats.api",
+   "name": "proportion_confint",
+   "outputs": {
+    "out0": 0.610661024214121,
+    "out1": 0.6123327496744977
+   }
+  }
+ ],
+ "code_literals": [
+  -650.0,
+  -140.0,
+  -95.0,
+  -55.0,
+  -45.0,
+  -11.0,
+  -6.0,
+  -5.0,
+  -4.0,
+  -2.0,
+  -1.0,
+  -0.4,
+  -0.05,
+  0.0,
+  0.05,
+  0.4,
+  1.0,
+  2.0,
+  4.0,
+  5.0,
+  6.0,
+  11.0,
+  45.0,
+  55.0,
+  95.0,
+  140.0,
+  650.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(·/1306212.0(?))@L46": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(·/1306212.0(?))",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 46,
+    "n": 3
+   },
+   "computed:1:aggregate:COUNT(?)@L32": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 32,
+    "n": 1
+   },
+   "computed:2:aggregate:COUNT(?) BY None=0@L43": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) BY None=0",
+    "filters": [],
+    "groups": 3,
+    "kind": "aggregate",
+    "line": 43,
+    "n": 3
+   },
+   "computed:3:aggregate:COUNT(?)@L51": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 51,
+    "n": 1
+   },
+   "computed:4:aggregate:MEDIAN(GPU_UTILIZATION_AVG) BY None=0@L17": {
+    "agg": "MEDIAN",
+    "columns": [
+     "GPU_UTILIZATION_AVG"
+    ],
+    "describe": "MEDIAN(GPU_UTILIZATION_AVG) BY None=0",
+    "filters": [],
+    "groups": 1306212,
+    "kind": "aggregate",
+    "line": 17,
+    "n": 801
+   },
+   "computed:5:aggregate:SUM([(GPU_UTILIZATION_AVG <= 5) OR (GPU_UTILIZATION_AVG >= 95)](?))@L33": {
+    "agg": "SUM",
+    "columns": [],
+    "describe": "SUM([(GPU_UTILIZATION_AVG <= 5) OR (GPU_UTILIZATION_AVG >= 95)](?))",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 33,
+    "n": 1
+   },
+   "computed:6:aggregate:SUM(COUNT(·/1306212.0(?)) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 9@L58": {
+    "agg": "SUM",
+    "columns": [],
+    "describe": "SUM(COUNT(·/1306212.0(?)) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')",
+    "filters": [
+     "NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 58,
+    "n": 1
+   },
+   "computed:7:test:out0(?)@L37": {
+    "agg": "out0",
+    "columns": [],
+    "describe": "out0(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 37,
+    "n": 1
+   },
+   "computed:8:test:out1(?)@L37": {
+    "agg": "out1",
+    "columns": [],
+    "describe": "out1(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "test",
+    "line": 37,
+    "n": 1
+   }
+  },
+  "sampled": true,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "GPU Node",
+  "sample": 5000000
+ },
+ "hashes": {
+  "dataset": "953ca41667e4f25928d26d9105d0a3fa96b4aaca8c3d5055ae22d9cad37bc427",
+  "dataset_rows": 158246524,
+  "script": "d69a297fee0ca324671c49f368ab0c922fd0b57409cd83df415751541fd0b499",
+  "spec": "9cbfe0c52be81e862ba36dff196138544e45c8f941c0954e44e7d669b31868ef",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H35",
+ "legacy": {
+  "datasets": {
+   "data-38b1b8b86263a62a8ea0581b30bdcb99": {
+    "chart_line": 74,
+    "columns": {
+     "category": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "category"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "group": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "group"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "n_host_hours": {
+      "coverage": 1.0,
+      "group_keys": [
+       "None"
+      ],
+      "group_values": [
+       "0"
+      ],
+      "line": 43,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(?)",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "regime": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "regime"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "share": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 46,
+      "lineage": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(·/1306212.0(?))",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "·/1306212.0"
+       ]
+      },
+      "method": "value-match"
+     },
+     "sort_order": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.0, 1.0, 2.0]",
+       "kind": "literal",
+       "values": [
+        0.0,
+        1.0,
+        2.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 3
+   },
+   "data-406503c9e87e2c68bf6013076b44f80b": {
+    "chart_line": 100,
+    "columns": {
+     "category": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "category"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "label": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "label"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "share": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": 58,
+      "lineage": {
+       "agg": "SUM",
+       "columns": [],
+       "describe": "SUM(COUNT(·/1306212.0(?)) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')",
+       "filters": [
+        "NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')"
+       ],
+       "group": [],
+       "inner": {
+        "agg": "COUNT",
+        "columns": [],
+        "describe": "COUNT(·/1306212.0(?)) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')",
+        "detail": {
+         "by": [
+          null
+         ]
+        },
+        "filters": [
+         "NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')"
+        ],
+        "group": [],
+        "kind": "aggregate",
+        "q": null,
+        "resampled": false,
+        "transform": [
+         "·/1306212.0"
+        ]
+       },
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "·/1306212.0"
+       ]
+      },
+      "method": "value-match"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-6340bf68fef172bb6b287c375352a333": {
+    "chart_line": 91,
+    "columns": {
+     "lab": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "?",
+       "detail": {
+        "name": "lab"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "thr": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.4]",
+       "kind": "literal",
+       "values": [
+        0.4
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "TIMESTAMP",
+    "kind": "derive_column",
+    "line": 11,
+    "lineage": "TIMESTAMP"
+   },
+   {
+    "column": "HOUR",
+    "kind": "derive_column",
+    "line": 13,
+    "lineage": "TIMESTAMP"
+   },
+   {
+    "by": [
+     "HOST",
+     "TIMESTAMP"
+    ],
+    "kind": "groupby",
+    "line": 16
+   },
+   {
+    "by": [
+     "HOST",
+     "TIMESTAMP"
+    ],
+    "kind": "aggregate",
+    "line": 17,
+    "op": "MEDIAN"
+   },
+   {
+    "column": "regime",
+    "kind": "derive_column",
+    "line": 29,
+    "lineage": "MEDIAN(APPLY(GPU_UTILIZATION_AVG))"
+   },
+   {
+    "column": "is_edge",
+    "kind": "derive_column",
+    "line": 30,
+    "lineage": "?"
+   },
+   {
+    "kind": "aggregate",
+    "line": 33,
+    "of": "[(GPU_UTILIZATION_AVG <= 5) OR (GPU_UTILIZATION_AVG >= 95)](?)",
+    "op": "SUM"
+   },
+   {
+    "args": [
+     798745,
+     1306212
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 37,
+    "module": "statsmodels.stats.api",
+    "name": "proportion_confint",
+    "outputs": {
+     "out0": 0.610661024214121,
+     "out1": 0.6123327496744977
+    }
+   },
+   {
+    "by": [
+     "GPU_UTILIZATION_AVG"
+    ],
+    "kind": "groupby",
+    "line": 42
+   },
+   {
+    "by": [
+     "GPU_UTILIZATION_AVG"
+    ],
+    "kind": "aggregate",
+    "line": 43,
+    "op": "COUNT"
+   },
+   {
+    "column": "share",
+    "kind": "derive_column",
+    "line": 46,
+    "lineage": "COUNT(·/1306212.0(?))"
+   },
+   {
+    "false": "Edge",
+    "kind": "label",
+    "line": 47,
+    "pred": "APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)'",
+    "true": "Non-edge"
+   },
+   {
+    "column": "group",
+    "kind": "derive_column",
+    "line": 47,
+    "lineage": "?"
+   },
+   {
+    "kind": "filter",
+    "line": 58,
+    "pred": "NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')"
+   },
+   {
+    "kind": "aggregate",
+    "line": 58,
+    "of": "COUNT(·/1306212.0(?)) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')",
+    "op": "SUM"
+   },
+   {
+    "column": "sort_order",
+    "kind": "derive_column",
+    "line": 72,
+    "lineage": "MAP(?)"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": "sum",
+    "channel": "x",
+    "data": "data-38b1b8b86263a62a8ea0581b30bdcb99",
+    "field": "share",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 46,
+     "lineage": {
+      "agg": "COUNT",
+      "columns": [],
+      "describe": "COUNT(·/1306212.0(?))",
+      "detail": {
+       "by": [
+        null
+       ]
+      },
+      "filters": [],
+      "group": [],
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "·/1306212.0"
+      ]
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-6340bf68fef172bb6b287c375352a333",
+    "field": "thr",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.4]",
+      "kind": "literal",
+      "values": [
+       0.4
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-6340bf68fef172bb6b287c375352a333",
+    "field": "thr",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.4]",
+      "kind": "literal",
+      "values": [
+       0.4
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "text",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-406503c9e87e2c68bf6013076b44f80b",
+    "field": "share",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": 58,
+     "lineage": {
+      "agg": "SUM",
+      "columns": [],
+      "describe": "SUM(COUNT(·/1306212.0(?)) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')",
+      "filters": [
+       "NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')"
+      ],
+      "group": [],
+      "inner": {
+       "agg": "COUNT",
+       "columns": [],
+       "describe": "COUNT(·/1306212.0(?)) WHERE NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')",
+       "detail": {
+        "by": [
+         null
+        ]
+       },
+       "filters": [
+        "NOT (APPLY(GPU_UTILIZATION_AVG) = 'Middle (5 - 95)')"
+       ],
+       "group": [],
+       "kind": "aggregate",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "·/1306212.0"
+       ]
+      },
+      "kind": "aggregate",
+      "q": null,
+      "resampled": false,
+      "transform": [
+       "·/1306212.0"
+      ]
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[3]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 3.52,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "---- Build host-hour aggregates ----"
+    },
+    {
+     "leaked": false,
+     "line": 21,
+     "tests": [],
+     "text": "---- Classify into regimes ----"
+    },
+    {
+     "leaked": false,
+     "line": 36,
+     "tests": [
+      "binomial"
+     ],
+     "text": "Exact binomial one-sided test: H0 p <= 0.40 vs H1 p > 0.40"
+    },
+    {
+     "leaked": false,
+     "line": 40,
+     "tests": [],
+     "text": "---- Summary table for plotting ----"
+    },
+    {
+     "leaked": false,
+     "line": 49,
+     "tests": [],
+     "text": "stacked-bar summary rows"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": [
+    {
+     "leaked": false,
+     "line": 36,
+     "tests": [
+      "binomial"
+     ],
+     "text": "Exact binomial one-sided test: H0 p <= 0.40 vs H1 p > 0.40"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "args": [
+     798745,
+     1306212
+    ],
+    "columns": [],
+    "groups": [],
+    "kind": "test",
+    "kwargs": {
+     "alpha": 0.05,
+     "method": "wilson"
+    },
+    "line": 37,
+    "module": "statsmodels.stats.api",
+    "name": "proportion_confint",
+    "outputs": {
+     "out0": 0.610661024214121,
+     "out1": 0.6123327496744977
+    }
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Do ≥40% of host-hours fall in edge-utilization regimes (median GPU util ≤5 or ≥95)?"
+    },
+    {
+     "source": "color.title@$.layer[0]",
+     "text": "Host-hour regime (median GPU_UTILIZATION_AVG)"
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Share of host-hours"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[0]",
+     "text": "Regime"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[1]",
+     "text": "Host-hours"
+    },
+    {
+     "source": "title@$.layer[0].encoding.tooltip[2]",
+     "text": "Share"
+    },
+    {
+     "source": "tooltip.title@$.layer[1]",
+     "text": "Hypothesis threshold"
+    },
+    {
+     "source": "text-mark@$.layer[2]",
+     "text": "40% threshold"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "Edge share = 61.1%  (95% CI 61.1%–61.2%);  n = 1,306,212 host-hours;  one-sided binomial p vs 40% = 0"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Do ≥40% of host-hours fall in edge-utilization regimes (median GPU util ≤5 or ≥95)?",
+     "units": [
+      {
+       "data": "data-38b1b8b86263a62a8ea0581b30bdcb99",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "regime",
+         "title": "Host-hour regime (median GPU_UTILIZATION_AVG)",
+         "type": "nominal"
+        },
+        "order": {
+         "field": "sort_order",
+         "type": "quantitative"
+        },
+        "tooltip": [
+         {
+          "field": "regime",
+          "title": "Regime",
+          "type": "nominal"
+         },
+         {
+          "field": "n_host_hours",
+          "format": ",",
+          "title": "Host-hours",
+          "type": "quantitative"
+         },
+         {
+          "field": "share",
+          "format": ".2%",
+          "title": "Share",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "aggregate": "sum",
+         "field": "share",
+         "title": "Share of host-hours",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "category",
+         "title": null,
+         "type": "nominal"
+        }
+       },
+       "mark": "bar",
+       "n_rows": 3,
+       "path": "$.layer[0]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-6340bf68fef172bb6b287c375352a333",
+       "datum": {},
+       "encoding": {
+        "tooltip": {
+         "field": "lab",
+         "title": "Hypothesis threshold",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "thr",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[1]",
+       "role": "reference"
+      },
+      {
+       "data": "data-6340bf68fef172bb6b287c375352a333",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "lab",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "thr",
+         "type": "quantitative"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[2]",
+       "role": "text"
+      },
+      {
+       "data": "data-406503c9e87e2c68bf6013076b44f80b",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "label",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "share",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "category",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 1,
+       "path": "$.layer[3]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "agg:data-6340bf68fef172bb6b287c375352a333:count()": {
+   "status": "computed"
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:count()|lab": {
+   "status": "computed"
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:max(thr)": {
+   "status": "literal"
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:max(thr)|lab": {
+   "status": "literal"
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:mean(thr)": {
+   "status": "literal"
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:mean(thr)|lab": {
+   "status": "literal"
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:median(thr)": {
+   "status": "literal"
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:median(thr)|lab": {
+   "status": "literal"
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:min(thr)": {
+   "status": "literal"
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:min(thr)|lab": {
+   "status": "literal"
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:sum(thr)": {
+   "status": "literal"
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:sum(thr)|lab": {
+   "status": "literal"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:count()": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:count()|category": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:count()|label": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:max(share)": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:max(share)|category": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:max(share)|label": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:mean(share)": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:mean(share)|category": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:mean(share)|label": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:median(share)": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:median(share)|category": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:median(share)|label": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:min(share)": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:min(share)|category": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:min(share)|label": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:sum(share)": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:sum(share)|category": {
+   "status": "computed"
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:sum(share)|label": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:count()": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:count()|category": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:count()|group": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:count()|regime": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(n_host_hours)|category": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(n_host_hours)|group": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(n_host_hours)|regime": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(share)": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(share)|category": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(share)|group": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(share)|regime": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(sort_order)|category": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(sort_order)|group": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(sort_order)|regime": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(n_host_hours)": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(n_host_hours)|category": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(n_host_hours)|group": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(n_host_hours)|regime": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(share)": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(share)|category": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(share)|group": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(share)|regime": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(sort_order)": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(sort_order)|category": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(sort_order)|group": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(sort_order)|regime": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(n_host_hours)": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(n_host_hours)|category": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(n_host_hours)|group": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(n_host_hours)|regime": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(share)": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(share)|category": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(share)|group": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(share)|regime": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(sort_order)": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(sort_order)|category": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(sort_order)|group": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(sort_order)|regime": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(n_host_hours)|category": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(n_host_hours)|group": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(n_host_hours)|regime": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(share)": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(share)|category": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(share)|group": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(share)|regime": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(sort_order)|group": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(sort_order)|regime": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(n_host_hours)|category": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(n_host_hours)|group": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(n_host_hours)|regime": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(share)": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(share)|category": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(share)|group": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(share)|regime": {
+   "status": "computed"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(sort_order)|category": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(sort_order)|group": {
+   "status": "literal"
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(sort_order)|regime": {
+   "status": "literal"
+  },
+  "data:data-6340bf68fef172bb6b287c375352a333:thr": {
+   "status": "literal"
+  },
+  "data:data-909ae4b6e779a5b38cdb8b1e300a407e:share": {
+   "status": "computed"
+  },
+  "data:data-d8628be41f3fb1156360dd31f09ec212:n_host_hours": {
+   "status": "computed"
+  },
+  "data:data-d8628be41f3fb1156360dd31f09ec212:share": {
+   "status": "computed"
+  },
+  "data:data-d8628be41f3fb1156360dd31f09ec212:sort_order": {
+   "status": "literal"
+  },
+  "text:data-6340bf68fef172bb6b287c375352a333:lab": {
+   "status": "computed",
+   "values": [
+    [
+     40.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:data-909ae4b6e779a5b38cdb8b1e300a407e:label": {
+   "status": "computed",
+   "values": [
+    [
+     40.0,
+     "computed"
+    ],
+    [
+     62.5,
+     "computed"
+    ],
+    [
+     62.6,
+     "computed"
+    ],
+    [
+     62.7,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     369.0,
+     "unknown"
+    ],
+    [
+     489.0,
+     "unknown"
+    ]
+   ]
+  },
+  "text:data-d8628be41f3fb1156360dd31f09ec212:regime": {
+   "status": "computed",
+   "values": [
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ]
+   ]
+  },
+  "text:spec": {
+   "status": "computed",
+   "values": [
+    [
+     40.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "agg:data-6340bf68fef172bb6b287c375352a333:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:count()|lab": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:max(thr)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:max(thr)|lab": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:mean(thr)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:mean(thr)|lab": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:median(thr)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:median(thr)|lab": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:min(thr)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:min(thr)|lab": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:sum(thr)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-6340bf68fef172bb6b287c375352a333:sum(thr)|lab": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:count()|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:count()|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:max(share)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:max(share)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:max(share)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:mean(share)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:mean(share)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:mean(share)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:median(share)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:median(share)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:median(share)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:min(share)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:min(share)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:min(share)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:sum(share)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:sum(share)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-909ae4b6e779a5b38cdb8b1e300a407e:sum(share)|label": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:count()": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:count()|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:count()|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:count()|regime": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(n_host_hours)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(n_host_hours)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(n_host_hours)|regime": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(share)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(share)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(share)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(share)|regime": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(sort_order)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(sort_order)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:max(sort_order)|regime": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(n_host_hours)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(n_host_hours)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(n_host_hours)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(n_host_hours)|regime": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(share)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(share)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(share)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(share)|regime": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(sort_order)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(sort_order)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(sort_order)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:mean(sort_order)|regime": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(n_host_hours)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(n_host_hours)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(n_host_hours)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(n_host_hours)|regime": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(share)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(share)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(share)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(share)|regime": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(sort_order)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(sort_order)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(sort_order)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:median(sort_order)|regime": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(n_host_hours)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(n_host_hours)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(n_host_hours)|regime": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(share)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(share)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(share)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(share)|regime": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(sort_order)|group": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:min(sort_order)|regime": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(n_host_hours)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(n_host_hours)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(n_host_hours)|regime": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(share)": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(share)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(share)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(share)|regime": {
+   "kind": "exact",
+   "n": 3
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(sort_order)|category": {
+   "kind": "exact",
+   "n": 1
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(sort_order)|group": {
+   "kind": "exact",
+   "n": 2
+  },
+  "agg:data-d8628be41f3fb1156360dd31f09ec212:sum(sort_order)|regime": {
+   "kind": "exact",
+   "n": 2
+  },
+  "data:data-6340bf68fef172bb6b287c375352a333:thr": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-909ae4b6e779a5b38cdb8b1e300a407e:share": {
+   "kind": "exact",
+   "n": 1
+  },
+  "data:data-d8628be41f3fb1156360dd31f09ec212:n_host_hours": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-d8628be41f3fb1156360dd31f09ec212:share": {
+   "kind": "exact",
+   "n": 3
+  },
+  "data:data-d8628be41f3fb1156360dd31f09ec212:sort_order": {
+   "kind": "exact",
+   "n": 2
+  },
+  "text:data-6340bf68fef172bb6b287c375352a333:lab": {
+   "kind": "rounded",
+   "n": 1
+  },
+  "text:data-909ae4b6e779a5b38cdb8b1e300a407e:label": {
+   "kind": "rounded",
+   "n": 7
+  },
+  "text:data-d8628be41f3fb1156360dd31f09ec212:regime": {
+   "kind": "rounded",
+   "n": 2
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 2
+  }
+ },
+ "reproducibility": {
+  "detail": "traced on a row sample; not comparable to the stored spec",
+  "status": "sampled"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Do ≥40% of host-hours fall in edge-utilization regimes (median GPU util ≤5 or ≥95)?"
+   },
+   {
+    "source": "color.title@$.layer[0]",
+    "text": "Host-hour regime (median GPU_UTILIZATION_AVG)"
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Share of host-hours"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[0]",
+    "text": "Regime"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[1]",
+    "text": "Host-hours"
+   },
+   {
+    "source": "title@$.layer[0].encoding.tooltip[2]",
+    "text": "Share"
+   },
+   {
+    "source": "tooltip.title@$.layer[1]",
+    "text": "Hypothesis threshold"
+   },
+   {
+    "source": "text-mark@$.layer[2]",
+    "text": "40% threshold"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "Edge share = 62.6%  (95% CI 62.5%–62.7%);  n = 1,369,489 host-hours;  one-sided binomial p vs 40% = 0"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Do ≥40% of host-hours fall in edge-utilization regimes (median GPU util ≤5 or ≥95)?",
+    "units": [
+     {
+      "data": "data-d8628be41f3fb1156360dd31f09ec212",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "regime",
+        "title": "Host-hour regime (median GPU_UTILIZATION_AVG)",
+        "type": "nominal"
+       },
+       "order": {
+        "field": "sort_order",
+        "type": "quantitative"
+       },
+       "tooltip": [
+        {
+         "field": "regime",
+         "title": "Regime",
+         "type": "nominal"
+        },
+        {
+         "field": "n_host_hours",
+         "format": ",",
+         "title": "Host-hours",
+         "type": "quantitative"
+        },
+        {
+         "field": "share",
+         "format": ".2%",
+         "title": "Share",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "aggregate": "sum",
+        "field": "share",
+        "title": "Share of host-hours",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "category",
+        "title": null,
+        "type": "nominal"
+       }
+      },
+      "mark": "bar",
+      "n_rows": 3,
+      "path": "$.layer[0]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-6340bf68fef172bb6b287c375352a333",
+      "datum": {},
+      "encoding": {
+       "tooltip": {
+        "field": "lab",
+        "title": "Hypothesis threshold",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "thr",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[1]",
+      "role": "reference"
+     },
+     {
+      "data": "data-6340bf68fef172bb6b287c375352a333",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "lab",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "thr",
+        "type": "quantitative"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[2]",
+      "role": "text"
+     },
+     {
+      "data": "data-909ae4b6e779a5b38cdb8b1e300a407e",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "label",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "share",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "category",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 1,
+      "path": "$.layer[3]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-38b1b8b86263a62a8ea0581b30bdcb99": "data-d8628be41f3fb1156360dd31f09ec212",
+  "data-406503c9e87e2c68bf6013076b44f80b": "data-909ae4b6e779a5b38cdb8b1e300a407e",
+  "data-6340bf68fef172bb6b287c375352a333": "data-6340bf68fef172bb6b287c375352a333"
+ },
+ "tables": {
+  "data-6340bf68fef172bb6b287c375352a333": {
+   "columns": {
+    "lab": "str",
+    "thr": "number"
+   },
+   "n_rows": 1
+  },
+  "data-909ae4b6e779a5b38cdb8b1e300a407e": {
+   "columns": {
+    "category": "str",
+    "label": "str",
+    "share": "number"
+   },
+   "n_rows": 1
+  },
+  "data-d8628be41f3fb1156360dd31f09ec212": {
+   "columns": {
+    "category": "str",
+    "group": "str",
+    "n_host_hours": "number",
+    "regime": "str",
+    "share": "number",
+    "sort_order": "number"
+   },
+   "n_rows": 3
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Do ≥40% of host-hours fall in edge-utilization regimes (median GPU util ≤5 or ≥95)?",
+   "value": 40.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Do ≥40% of host-hours fall in edge-utilization regimes (median GPU util ≤5 or ≥95)?",
+   "value": 5.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Do ≥40% of host-hours fall in edge-utilization regimes (median GPU util ≤5 or ≥95)?",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[2]",
+   "text": "40% threshold",
+   "value": 40.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[3]",
+   "text": "Edge share = 61.1%  (95% CI 61.1%–61.2%);  n = 1,306,212 host-hours;  one-sided binomial p vs 40% = 0",
+   "value": 61.1
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Edge share = 61.1%  (95% CI 61.1%–61.2%);  n = 1,306,212 host-hours;  one-sided binomial p vs 40% = 0",
+   "value": 95.0
+  },
+  {
+   "decimals": 1,
+   "source": "text-mark@$.layer[3]",
+   "text": "Edge share = 61.1%  (95% CI 61.1%–61.2%);  n = 1,306,212 host-hours;  one-sided binomial p vs 40% = 0",
+   "value": 61.2
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Edge share = 61.1%  (95% CI 61.1%–61.2%);  n = 1,306,212 host-hours;  one-sided binomial p vs 40% = 0",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Edge share = 61.1%  (95% CI 61.1%–61.2%);  n = 1,306,212 host-hours;  one-sided binomial p vs 40% = 0",
+   "value": 306.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Edge share = 61.1%  (95% CI 61.1%–61.2%);  n = 1,306,212 host-hours;  one-sided binomial p vs 40% = 0",
+   "value": 212.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Edge share = 61.1%  (95% CI 61.1%–61.2%);  n = 1,306,212 host-hours;  one-sided binomial p vs 40% = 0",
+   "value": 40.0
+  },
+  {
+   "decimals": 0,
+   "source": "text-mark@$.layer[3]",
+   "text": "Edge share = 61.1%  (95% CI 61.1%–61.2%);  n = 1,306,212 host-hours;  one-sided binomial p vs 40% = 0",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Do ≥40% of host-hours fall in edge-utilization regimes (median GPU util ≤5 or ≥95)?",
+   "value": 40.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Do ≥40% of host-hours fall in edge-utilization regimes (median GPU util ≤5 or ≥95)?",
+   "value": 5.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Do ≥40% of host-hours fall in edge-utilization regimes (median GPU util ≤5 or ≥95)?",
+   "value": 95.0
+  }
+ ],
+ "traced": true
+}

@@ -1,0 +1,1892 @@
+{
+ "calls": [
+  {
+   "args": [
+    "[state_simple = 'TIMEOUT'](state_simple) WHERE partition IN {bigmem, debug, debug-gpu, gpu-h100, gpu-h100-stdby, gpu-h100s, hbw, long, long-stdby, shared, shared-stdby, short, standard, standard-stdby}",
+    "?"
+   ],
+   "columns": null,
+   "family": "logistic_regression",
+   "formula": null,
+   "groups": null,
+   "interval": false,
+   "kind": "model",
+   "kwargs": null,
+   "line": 42,
+   "module": "statsmodels.discrete.discrete_model",
+   "name": "Logit",
+   "outputs": null
+  },
+  {
+   "args": null,
+   "columns": null,
+   "family": "logistic_regression",
+   "formula": "None",
+   "groups": null,
+   "interval": false,
+   "kind": "model_fit",
+   "kwargs": null,
+   "line": 43,
+   "module": null,
+   "name": "Logit",
+   "outputs": null
+  }
+ ],
+ "code_literals": [
+  -400000.0,
+  -520.0,
+  -500.0,
+  -300.0,
+  -70.0,
+  -18.0,
+  -4.0,
+  -2.0,
+  -1.0,
+  -0.05,
+  0.0,
+  0.05,
+  1.0,
+  2.0,
+  4.0,
+  18.0,
+  70.0,
+  300.0,
+  500.0,
+  520.0,
+  400000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(partition) WHERE partition IN {bigmem, debug, debug-gpu, gpu-h100, gpu-h10@L24": {
+    "agg": "COUNT",
+    "columns": [
+     "partition"
+    ],
+    "describe": "COUNT(partition) WHERE partition IN {bigmem, debug, debug-gpu, gpu-h100, gpu-h100-stdby, gpu-h100s, hbw, long, long-stdby, shared, shared-stdby, short, standard, standard-stdby} BY partition=standard-stdby",
+    "filters": [
+     "partition IN {bigmem, debug, debug-gpu, gpu-h100, gpu-h100-stdby, gpu-h100s, hbw, long, long-stdby, shared, shared-stdby, short, standard, standard-stdby}"
+    ],
+    "groups": 14,
+    "kind": "aggregate",
+    "line": 24,
+    "n": 14
+   },
+   "computed:10:model:conf_int(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-std@LNone": {
+    "agg": "conf_int",
+    "columns": [
+     "y",
+     "part_bigmem",
+     "part_debug",
+     "part_debug-gpu",
+     "part_gpu-h100",
+     "part_gpu-h100-stdby",
+     "part_gpu-h100s",
+     "part_hbw",
+     "part_long",
+     "part_long-stdby",
+     "part_shared",
+     "part_shared-stdby",
+     "part_short",
+     "part_standard",
+     "hour_1",
+     "hour_2",
+     "hour_3",
+     "hour_4",
+     "hour_5",
+     "hour_6",
+     "hour_7",
+     "hour_8",
+     "hour_9",
+     "hour_10",
+     "hour_11",
+     "hour_12",
+     "hour_13",
+     "hour_14",
+     "hour_15",
+     "hour_16",
+     "hour_17",
+     "hour_18",
+     "hour_19",
+     "hour_20",
+     "hour_21",
+     "hour_22",
+     "hour_23"
+    ],
+    "describe": "conf_int(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 74
+   },
+   "computed:11:model:llf(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,pa@LNone": {
+    "agg": "llf",
+    "columns": [
+     "y",
+     "part_bigmem",
+     "part_debug",
+     "part_debug-gpu",
+     "part_gpu-h100",
+     "part_gpu-h100-stdby",
+     "part_gpu-h100s",
+     "part_hbw",
+     "part_long",
+     "part_long-stdby",
+     "part_shared",
+     "part_shared-stdby",
+     "part_short",
+     "part_standard",
+     "hour_1",
+     "hour_2",
+     "hour_3",
+     "hour_4",
+     "hour_5",
+     "hour_6",
+     "hour_7",
+     "hour_8",
+     "hour_9",
+     "hour_10",
+     "hour_11",
+     "hour_12",
+     "hour_13",
+     "hour_14",
+     "hour_15",
+     "hour_16",
+     "hour_17",
+     "hour_18",
+     "hour_19",
+     "hour_20",
+     "hour_21",
+     "hour_22",
+     "hour_23"
+    ],
+    "describe": "llf(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 1
+   },
+   "computed:12:model:params(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby@LNone": {
+    "agg": "params",
+    "columns": [
+     "y",
+     "part_bigmem",
+     "part_debug",
+     "part_debug-gpu",
+     "part_gpu-h100",
+     "part_gpu-h100-stdby",
+     "part_gpu-h100s",
+     "part_hbw",
+     "part_long",
+     "part_long-stdby",
+     "part_shared",
+     "part_shared-stdby",
+     "part_short",
+     "part_standard",
+     "hour_1",
+     "hour_2",
+     "hour_3",
+     "hour_4",
+     "hour_5",
+     "hour_6",
+     "hour_7",
+     "hour_8",
+     "hour_9",
+     "hour_10",
+     "hour_11",
+     "hour_12",
+     "hour_13",
+     "hour_14",
+     "hour_15",
+     "hour_16",
+     "hour_17",
+     "hour_18",
+     "hour_19",
+     "hour_20",
+     "hour_21",
+     "hour_22",
+     "hour_23"
+    ],
+    "describe": "params(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 37
+   },
+   "computed:13:model:pvalues(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdb@LNone": {
+    "agg": "pvalues",
+    "columns": [
+     "y",
+     "part_bigmem",
+     "part_debug",
+     "part_debug-gpu",
+     "part_gpu-h100",
+     "part_gpu-h100-stdby",
+     "part_gpu-h100s",
+     "part_hbw",
+     "part_long",
+     "part_long-stdby",
+     "part_shared",
+     "part_shared-stdby",
+     "part_short",
+     "part_standard",
+     "hour_1",
+     "hour_2",
+     "hour_3",
+     "hour_4",
+     "hour_5",
+     "hour_6",
+     "hour_7",
+     "hour_8",
+     "hour_9",
+     "hour_10",
+     "hour_11",
+     "hour_12",
+     "hour_13",
+     "hour_14",
+     "hour_15",
+     "hour_16",
+     "hour_17",
+     "hour_18",
+     "hour_19",
+     "hour_20",
+     "hour_21",
+     "hour_22",
+     "hour_23"
+    ],
+    "describe": "pvalues(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 35
+   },
+   "computed:14:model:tvalues(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdb@LNone": {
+    "agg": "tvalues",
+    "columns": [
+     "y",
+     "part_bigmem",
+     "part_debug",
+     "part_debug-gpu",
+     "part_gpu-h100",
+     "part_gpu-h100-stdby",
+     "part_gpu-h100s",
+     "part_hbw",
+     "part_long",
+     "part_long-stdby",
+     "part_shared",
+     "part_shared-stdby",
+     "part_short",
+     "part_standard",
+     "hour_1",
+     "hour_2",
+     "hour_3",
+     "hour_4",
+     "hour_5",
+     "hour_6",
+     "hour_7",
+     "hour_8",
+     "hour_9",
+     "hour_10",
+     "hour_11",
+     "hour_12",
+     "hour_13",
+     "hour_14",
+     "hour_15",
+     "hour_16",
+     "hour_17",
+     "hour_18",
+     "hour_19",
+     "hour_20",
+     "hour_21",
+     "hour_22",
+     "hour_23"
+    ],
+    "describe": "tvalues(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 37
+   },
+   "computed:1:aggregate:COUNT([state_simple = 'TIMEOUT'](state_simple)) BY partition=bigmem@L19": {
+    "agg": "COUNT",
+    "columns": [
+     "state_simple"
+    ],
+    "describe": "COUNT([state_simple = 'TIMEOUT'](state_simple)) BY partition=bigmem",
+    "filters": [],
+    "groups": 24,
+    "kind": "aggregate",
+    "line": 19,
+    "n": 22
+   },
+   "computed:2:aggregate:COUNT(?) WHERE partition IN {bigmem, debug, debug-gpu, gpu-h100, gpu-h100-stdby,@L27": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE partition IN {bigmem, debug, debug-gpu, gpu-h100, gpu-h100-stdby, gpu-h100s, hbw, long, long-stdby, shared, shared-stdby, short, standard, standard-stdby}",
+    "filters": [
+     "partition IN {bigmem, debug, debug-gpu, gpu-h100, gpu-h100-stdby, gpu-h100s, hbw, long, long-stdby, shared, shared-stdby, short, standard, standard-stdby}"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 27,
+    "n": 1
+   },
+   "computed:3:aggregate:COUNT(?) WHERE <mask>@L66": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE <mask>",
+    "filters": [
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 66,
+    "n": 1
+   },
+   "computed:4:aggregate:COUNT(?) WHERE <mask>@L102": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE <mask>",
+    "filters": [
+     "<mask>"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 102,
+    "n": 1
+   },
+   "computed:5:aggregate:SUM([state_simple = 'TIMEOUT'](state_simple)) BY partition=bigmem@L19": {
+    "agg": "SUM",
+    "columns": [
+     "state_simple"
+    ],
+    "describe": "SUM([state_simple = 'TIMEOUT'](state_simple)) BY partition=bigmem",
+    "filters": [],
+    "groups": 24,
+    "kind": "aggregate",
+    "line": 19,
+    "n": 19
+   },
+   "computed:6:aggregate:SUM(?)@L64": {
+    "agg": "SUM",
+    "columns": [],
+    "describe": "SUM(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 64,
+    "n": 1
+   },
+   "computed:7:model:aic(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,pa@LNone": {
+    "agg": "aic",
+    "columns": [
+     "y",
+     "part_bigmem",
+     "part_debug",
+     "part_debug-gpu",
+     "part_gpu-h100",
+     "part_gpu-h100-stdby",
+     "part_gpu-h100s",
+     "part_hbw",
+     "part_long",
+     "part_long-stdby",
+     "part_shared",
+     "part_shared-stdby",
+     "part_short",
+     "part_standard",
+     "hour_1",
+     "hour_2",
+     "hour_3",
+     "hour_4",
+     "hour_5",
+     "hour_6",
+     "hour_7",
+     "hour_8",
+     "hour_9",
+     "hour_10",
+     "hour_11",
+     "hour_12",
+     "hour_13",
+     "hour_14",
+     "hour_15",
+     "hour_16",
+     "hour_17",
+     "hour_18",
+     "hour_19",
+     "hour_20",
+     "hour_21",
+     "hour_22",
+     "hour_23"
+    ],
+    "describe": "aic(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 1
+   },
+   "computed:8:model:bic(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,pa@LNone": {
+    "agg": "bic",
+    "columns": [
+     "y",
+     "part_bigmem",
+     "part_debug",
+     "part_debug-gpu",
+     "part_gpu-h100",
+     "part_gpu-h100-stdby",
+     "part_gpu-h100s",
+     "part_hbw",
+     "part_long",
+     "part_long-stdby",
+     "part_shared",
+     "part_shared-stdby",
+     "part_short",
+     "part_standard",
+     "hour_1",
+     "hour_2",
+     "hour_3",
+     "hour_4",
+     "hour_5",
+     "hour_6",
+     "hour_7",
+     "hour_8",
+     "hour_9",
+     "hour_10",
+     "hour_11",
+     "hour_12",
+     "hour_13",
+     "hour_14",
+     "hour_15",
+     "hour_16",
+     "hour_17",
+     "hour_18",
+     "hour_19",
+     "hour_20",
+     "hour_21",
+     "hour_22",
+     "hour_23"
+    ],
+    "describe": "bic(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 1
+   },
+   "computed:9:model:bse(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,pa@LNone": {
+    "agg": "bse",
+    "columns": [
+     "y",
+     "part_bigmem",
+     "part_debug",
+     "part_debug-gpu",
+     "part_gpu-h100",
+     "part_gpu-h100-stdby",
+     "part_gpu-h100s",
+     "part_hbw",
+     "part_long",
+     "part_long-stdby",
+     "part_shared",
+     "part_shared-stdby",
+     "part_short",
+     "part_standard",
+     "hour_1",
+     "hour_2",
+     "hour_3",
+     "hour_4",
+     "hour_5",
+     "hour_6",
+     "hour_7",
+     "hour_8",
+     "hour_9",
+     "hour_10",
+     "hour_11",
+     "hour_12",
+     "hour_13",
+     "hour_14",
+     "hour_15",
+     "hour_16",
+     "hour_17",
+     "hour_18",
+     "hour_19",
+     "hour_20",
+     "hour_21",
+     "hour_22",
+     "hour_23"
+    ],
+    "describe": "bse(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 37
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c2",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "b9848eacfc532e3b8fc8a0aa4eb26f77dfe362a1adfe7b689f281c7572fbbc39",
+  "spec": "ab204d18734dc0897714f1a8e7a9c14a59059ee7afb9f932ea470ba667d230c8",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H08",
+ "legacy": {
+  "datasets": {
+   "data-cab89ea18155dec7d772e8112aba6047": {
+    "chart_line": 97,
+    "columns": {
+     "x": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.0]",
+       "kind": "literal",
+       "values": [
+        0.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   },
+   "data-d4e7a7969ca54ad5e8c8b48187df3788": {
+    "chart_line": 69,
+    "columns": {
+     "ci_high": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "conf_int",
+       "columns": [
+        "y",
+        "part_bigmem",
+        "part_debug",
+        "part_debug-gpu",
+        "part_gpu-h100",
+        "part_gpu-h100-stdby",
+        "part_gpu-h100s",
+        "part_hbw",
+        "part_long",
+        "part_long-stdby",
+        "part_shared",
+        "part_shared-stdby",
+        "part_short",
+        "part_standard",
+        "hour_1",
+        "hour_2",
+        "hour_3",
+        "hour_4",
+        "hour_5",
+        "hour_6",
+        "hour_7",
+        "hour_8",
+        "hour_9",
+        "hour_10",
+        "hour_11",
+        "hour_12",
+        "hour_13",
+        "hour_14",
+        "hour_15",
+        "hour_16",
+        "hour_17",
+        "hour_18",
+        "hour_19",
+        "hour_20",
+        "hour_21",
+        "hour_22",
+        "hour_23"
+       ],
+       "describe": "conf_int(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+       "detail": {
+        "model": "Logit"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "model",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_low": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "conf_int",
+       "columns": [
+        "y",
+        "part_bigmem",
+        "part_debug",
+        "part_debug-gpu",
+        "part_gpu-h100",
+        "part_gpu-h100-stdby",
+        "part_gpu-h100s",
+        "part_hbw",
+        "part_long",
+        "part_long-stdby",
+        "part_shared",
+        "part_shared-stdby",
+        "part_short",
+        "part_standard",
+        "hour_1",
+        "hour_2",
+        "hour_3",
+        "hour_4",
+        "hour_5",
+        "hour_6",
+        "hour_7",
+        "hour_8",
+        "hour_9",
+        "hour_10",
+        "hour_11",
+        "hour_12",
+        "hour_13",
+        "hour_14",
+        "hour_15",
+        "hour_16",
+        "hour_17",
+        "hour_18",
+        "hour_19",
+        "hour_20",
+        "hour_21",
+        "hour_22",
+        "hour_23"
+       ],
+       "describe": "conf_int(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+       "detail": {
+        "model": "Logit"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "model",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "coef": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "params",
+       "columns": [
+        "y",
+        "part_bigmem",
+        "part_debug",
+        "part_debug-gpu",
+        "part_gpu-h100",
+        "part_gpu-h100-stdby",
+        "part_gpu-h100s",
+        "part_hbw",
+        "part_long",
+        "part_long-stdby",
+        "part_shared",
+        "part_shared-stdby",
+        "part_short",
+        "part_standard",
+        "hour_1",
+        "hour_2",
+        "hour_3",
+        "hour_4",
+        "hour_5",
+        "hour_6",
+        "hour_7",
+        "hour_8",
+        "hour_9",
+        "hour_10",
+        "hour_11",
+        "hour_12",
+        "hour_13",
+        "hour_14",
+        "hour_15",
+        "hour_16",
+        "hour_17",
+        "hour_18",
+        "hour_19",
+        "hour_20",
+        "hour_21",
+        "hour_22",
+        "hour_23"
+       ],
+       "describe": "params(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+       "detail": {
+        "model": "Logit",
+        "term": "part_gpu-h100s"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "model",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "odds_ratio": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "EXP(?) WHERE <mask>",
+       "detail": {
+        "name": "coef"
+       },
+       "filters": [
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "EXP"
+       ]
+      },
+      "method": "derived"
+     },
+     "partition_name": {
+      "coverage": 0.0,
+      "line": 57,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "? WHERE <mask>",
+       "detail": {
+        "line": 57,
+        "name": "partition_name"
+       },
+       "filters": [
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "pval": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "pvalues",
+       "columns": [
+        "y",
+        "part_bigmem",
+        "part_debug",
+        "part_debug-gpu",
+        "part_gpu-h100",
+        "part_gpu-h100-stdby",
+        "part_gpu-h100s",
+        "part_hbw",
+        "part_long",
+        "part_long-stdby",
+        "part_shared",
+        "part_shared-stdby",
+        "part_short",
+        "part_standard",
+        "hour_1",
+        "hour_2",
+        "hour_3",
+        "hour_4",
+        "hour_5",
+        "hour_6",
+        "hour_7",
+        "hour_8",
+        "hour_9",
+        "hour_10",
+        "hour_11",
+        "hour_12",
+        "hour_13",
+        "hour_14",
+        "hour_15",
+        "hour_16",
+        "hour_17",
+        "hour_18",
+        "hour_19",
+        "hour_20",
+        "hour_21",
+        "hour_22",
+        "hour_23"
+       ],
+       "describe": "pvalues(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+       "detail": {
+        "model": "Logit",
+        "term": "part_gpu-h100s"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "model",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "term": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "? WHERE <mask>",
+       "detail": {
+        "name": "term"
+       },
+       "filters": [
+        "<mask>"
+       ],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 13
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "partition",
+    "kind": "derive_column",
+    "line": 9,
+    "lineage": "partition"
+   },
+   {
+    "column": "hour",
+    "kind": "derive_column",
+    "line": 10,
+    "lineage": "hour"
+   },
+   {
+    "column": "state_simple",
+    "kind": "derive_column",
+    "line": 11,
+    "lineage": "state_simple"
+   },
+   {
+    "column": "hour",
+    "kind": "derive_column",
+    "line": 13,
+    "lineage": "hour"
+   },
+   {
+    "column": "timeout",
+    "kind": "derive_column",
+    "line": 16,
+    "lineage": "state_simple"
+   },
+   {
+    "by": [
+     "partition"
+    ],
+    "kind": "groupby",
+    "line": 19
+   },
+   {
+    "by": [
+     "partition"
+    ],
+    "kind": "aggregate",
+    "line": 19,
+    "op": "COUNT,SUM"
+   },
+   {
+    "kind": "filter",
+    "line": 20,
+    "pred": "(([state_simple = 'TIMEOUT'](state_simple) >= 500) AND ([state_simple = 'TIMEOUT'](state_simple) > 0)) AND ([state_simple = 'TIMEOUT'](state_simple) < {704, 1, 60, 1, 28, 4412, 639, 93, 23729, 1, 64325, 186, 8639, 3097, 2858, 924, 109, 60755, 2941, 64…})"
+   },
+   {
+    "kind": "filter",
+    "line": 21,
+    "pred": "partition IN {bigmem, debug, debug-gpu, gpu-h100, gpu-h100-stdby, gpu-h100s, hbw, long, long-stdby, shared, shared-stdby, short, standard, standard-stdby}"
+   },
+   {
+    "kind": "aggregate",
+    "line": 24,
+    "of": "value_counts(partition)",
+    "op": "COUNT"
+   },
+   {
+    "arg_columns": [
+     [
+      "state_simple = TIMEOUT"
+     ],
+     [
+      "const",
+      "part_bigmem",
+      "part_debug",
+      "part_debug-gpu",
+      "part_gpu-h100",
+      "part_gpu-h100-stdby",
+      "part_gpu-h100s",
+      "part_hbw",
+      "part_long",
+      "part_long-stdby",
+      "part_shared",
+      "part_shared-stdby",
+      "part_short",
+      "part_standard",
+      "hour_1",
+      "hour_2",
+      "hour_3",
+      "hour_4",
+      "hour_5",
+      "hour_6",
+      "hour_7",
+      "hour_8",
+      "hour_9",
+      "hour_10",
+      "hour_11",
+      "hour_12",
+      "hour_13",
+      "hour_14",
+      "hour_15",
+      "hour_16",
+      "hour_17",
+      "hour_18",
+      "hour_19",
+      "hour_20",
+      "hour_21",
+      "hour_22",
+      "hour_23"
+     ]
+    ],
+    "args": [
+     "[state_simple = 'TIMEOUT'](state_simple) WHERE partition IN {bigmem, debug, debug-gpu, gpu-h100, gpu-h100-stdby, gpu-h100s, hbw, long, long-stdby, shared, shared-stdby, short, standard, standard-stdby}",
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 42,
+    "module": "statsmodels.discrete.discrete_model",
+    "name": "Logit",
+    "variables": {}
+   },
+   {
+    "endog": "y",
+    "exog": [
+     "part_bigmem",
+     "part_debug",
+     "part_debug-gpu",
+     "part_gpu-h100",
+     "part_gpu-h100-stdby",
+     "part_gpu-h100s",
+     "part_hbw",
+     "part_long",
+     "part_long-stdby",
+     "part_shared",
+     "part_shared-stdby",
+     "part_short",
+     "part_standard",
+     "hour_1",
+     "hour_2",
+     "hour_3",
+     "hour_4",
+     "hour_5",
+     "hour_6",
+     "hour_7",
+     "hour_8",
+     "hour_9",
+     "hour_10",
+     "hour_11",
+     "hour_12",
+     "hour_13",
+     "hour_14",
+     "hour_15",
+     "hour_16",
+     "hour_17",
+     "hour_18",
+     "hour_19",
+     "hour_20",
+     "hour_21",
+     "hour_22",
+     "hour_23"
+    ],
+    "formula": "None",
+    "kind": "model_fit",
+    "line": 43,
+    "name": "Logit"
+   },
+   {
+    "kind": "filter",
+    "line": 56,
+    "pred": "<mask>"
+   },
+   {
+    "column": "partition_name",
+    "kind": "derive_column",
+    "line": 57,
+    "lineage": "?"
+   },
+   {
+    "false": "CI includes 0",
+    "kind": "label",
+    "line": 58,
+    "pred": "(ci_low > 0) OR (ci_high < 0)",
+    "true": "CI excludes 0"
+   },
+   {
+    "column": "significant",
+    "kind": "derive_column",
+    "line": 58,
+    "lineage": "?"
+   },
+   {
+    "column": "odds_ratio",
+    "kind": "derive_column",
+    "line": 61,
+    "lineage": "EXP(?) WHERE <mask>"
+   },
+   {
+    "kind": "aggregate",
+    "line": 64,
+    "of": "?",
+    "op": "SUM"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-d4e7a7969ca54ad5e8c8b48187df3788",
+    "field": "ci_low",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "conf_int",
+      "columns": [
+       "y",
+       "part_bigmem",
+       "part_debug",
+       "part_debug-gpu",
+       "part_gpu-h100",
+       "part_gpu-h100-stdby",
+       "part_gpu-h100s",
+       "part_hbw",
+       "part_long",
+       "part_long-stdby",
+       "part_shared",
+       "part_shared-stdby",
+       "part_short",
+       "part_standard",
+       "hour_1",
+       "hour_2",
+       "hour_3",
+       "hour_4",
+       "hour_5",
+       "hour_6",
+       "hour_7",
+       "hour_8",
+       "hour_9",
+       "hour_10",
+       "hour_11",
+       "hour_12",
+       "hour_13",
+       "hour_14",
+       "hour_15",
+       "hour_16",
+       "hour_17",
+       "hour_18",
+       "hour_19",
+       "hour_20",
+       "hour_21",
+       "hour_22",
+       "hour_23"
+      ],
+      "describe": "conf_int(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+      "detail": {
+       "model": "Logit"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "model",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-d4e7a7969ca54ad5e8c8b48187df3788",
+    "field": "ci_high",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "conf_int",
+      "columns": [
+       "y",
+       "part_bigmem",
+       "part_debug",
+       "part_debug-gpu",
+       "part_gpu-h100",
+       "part_gpu-h100-stdby",
+       "part_gpu-h100s",
+       "part_hbw",
+       "part_long",
+       "part_long-stdby",
+       "part_shared",
+       "part_shared-stdby",
+       "part_short",
+       "part_standard",
+       "hour_1",
+       "hour_2",
+       "hour_3",
+       "hour_4",
+       "hour_5",
+       "hour_6",
+       "hour_7",
+       "hour_8",
+       "hour_9",
+       "hour_10",
+       "hour_11",
+       "hour_12",
+       "hour_13",
+       "hour_14",
+       "hour_15",
+       "hour_16",
+       "hour_17",
+       "hour_18",
+       "hour_19",
+       "hour_20",
+       "hour_21",
+       "hour_22",
+       "hour_23"
+      ],
+      "describe": "conf_int(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+      "detail": {
+       "model": "Logit"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "model",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-d4e7a7969ca54ad5e8c8b48187df3788",
+    "field": "coef",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "params",
+      "columns": [
+       "y",
+       "part_bigmem",
+       "part_debug",
+       "part_debug-gpu",
+       "part_gpu-h100",
+       "part_gpu-h100-stdby",
+       "part_gpu-h100s",
+       "part_hbw",
+       "part_long",
+       "part_long-stdby",
+       "part_shared",
+       "part_shared-stdby",
+       "part_short",
+       "part_standard",
+       "hour_1",
+       "hour_2",
+       "hour_3",
+       "hour_4",
+       "hour_5",
+       "hour_6",
+       "hour_7",
+       "hour_8",
+       "hour_9",
+       "hour_10",
+       "hour_11",
+       "hour_12",
+       "hour_13",
+       "hour_14",
+       "hour_15",
+       "hour_16",
+       "hour_17",
+       "hour_18",
+       "hour_19",
+       "hour_20",
+       "hour_21",
+       "hour_22",
+       "hour_23"
+      ],
+      "describe": "params(y,part_bigmem,part_debug,part_debug-gpu,part_gpu-h100,part_gpu-h100-stdby,part_gpu-h100s,part_hbw,part_long,part_long-stdby,part_shared,part_shared-stdby,part_short,part_standard,hour_1,hour_2,hour_3,hour_4,hour_5,hour_6,hour_7,hour_8,hour_9,hour_10,hour_11,hour_12,hour_13,hour_14,hour_15,hour_16,hour_17,hour_18,hour_19,hour_20,hour_21,hour_22,hour_23)",
+      "detail": {
+       "model": "Logit",
+       "term": "part_gpu-h100s"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "model",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-cab89ea18155dec7d772e8112aba6047",
+    "field": "x",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.0]",
+      "kind": "literal",
+      "values": [
+       0.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.layer[2]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 2.14,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 7,
+     "tests": [],
+     "text": "---- Prepare data -------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 15,
+     "tests": [],
+     "text": "Outcome: TIMEOUT vs not"
+    },
+    {
+     "leaked": false,
+     "line": 18,
+     "tests": [],
+     "text": "Keep partitions with enough data for stable estimation, and require both outcomes"
+    },
+    {
+     "leaked": false,
+     "line": 23,
+     "tests": [],
+     "text": "Reference level = most common partition"
+    },
+    {
+     "leaked": false,
+     "line": 26,
+     "tests": [],
+     "text": "Subsample for tractable fitting (stratification preserved by random sample)"
+    },
+    {
+     "leaked": false,
+     "line": 29,
+     "tests": [],
+     "text": "ensure reference partition still present"
+    },
+    {
+     "leaked": false,
+     "line": 33,
+     "tests": [],
+     "text": "---- Design matrix: partition dummies + hour dummies ---------------------"
+    },
+    {
+     "leaked": false,
+     "line": 55,
+     "tests": [],
+     "text": "Keep only partition coefficients"
+    }
+   ],
+   "leaked_lines": [],
+   "test_mentions": []
+  },
+  "tests": [
+   {
+    "arg_columns": [
+     [
+      "state_simple = TIMEOUT"
+     ],
+     [
+      "const",
+      "part_bigmem",
+      "part_debug",
+      "part_debug-gpu",
+      "part_gpu-h100",
+      "part_gpu-h100-stdby",
+      "part_gpu-h100s",
+      "part_hbw",
+      "part_long",
+      "part_long-stdby",
+      "part_shared",
+      "part_shared-stdby",
+      "part_short",
+      "part_standard",
+      "hour_1",
+      "hour_2",
+      "hour_3",
+      "hour_4",
+      "hour_5",
+      "hour_6",
+      "hour_7",
+      "hour_8",
+      "hour_9",
+      "hour_10",
+      "hour_11",
+      "hour_12",
+      "hour_13",
+      "hour_14",
+      "hour_15",
+      "hour_16",
+      "hour_17",
+      "hour_18",
+      "hour_19",
+      "hour_20",
+      "hour_21",
+      "hour_22",
+      "hour_23"
+     ]
+    ],
+    "args": [
+     "[state_simple = 'TIMEOUT'](state_simple) WHERE partition IN {bigmem, debug, debug-gpu, gpu-h100, gpu-h100-stdby, gpu-h100s, hbw, long, long-stdby, shared, shared-stdby, short, standard, standard-stdby}",
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 42,
+    "module": "statsmodels.discrete.discrete_model",
+    "name": "Logit",
+    "variables": {}
+   },
+   {
+    "endog": "y",
+    "exog": [
+     "part_bigmem",
+     "part_debug",
+     "part_debug-gpu",
+     "part_gpu-h100",
+     "part_gpu-h100-stdby",
+     "part_gpu-h100s",
+     "part_hbw",
+     "part_long",
+     "part_long-stdby",
+     "part_shared",
+     "part_shared-stdby",
+     "part_short",
+     "part_standard",
+     "hour_1",
+     "hour_2",
+     "hour_3",
+     "hour_4",
+     "hour_5",
+     "hour_6",
+     "hour_7",
+     "hour_8",
+     "hour_9",
+     "hour_10",
+     "hour_11",
+     "hour_12",
+     "hour_13",
+     "hour_14",
+     "hour_15",
+     "hour_16",
+     "hour_17",
+     "hour_18",
+     "hour_19",
+     "hour_20",
+     "hour_21",
+     "hour_22",
+     "hour_23"
+    ],
+    "formula": "None",
+    "kind": "model_fit",
+    "line": 43,
+    "name": "Logit"
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Logistic regression: P(TIMEOUT) ~ partition + hour  |  12 of 13 partition coefficients have 95% CI excluding 0 (reference partition = 'standard-stdby')"
+    },
+    {
+     "source": "color.title@$.layer[1]",
+     "text": "95% CI"
+    },
+    {
+     "source": "x.title@$.layer[1]",
+     "text": "Log-odds coefficient (vs reference partition)"
+    },
+    {
+     "source": "y.title@$.layer[1]",
+     "text": "Partition"
+    },
+    {
+     "source": "title@$.layer[1].encoding.tooltip[0]",
+     "text": "partition"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Logistic regression: P(TIMEOUT) ~ partition + hour  |  12 of 13 partition coefficients have 95% CI excluding 0 (reference partition = 'standard-stdby')",
+     "units": [
+      {
+       "data": "data-d4e7a7969ca54ad5e8c8b48187df3788",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "significant",
+         "type": "nominal"
+        },
+        "x": {
+         "field": "ci_low",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "ci_high"
+        },
+        "y": {
+         "field": "partition_name",
+         "type": "nominal"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 13,
+       "path": "$.layer[0]",
+       "role": "interval"
+      },
+      {
+       "data": "data-d4e7a7969ca54ad5e8c8b48187df3788",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "significant",
+         "title": "95% CI",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "partition_name",
+          "title": "partition",
+          "type": "nominal"
+         },
+         {
+          "field": "coef",
+          "format": ".3f",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_low",
+          "format": ".3f",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_high",
+          "format": ".3f",
+          "type": "quantitative"
+         },
+         {
+          "field": "odds_ratio",
+          "format": ".3f",
+          "type": "quantitative"
+         },
+         {
+          "field": "pval",
+          "format": ".3g",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "coef",
+         "title": "Log-odds coefficient (vs reference partition)",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "partition_name",
+         "title": "Partition",
+         "type": "nominal"
+        }
+       },
+       "mark": "point",
+       "n_rows": 13,
+       "path": "$.layer[1]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-cab89ea18155dec7d772e8112aba6047",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "x",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[2]",
+       "role": "reference"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-d4e7a7969ca54ad5e8c8b48187df3788:ci_high": {
+   "status": "computed"
+  },
+  "data:data-d4e7a7969ca54ad5e8c8b48187df3788:ci_low": {
+   "status": "computed"
+  },
+  "data:data-d4e7a7969ca54ad5e8c8b48187df3788:coef": {
+   "status": "computed"
+  },
+  "data:data-d4e7a7969ca54ad5e8c8b48187df3788:odds_ratio": {
+   "status": "unknown"
+  },
+  "data:data-d4e7a7969ca54ad5e8c8b48187df3788:pval": {
+   "status": "computed"
+  },
+  "text:spec": {
+   "status": "computed",
+   "values": [
+    [
+     12.0,
+     "computed"
+    ],
+    [
+     13.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-d4e7a7969ca54ad5e8c8b48187df3788:ci_high": {
+   "kind": "exact",
+   "n": 13
+  },
+  "data:data-d4e7a7969ca54ad5e8c8b48187df3788:ci_low": {
+   "kind": "exact",
+   "n": 13
+  },
+  "data:data-d4e7a7969ca54ad5e8c8b48187df3788:coef": {
+   "kind": "exact",
+   "n": 13
+  },
+  "data:data-d4e7a7969ca54ad5e8c8b48187df3788:odds_ratio": {
+   "kind": "exact",
+   "n": 13
+  },
+  "data:data-d4e7a7969ca54ad5e8c8b48187df3788:pval": {
+   "kind": "exact",
+   "n": 11
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 4
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Logistic regression: P(TIMEOUT) ~ partition + hour  |  12 of 13 partition coefficients have 95% CI excluding 0 (reference partition = 'standard-stdby')"
+   },
+   {
+    "source": "color.title@$.layer[1]",
+    "text": "95% CI"
+   },
+   {
+    "source": "x.title@$.layer[1]",
+    "text": "Log-odds coefficient (vs reference partition)"
+   },
+   {
+    "source": "y.title@$.layer[1]",
+    "text": "Partition"
+   },
+   {
+    "source": "title@$.layer[1].encoding.tooltip[0]",
+    "text": "partition"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Logistic regression: P(TIMEOUT) ~ partition + hour  |  12 of 13 partition coefficients have 95% CI excluding 0 (reference partition = 'standard-stdby')",
+    "units": [
+     {
+      "data": "data-d4e7a7969ca54ad5e8c8b48187df3788",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "significant",
+        "type": "nominal"
+       },
+       "x": {
+        "field": "ci_low",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "ci_high"
+       },
+       "y": {
+        "field": "partition_name",
+        "type": "nominal"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 13,
+      "path": "$.layer[0]",
+      "role": "interval"
+     },
+     {
+      "data": "data-d4e7a7969ca54ad5e8c8b48187df3788",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "significant",
+        "title": "95% CI",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "partition_name",
+         "title": "partition",
+         "type": "nominal"
+        },
+        {
+         "field": "coef",
+         "format": ".3f",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".3f",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".3f",
+         "type": "quantitative"
+        },
+        {
+         "field": "odds_ratio",
+         "format": ".3f",
+         "type": "quantitative"
+        },
+        {
+         "field": "pval",
+         "format": ".3g",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "coef",
+        "title": "Log-odds coefficient (vs reference partition)",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "partition_name",
+        "title": "Partition",
+        "type": "nominal"
+       }
+      },
+      "mark": "point",
+      "n_rows": 13,
+      "path": "$.layer[1]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-cab89ea18155dec7d772e8112aba6047",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "x",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[2]",
+      "role": "reference"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-cab89ea18155dec7d772e8112aba6047": "data-cab89ea18155dec7d772e8112aba6047",
+  "data-d4e7a7969ca54ad5e8c8b48187df3788": "data-d4e7a7969ca54ad5e8c8b48187df3788"
+ },
+ "tables": {
+  "data-cab89ea18155dec7d772e8112aba6047": {
+   "columns": {
+    "x": "number"
+   },
+   "n_rows": 1
+  },
+  "data-d4e7a7969ca54ad5e8c8b48187df3788": {
+   "columns": {
+    "ci_high": "number",
+    "ci_low": "number",
+    "coef": "number",
+    "odds_ratio": "number",
+    "partition_name": "str",
+    "pval": "number",
+    "significant": "str",
+    "term": "str"
+   },
+   "n_rows": 13
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Logistic regression: P(TIMEOUT) ~ partition + hour  |  12 of 13 partition coefficients have 95% CI excluding 0 (reference partition = 'standard-stdby')",
+   "value": 12.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Logistic regression: P(TIMEOUT) ~ partition + hour  |  12 of 13 partition coefficients have 95% CI excluding 0 (reference partition = 'standard-stdby')",
+   "value": 13.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Logistic regression: P(TIMEOUT) ~ partition + hour  |  12 of 13 partition coefficients have 95% CI excluding 0 (reference partition = 'standard-stdby')",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Logistic regression: P(TIMEOUT) ~ partition + hour  |  12 of 13 partition coefficients have 95% CI excluding 0 (reference partition = 'standard-stdby')",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "color.title@$.layer[1]",
+   "text": "95% CI",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "95% CI",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Logistic regression: P(TIMEOUT) ~ partition + hour  |  12 of 13 partition coefficients have 95% CI excluding 0 (reference partition = 'standard-stdby')",
+   "value": 12.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Logistic regression: P(TIMEOUT) ~ partition + hour  |  12 of 13 partition coefficients have 95% CI excluding 0 (reference partition = 'standard-stdby')",
+   "value": 13.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Logistic regression: P(TIMEOUT) ~ partition + hour  |  12 of 13 partition coefficients have 95% CI excluding 0 (reference partition = 'standard-stdby')",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Logistic regression: P(TIMEOUT) ~ partition + hour  |  12 of 13 partition coefficients have 95% CI excluding 0 (reference partition = 'standard-stdby')",
+   "value": 0.0
+  }
+ ],
+ "traced": true
+}

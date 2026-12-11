@@ -1,0 +1,1824 @@
+{
+ "calls": [
+  {
+   "args": [
+    "[state_simple = 'COMPLETED'](state_simple) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short, gpu-h100, gpu-h100s, debug}",
+    "?"
+   ],
+   "columns": null,
+   "family": "logistic_regression",
+   "formula": null,
+   "groups": null,
+   "interval": false,
+   "kind": "model",
+   "kwargs": null,
+   "line": 47,
+   "module": "statsmodels.discrete.discrete_model",
+   "name": "Logit",
+   "outputs": null
+  },
+  {
+   "args": null,
+   "columns": null,
+   "family": "logistic_regression",
+   "formula": "None",
+   "groups": null,
+   "interval": false,
+   "kind": "model_fit",
+   "kwargs": null,
+   "line": 47,
+   "module": null,
+   "name": "Logit",
+   "outputs": null
+  }
+ ],
+ "code_literals": [
+  -60000.0,
+  -560.0,
+  -200.0,
+  -90.0,
+  -24.0,
+  -13.0,
+  -11.0,
+  -10.0,
+  -8.0,
+  -5.0,
+  -4.0,
+  -2.5,
+  -1.5,
+  -1.0,
+  -0.05,
+  0.0,
+  0.05,
+  1.0,
+  1.5,
+  2.5,
+  4.0,
+  5.0,
+  8.0,
+  10.0,
+  11.0,
+  13.0,
+  24.0,
+  90.0,
+  200.0,
+  560.0,
+  60000.0
+ ],
+ "computed": {
+  "families": {
+   "computed:0:aggregate:COUNT(partition) BY partition=standard-stdby@L34": {
+    "agg": "COUNT",
+    "columns": [
+     "partition"
+    ],
+    "describe": "COUNT(partition) BY partition=standard-stdby",
+    "filters": [],
+    "groups": 21,
+    "kind": "aggregate",
+    "line": 34,
+    "n": 21
+   },
+   "computed:10:model:llf(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_sho@LNone": {
+    "agg": "llf",
+    "columns": [
+     "y",
+     "partition_standard",
+     "partition_gpu-h100-stdby",
+     "partition_shared",
+     "partition_short",
+     "partition_gpu-h100",
+     "partition_gpu-h100s",
+     "partition_debug",
+     "hour"
+    ],
+    "describe": "llf(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 1
+   },
+   "computed:11:model:params(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_@LNone": {
+    "agg": "params",
+    "columns": [
+     "y",
+     "partition_standard",
+     "partition_gpu-h100-stdby",
+     "partition_shared",
+     "partition_short",
+     "partition_gpu-h100",
+     "partition_gpu-h100s",
+     "partition_debug",
+     "hour"
+    ],
+    "describe": "params(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 9
+   },
+   "computed:12:model:pvalues(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition@LNone": {
+    "agg": "pvalues",
+    "columns": [
+     "y",
+     "partition_standard",
+     "partition_gpu-h100-stdby",
+     "partition_shared",
+     "partition_short",
+     "partition_gpu-h100",
+     "partition_gpu-h100s",
+     "partition_debug",
+     "hour"
+    ],
+    "describe": "pvalues(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 6
+   },
+   "computed:13:model:tvalues(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition@LNone": {
+    "agg": "tvalues",
+    "columns": [
+     "y",
+     "partition_standard",
+     "partition_gpu-h100-stdby",
+     "partition_shared",
+     "partition_short",
+     "partition_gpu-h100",
+     "partition_gpu-h100s",
+     "partition_debug",
+     "hour"
+    ],
+    "describe": "tvalues(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 9
+   },
+   "computed:1:aggregate:COUNT(partition) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, s@L38": {
+    "agg": "COUNT",
+    "columns": [
+     "partition"
+    ],
+    "describe": "COUNT(partition) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short, gpu-h100, gpu-h100s, debug} BY partition=standard-stdby",
+    "filters": [
+     "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short, gpu-h100, gpu-h100s, debug}"
+    ],
+    "groups": 8,
+    "kind": "aggregate",
+    "line": 38,
+    "n": 8
+   },
+   "computed:2:aggregate:COUNT(?)@L27": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?)",
+    "filters": [],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 27,
+    "n": 1
+   },
+   "computed:3:aggregate:COUNT(?) WHERE term != 'const'@L75": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE term != 'const'",
+    "filters": [
+     "term != 'const'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 75,
+    "n": 1
+   },
+   "computed:4:aggregate:COUNT(?) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, s@L128": {
+    "agg": "COUNT",
+    "columns": [],
+    "describe": "COUNT(?) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short, gpu-h100, gpu-h100s, debug}",
+    "filters": [
+     "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short, gpu-h100, gpu-h100s, debug}"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 128,
+    "n": 1
+   },
+   "computed:5:aggregate:SUM([(ci_low > 0) OR (ci_high < 0)](?)) WHERE term != 'const'@L73": {
+    "agg": "SUM",
+    "columns": [],
+    "describe": "SUM([(ci_low > 0) OR (ci_high < 0)](?)) WHERE term != 'const'",
+    "filters": [
+     "term != 'const'"
+    ],
+    "groups": 1,
+    "kind": "aggregate",
+    "line": 73,
+    "n": 1
+   },
+   "computed:6:model:aic(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_sho@LNone": {
+    "agg": "aic",
+    "columns": [
+     "y",
+     "partition_standard",
+     "partition_gpu-h100-stdby",
+     "partition_shared",
+     "partition_short",
+     "partition_gpu-h100",
+     "partition_gpu-h100s",
+     "partition_debug",
+     "hour"
+    ],
+    "describe": "aic(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 1
+   },
+   "computed:7:model:bic(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_sho@LNone": {
+    "agg": "bic",
+    "columns": [
+     "y",
+     "partition_standard",
+     "partition_gpu-h100-stdby",
+     "partition_shared",
+     "partition_short",
+     "partition_gpu-h100",
+     "partition_gpu-h100s",
+     "partition_debug",
+     "hour"
+    ],
+    "describe": "bic(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 1
+   },
+   "computed:8:model:bse(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_sho@LNone": {
+    "agg": "bse",
+    "columns": [
+     "y",
+     "partition_standard",
+     "partition_gpu-h100-stdby",
+     "partition_shared",
+     "partition_short",
+     "partition_gpu-h100",
+     "partition_gpu-h100s",
+     "partition_debug",
+     "hour"
+    ],
+    "describe": "bse(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 9
+   },
+   "computed:9:model:conf_int(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partitio@LNone": {
+    "agg": "conf_int",
+    "columns": [
+     "y",
+     "partition_standard",
+     "partition_gpu-h100-stdby",
+     "partition_shared",
+     "partition_short",
+     "partition_gpu-h100",
+     "partition_gpu-h100s",
+     "partition_debug",
+     "hour"
+    ],
+    "describe": "conf_int(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+    "filters": [],
+    "groups": 1,
+    "kind": "model",
+    "line": null,
+    "n": 18
+   }
+  },
+  "sampled": false,
+  "truncated": false
+ },
+ "condition": "vis_c1",
+ "dataset": {
+  "name": "Kestrel",
+  "sample": null
+ },
+ "hashes": {
+  "dataset": "91843e8a9dbf64558e219bda31e0b9e899a296769bd0026bd09d0d801934face",
+  "dataset_rows": 400896,
+  "script": "1ca7ae5540e967ac37ac1be82ad300d8bfd070802c6397ee378ce15d280fc7a2",
+  "spec": "8714dfc65562c134b0cec6a99daa8d6b6c9f900ac3629417dbd36cbfa2c5b86f",
+  "spec_file": "vega_lite.json"
+ },
+ "hyp_id": "H08",
+ "legacy": {
+  "datasets": {
+   "data-589b8e3ff08d7108e7bca41a87532877": {
+    "chart_line": 81,
+    "columns": {
+     "CI excludes zero": {
+      "coverage": 0.0,
+      "line": 68,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "? WHERE term != 'const'",
+       "detail": {
+        "line": 68,
+        "name": "CI excludes zero"
+       },
+       "filters": [
+        "term != 'const'"
+       ],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "ci_high": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "conf_int",
+       "columns": [
+        "y",
+        "partition_standard",
+        "partition_gpu-h100-stdby",
+        "partition_shared",
+        "partition_short",
+        "partition_gpu-h100",
+        "partition_gpu-h100s",
+        "partition_debug",
+        "hour"
+       ],
+       "describe": "conf_int(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+       "detail": {
+        "model": "Logit"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "model",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_high_or": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "EXP(?) WHERE term != 'const'",
+       "detail": {
+        "name": "ci_high"
+       },
+       "filters": [
+        "term != 'const'"
+       ],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "EXP"
+       ]
+      },
+      "method": "derived"
+     },
+     "ci_low": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "conf_int",
+       "columns": [
+        "y",
+        "partition_standard",
+        "partition_gpu-h100-stdby",
+        "partition_shared",
+        "partition_short",
+        "partition_gpu-h100",
+        "partition_gpu-h100s",
+        "partition_debug",
+        "hour"
+       ],
+       "describe": "conf_int(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+       "detail": {
+        "model": "Logit"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "model",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "ci_low_or": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "EXP(?) WHERE term != 'const'",
+       "detail": {
+        "name": "ci_low"
+       },
+       "filters": [
+        "term != 'const'"
+       ],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "EXP"
+       ]
+      },
+      "method": "derived"
+     },
+     "coef": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "params",
+       "columns": [
+        "y",
+        "partition_standard",
+        "partition_gpu-h100-stdby",
+        "partition_shared",
+        "partition_short",
+        "partition_gpu-h100",
+        "partition_gpu-h100s",
+        "partition_debug",
+        "hour"
+       ],
+       "describe": "params(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+       "detail": {
+        "model": "Logit",
+        "term": "partition_standard"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "model",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "odds_ratio": {
+      "coverage": 0.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "EXP(?) WHERE term != 'const'",
+       "detail": {
+        "name": "coef"
+       },
+       "filters": [
+        "term != 'const'"
+       ],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": [
+        "EXP"
+       ]
+      },
+      "method": "derived"
+     },
+     "p_value": {
+      "coverage": 1.0,
+      "group_keys": [],
+      "group_values": [],
+      "line": null,
+      "lineage": {
+       "agg": "pvalues",
+       "columns": [
+        "y",
+        "partition_standard",
+        "partition_gpu-h100-stdby",
+        "partition_shared",
+        "partition_short",
+        "partition_gpu-h100",
+        "partition_gpu-h100s",
+        "partition_debug",
+        "hour"
+       ],
+       "describe": "pvalues(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+       "detail": {
+        "model": "Logit",
+        "term": "const"
+       },
+       "filters": [],
+       "group": [],
+       "kind": "model",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "value-match"
+     },
+     "term": {
+      "coverage": 0.0,
+      "line": 62,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "? WHERE term != 'const'",
+       "detail": {
+        "line": 62,
+        "name": "term"
+       },
+       "filters": [
+        "term != 'const'"
+       ],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     },
+     "verdict": {
+      "coverage": 0.0,
+      "line": 77,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "? WHERE term != 'const'",
+       "detail": {
+        "line": 77,
+        "name": "verdict"
+       },
+       "filters": [
+        "term != 'const'"
+       ],
+       "group": [],
+       "kind": "derived",
+       "q": null,
+       "resampled": false,
+       "transform": []
+      },
+      "method": "derived"
+     }
+    },
+    "n_rows": 8
+   },
+   "data-8b3a17ce41fee0e9e7207dba2e51e98b": {
+    "chart_line": 112,
+    "columns": {
+     "z": {
+      "coverage": 1.0,
+      "line": null,
+      "lineage": {
+       "agg": null,
+       "columns": [],
+       "describe": "literal [0.0]",
+       "kind": "literal",
+       "values": [
+        0.0
+       ]
+      },
+      "method": "literal"
+     }
+    },
+    "n_rows": 1
+   }
+  },
+  "error": null,
+  "events": [
+   {
+    "column": "partition",
+    "kind": "derive_column",
+    "line": 20,
+    "lineage": "partition"
+   },
+   {
+    "column": "state_simple",
+    "kind": "derive_column",
+    "line": 21,
+    "lineage": "state_simple"
+   },
+   {
+    "column": "hour",
+    "kind": "derive_column",
+    "line": 22,
+    "lineage": "hour"
+   },
+   {
+    "column": "y",
+    "kind": "derive_column",
+    "line": 31,
+    "lineage": "state_simple"
+   },
+   {
+    "kind": "aggregate",
+    "line": 34,
+    "of": "value_counts(partition)",
+    "op": "COUNT"
+   },
+   {
+    "kind": "filter",
+    "line": 35,
+    "pred": "partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short, gpu-h100, gpu-h100s, debug}"
+   },
+   {
+    "kind": "aggregate",
+    "line": 38,
+    "of": "value_counts(partition)",
+    "op": "COUNT"
+   },
+   {
+    "column": "partition",
+    "kind": "derive_column",
+    "line": 40,
+    "lineage": "?"
+   },
+   {
+    "column": "hour",
+    "kind": "derive_column",
+    "line": 43,
+    "lineage": "hour WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short, gpu-h100, gpu-h100s, debug}"
+   },
+   {
+    "arg_columns": [
+     [
+      "state_simple = COMPLETED"
+     ],
+     [
+      "const",
+      "partition_standard",
+      "partition_gpu-h100-stdby",
+      "partition_shared",
+      "partition_short",
+      "partition_gpu-h100",
+      "partition_gpu-h100s",
+      "partition_debug",
+      "hour"
+     ]
+    ],
+    "args": [
+     "[state_simple = 'COMPLETED'](state_simple) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short, gpu-h100, gpu-h100s, debug}",
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 47,
+    "module": "statsmodels.discrete.discrete_model",
+    "name": "Logit",
+    "variables": {}
+   },
+   {
+    "endog": "y",
+    "exog": [
+     "partition_standard",
+     "partition_gpu-h100-stdby",
+     "partition_shared",
+     "partition_short",
+     "partition_gpu-h100",
+     "partition_gpu-h100s",
+     "partition_debug",
+     "hour"
+    ],
+    "formula": "None",
+    "kind": "model_fit",
+    "line": 47,
+    "name": "Logit"
+   },
+   {
+    "kind": "filter",
+    "line": 59,
+    "pred": "term != 'const'"
+   },
+   {
+    "column": "term",
+    "kind": "derive_column",
+    "line": 62,
+    "lineage": "?"
+   },
+   {
+    "column": "excludes_zero",
+    "kind": "derive_column",
+    "line": 67,
+    "lineage": "?"
+   },
+   {
+    "column": "CI excludes zero",
+    "kind": "derive_column",
+    "line": 68,
+    "lineage": "?"
+   },
+   {
+    "column": "odds_ratio",
+    "kind": "derive_column",
+    "line": 69,
+    "lineage": "EXP(?) WHERE term != 'const'"
+   },
+   {
+    "column": "ci_low_or",
+    "kind": "derive_column",
+    "line": 70,
+    "lineage": "EXP(?) WHERE term != 'const'"
+   },
+   {
+    "column": "ci_high_or",
+    "kind": "derive_column",
+    "line": 71,
+    "lineage": "EXP(?) WHERE term != 'const'"
+   },
+   {
+    "kind": "aggregate",
+    "line": 73,
+    "of": "[(ci_low > 0) OR (ci_high < 0)](?) WHERE term != 'const'",
+    "op": "SUM"
+   },
+   {
+    "column": "verdict",
+    "kind": "derive_column",
+    "line": 77,
+    "lineage": "?"
+   }
+  ],
+  "plotted": [
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-589b8e3ff08d7108e7bca41a87532877",
+    "field": "ci_low",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "conf_int",
+      "columns": [
+       "y",
+       "partition_standard",
+       "partition_gpu-h100-stdby",
+       "partition_shared",
+       "partition_short",
+       "partition_gpu-h100",
+       "partition_gpu-h100s",
+       "partition_debug",
+       "hour"
+      ],
+      "describe": "conf_int(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+      "detail": {
+       "model": "Logit"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "model",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x2",
+    "data": "data-589b8e3ff08d7108e7bca41a87532877",
+    "field": "ci_high",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "conf_int",
+      "columns": [
+       "y",
+       "partition_standard",
+       "partition_gpu-h100-stdby",
+       "partition_shared",
+       "partition_short",
+       "partition_gpu-h100",
+       "partition_gpu-h100s",
+       "partition_debug",
+       "hour"
+      ],
+      "describe": "conf_int(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+      "detail": {
+       "model": "Logit"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "model",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "interval",
+    "unit": "$.layer[0]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-589b8e3ff08d7108e7bca41a87532877",
+    "field": "coef",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "params",
+      "columns": [
+       "y",
+       "partition_standard",
+       "partition_gpu-h100-stdby",
+       "partition_shared",
+       "partition_short",
+       "partition_gpu-h100",
+       "partition_gpu-h100s",
+       "partition_debug",
+       "hour"
+      ],
+      "describe": "params(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+      "detail": {
+       "model": "Logit",
+       "term": "partition_standard"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "model",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "estimate",
+    "unit": "$.layer[1]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-8b3a17ce41fee0e9e7207dba2e51e98b",
+    "field": "z",
+    "lineage": {
+     "coverage": 1.0,
+     "line": null,
+     "lineage": {
+      "agg": null,
+      "columns": [],
+      "describe": "literal [0.0]",
+      "kind": "literal",
+      "values": [
+       0.0
+      ]
+     },
+     "method": "literal"
+    },
+    "role": "reference",
+    "unit": "$.layer[2]",
+    "view": 0
+   },
+   {
+    "aggregate": null,
+    "channel": "x",
+    "data": "data-589b8e3ff08d7108e7bca41a87532877",
+    "field": "ci_high",
+    "lineage": {
+     "coverage": 1.0,
+     "group_keys": [],
+     "group_values": [],
+     "line": null,
+     "lineage": {
+      "agg": "conf_int",
+      "columns": [
+       "y",
+       "partition_standard",
+       "partition_gpu-h100-stdby",
+       "partition_shared",
+       "partition_short",
+       "partition_gpu-h100",
+       "partition_gpu-h100s",
+       "partition_debug",
+       "hour"
+      ],
+      "describe": "conf_int(y,partition_standard,partition_gpu-h100-stdby,partition_shared,partition_short,partition_gpu-h100,partition_gpu-h100s,partition_debug,hour)",
+      "detail": {
+       "model": "Logit"
+      },
+      "filters": [],
+      "group": [],
+      "kind": "model",
+      "q": null,
+      "resampled": false,
+      "transform": []
+     },
+     "method": "value-match"
+    },
+    "role": "text",
+    "unit": "$.layer[3]",
+    "view": 0
+   }
+  ],
+  "render_failed": false,
+  "resampling": false,
+  "seconds": 0.14,
+  "static": {
+   "comments": [
+    {
+     "leaked": false,
+     "line": 9,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 10,
+     "tests": [],
+     "text": "Hypothesis:"
+    },
+    {
+     "leaked": true,
+     "line": 11,
+     "tests": [
+      "logistic",
+      "regression"
+     ],
+     "text": "@s.ci := confidence_interval(logistic_regression([partition, hour], [state_simple]))"
+    },
+    {
+     "leaked": true,
+     "line": 12,
+     "tests": [],
+     "text": "@p.excludes_zero := (MIN(@s.ci) > 0) v (MAX(@s.ci) < 0)"
+    },
+    {
+     "leaked": true,
+     "line": 13,
+     "tests": [],
+     "text": "(COUNT(@s.ci) WHERE @p.excludes_zero) >= 1"
+    },
+    {
+     "leaked": false,
+     "line": 14,
+     "tests": [],
+     "text": "i.e. at least one coefficient's 95% CI (log-odds scale) excludes zero."
+    },
+    {
+     "leaked": false,
+     "line": 15,
+     "tests": [],
+     "text": "---------------------------------------------------------------"
+    },
+    {
+     "leaked": false,
+     "line": 17,
+     "tests": [],
+     "text": "---- Prepare modeling frame ----"
+    },
+    {
+     "leaked": false,
+     "line": 25,
+     "tests": [],
+     "text": "Subsample for tractability (deterministic)"
+    },
+    {
+     "leaked": false,
+     "line": 30,
+     "tests": [
+      "logistic",
+      "regression"
+     ],
+     "text": "Binary outcome for logistic regression: job completed successfully vs not"
+    },
+    {
+     "leaked": false,
+     "line": 33,
+     "tests": [],
+     "text": "Keep the most common partitions so the design matrix is well conditioned"
+    },
+    {
+     "leaked": false,
+     "line": 37,
+     "tests": [],
+     "text": "Reference level = most frequent partition"
+    },
+    {
+     "leaked": false,
+     "line": 58,
+     "tests": [],
+     "text": "Drop intercept (not a predictor effect)"
+    },
+    {
+     "leaked": false,
+     "line": 61,
+     "tests": [],
+     "text": "Tidy term labels (safe field names / values)"
+    },
+    {
+     "leaked": true,
+     "line": 66,
+     "tests": [],
+     "text": "@p.excludes_zero"
+    }
+   ],
+   "leaked_lines": [
+    11,
+    12,
+    13,
+    66,
+    126
+   ],
+   "test_mentions": [
+    {
+     "leaked": true,
+     "line": 11,
+     "tests": [
+      "logistic",
+      "regression"
+     ],
+     "text": "@s.ci := confidence_interval(logistic_regression([partition, hour], [state_simple]))"
+    },
+    {
+     "leaked": false,
+     "line": 30,
+     "tests": [
+      "logistic",
+      "regression"
+     ],
+     "text": "Binary outcome for logistic regression: job completed successfully vs not"
+    },
+    {
+     "leaked": false,
+     "line": 84,
+     "tests": [
+      "logistic",
+      "regression"
+     ],
+     "text": "Logistic regression coefficient (log-odds of COMPLETED), 95% CI"
+    },
+    {
+     "leaked": true,
+     "line": 126,
+     "tests": [
+      "logistic",
+      "regression"
+     ],
+     "text": "Do any logistic_regression([partition, hour] -> state_simple) coefficient CIs exclude zero?"
+    }
+   ]
+  },
+  "tests": [
+   {
+    "arg_columns": [
+     [
+      "state_simple = COMPLETED"
+     ],
+     [
+      "const",
+      "partition_standard",
+      "partition_gpu-h100-stdby",
+      "partition_shared",
+      "partition_short",
+      "partition_gpu-h100",
+      "partition_gpu-h100s",
+      "partition_debug",
+      "hour"
+     ]
+    ],
+    "args": [
+     "[state_simple = 'COMPLETED'](state_simple) WHERE partition IN {standard-stdby, standard, gpu-h100-stdby, shared, short, gpu-h100, gpu-h100s, debug}",
+     "?"
+    ],
+    "formula": null,
+    "kind": "model",
+    "line": 47,
+    "module": "statsmodels.discrete.discrete_model",
+    "name": "Logit",
+    "variables": {}
+   },
+   {
+    "endog": "y",
+    "exog": [
+     "partition_standard",
+     "partition_gpu-h100-stdby",
+     "partition_shared",
+     "partition_short",
+     "partition_gpu-h100",
+     "partition_gpu-h100s",
+     "partition_debug",
+     "hour"
+    ],
+    "formula": "None",
+    "kind": "model_fit",
+    "line": 47,
+    "name": "Logit"
+   }
+  ],
+  "views": {
+   "texts": [
+    {
+     "source": "title@$",
+     "text": "Do any logistic_regression([partition, hour] -> state_simple) coefficient CIs exclude zero? HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1) Outcome: P(state_simple = COMPLETED); reference partition = standard-stdby; n = 58202 Text labels show odds ratios (exp(coef))."
+    },
+    {
+     "source": "x.title@$.layer[0]",
+     "text": "Logistic regression coefficient (log-odds of COMPLETED), 95% CI"
+    },
+    {
+     "source": "y.title@$.layer[0]",
+     "text": "Predictor term"
+    },
+    {
+     "source": "title@$.layer[0].encoding.color.legend",
+     "text": "95% CI excludes 0?"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "4.213736745619747"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "0.21491937218587295"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "21.355851623195484"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "1.847460933522715"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "4.491421325906687"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "112.87678899763746"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "1.1194928804175952"
+    },
+    {
+     "source": "text-mark@$.layer[3]",
+     "text": "1.0620624619932042"
+    }
+   ],
+   "views": [
+    {
+     "facet": [],
+     "index": 0,
+     "path": "$",
+     "role": "A",
+     "role_reason": "reference rule + estimate on x",
+     "title": "Do any logistic_regression([partition, hour] -> state_simple) coefficient CIs exclude zero? HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1) Outcome: P(state_simple = COMPLETED); reference partition = standard-stdby; n = 58202 Text labels show odds ratios (exp(coef)).",
+     "units": [
+      {
+       "data": "data-589b8e3ff08d7108e7bca41a87532877",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "CI excludes zero",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "term",
+          "type": "nominal"
+         },
+         {
+          "field": "coef",
+          "format": ".4f",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_low",
+          "format": ".4f",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_high",
+          "format": ".4f",
+          "type": "quantitative"
+         },
+         {
+          "field": "odds_ratio",
+          "format": ".3f",
+          "type": "quantitative"
+         },
+         {
+          "field": "p_value",
+          "format": ".3g",
+          "type": "quantitative"
+         },
+         {
+          "field": "CI excludes zero",
+          "type": "nominal"
+         }
+        ],
+        "x": {
+         "field": "ci_low",
+         "title": "Logistic regression coefficient (log-odds of COMPLETED), 95% CI",
+         "type": "quantitative"
+        },
+        "x2": {
+         "field": "ci_high"
+        },
+        "y": {
+         "field": "term",
+         "title": "Predictor term",
+         "type": "nominal"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 8,
+       "path": "$.layer[0]",
+       "role": "interval"
+      },
+      {
+       "data": "data-589b8e3ff08d7108e7bca41a87532877",
+       "datum": {},
+       "encoding": {
+        "color": {
+         "field": "CI excludes zero",
+         "type": "nominal"
+        },
+        "tooltip": [
+         {
+          "field": "term",
+          "type": "nominal"
+         },
+         {
+          "field": "coef",
+          "format": ".4f",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_low",
+          "format": ".4f",
+          "type": "quantitative"
+         },
+         {
+          "field": "ci_high",
+          "format": ".4f",
+          "type": "quantitative"
+         },
+         {
+          "field": "p_value",
+          "format": ".3g",
+          "type": "quantitative"
+         }
+        ],
+        "x": {
+         "field": "coef",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "term",
+         "type": "nominal"
+        }
+       },
+       "mark": "point",
+       "n_rows": 8,
+       "path": "$.layer[1]",
+       "role": "estimate"
+      },
+      {
+       "data": "data-8b3a17ce41fee0e9e7207dba2e51e98b",
+       "datum": {},
+       "encoding": {
+        "x": {
+         "field": "z",
+         "type": "quantitative"
+        }
+       },
+       "mark": "rule",
+       "n_rows": 1,
+       "path": "$.layer[2]",
+       "role": "reference"
+      },
+      {
+       "data": "data-589b8e3ff08d7108e7bca41a87532877",
+       "datum": {},
+       "encoding": {
+        "text": {
+         "field": "odds_ratio",
+         "type": "quantitative"
+        },
+        "x": {
+         "field": "ci_high",
+         "type": "quantitative"
+        },
+        "y": {
+         "field": "term",
+         "type": "nominal"
+        }
+       },
+       "mark": "text",
+       "n_rows": 8,
+       "path": "$.layer[3]",
+       "role": "text"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pool_lineage": {
+  "data:data-589b8e3ff08d7108e7bca41a87532877:ci_high": {
+   "status": "computed"
+  },
+  "data:data-589b8e3ff08d7108e7bca41a87532877:ci_high_or": {
+   "status": "unknown"
+  },
+  "data:data-589b8e3ff08d7108e7bca41a87532877:ci_low": {
+   "status": "computed"
+  },
+  "data:data-589b8e3ff08d7108e7bca41a87532877:ci_low_or": {
+   "status": "unknown"
+  },
+  "data:data-589b8e3ff08d7108e7bca41a87532877:coef": {
+   "status": "computed"
+  },
+  "data:data-589b8e3ff08d7108e7bca41a87532877:odds_ratio": {
+   "status": "unknown"
+  },
+  "data:data-589b8e3ff08d7108e7bca41a87532877:p_value": {
+   "status": "computed"
+  },
+  "text:spec": {
+   "status": "computed",
+   "values": [
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     95.0,
+     "computed"
+    ],
+    [
+     58202.0,
+     "computed"
+    ],
+    [
+     58202.0,
+     "computed"
+    ]
+   ]
+  }
+ },
+ "pools_index": {
+  "data:data-589b8e3ff08d7108e7bca41a87532877:ci_high": {
+   "kind": "exact",
+   "n": 8
+  },
+  "data:data-589b8e3ff08d7108e7bca41a87532877:ci_high_or": {
+   "kind": "exact",
+   "n": 8
+  },
+  "data:data-589b8e3ff08d7108e7bca41a87532877:ci_low": {
+   "kind": "exact",
+   "n": 8
+  },
+  "data:data-589b8e3ff08d7108e7bca41a87532877:ci_low_or": {
+   "kind": "exact",
+   "n": 8
+  },
+  "data:data-589b8e3ff08d7108e7bca41a87532877:coef": {
+   "kind": "exact",
+   "n": 8
+  },
+  "data:data-589b8e3ff08d7108e7bca41a87532877:odds_ratio": {
+   "kind": "exact",
+   "n": 8
+  },
+  "data:data-589b8e3ff08d7108e7bca41a87532877:p_value": {
+   "kind": "exact",
+   "n": 5
+  },
+  "text:spec": {
+   "kind": "rounded",
+   "n": 4
+  }
+ },
+ "reproducibility": {
+  "detail": "100% of sampled stored values reproduced",
+  "status": "reproducible"
+ },
+ "run_id": "run_20260825_combined",
+ "schema_version": 3,
+ "shown": {
+  "texts": [
+   {
+    "source": "title@$",
+    "text": "Do any logistic_regression([partition, hour] -> state_simple) coefficient CIs exclude zero? HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1) Outcome: P(state_simple = COMPLETED); reference partition = standard-stdby; n = 58202 Text labels show odds ratios (exp(coef))."
+   },
+   {
+    "source": "x.title@$.layer[0]",
+    "text": "Logistic regression coefficient (log-odds of COMPLETED), 95% CI"
+   },
+   {
+    "source": "y.title@$.layer[0]",
+    "text": "Predictor term"
+   },
+   {
+    "source": "title@$.layer[0].encoding.color.legend",
+    "text": "95% CI excludes 0?"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "4.213736745619747"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "0.21491937218587295"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "21.355851623195484"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "1.847460933522715"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "4.491421325906687"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "112.87678899763746"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "1.1194928804175952"
+   },
+   {
+    "source": "text-mark@$.layer[3]",
+    "text": "1.0620624619932042"
+   }
+  ],
+  "views": [
+   {
+    "facet": [],
+    "index": 0,
+    "path": "$",
+    "role": "A",
+    "role_reason": "reference rule + estimate on x",
+    "title": "Do any logistic_regression([partition, hour] -> state_simple) coefficient CIs exclude zero? HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1) Outcome: P(state_simple = COMPLETED); reference partition = standard-stdby; n = 58202 Text labels show odds ratios (exp(coef)).",
+    "units": [
+     {
+      "data": "data-589b8e3ff08d7108e7bca41a87532877",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "CI excludes zero",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "term",
+         "type": "nominal"
+        },
+        {
+         "field": "coef",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "odds_ratio",
+         "format": ".3f",
+         "type": "quantitative"
+        },
+        {
+         "field": "p_value",
+         "format": ".3g",
+         "type": "quantitative"
+        },
+        {
+         "field": "CI excludes zero",
+         "type": "nominal"
+        }
+       ],
+       "x": {
+        "field": "ci_low",
+        "title": "Logistic regression coefficient (log-odds of COMPLETED), 95% CI",
+        "type": "quantitative"
+       },
+       "x2": {
+        "field": "ci_high"
+       },
+       "y": {
+        "field": "term",
+        "title": "Predictor term",
+        "type": "nominal"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 8,
+      "path": "$.layer[0]",
+      "role": "interval"
+     },
+     {
+      "data": "data-589b8e3ff08d7108e7bca41a87532877",
+      "datum": {},
+      "encoding": {
+       "color": {
+        "field": "CI excludes zero",
+        "type": "nominal"
+       },
+       "tooltip": [
+        {
+         "field": "term",
+         "type": "nominal"
+        },
+        {
+         "field": "coef",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_low",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "ci_high",
+         "format": ".4f",
+         "type": "quantitative"
+        },
+        {
+         "field": "p_value",
+         "format": ".3g",
+         "type": "quantitative"
+        }
+       ],
+       "x": {
+        "field": "coef",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "term",
+        "type": "nominal"
+       }
+      },
+      "mark": "point",
+      "n_rows": 8,
+      "path": "$.layer[1]",
+      "role": "estimate"
+     },
+     {
+      "data": "data-8b3a17ce41fee0e9e7207dba2e51e98b",
+      "datum": {},
+      "encoding": {
+       "x": {
+        "field": "z",
+        "type": "quantitative"
+       }
+      },
+      "mark": "rule",
+      "n_rows": 1,
+      "path": "$.layer[2]",
+      "role": "reference"
+     },
+     {
+      "data": "data-589b8e3ff08d7108e7bca41a87532877",
+      "datum": {},
+      "encoding": {
+       "text": {
+        "field": "odds_ratio",
+        "type": "quantitative"
+       },
+       "x": {
+        "field": "ci_high",
+        "type": "quantitative"
+       },
+       "y": {
+        "field": "term",
+        "type": "nominal"
+       }
+      },
+      "mark": "text",
+      "n_rows": 8,
+      "path": "$.layer[3]",
+      "role": "text"
+     }
+    ]
+   }
+  ]
+ },
+ "table_alias": {
+  "data-589b8e3ff08d7108e7bca41a87532877": "data-589b8e3ff08d7108e7bca41a87532877",
+  "data-8b3a17ce41fee0e9e7207dba2e51e98b": "data-8b3a17ce41fee0e9e7207dba2e51e98b"
+ },
+ "tables": {
+  "data-589b8e3ff08d7108e7bca41a87532877": {
+   "columns": {
+    "CI excludes zero": "str",
+    "ci_high": "number",
+    "ci_high_or": "number",
+    "ci_low": "number",
+    "ci_low_or": "number",
+    "coef": "number",
+    "excludes_zero": "bool",
+    "odds_ratio": "number",
+    "p_value": "number",
+    "term": "str",
+    "verdict": "str"
+   },
+   "n_rows": 8
+  },
+  "data-8b3a17ce41fee0e9e7207dba2e51e98b": {
+   "columns": {
+    "z": "number"
+   },
+   "n_rows": 1
+  }
+ },
+ "text_numbers": [
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Do any logistic_regression([partition, hour] -> state_simple) coefficient CIs exclude zero? HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1) Outcome: P(state_simple = COMPLETED); referenc",
+   "value": 7.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Do any logistic_regression([partition, hour] -> state_simple) coefficient CIs exclude zero? HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1) Outcome: P(state_simple = COMPLETED); referenc",
+   "value": 8.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Do any logistic_regression([partition, hour] -> state_simple) coefficient CIs exclude zero? HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1) Outcome: P(state_simple = COMPLETED); referenc",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Do any logistic_regression([partition, hour] -> state_simple) coefficient CIs exclude zero? HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1) Outcome: P(state_simple = COMPLETED); referenc",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$",
+   "text": "Do any logistic_regression([partition, hour] -> state_simple) coefficient CIs exclude zero? HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1) Outcome: P(state_simple = COMPLETED); referenc",
+   "value": 58202.0
+  },
+  {
+   "decimals": 0,
+   "source": "x.title@$.layer[0]",
+   "text": "Logistic regression coefficient (log-odds of COMPLETED), 95% CI",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.layer[0].encoding.color.legend",
+   "text": "95% CI excludes 0?",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title@$.layer[0].encoding.color.legend",
+   "text": "95% CI excludes 0?",
+   "value": 0.0
+  },
+  {
+   "decimals": 15,
+   "source": "text-mark@$.layer[3]",
+   "text": "4.213736745619747",
+   "value": 4.213736745619747
+  },
+  {
+   "decimals": 17,
+   "source": "text-mark@$.layer[3]",
+   "text": "0.21491937218587295",
+   "value": 0.21491937218587295
+  },
+  {
+   "decimals": 15,
+   "source": "text-mark@$.layer[3]",
+   "text": "21.355851623195484",
+   "value": 21.355851623195484
+  },
+  {
+   "decimals": 15,
+   "source": "text-mark@$.layer[3]",
+   "text": "1.847460933522715",
+   "value": 1.847460933522715
+  },
+  {
+   "decimals": 15,
+   "source": "text-mark@$.layer[3]",
+   "text": "4.491421325906687",
+   "value": 4.491421325906687
+  },
+  {
+   "decimals": 14,
+   "source": "text-mark@$.layer[3]",
+   "text": "112.87678899763746",
+   "value": 112.87678899763746
+  },
+  {
+   "decimals": 16,
+   "source": "text-mark@$.layer[3]",
+   "text": "1.1194928804175952",
+   "value": 1.1194928804175952
+  },
+  {
+   "decimals": 16,
+   "source": "text-mark@$.layer[3]",
+   "text": "1.0620624619932042",
+   "value": 1.0620624619932042
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "95% CI excludes 0?",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "95% CI excludes 0?",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "title",
+   "text": "Logistic regression coefficient (log-odds of COMPLETED), 95% CI",
+   "value": 95.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1)",
+   "value": 7.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1)",
+   "value": 8.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1)",
+   "value": 0.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "HYPOTHESIS SUPPORTED: 7 of 8 coefficient CIs exclude 0 (>= 1)",
+   "value": 1.0
+  },
+  {
+   "decimals": 0,
+   "source": "subtitle",
+   "text": "Outcome: P(state_simple = COMPLETED); reference partition = standard-stdby; n = 58202",
+   "value": 58202.0
+  }
+ ],
+ "traced": true
+}
