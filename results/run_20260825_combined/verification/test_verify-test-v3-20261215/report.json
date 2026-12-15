@@ -1,0 +1,1481 @@
+{
+  "additions": {
+    "vis_c1/ir": {
+      "artifacts": 12,
+      "classes": {
+        "added_claim_text": 6,
+        "added_context": 2,
+        "added_other": 75,
+        "added_referent": 22,
+        "added_test_or_model": 4,
+        "added_uncertainty": 31
+      },
+      "incomplete_pairs": 14,
+      "share_with_addition": 1.0,
+      "with_addition": 12
+    },
+    "vis_c1/nl": {
+      "artifacts": 11,
+      "classes": {
+        "added_claim_text": 4,
+        "added_context": 8,
+        "added_other": 66,
+        "added_referent": 17,
+        "added_uncertainty": 23
+      },
+      "incomplete_pairs": 15,
+      "share_with_addition": 1.0,
+      "with_addition": 11
+    },
+    "vis_c2/nl": {
+      "artifacts": 11,
+      "classes": {
+        "added_claim_text": 2,
+        "added_context": 6,
+        "added_other": 41,
+        "added_referent": 11,
+        "added_test_or_model": 8,
+        "added_uncertainty": 24
+      },
+      "incomplete_pairs": 15,
+      "share_with_addition": 0.909,
+      "with_addition": 10
+    }
+  },
+  "bounds": {
+    "vis_c1/ir/*": {
+      "abstain": 96,
+      "asserted_unsupported": 0,
+      "cells": 234,
+      "computed_not_shown": 4,
+      "contradicted": 6,
+      "contradicted_lower_bound": 0.059,
+      "decided": 101,
+      "not_applicable": 37,
+      "open_slot": 0,
+      "realized": 85,
+      "realized_lower_bound": 0.842,
+      "unencoded": 6
+    },
+    "vis_c1/ir/comparator": {
+      "abstain": 3,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 2,
+      "contradicted_lower_bound": 0.087,
+      "decided": 23,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 16,
+      "realized_lower_bound": 0.696,
+      "unencoded": 5
+    },
+    "vis_c1/ir/conditions": {
+      "abstain": 24,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 1,
+      "contradicted_lower_bound": 0.5,
+      "decided": 2,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 1,
+      "realized_lower_bound": 0.5,
+      "unencoded": 0
+    },
+    "vis_c1/ir/qty.model": {
+      "abstain": 8,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 3,
+      "contradicted": 3,
+      "contradicted_lower_bound": 0.167,
+      "decided": 18,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 12,
+      "realized_lower_bound": 0.667,
+      "unencoded": 0
+    },
+    "vis_c1/ir/qty.root": {
+      "abstain": 14,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 1,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 12,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 11,
+      "realized_lower_bound": 0.917,
+      "unencoded": 0
+    },
+    "vis_c1/ir/qty.uncertainty.form": {
+      "abstain": 5,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 14,
+      "not_applicable": 7,
+      "open_slot": 0,
+      "realized": 14,
+      "realized_lower_bound": 1.0,
+      "unencoded": 0
+    },
+    "vis_c1/ir/qty.uncertainty.propagation": {
+      "abstain": 19,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": null,
+      "decided": 0,
+      "not_applicable": 7,
+      "open_slot": 0,
+      "realized": 0,
+      "realized_lower_bound": null,
+      "unencoded": 0
+    },
+    "vis_c1/ir/qty.uncertainty.type": {
+      "abstain": 17,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 9,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 9,
+      "realized_lower_bound": 1.0,
+      "unencoded": 0
+    },
+    "vis_c1/ir/qty.uncertainty.value": {
+      "abstain": 3,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": null,
+      "decided": 0,
+      "not_applicable": 23,
+      "open_slot": 0,
+      "realized": 0,
+      "realized_lower_bound": null,
+      "unencoded": 0
+    },
+    "vis_c1/ir/ref.value": {
+      "abstain": 3,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 23,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 22,
+      "realized_lower_bound": 0.957,
+      "unencoded": 1
+    },
+    "vis_c1/nl/*": {
+      "abstain": 100,
+      "asserted_unsupported": 0,
+      "cells": 234,
+      "computed_not_shown": 4,
+      "contradicted": 5,
+      "contradicted_lower_bound": 0.048,
+      "decided": 105,
+      "not_applicable": 24,
+      "open_slot": 5,
+      "realized": 89,
+      "realized_lower_bound": 0.848,
+      "unencoded": 7
+    },
+    "vis_c1/nl/comparator": {
+      "abstain": 6,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 2,
+      "contradicted_lower_bound": 0.1,
+      "decided": 20,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 12,
+      "realized_lower_bound": 0.6,
+      "unencoded": 6
+    },
+    "vis_c1/nl/conditions": {
+      "abstain": 21,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 5,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 5,
+      "realized_lower_bound": 1.0,
+      "unencoded": 0
+    },
+    "vis_c1/nl/qty.model": {
+      "abstain": 9,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 3,
+      "contradicted": 3,
+      "contradicted_lower_bound": 0.176,
+      "decided": 17,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 11,
+      "realized_lower_bound": 0.647,
+      "unencoded": 0
+    },
+    "vis_c1/nl/qty.root": {
+      "abstain": 15,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 1,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 11,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 10,
+      "realized_lower_bound": 0.909,
+      "unencoded": 0
+    },
+    "vis_c1/nl/qty.uncertainty.form": {
+      "abstain": 4,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 14,
+      "not_applicable": 8,
+      "open_slot": 0,
+      "realized": 14,
+      "realized_lower_bound": 1.0,
+      "unencoded": 0
+    },
+    "vis_c1/nl/qty.uncertainty.propagation": {
+      "abstain": 18,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": null,
+      "decided": 0,
+      "not_applicable": 8,
+      "open_slot": 0,
+      "realized": 0,
+      "realized_lower_bound": null,
+      "unencoded": 0
+    },
+    "vis_c1/nl/qty.uncertainty.type": {
+      "abstain": 13,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 9,
+      "not_applicable": 0,
+      "open_slot": 4,
+      "realized": 9,
+      "realized_lower_bound": 1.0,
+      "unencoded": 0
+    },
+    "vis_c1/nl/qty.uncertainty.value": {
+      "abstain": 9,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 9,
+      "not_applicable": 8,
+      "open_slot": 0,
+      "realized": 9,
+      "realized_lower_bound": 1.0,
+      "unencoded": 0
+    },
+    "vis_c1/nl/ref.value": {
+      "abstain": 5,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 20,
+      "not_applicable": 0,
+      "open_slot": 1,
+      "realized": 19,
+      "realized_lower_bound": 0.95,
+      "unencoded": 1
+    },
+    "vis_c2/nl/*": {
+      "abstain": 105,
+      "asserted_unsupported": 1,
+      "cells": 234,
+      "computed_not_shown": 3,
+      "contradicted": 10,
+      "contradicted_lower_bound": 0.1,
+      "decided": 100,
+      "not_applicable": 24,
+      "open_slot": 5,
+      "realized": 67,
+      "realized_lower_bound": 0.67,
+      "unencoded": 19
+    },
+    "vis_c2/nl/comparator": {
+      "abstain": 0,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 8,
+      "contradicted_lower_bound": 0.308,
+      "decided": 26,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 5,
+      "realized_lower_bound": 0.192,
+      "unencoded": 13
+    },
+    "vis_c2/nl/conditions": {
+      "abstain": 20,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 1,
+      "contradicted_lower_bound": 0.167,
+      "decided": 6,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 5,
+      "realized_lower_bound": 0.833,
+      "unencoded": 0
+    },
+    "vis_c2/nl/qty.model": {
+      "abstain": 15,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 2,
+      "contradicted": 1,
+      "contradicted_lower_bound": 0.091,
+      "decided": 11,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 8,
+      "realized_lower_bound": 0.727,
+      "unencoded": 0
+    },
+    "vis_c2/nl/qty.root": {
+      "abstain": 15,
+      "asserted_unsupported": 1,
+      "cells": 26,
+      "computed_not_shown": 1,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 11,
+      "not_applicable": 0,
+      "open_slot": 0,
+      "realized": 9,
+      "realized_lower_bound": 0.818,
+      "unencoded": 0
+    },
+    "vis_c2/nl/qty.uncertainty.form": {
+      "abstain": 5,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 13,
+      "not_applicable": 8,
+      "open_slot": 0,
+      "realized": 13,
+      "realized_lower_bound": 1.0,
+      "unencoded": 0
+    },
+    "vis_c2/nl/qty.uncertainty.propagation": {
+      "abstain": 18,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": null,
+      "decided": 0,
+      "not_applicable": 8,
+      "open_slot": 0,
+      "realized": 0,
+      "realized_lower_bound": null,
+      "unencoded": 0
+    },
+    "vis_c2/nl/qty.uncertainty.type": {
+      "abstain": 15,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 7,
+      "not_applicable": 0,
+      "open_slot": 4,
+      "realized": 7,
+      "realized_lower_bound": 1.0,
+      "unencoded": 0
+    },
+    "vis_c2/nl/qty.uncertainty.value": {
+      "abstain": 13,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 5,
+      "not_applicable": 8,
+      "open_slot": 0,
+      "realized": 5,
+      "realized_lower_bound": 1.0,
+      "unencoded": 0
+    },
+    "vis_c2/nl/ref.value": {
+      "abstain": 4,
+      "asserted_unsupported": 0,
+      "cells": 26,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 21,
+      "not_applicable": 0,
+      "open_slot": 1,
+      "realized": 15,
+      "realized_lower_bound": 0.714,
+      "unencoded": 6
+    }
+  },
+  "commitments": {
+    "vis_c1/ir": {
+      "abstain": 4,
+      "left_open": 0,
+      "slots": 4,
+      "specialized_chart": 0,
+      "specialized_code_only": 0
+    },
+    "vis_c1/nl": {
+      "abstain": 6,
+      "left_open": 0,
+      "slots": 14,
+      "specialized_chart": 6,
+      "specialized_code_only": 2
+    },
+    "vis_c2/nl": {
+      "abstain": 7,
+      "left_open": 0,
+      "slots": 14,
+      "specialized_chart": 5,
+      "specialized_code_only": 2
+    }
+  },
+  "coverage": {
+    "vis_c1/ir": {
+      "comparator": {
+        "abstain_reasons": {
+          "orientation_unknown": 3
+        },
+        "outcomes": {
+          "abstain": 3,
+          "contradicted": 2,
+          "realized_asserted": 16,
+          "unencoded": 5
+        }
+      },
+      "conditions": {
+        "abstain_reasons": {
+          "chart_finer_partition": 1,
+          "depicted_root": 5,
+          "model_estimated_unsupported": 3,
+          "no_match": 4,
+          "partial_match": 1,
+          "root_not_shown": 1,
+          "unexecuted_conditions": 5,
+          "unknown_column": 1,
+          "unsupported_function": 2,
+          "unsupported_predicate": 1
+        },
+        "outcomes": {
+          "abstain": 24,
+          "contradicted": 1,
+          "realized_asserted": 1
+        }
+      },
+      "qty.model": {
+        "abstain_reasons": {
+          "calls_added": 2,
+          "family_not_traced": 1,
+          "no_traced_model_call": 5
+        },
+        "outcomes": {
+          "abstain": 8,
+          "computed_not_shown": 3,
+          "contradicted": 3,
+          "realized_asserted": 12
+        }
+      },
+      "qty.root": {
+        "abstain_reasons": {
+          "depicted_not_found": 2,
+          "model_estimated_unsupported": 3,
+          "no_match": 4,
+          "unexecuted_conditions": 1,
+          "unknown_column": 1,
+          "unsupported_function": 2,
+          "unsupported_predicate": 1
+        },
+        "outcomes": {
+          "abstain": 14,
+          "computed_not_shown": 1,
+          "realized_asserted": 8,
+          "realized_recoverable": 3
+        }
+      },
+      "qty.uncertainty.form": {
+        "abstain_reasons": {
+          "form_not_confirmed": 1,
+          "lineage_unknown": 1,
+          "pending_codebook:F17": 3,
+          "reference_not_applicable": 7
+        },
+        "outcomes": {
+          "abstain": 12,
+          "realized_asserted": 14
+        }
+      },
+      "qty.uncertainty.propagation": {
+        "abstain_reasons": {
+          "no_check_implemented": 16,
+          "pending_codebook:F17": 3,
+          "reference_not_applicable": 7
+        },
+        "outcomes": {
+          "abstain": 26
+        }
+      },
+      "qty.uncertainty.type": {
+        "abstain_reasons": {
+          "lineage_unknown": 1,
+          "pending_codebook:F17": 3,
+          "reference_none": 7,
+          "type_not_confirmed": 6
+        },
+        "outcomes": {
+          "abstain": 17,
+          "realized_asserted": 9
+        }
+      },
+      "qty.uncertainty.value": {
+        "abstain_reasons": {
+          "pending_codebook:F17": 3,
+          "reference_not_applicable": 23
+        },
+        "outcomes": {
+          "abstain": 26
+        }
+      },
+      "ref.value": {
+        "abstain_reasons": {
+          "orientation_unknown": 3
+        },
+        "outcomes": {
+          "abstain": 3,
+          "realized_asserted": 22,
+          "unencoded": 1
+        }
+      },
+      "slot:conditions[0]": {
+        "abstain_reasons": {
+          "no_commitment_found": 3
+        },
+        "outcomes": {
+          "abstain": 3
+        }
+      },
+      "slot:conditions[1]": {
+        "abstain_reasons": {
+          "no_commitment_found": 1
+        },
+        "outcomes": {
+          "abstain": 1
+        }
+      }
+    },
+    "vis_c1/nl": {
+      "comparator": {
+        "abstain_reasons": {
+          "orientation_unknown": 6
+        },
+        "outcomes": {
+          "abstain": 6,
+          "contradicted": 2,
+          "realized_asserted": 12,
+          "unencoded": 6
+        }
+      },
+      "conditions": {
+        "abstain_reasons": {
+          "arm_label_unresolved": 1,
+          "depicted_root": 7,
+          "model_estimated_unsupported": 2,
+          "no_match": 6,
+          "partial_match": 1,
+          "root_not_shown": 1,
+          "unexecuted_conditions": 3
+        },
+        "outcomes": {
+          "abstain": 21,
+          "realized_asserted": 5
+        }
+      },
+      "qty.model": {
+        "abstain_reasons": {
+          "calls_added": 2,
+          "family_not_traced": 1,
+          "no_traced_model_call": 6
+        },
+        "outcomes": {
+          "abstain": 9,
+          "computed_not_shown": 3,
+          "contradicted": 3,
+          "realized_asserted": 11
+        }
+      },
+      "qty.root": {
+        "abstain_reasons": {
+          "arm_label_unresolved": 1,
+          "depicted_not_found": 5,
+          "model_estimated_unsupported": 2,
+          "no_match": 6,
+          "unexecuted_conditions": 1
+        },
+        "outcomes": {
+          "abstain": 15,
+          "computed_not_shown": 1,
+          "realized_asserted": 8,
+          "realized_recoverable": 2
+        }
+      },
+      "qty.uncertainty.form": {
+        "abstain_reasons": {
+          "lineage_unknown": 1,
+          "pending_codebook:F17": 3,
+          "reference_not_applicable": 8
+        },
+        "outcomes": {
+          "abstain": 12,
+          "realized_asserted": 14
+        }
+      },
+      "qty.uncertainty.propagation": {
+        "abstain_reasons": {
+          "no_check_implemented": 15,
+          "pending_codebook:F17": 3,
+          "reference_not_applicable": 8
+        },
+        "outcomes": {
+          "abstain": 26
+        }
+      },
+      "qty.uncertainty.type": {
+        "abstain_reasons": {
+          "open_slot": 4,
+          "pending_codebook:F17": 3,
+          "reference_none": 4,
+          "type_not_confirmed": 6
+        },
+        "outcomes": {
+          "abstain": 17,
+          "realized_asserted": 9
+        }
+      },
+      "qty.uncertainty.value": {
+        "abstain_reasons": {
+          "pending_codebook:CB-12": 1,
+          "pending_codebook:F17": 3,
+          "reference_not_applicable": 8,
+          "value_not_confirmed": 5
+        },
+        "outcomes": {
+          "abstain": 17,
+          "realized_asserted": 9
+        }
+      },
+      "ref.value": {
+        "abstain_reasons": {
+          "non_numeric_reference": 1,
+          "open_slot": 1,
+          "orientation_unknown": 4
+        },
+        "outcomes": {
+          "abstain": 6,
+          "realized_asserted": 19,
+          "unencoded": 1
+        }
+      },
+      "slot:comparator": {
+        "abstain_reasons": {},
+        "outcomes": {
+          "specialized:chart": 1
+        }
+      },
+      "slot:conditions[0]": {
+        "abstain_reasons": {
+          "no_commitment_found": 1
+        },
+        "outcomes": {
+          "abstain": 1
+        }
+      },
+      "slot:qty.model[0].params.component": {
+        "abstain_reasons": {
+          "no_traced_model_call": 1
+        },
+        "outcomes": {
+          "abstain": 1
+        }
+      },
+      "slot:qty.model[0].predictors": {
+        "abstain_reasons": {
+          "no_traced_model_call": 2
+        },
+        "outcomes": {
+          "abstain": 2,
+          "specialized:code_only": 1
+        }
+      },
+      "slot:qty.model[1].predictors": {
+        "abstain_reasons": {
+          "no_traced_model_call": 2
+        },
+        "outcomes": {
+          "abstain": 2,
+          "specialized:code_only": 1
+        }
+      },
+      "slot:qty.uncertainty.type": {
+        "abstain_reasons": {},
+        "outcomes": {
+          "specialized:chart": 4
+        }
+      },
+      "slot:ref.value": {
+        "abstain_reasons": {},
+        "outcomes": {
+          "specialized:chart": 1
+        }
+      }
+    },
+    "vis_c2/nl": {
+      "comparator": {
+        "abstain_reasons": {},
+        "outcomes": {
+          "contradicted": 8,
+          "realized_asserted": 5,
+          "unencoded": 13
+        }
+      },
+      "conditions": {
+        "abstain_reasons": {
+          "arm_label_unresolved": 1,
+          "depicted_root": 7,
+          "lineage_unknown": 1,
+          "model_estimated_unsupported": 2,
+          "no_match": 3,
+          "partial_match": 2,
+          "root_not_shown": 1,
+          "unexecuted_conditions": 3
+        },
+        "outcomes": {
+          "abstain": 20,
+          "contradicted": 1,
+          "realized_asserted": 5
+        }
+      },
+      "qty.model": {
+        "abstain_reasons": {
+          "calls_added": 4,
+          "family_not_traced": 1,
+          "no_traced_model_call": 8,
+          "render_failed": 1,
+          "shown_undetermined": 1
+        },
+        "outcomes": {
+          "abstain": 15,
+          "computed_not_shown": 2,
+          "contradicted": 1,
+          "realized_asserted": 8
+        }
+      },
+      "qty.root": {
+        "abstain_reasons": {
+          "arm_label_unresolved": 1,
+          "depicted_not_found": 6,
+          "lineage_unknown": 1,
+          "model_estimated_unsupported": 2,
+          "no_match": 3,
+          "unexecuted_conditions": 2
+        },
+        "outcomes": {
+          "abstain": 15,
+          "asserted_unsupported": 1,
+          "computed_not_shown": 1,
+          "realized_asserted": 8,
+          "realized_recoverable": 1
+        }
+      },
+      "qty.uncertainty.form": {
+        "abstain_reasons": {
+          "form_not_confirmed": 1,
+          "lineage_unknown": 1,
+          "pending_codebook:F17": 3,
+          "reference_not_applicable": 8
+        },
+        "outcomes": {
+          "abstain": 13,
+          "realized_asserted": 13
+        }
+      },
+      "qty.uncertainty.propagation": {
+        "abstain_reasons": {
+          "no_check_implemented": 15,
+          "pending_codebook:F17": 3,
+          "reference_not_applicable": 8
+        },
+        "outcomes": {
+          "abstain": 26
+        }
+      },
+      "qty.uncertainty.type": {
+        "abstain_reasons": {
+          "open_slot": 4,
+          "pending_codebook:F17": 3,
+          "reference_none": 4,
+          "type_not_confirmed": 8
+        },
+        "outcomes": {
+          "abstain": 19,
+          "realized_asserted": 7
+        }
+      },
+      "qty.uncertainty.value": {
+        "abstain_reasons": {
+          "pending_codebook:CB-12": 1,
+          "pending_codebook:F17": 3,
+          "reference_not_applicable": 8,
+          "value_not_confirmed": 9
+        },
+        "outcomes": {
+          "abstain": 21,
+          "realized_asserted": 5
+        }
+      },
+      "ref.value": {
+        "abstain_reasons": {
+          "non_numeric_reference": 1,
+          "open_slot": 1,
+          "orientation_unknown": 3
+        },
+        "outcomes": {
+          "abstain": 5,
+          "realized_asserted": 15,
+          "unencoded": 6
+        }
+      },
+      "slot:comparator": {
+        "abstain_reasons": {
+          "no_closed_pattern": 1
+        },
+        "outcomes": {
+          "abstain": 1
+        }
+      },
+      "slot:conditions[0]": {
+        "abstain_reasons": {
+          "no_commitment_found": 1
+        },
+        "outcomes": {
+          "abstain": 1
+        }
+      },
+      "slot:qty.model[0].params.component": {
+        "abstain_reasons": {
+          "no_traced_model_call": 1
+        },
+        "outcomes": {
+          "abstain": 1
+        }
+      },
+      "slot:qty.model[0].predictors": {
+        "abstain_reasons": {
+          "no_traced_model_call": 2
+        },
+        "outcomes": {
+          "abstain": 2,
+          "specialized:code_only": 1
+        }
+      },
+      "slot:qty.model[1].predictors": {
+        "abstain_reasons": {
+          "no_traced_model_call": 2
+        },
+        "outcomes": {
+          "abstain": 2,
+          "specialized:code_only": 1
+        }
+      },
+      "slot:qty.uncertainty.type": {
+        "abstain_reasons": {},
+        "outcomes": {
+          "specialized:chart": 4
+        }
+      },
+      "slot:ref.value": {
+        "abstain_reasons": {},
+        "outcomes": {
+          "specialized:chart": 1
+        }
+      }
+    }
+  },
+  "drift": {
+    "drift_at_ir_vis": 4,
+    "other:differ/abstain/abstain": 21,
+    "other:differ/abstain/not_applicable": 2,
+    "other:differ/abstain/open_slot": 4,
+    "other:differ/abstain/realized": 3,
+    "other:differ/computed_not_shown/computed_not_shown": 1,
+    "other:differ/contradicted/contradicted": 1,
+    "other:differ/realized/abstain": 2,
+    "other:differ/realized/open_slot": 1,
+    "other:differ/realized/realized": 3,
+    "other:differ/realized/unencoded": 1,
+    "other:match/abstain/abstain": 61,
+    "other:match/abstain/realized": 2,
+    "other:match/computed_not_shown/computed_not_shown": 3,
+    "other:match/not_applicable/not_applicable": 14,
+    "other:match/realized/abstain": 7,
+    "other:match/unencoded/unencoded": 6,
+    "other:not_compared/abstain/abstain": 3,
+    "other:not_compared/not_applicable/abstain": 6,
+    "other:not_compared/not_applicable/not_applicable": 8,
+    "other:not_compared/not_applicable/realized": 9,
+    "preserved_end_to_end": 71,
+    "vis_recovered_nl_inspect": 1
+  },
+  "drift_by_field": {
+    "comparator": {
+      "drift_at_ir_vis": 2,
+      "other:differ/realized/realized": 1,
+      "other:differ/realized/unencoded": 1,
+      "other:match/abstain/abstain": 3,
+      "other:match/realized/abstain": 3,
+      "other:match/unencoded/unencoded": 5,
+      "preserved_end_to_end": 11
+    },
+    "conditions": {
+      "other:differ/abstain/abstain": 9,
+      "other:differ/abstain/realized": 2,
+      "other:match/abstain/abstain": 12,
+      "other:match/abstain/realized": 1,
+      "preserved_end_to_end": 1,
+      "vis_recovered_nl_inspect": 1
+    },
+    "qty.model": {
+      "drift_at_ir_vis": 2,
+      "other:differ/abstain/abstain": 3,
+      "other:differ/computed_not_shown/computed_not_shown": 1,
+      "other:differ/contradicted/contradicted": 1,
+      "other:differ/realized/abstain": 1,
+      "other:differ/realized/realized": 1,
+      "other:match/abstain/abstain": 5,
+      "other:match/computed_not_shown/computed_not_shown": 2,
+      "preserved_end_to_end": 10
+    },
+    "qty.root": {
+      "other:differ/abstain/abstain": 5,
+      "other:differ/abstain/realized": 1,
+      "other:match/abstain/abstain": 8,
+      "other:match/computed_not_shown/computed_not_shown": 1,
+      "other:match/realized/abstain": 2,
+      "preserved_end_to_end": 9
+    },
+    "qty.uncertainty.form": {
+      "other:differ/abstain/abstain": 1,
+      "other:differ/abstain/not_applicable": 1,
+      "other:match/abstain/abstain": 3,
+      "other:match/not_applicable/not_applicable": 7,
+      "preserved_end_to_end": 14
+    },
+    "qty.uncertainty.propagation": {
+      "other:differ/abstain/abstain": 1,
+      "other:differ/abstain/not_applicable": 1,
+      "other:match/abstain/abstain": 17,
+      "other:match/not_applicable/not_applicable": 7
+    },
+    "qty.uncertainty.type": {
+      "other:differ/abstain/abstain": 2,
+      "other:differ/abstain/open_slot": 4,
+      "other:match/abstain/abstain": 11,
+      "preserved_end_to_end": 9
+    },
+    "qty.uncertainty.value": {
+      "other:not_compared/abstain/abstain": 3,
+      "other:not_compared/not_applicable/abstain": 6,
+      "other:not_compared/not_applicable/not_applicable": 8,
+      "other:not_compared/not_applicable/realized": 9
+    },
+    "ref.value": {
+      "other:differ/realized/abstain": 1,
+      "other:differ/realized/open_slot": 1,
+      "other:differ/realized/realized": 1,
+      "other:match/abstain/abstain": 2,
+      "other:match/abstain/realized": 1,
+      "other:match/realized/abstain": 2,
+      "other:match/unencoded/unencoded": 1,
+      "preserved_end_to_end": 17
+    }
+  },
+  "hypotheses": [
+    "H02",
+    "H03",
+    "H04",
+    "H06",
+    "H07",
+    "H10",
+    "H11",
+    "H13",
+    "H15",
+    "H16",
+    "H17",
+    "H18",
+    "H20",
+    "H22",
+    "H24",
+    "H25",
+    "H26",
+    "H27",
+    "H28",
+    "H29",
+    "H30",
+    "H32",
+    "H33",
+    "H34",
+    "H35",
+    "H36"
+  ],
+  "mutation": {
+    "scope": {
+      "code_side": true,
+      "code_side_skipped_datasets": [
+        "GPU Node"
+      ],
+      "hyps": [
+        "H01",
+        "H05",
+        "H08",
+        "H09",
+        "H12",
+        "H14",
+        "H19",
+        "H21",
+        "H23",
+        "H31"
+      ],
+      "ops": "all",
+      "reference": "both"
+    },
+    "stale": false,
+    "totals": {
+      "all": {
+        "changed_variants": 1,
+        "control_variants": 61,
+        "detected": 94,
+        "false_alarm_rate": 0.0,
+        "false_alarm_variants": 0,
+        "flagged": 4,
+        "mutation_cells": 98,
+        "sensitivity": 0.959
+      },
+      "vis_c1": {
+        "changed_variants": 0,
+        "control_variants": 41,
+        "detected": 58,
+        "false_alarm_rate": 0.0,
+        "false_alarm_variants": 0,
+        "flagged": 4,
+        "mutation_cells": 62,
+        "sensitivity": 0.935
+      },
+      "vis_c2": {
+        "changed_variants": 1,
+        "control_variants": 20,
+        "detected": 36,
+        "false_alarm_rate": 0.0,
+        "false_alarm_variants": 0,
+        "mutation_cells": 36,
+        "sensitivity": 1.0
+      }
+    }
+  },
+  "nl_ir": {
+    "by_field": {
+      "comparator": {
+        "differ": 2,
+        "match": 24
+      },
+      "conditions": {
+        "differ": 12,
+        "match": 14
+      },
+      "event.partition": {
+        "differ": 4,
+        "match": 22
+      },
+      "qty.model": {
+        "differ": 7,
+        "match": 19
+      },
+      "qty.root": {
+        "differ": 6,
+        "match": 20
+      },
+      "qty.type": {
+        "differ": 5,
+        "match": 21
+      },
+      "qty.uncertainty.form": {
+        "differ": 2,
+        "match": 24
+      },
+      "qty.uncertainty.propagation": {
+        "differ": 2,
+        "match": 24
+      },
+      "qty.uncertainty.type": {
+        "differ": 6,
+        "match": 20
+      },
+      "qty.uncertainty.value": {
+        "not_compared": 26
+      },
+      "ref.type": {
+        "differ": 2,
+        "match": 24
+      },
+      "ref.value": {
+        "differ": 3,
+        "match": 23
+      }
+    },
+    "root_extensional": {
+      "equivalent": 1,
+      "undecided": 6
+    },
+    "thorn_diff": {
+      "comparator:specialized_at_nl_ir": 1,
+      "conditions:opened_at_nl_ir": 4,
+      "conditions:specialized_at_nl_ir": 1,
+      "qty.model:specialized_at_nl_ir": 3,
+      "qty.uncertainty.type:specialized_at_nl_ir": 4,
+      "ref.value:specialized_at_nl_ir": 1
+    }
+  },
+  "profiles": {
+    "comparator": {
+      "vis_c1": {
+        "cells": 26,
+        "counts": {
+          "abstain": 6,
+          "contradicted": 2,
+          "realized_asserted": 12,
+          "unencoded": 6
+        },
+        "shares": {
+          "abstain": 0.231,
+          "contradicted": 0.077,
+          "realized_asserted": 0.462,
+          "unencoded": 0.231
+        }
+      },
+      "vis_c2": {
+        "cells": 26,
+        "counts": {
+          "contradicted": 8,
+          "realized_asserted": 5,
+          "unencoded": 13
+        },
+        "shares": {
+          "contradicted": 0.308,
+          "realized_asserted": 0.192,
+          "unencoded": 0.5
+        }
+      }
+    },
+    "conditions": {
+      "vis_c1": {
+        "cells": 26,
+        "counts": {
+          "abstain": 21,
+          "realized_asserted": 5
+        },
+        "shares": {
+          "abstain": 0.808,
+          "realized_asserted": 0.192
+        }
+      },
+      "vis_c2": {
+        "cells": 26,
+        "counts": {
+          "abstain": 20,
+          "contradicted": 1,
+          "realized_asserted": 5
+        },
+        "shares": {
+          "abstain": 0.769,
+          "contradicted": 0.038,
+          "realized_asserted": 0.192
+        }
+      }
+    },
+    "qty.model": {
+      "vis_c1": {
+        "cells": 26,
+        "counts": {
+          "abstain": 9,
+          "computed_not_shown": 3,
+          "contradicted": 3,
+          "realized_asserted": 11
+        },
+        "shares": {
+          "abstain": 0.346,
+          "computed_not_shown": 0.115,
+          "contradicted": 0.115,
+          "realized_asserted": 0.423
+        }
+      },
+      "vis_c2": {
+        "cells": 26,
+        "counts": {
+          "abstain": 15,
+          "computed_not_shown": 2,
+          "contradicted": 1,
+          "realized_asserted": 8
+        },
+        "shares": {
+          "abstain": 0.577,
+          "computed_not_shown": 0.077,
+          "contradicted": 0.038,
+          "realized_asserted": 0.308
+        }
+      }
+    },
+    "qty.root": {
+      "vis_c1": {
+        "cells": 26,
+        "counts": {
+          "abstain": 15,
+          "computed_not_shown": 1,
+          "realized_asserted": 8,
+          "realized_recoverable": 2
+        },
+        "shares": {
+          "abstain": 0.577,
+          "computed_not_shown": 0.038,
+          "realized_asserted": 0.308,
+          "realized_recoverable": 0.077
+        }
+      },
+      "vis_c2": {
+        "cells": 26,
+        "counts": {
+          "abstain": 15,
+          "asserted_unsupported": 1,
+          "computed_not_shown": 1,
+          "realized_asserted": 8,
+          "realized_recoverable": 1
+        },
+        "shares": {
+          "abstain": 0.577,
+          "asserted_unsupported": 0.038,
+          "computed_not_shown": 0.038,
+          "realized_asserted": 0.308,
+          "realized_recoverable": 0.038
+        }
+      }
+    },
+    "qty.uncertainty.form": {
+      "vis_c1": {
+        "cells": 26,
+        "counts": {
+          "abstain": 4,
+          "not_applicable": 8,
+          "realized_asserted": 14
+        },
+        "shares": {
+          "abstain": 0.154,
+          "not_applicable": 0.308,
+          "realized_asserted": 0.538
+        }
+      },
+      "vis_c2": {
+        "cells": 26,
+        "counts": {
+          "abstain": 5,
+          "not_applicable": 8,
+          "realized_asserted": 13
+        },
+        "shares": {
+          "abstain": 0.192,
+          "not_applicable": 0.308,
+          "realized_asserted": 0.5
+        }
+      }
+    },
+    "qty.uncertainty.propagation": {
+      "vis_c1": {
+        "cells": 26,
+        "counts": {
+          "abstain": 18,
+          "not_applicable": 8
+        },
+        "shares": {
+          "abstain": 0.692,
+          "not_applicable": 0.308
+        }
+      },
+      "vis_c2": {
+        "cells": 26,
+        "counts": {
+          "abstain": 18,
+          "not_applicable": 8
+        },
+        "shares": {
+          "abstain": 0.692,
+          "not_applicable": 0.308
+        }
+      }
+    },
+    "qty.uncertainty.type": {
+      "vis_c1": {
+        "cells": 26,
+        "counts": {
+          "abstain": 13,
+          "open_slot": 4,
+          "realized_asserted": 9
+        },
+        "shares": {
+          "abstain": 0.5,
+          "open_slot": 0.154,
+          "realized_asserted": 0.346
+        }
+      },
+      "vis_c2": {
+        "cells": 26,
+        "counts": {
+          "abstain": 15,
+          "open_slot": 4,
+          "realized_asserted": 7
+        },
+        "shares": {
+          "abstain": 0.577,
+          "open_slot": 0.154,
+          "realized_asserted": 0.269
+        }
+      }
+    },
+    "qty.uncertainty.value": {
+      "vis_c1": {
+        "cells": 26,
+        "counts": {
+          "abstain": 9,
+          "not_applicable": 8,
+          "realized_asserted": 9
+        },
+        "shares": {
+          "abstain": 0.346,
+          "not_applicable": 0.308,
+          "realized_asserted": 0.346
+        }
+      },
+      "vis_c2": {
+        "cells": 26,
+        "counts": {
+          "abstain": 13,
+          "not_applicable": 8,
+          "realized_asserted": 5
+        },
+        "shares": {
+          "abstain": 0.5,
+          "not_applicable": 0.308,
+          "realized_asserted": 0.192
+        }
+      }
+    },
+    "ref.value": {
+      "vis_c1": {
+        "cells": 26,
+        "counts": {
+          "abstain": 5,
+          "open_slot": 1,
+          "realized_asserted": 19,
+          "unencoded": 1
+        },
+        "shares": {
+          "abstain": 0.192,
+          "open_slot": 0.038,
+          "realized_asserted": 0.731,
+          "unencoded": 0.038
+        }
+      },
+      "vis_c2": {
+        "cells": 26,
+        "counts": {
+          "abstain": 4,
+          "open_slot": 1,
+          "realized_asserted": 15,
+          "unencoded": 6
+        },
+        "shares": {
+          "abstain": 0.154,
+          "open_slot": 0.038,
+          "realized_asserted": 0.577,
+          "unencoded": 0.231
+        }
+      }
+    }
+  },
+  "report_version": "report-v1",
+  "run": "run_20260825_combined",
+  "specialization_stages": {
+    "vis_c1": {
+      "nl_ir": 14
+    },
+    "vis_c2": {
+      "nl_vis:chart": 5,
+      "nl_vis:code_only": 2,
+      "undetermined:no_closed_pattern": 1,
+      "undetermined:no_commitment_found": 1,
+      "undetermined:no_traced_model_call": 5
+    }
+  },
+  "verifier_version": "verify-v3"
+}

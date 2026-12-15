@@ -1,0 +1,312 @@
+{"field": "comparator", "hyp": "H02", "ir": "<", "nl": "<", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H02", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H02", "ir": 0.01, "nl": 0.01, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H02", "ir": "association", "nl": "association", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H02", "ir": "MEDIAN(QUEUED_WAIT_SECONDS)", "nl": "MEDIAN(QUEUED_WAIT_SECONDS)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H02", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H02", "ir": null, "nl": "p-value", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H02", "ir": "p-value", "nl": "p-value", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H02", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H02", "ir": [{"family": "kruskal_wallis", "outcome": ["QUEUED_WAIT_SECONDS"], "params": {}, "predictors": [], "spec": []}], "nl": [{"family": "kruskal_wallis", "outcome": ["QUEUED_WAIT_SECONDS"], "params": {}, "predictors": [], "spec": []}], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H02", "ir": "single", "nl": "omnibus", "nl_ir": "differ", "structural": "differ"}
+{"field": "conditions", "hyp": "H02", "ir": [{"attr": "QUEUE_NAME", "ordered": false, "role": "filter", "values": "QUEUE_NAME IN {debug, diag, lustre_scaling, nre-priority, tiny}"}], "nl": [{"attr": "QUEUE_NAME", "ordered": false, "role": "filter", "values": "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"}, {"attr": "QUEUE_NAME", "ordered": false, "role": "partition-key", "values": "EACH(QUEUE_NAME)"}], "nl_ir": "differ", "structural": "differ"}
+{"field": "comparator", "hyp": "H03", "ir": ">", "nl": ">", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H03", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H03", "ir": 0, "nl": 0, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H03", "ir": "diff-of-ratio-contrast", "nl": "diff-of-ratio-contrast", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H03", "ir": "PROPORTION(EXIT_CODE != 0)", "nl": "PROPORTION(EXIT_CODE != 0)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H03", "ir": "none", "nl": "underspecified", "nl_ir": "differ", "structural": "differ", "thorn": "specialized_at_nl_ir"}
+{"field": "qty.uncertainty.value", "hyp": "H03", "ir": null, "nl": "NA", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H03", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H03", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H03", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H03", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H03", "ir": [{"attr": "COBALT_JOBID", "ordered": true, "role": "contrast-arm", "values": ["COBALT_JOBID > PERCENTILE(BY(COUNT(COBALT_JOBID), WEEK(QUEUED_TIMESTAMP)), 75)", "NOT > PERCENTILE(BY(COUNT(COBALT_JOBID), WEEK(QUEUED_TIMESTAMP)), 75)"]}, {"attr": "QUEUED_TIMESTAMP", "ordered": true, "role": "unit-change", "values": "week"}], "nl": [{"attr": "COUNT(*)", "ordered": true, "role": "contrast-arm", "values": ["COUNT(*) > QUANTILE(COUNT(*), 0.75)", "COMPLEMENT"]}, {"attr": "timestamp", "ordered": true, "role": "unit-change", "values": "week"}], "nl_ir": "differ", "structural": "differ"}
+{"field": "comparator", "hyp": "H04", "ir": ">", "nl": ">", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H04", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H04", "ir": 0.8, "nl": 0.8, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H04", "ir": "level", "nl": "diff-of-ratio-contrast", "nl_ir": "differ", "structural": "differ"}
+{"extensional": {"detail": "P of a non-predicate: 'P(EXIT_CODE)'", "equivalent": null, "reason": "unsupported_function"}, "field": "qty.root", "hyp": "H04", "ir": "P(EXIT_CODE)", "nl": "P(EXIT_CODE != 0)", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.uncertainty.type", "hyp": "H04", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H04", "ir": null, "nl": "D", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H04", "ir": "probability", "nl": "probability", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H04", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H04", "ir": [{"family": "bayesian_binomial", "outcome": ["EXIT_CODE"], "params": {}, "predictors": ["ALLOCATION_AWARD_CATEGORY"], "spec": []}], "nl": [{"family": "bayesian_binomial", "outcome": ["EXIT_CODE != 0"], "params": {}, "predictors": ["ALLOCATION_AWARD_CATEGORY"], "spec": []}], "nl_ir": "differ", "structural": "differ"}
+{"field": "event.partition", "hyp": "H04", "ir": "single", "nl": "omnibus", "nl_ir": "differ", "structural": "differ"}
+{"field": "conditions", "hyp": "H04", "ir": [{"attr": "MAX(ᚦ(PROPORTION(EXIT_CODE != 0), Discretionary))", "ordered": true, "role": "filter", "values": "MAX(ᚦ(((COUNT(*) WHERE EXIT_CODE != 0) / COUNT(*)), Discretionary)) >= 0.02"}], "nl": [{"attr": "ALLOCATION_AWARD_CATEGORY", "ordered": false, "role": "partition-key", "values": "EACH(ALLOCATION_AWARD_CATEGORY) AS $a"}, {"attr": "ALLOCATION_AWARD_CATEGORY", "ordered": false, "role": "contrast-arm-outer", "values": ["ALLOCATION_AWARD_CATEGORY = Discretionary", "ALLOCATION_AWARD_CATEGORY = $a"]}], "nl_ir": "differ", "structural": "differ", "thorn": "opened_at_nl_ir"}
+{"field": "comparator", "hyp": "H06", "ir": "<", "nl": "<", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H06", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H06", "ir": 0.01, "nl": 0.01, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H06", "ir": "association", "nl": "association", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H06", "ir": "MEDIAN(queue_wait)", "nl": "MEDIAN(queue_wait)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H06", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H06", "ir": null, "nl": "p-value", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H06", "ir": "p-value", "nl": "p-value", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H06", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H06", "ir": [{"family": "kruskal_wallis", "outcome": ["queue_wait"], "params": {}, "predictors": [], "spec": []}], "nl": [{"family": "kruskal_wallis", "outcome": ["queue_wait"], "params": {}, "predictors": [], "spec": []}], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H06", "ir": "single", "nl": "omnibus", "nl_ir": "differ", "structural": "differ"}
+{"field": "conditions", "hyp": "H06", "ir": [{"attr": "partition", "ordered": false, "role": "filter", "values": "partition IN {gpu-h100, shared, short, standard}"}], "nl": [{"attr": "partition", "ordered": false, "role": "filter", "values": "partition IN {standard, short, shared, gpu-h100}"}, {"attr": "partition", "ordered": false, "role": "partition-key", "values": "EACH(partition)"}], "nl_ir": "differ", "structural": "differ"}
+{"field": "comparator", "hyp": "H07", "ir": ">", "nl": "!=", "nl_ir": "differ", "structural": "differ", "thorn": "specialized_at_nl_ir"}
+{"field": "ref.type", "hyp": "H07", "ir": "threshold", "nl": "absent", "nl_ir": "differ", "structural": "differ"}
+{"field": "ref.value", "hyp": "H07", "ir": 0, "nl": "ᚦ", "nl_ir": "differ", "structural": "differ", "thorn": "specialized_at_nl_ir"}
+{"field": "qty.type", "hyp": "H07", "ir": "distribution", "nl": "level", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.root", "hyp": "H07", "ir": "PROPORTION(state_simple = NODE_FAIL)", "nl": "PROPORTION(state_simple = NODE_FAIL)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H07", "ir": "derived", "nl": "underspecified", "nl_ir": "differ", "structural": "differ", "thorn": "specialized_at_nl_ir"}
+{"field": "qty.uncertainty.value", "hyp": "H07", "ir": null, "nl": "NA", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H07", "ir": "variance", "nl": "NA", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.uncertainty.propagation", "hyp": "H07", "ir": "captured", "nl": "NA", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.model", "hyp": "H07", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H07", "ir": "omnibus", "nl": "omnibus", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H07", "ir": [{"attr": "partition", "ordered": false, "role": "partition-key", "values": "EACH(partition)"}, {"attr": "partition", "ordered": true, "role": "filter", "values": "ᚦ(COUNT(id)) <= 5"}], "nl": [{"attr": "partition", "ordered": false, "role": "filter", "values": "partition IN TOP(5, BY COUNT(*))"}, {"attr": "partition", "ordered": false, "role": "partition-key", "values": "EACH(partition)"}], "nl_ir": "differ", "structural": "differ", "thorn": "opened_at_nl_ir"}
+{"field": "comparator", "hyp": "H10", "ir": "<", "nl": "<", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H10", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H10", "ir": 0.01, "nl": 0.01, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H10", "ir": "level", "nl": "level", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H10", "ir": "MEDIAN(GPU_TEMPERATURE_AVG)", "nl": "MEDIAN(GPU_TEMPERATURE_AVG)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H10", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H10", "ir": null, "nl": "p-value", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H10", "ir": "p-value", "nl": "p-value", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H10", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H10", "ir": [{"family": "wilcoxon_signed_rank", "outcome": ["GPU_TEMPERATURE_AVG"], "params": {}, "predictors": [], "spec": []}], "nl": [{"family": "wilcoxon_signed_rank", "outcome": ["GPU_TEMPERATURE_AVG"], "params": {"alternative": "two-sided", "samples": 1}, "predictors": [], "spec": []}], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H10", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H10", "ir": [{"attr": "HOST", "ordered": false, "role": "filter", "values": "HOST = x3001c0s1b0n0"}], "nl": [{"attr": "HOST", "ordered": false, "role": "filter", "values": "HOST = x3001c0s1b0n0"}], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H11", "ir": ">", "nl": ">", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H11", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H11", "ir": 0, "nl": 0, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H11", "ir": "diff-of-ratio-contrast", "nl": "diff-of-ratio-contrast", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H11", "ir": "PROPORTION(GPU_TEMPERATURE_AVG >= 54.25)", "nl": "PROPORTION(GPU_TEMPERATURE_AVG >= 54.25)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H11", "ir": "none", "nl": "underspecified", "nl_ir": "differ", "structural": "differ", "thorn": "specialized_at_nl_ir"}
+{"field": "qty.uncertainty.value", "hyp": "H11", "ir": null, "nl": "NA", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H11", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H11", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H11", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H11", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H11", "ir": [{"attr": "COUNT(*)", "ordered": true, "role": "contrast-arm", "values": ["COUNT(*) >= PERCENTILE(BY(COUNT(*), HOST), 90)", "COUNT(*) < PERCENTILE(BY(COUNT(*), HOST), 90)"]}, {"attr": "HOST", "ordered": false, "role": "unit-change", "values": "each"}], "nl": [{"attr": "HOST", "ordered": true, "role": "contrast-arm", "values": ["HOST IN TOP(0.10, BY COUNT(*))", "COMPLEMENT"]}], "nl_ir": "differ", "structural": "differ"}
+{"field": "comparator", "hyp": "H13", "ir": "<", "nl": "<", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H13", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H13", "ir": 0, "nl": 0, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H13", "ir": "diff-contrast", "nl": "diff-contrast", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H13", "ir": "MEDIAN((RUNTIME_SECONDS / NODES_REQUESTED))", "nl": "MEDIAN(RUNTIME_SECONDS / NODES_REQUESTED)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H13", "ir": "none", "nl": "underspecified", "nl_ir": "differ", "structural": "differ", "thorn": "specialized_at_nl_ir"}
+{"field": "qty.uncertainty.value", "hyp": "H13", "ir": null, "nl": "NA", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H13", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H13", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H13", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H13", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H13", "ir": [{"attr": "NODES_REQUESTED", "ordered": true, "role": "contrast-arm", "values": ["NODES_REQUESTED >= 16", "NODES_REQUESTED = 1"]}], "nl": [{"attr": "NODES_REQUESTED", "ordered": true, "role": "contrast-arm", "values": ["NODES_REQUESTED >= 16", "NODES_REQUESTED = 1"]}], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H15", "ir": "<", "nl": "<", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H15", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H15", "ir": 0.5, "nl": 0.5, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H15", "ir": "level", "nl": "level", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H15", "ir": "MEDIAN((RUNTIME_SECONDS / WALLTIME_SECONDS))", "nl": "MEDIAN(RUNTIME_SECONDS / WALLTIME_SECONDS)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H15", "ir": "none", "nl": "none", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H15", "ir": null, "nl": "NA", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H15", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H15", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H15", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H15", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H15", "ir": [{"attr": "WALLTIME_SECONDS", "ordered": true, "role": "filter", "values": "WALLTIME_SECONDS >= 5400"}], "nl": [{"attr": "WALLTIME_SECONDS", "ordered": true, "role": "filter", "values": "WALLTIME_SECONDS >= 5400"}], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H16", "ir": "<", "nl": "<", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H16", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H16", "ir": 0, "nl": 0, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H16", "ir": "association", "nl": "diff-of-diff-contrast", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.root", "hyp": "H16", "ir": "SLOPE(LOG1P(RUNTIME_SECONDS) ~ LOG1P(NODES_REQUESTED))", "nl": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H16", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H16", "ir": null, "nl": "slope difference (post minus pre)", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H16", "ir": "interval", "nl": "interval", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H16", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H16", "ir": [{"family": "segmented_regression", "outcome": ["LOG1P(RUNTIME_SECONDS)"], "params": {}, "predictors": ["LOG1P(NODES_REQUESTED)"], "spec": []}], "nl": [{"family": "segmented_regression", "outcome": ["log1p(RUNTIME_SECONDS)"], "params": {}, "predictors": ["log1p(NODES_REQUESTED)"], "spec": []}], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H16", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H16", "ir": [], "nl": [{"attr": "log1p(NODES_REQUESTED)", "ordered": true, "role": "contrast-arm", "values": ["log1p(NODES_REQUESTED) >= ᚦ", "log1p(NODES_REQUESTED) < ᚦ"]}], "nl_ir": "differ", "structural": "differ", "thorn": "specialized_at_nl_ir"}
+{"field": "comparator", "hyp": "H17", "ir": ">", "nl": ">", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H17", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H17", "ir": 0.25, "nl": 0.25, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H17", "ir": "ratio-contrast", "nl": "ratio-contrast", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H17", "ir": "SUM(cpu_energy_tdp_estimated_max_watt_hours)", "nl": "SUM(cpu_energy_tdp_estimated_max_watt_hours)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H17", "ir": "none", "nl": "none", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H17", "ir": null, "nl": "NA", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H17", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H17", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H17", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H17", "ir": "stratified", "nl": "single", "nl_ir": "differ", "structural": "differ"}
+{"field": "conditions", "hyp": "H17", "ir": [{"attr": "cpu_eff", "ordered": true, "role": "contrast-arm", "values": ["cpu_eff <= 0.030006", "ALL"]}, {"attr": "state_simple", "ordered": false, "role": "stratification-key", "values": "EACH(state_simple)"}, {"attr": "state_simple", "ordered": false, "role": "filter", "values": "state_simple = COMPLETED"}], "nl": [{"attr": "state_simple", "ordered": false, "role": "filter", "values": "state_simple = COMPLETED"}, {"attr": "cpu_eff", "ordered": true, "role": "contrast-arm", "values": ["cpu_eff <= 0.030006", "ALL"]}], "nl_ir": "differ", "structural": "differ"}
+{"field": "comparator", "hyp": "H18", "ir": "<", "nl": "<", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H18", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H18", "ir": 0.01, "nl": 0.01, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H18", "ir": "diff-contrast", "nl": "diff-contrast", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H18", "ir": "MEDIAN(queue_wait)", "nl": "MEDIAN(queue_wait)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H18", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H18", "ir": null, "nl": "p-value", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H18", "ir": "p-value", "nl": "p-value", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H18", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H18", "ir": [{"family": "mann_whitney_u", "outcome": ["queue_wait"], "params": {}, "predictors": [], "spec": []}], "nl": [{"family": "mann_whitney_u", "outcome": ["queue_wait"], "params": {"alternative": "two-sided"}, "predictors": [], "spec": []}], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H18", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H18", "ir": [{"attr": "state_simple", "ordered": false, "role": "filter", "values": "state_simple = COMPLETED"}, {"attr": "cpu_eff", "ordered": true, "role": "filter", "values": "cpu_eff <= 0.030006 OR cpu_eff >= 0.922936"}], "nl": [{"attr": "state_simple", "ordered": false, "role": "filter", "values": "state_simple = COMPLETED"}, {"attr": "cpu_eff", "ordered": true, "role": "contrast-arm", "values": ["cpu_eff <= 0.030006", "cpu_eff >= 0.922936"]}], "nl_ir": "differ", "structural": "differ"}
+{"field": "comparator", "hyp": "H20", "ir": "<", "nl": "<", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H20", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H20", "ir": 1, "nl": 1, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H20", "ir": "association", "nl": "association", "nl_ir": "match", "structural": "match"}
+{"extensional": {"detail": "SLOPE under robust_regression", "equivalent": null, "reason": "model_estimated_unsupported"}, "field": "qty.root", "hyp": "H20", "ir": "SLOPE(cpu_used ~ processors_req)", "nl": "SLOPE(log1p(cpu_used) ~ log1p(processors_req))", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.uncertainty.type", "hyp": "H20", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H20", "ir": null, "nl": "slope estimate", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H20", "ir": "interval", "nl": "interval", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H20", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H20", "ir": [{"family": "robust_regression", "outcome": ["cpu_used"], "params": {}, "predictors": ["processors_req"], "spec": []}], "nl": [{"family": "robust_regression", "outcome": ["log1p(cpu_used)"], "params": {}, "predictors": ["log1p(processors_req)"], "spec": []}], "nl_ir": "differ", "structural": "differ"}
+{"field": "event.partition", "hyp": "H20", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H20", "ir": [{"attr": "(MAX(confidence_interval(robust_regression([ᚦ(processors_req)], [ᚦ(cpu_used)]))) WHERE state_simple = COMPLETED)", "ordered": true, "role": "filter", "values": "(MAX(confidence_interval(robust_regression([ᚦ(processors_req)], [ᚦ(cpu_used)]))) WHERE state_simple = COMPLETED) < 1"}, {"attr": "state_simple", "ordered": false, "role": "filter", "values": "state_simple = COMPLETED"}], "nl": [{"attr": "state_simple", "ordered": false, "role": "filter", "values": "state_simple = COMPLETED"}], "nl_ir": "differ", "structural": "differ", "thorn": "opened_at_nl_ir"}
+{"field": "comparator", "hyp": "H22", "ir": ">", "nl": "<", "nl_ir": "differ", "structural": "differ"}
+{"field": "ref.type", "hyp": "H22", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H22", "ir": 0, "nl": 0.01, "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.type", "hyp": "H22", "ir": "association", "nl": "association", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H22", "ir": "ASSOCIATION(GPU_POWER_USAGE_AVG, GPU_UTILIZATION_AVG)", "nl": "ASSOCIATION(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H22", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H22", "ir": null, "nl": "p-value", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H22", "ir": "p-value", "nl": "p-value", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H22", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H22", "ir": [{"family": "spearman_rank", "outcome": ["GPU_POWER_USAGE_AVG", "GPU_UTILIZATION_AVG"], "params": {}, "predictors": [], "spec": []}], "nl": [{"family": "spearman_rank", "outcome": ["GPU_UTILIZATION_AVG", "GPU_POWER_USAGE_AVG"], "params": {"alternative": "greater"}, "predictors": [], "spec": []}], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H22", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H22", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H24", "ir": "<", "nl": "<", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H24", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H24", "ir": 0.01, "nl": 0.01, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H24", "ir": "association", "nl": "ratio-contrast", "nl_ir": "differ", "structural": "differ"}
+{"extensional": {"detail": "SLOPE under gam", "equivalent": null, "reason": "model_estimated_unsupported"}, "field": "qty.root", "hyp": "H24", "ir": "SLOPE(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)", "nl": "FUNCTION(GPU_POWER_USAGE_AVG ~ GPU_UTILIZATION_AVG)", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.uncertainty.type", "hyp": "H24", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H24", "ir": null, "nl": "likelihood", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H24", "ir": "p-value", "nl": "p-value", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H24", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H24", "ir": [{"family": "gam", "outcome": ["GPU_POWER_USAGE_AVG"], "params": {}, "predictors": ["GPU_UTILIZATION_AVG"], "spec": []}], "nl": [{"family": "gam", "outcome": ["GPU_POWER_USAGE_AVG"], "params": {}, "predictors": ["GPU_UTILIZATION_AVG"], "spec": []}, {"family": "linear_model", "outcome": ["GPU_POWER_USAGE_AVG"], "params": {}, "predictors": ["GPU_UTILIZATION_AVG"], "spec": []}, {"family": "likelihood_ratio_test", "outcome": ["GPU_POWER_USAGE_AVG"], "params": {}, "predictors": [], "spec": ["compares: gam vs linear_model"]}], "nl_ir": "differ", "structural": "differ"}
+{"field": "event.partition", "hyp": "H24", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H24", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H25", "ir": ">", "nl": ">", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H25", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H25", "ir": 10000, "nl": 10000, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H25", "ir": "ratio-contrast", "nl": "ratio-contrast", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H25", "ir": "REQUESTED_CORE_HOURS", "nl": "REQUESTED_CORE_HOURS", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H25", "ir": "none", "nl": "derived", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.uncertainty.value", "hyp": "H25", "ir": null, "nl": "REQUESTED_CORE_HOURS", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H25", "ir": "NA", "nl": "variance", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.uncertainty.propagation", "hyp": "H25", "ir": "NA", "nl": "captured", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.model", "hyp": "H25", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H25", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H25", "ir": [{"attr": "REQUESTED_CORE_HOURS", "ordered": true, "role": "contrast-arm", "values": ["REQUESTED_CORE_HOURS = max", "REQUESTED_CORE_HOURS = Q3"]}], "nl": [{"attr": "REQUESTED_CORE_HOURS", "ordered": true, "role": "contrast-arm", "values": ["MAX(REQUESTED_CORE_HOURS)", "QUANTILE(REQUESTED_CORE_HOURS, 0.75)"]}], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H26", "ir": "<", "nl": "<", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H26", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H26", "ir": 2, "nl": 2, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H26", "ir": "level", "nl": "level", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H26", "ir": "REQUESTED_CORE_HOURS", "nl": "REQUESTED_CORE_HOURS", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H26", "ir": "derived", "nl": "modeled", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.uncertainty.value", "hyp": "H26", "ir": null, "nl": "Pareto tail index", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H26", "ir": "interval", "nl": "interval", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H26", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H26", "ir": [], "nl": [{"family": "hill_estimator", "outcome": ["REQUESTED_CORE_HOURS"], "params": {}, "predictors": [], "spec": []}], "nl_ir": "differ", "structural": "differ"}
+{"field": "event.partition", "hyp": "H26", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H26", "ir": [{"attr": "MAX(CI((ᚦ(REQUESTED_CORE_HOURS) WHERE REQUESTED_CORE_HOURS > 0 AND REQUESTED_CORE_HOURS > 327.11104), 0.95))", "ordered": true, "role": "filter", "values": "MAX(CI((ᚦ(REQUESTED_CORE_HOURS) WHERE REQUESTED_CORE_HOURS > 0 AND REQUESTED_CORE_HOURS > 327.11104), 0.95)) < 2"}, {"attr": "REQUESTED_CORE_HOURS", "ordered": true, "role": "filter", "values": "REQUESTED_CORE_HOURS > 0 AND REQUESTED_CORE_HOURS > 327.11104"}], "nl": [{"attr": "REQUESTED_CORE_HOURS", "ordered": true, "role": "filter", "values": "REQUESTED_CORE_HOURS > 327.11104"}], "nl_ir": "differ", "structural": "differ", "thorn": "opened_at_nl_ir"}
+{"field": "comparator", "hyp": "H27", "ir": ">", "nl": ">", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H27", "ir": "threshold", "nl": "computed", "nl_ir": "differ", "structural": "differ"}
+{"field": "ref.value", "hyp": "H27", "ir": 5, "nl": "5 * MEAN(COUNT(*))", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.type", "hyp": "H27", "ir": "ratio-contrast", "nl": "level", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.root", "hyp": "H27", "ir": "COUNT(*)", "nl": "COUNT(*)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H27", "ir": "derived", "nl": "derived", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H27", "ir": null, "nl": "COUNT(*)", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H27", "ir": "variance", "nl": "variance", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H27", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H27", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H27", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H27", "ir": [{"attr": "QUEUED_DATE_ID", "ordered": true, "role": "unit-change", "values": "each"}], "nl": [{"attr": "QUEUED_DATE_ID", "ordered": true, "role": "unit-change", "values": "each"}], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H28", "ir": ">=", "nl": "<=", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H28", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H28", "ir": 10, "nl": -10, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H28", "ir": "diff-contrast", "nl": "diff-contrast", "nl_ir": "match", "structural": "match"}
+{"extensional": {"detail": "compared by function and columns", "equivalent": true, "reason": "depicted"}, "field": "qty.root", "hyp": "H28", "ir": "RUNTIME_SECONDS", "nl": "log1p(RUNTIME_SECONDS)", "nl_ir": "match", "structural": "differ"}
+{"field": "qty.uncertainty.type", "hyp": "H28", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H28", "ir": null, "nl": "BIC", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H28", "ir": "information criterion", "nl": "information criterion", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H28", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H28", "ir": [{"family": "mixture", "outcome": ["RUNTIME_SECONDS"], "params": {"k": 1}, "predictors": [], "spec": []}, {"family": "mixture", "outcome": ["RUNTIME_SECONDS"], "params": {"k": 2}, "predictors": [], "spec": []}], "nl": [{"family": "mixture", "outcome": ["log1p(RUNTIME_SECONDS)"], "params": {"component": "ᚦ", "k": 2}, "predictors": ["ᚦ"], "spec": []}, {"family": "mixture", "outcome": ["log1p(RUNTIME_SECONDS)"], "params": {"component": "gaussian", "k": 1}, "predictors": ["ᚦ"], "spec": ["equivalent to lognormal on RUNTIME_SECONDS + 1"]}], "nl_ir": "differ", "structural": "differ", "thorn": "specialized_at_nl_ir"}
+{"field": "event.partition", "hyp": "H28", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H28", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H29", "ir": ">", "nl": ">", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H29", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H29", "ir": 0.15, "nl": 0.15, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H29", "ir": "ratio-contrast", "nl": "ratio-contrast", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H29", "ir": "COUNT(*)", "nl": "COUNT(*)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H29", "ir": "none", "nl": "none", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H29", "ir": null, "nl": "NA", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H29", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H29", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H29", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H29", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H29", "ir": [{"attr": "user_hash", "ordered": false, "role": "contrast-arm", "values": ["user_hash = 24b498e", "ALL"]}], "nl": [{"attr": "user_hash", "ordered": false, "role": "contrast-arm", "values": ["user_hash = c6b628f", "ALL"]}], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H30", "ir": "<", "nl": "<", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H30", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H30", "ir": 0.01, "nl": 0.01, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H30", "ir": "association", "nl": "association", "nl_ir": "match", "structural": "match"}
+{"extensional": {"detail": "'month'", "equivalent": null, "reason": "unknown_column"}, "field": "qty.root", "hyp": "H30", "ir": "ASSOCIATION(month, state_simple)", "nl": "DISTRIBUTION(state_simple)", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.uncertainty.type", "hyp": "H30", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H30", "ir": null, "nl": "p-value", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H30", "ir": "p-value", "nl": "p-value", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H30", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H30", "ir": [{"family": "chi_square_gof", "outcome": ["state_simple"], "params": {}, "predictors": [], "spec": []}], "nl": [{"family": "chi_square_gof", "outcome": ["state_simple"], "params": {}, "predictors": [], "spec": ["H0: stationary state distribution"]}], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H30", "ir": "omnibus", "nl": "omnibus", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H30", "ir": [{"attr": "month", "ordered": true, "role": "partition-key", "values": "EACH(month)"}], "nl": [{"attr": "month", "ordered": true, "role": "partition-key", "values": "EACH(month)"}], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H32", "ir": "<=", "nl": "<=", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H32", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H32", "ir": -10, "nl": -10, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H32", "ir": "diff-contrast", "nl": "diff-contrast", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H32", "ir": "MEDIAN(queue_wait)", "nl": "MEDIAN(queue_wait)", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H32", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H32", "ir": null, "nl": "WAIC", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H32", "ir": "information criterion", "nl": "information criterion", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H32", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H32", "ir": [{"family": "hidden_markov_model", "outcome": ["MEDIAN(queue_wait)"], "params": {"states": 2}, "predictors": [], "spec": []}, {"family": "hidden_markov_model", "outcome": ["MEDIAN(queue_wait)"], "params": {"states": 1}, "predictors": [], "spec": []}], "nl": [{"family": "hidden_markov_model", "outcome": ["MEDIAN(queue_wait)"], "params": {"states": 2}, "predictors": ["ᚦ"], "spec": []}, {"family": "hidden_markov_model", "outcome": ["MEDIAN(queue_wait)"], "params": {"states": 1}, "predictors": ["ᚦ"], "spec": []}], "nl_ir": "differ", "structural": "differ", "thorn": "specialized_at_nl_ir"}
+{"field": "event.partition", "hyp": "H32", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H32", "ir": [], "nl": [{"attr": "submit_time", "ordered": true, "role": "unit-change", "values": "day"}], "nl_ir": "differ", "structural": "differ"}
+{"field": "comparator", "hyp": "H33", "ir": ">=", "nl": ">=", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H33", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H33", "ir": 90, "nl": 90, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H33", "ir": "level", "nl": "level", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H33", "ir": "GPU_UTILIZATION_AVG", "nl": "GPU_UTILIZATION_AVG", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H33", "ir": "derived", "nl": "derived", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H33", "ir": null, "nl": "IQR", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H33", "ir": "interval", "nl": "interval", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H33", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H33", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H33", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H33", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H34", "ir": "<", "nl": "<", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H34", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H34", "ir": 0.01, "nl": 0.01, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H34", "ir": "distribution", "nl": "distribution", "nl_ir": "match", "structural": "match"}
+{"field": "qty.root", "hyp": "H34", "ir": "GPU_UTILIZATION_AVG", "nl": "GPU_UTILIZATION_AVG", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.type", "hyp": "H34", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H34", "ir": null, "nl": "p-value", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H34", "ir": "p-value", "nl": "p-value", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H34", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H34", "ir": [{"family": "hartigan_dip", "outcome": ["GPU_UTILIZATION_AVG"], "params": {}, "predictors": [], "spec": []}], "nl": [{"family": "hartigan_dip", "outcome": ["GPU_UTILIZATION_AVG"], "params": {}, "predictors": [], "spec": []}], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H34", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H34", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H35", "ir": ">=", "nl": ">=", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H35", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H35", "ir": 0.4, "nl": 0.4, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H35", "ir": "ratio-contrast", "nl": "ratio-contrast", "nl_ir": "match", "structural": "match"}
+{"extensional": {"detail": "COUNT of 'MEDIAN(GPU_UTILIZATION_AVG)'", "equivalent": null, "reason": "unsupported_function"}, "field": "qty.root", "hyp": "H35", "ir": "COUNT(MEDIAN(GPU_UTILIZATION_AVG))", "nl": "COUNT(*)", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.uncertainty.type", "hyp": "H35", "ir": "none", "nl": "none", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H35", "ir": null, "nl": "NA", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H35", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H35", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H35", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
+{"field": "event.partition", "hyp": "H35", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H35", "ir": [{"attr": "GPU_UTILIZATION_AVG", "ordered": true, "role": "contrast-arm", "values": ["GPU_UTILIZATION_AVG <= 5 OR GPU_UTILIZATION_AVG >= 95", "ALL"]}, {"cross": [{"attr": "HOST", "ordered": false, "role": "unit-change", "values": "each"}, {"attr": "TIMESTAMP", "ordered": true, "role": "unit-change", "values": "hour"}]}], "nl": [{"cross": [{"attr": "HOST", "ordered": false, "role": "unit-change", "values": "each"}, {"attr": "TIMESTAMP", "ordered": true, "role": "unit-change", "values": "hour"}]}, {"attr": "GPU_UTILIZATION_AVG", "ordered": true, "role": "contrast-arm", "values": ["GPU_UTILIZATION_AVG <= 5 v GPU_UTILIZATION_AVG >= 95", "ALL"]}], "nl_ir": "match", "structural": "match"}
+{"field": "comparator", "hyp": "H36", "ir": ">=", "nl": "<=", "nl_ir": "match", "structural": "match"}
+{"field": "ref.type", "hyp": "H36", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
+{"field": "ref.value", "hyp": "H36", "ir": 10, "nl": -10, "nl_ir": "match", "structural": "match"}
+{"field": "qty.type", "hyp": "H36", "ir": "diff-contrast", "nl": "diff-contrast", "nl_ir": "match", "structural": "match"}
+{"extensional": {"detail": "value 'GPU_POWER_USAGE_AVG, GPU_TEMPERATURE_AVG, GPU_UTILIZATION_AVG'", "equivalent": null, "reason": "unsupported_predicate"}, "field": "qty.root", "hyp": "H36", "ir": "GPU_POWER_USAGE_AVG, GPU_TEMPERATURE_AVG, GPU_UTILIZATION_AVG", "nl": "DISTRIBUTION(STANDARDIZE(GPU_UTILIZATION_AVG), STANDARDIZE(GPU_POWER_USAGE_AVG), STANDARDIZE(GPU_TEMPERATURE_AVG))", "nl_ir": "differ", "structural": "differ"}
+{"field": "qty.uncertainty.type", "hyp": "H36", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.value", "hyp": "H36", "ir": null, "nl": "BIC", "nl_ir": "not_compared", "structural": null}
+{"field": "qty.uncertainty.form", "hyp": "H36", "ir": "information criterion", "nl": "information criterion", "nl_ir": "match", "structural": "match"}
+{"field": "qty.uncertainty.propagation", "hyp": "H36", "ir": "captured", "nl": "captured", "nl_ir": "match", "structural": "match"}
+{"field": "qty.model", "hyp": "H36", "ir": [{"family": "mixture", "outcome": ["GPU_UTILIZATION_AVG", "GPU_POWER_USAGE_AVG", "GPU_TEMPERATURE_AVG"], "params": {"k": 1}, "predictors": [], "spec": []}, {"family": "mixture", "outcome": ["GPU_UTILIZATION_AVG", "GPU_POWER_USAGE_AVG", "GPU_TEMPERATURE_AVG"], "params": {"k": 2}, "predictors": [], "spec": []}], "nl": [{"family": "mixture", "outcome": ["STANDARDIZE(GPU_UTILIZATION_AVG)", "STANDARDIZE(GPU_POWER_USAGE_AVG)", "STANDARDIZE(GPU_TEMPERATURE_AVG)"], "params": {"component": "gaussian", "k": 2}, "predictors": ["ᚦ"], "spec": []}, {"family": "mixture", "outcome": ["STANDARDIZE(GPU_UTILIZATION_AVG)", "STANDARDIZE(GPU_POWER_USAGE_AVG)", "STANDARDIZE(GPU_TEMPERATURE_AVG)"], "params": {"component": "gaussian", "k": 1}, "predictors": ["ᚦ"], "spec": []}], "nl_ir": "differ", "structural": "differ", "thorn": "specialized_at_nl_ir"}
+{"field": "event.partition", "hyp": "H36", "ir": "single", "nl": "single", "nl_ir": "match", "structural": "match"}
+{"field": "conditions", "hyp": "H36", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
