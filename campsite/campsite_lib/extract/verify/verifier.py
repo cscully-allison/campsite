@@ -789,6 +789,33 @@ def _call_witness(ctx: Context, c: dict, **data) -> Witness:
                             "line": c.get("line"), **data, "elements": [call_id(c)]})
 
 
+_SIDES = {"two-sided", "greater", "less"}
+
+
+def _sidedness(m: Any, c: dict) -> dict:
+    """CB-12: the reference's ``params.alternative`` against the traced call's ``alternative``
+    (scipy's default is two-sided). One-sided vs two-sided is orientation-free; greater vs less
+    is compared only for symmetric families (for two-sample tests it flips with argument order).
+    ``{}`` when the reference states no concrete alternative."""
+    ref = str((getattr(m, "params", None) or {}).get("alternative", "")).strip().lower()
+    if ref not in _SIDES:
+        return {}
+    kw = c.get("kwargs") if isinstance(c.get("kwargs"), dict) else {}
+    raw = kw.get("alternative")
+    traced = str(raw).strip("'\" ").lower() if raw is not None else (
+        "two-sided" if str(c.get("module") or "").startswith("scipy") else None)
+    out = {"reference": ref, "traced": traced, "default": raw is None}
+    if traced not in _SIDES:
+        return {**out, "status": "traced_unknown"}
+    if (ref == "two-sided") != (traced == "two-sided"):
+        return {**out, "status": "contradicted", "contradicted": True}
+    if ref == traced:
+        return {**out, "status": "matched"}
+    if structure(m.family) == "symmetric":
+        return {**out, "status": "contradicted", "contradicted": True}
+    return {**out, "status": "orientation_unknown"}
+
+
 def check_model(ctx: Context) -> FieldVerdict:
     f = "qty.model"
     ref = ctx.ref.get(f)
@@ -818,12 +845,18 @@ def check_model(ctx: Context) -> FieldVerdict:
             want = _model_vars(m)
             hit = next((c for c in same if not want or want <= _call_columns(c, ctx.legacy)), None)
             c = hit or same[0]
+            side = _sidedness(m, c)
+            if side.get("contradicted"):
+                verdicts.append(("contradicted", _call_witness(
+                    ctx, c, explanation=f"sidedness: reference {side['reference']}, call {side['traced']} (CB-12)",
+                    sidedness=side)))
+                continue
             shown = _call_shown(ctx, c)
             outcome = {True: "realized_asserted", False: "computed_not_shown", None: "abstain"}[shown]
             verdicts.append((outcome, _call_witness(
                 ctx, c, variables=sorted(want), variables_traced=sorted(_call_columns(c, ctx.legacy))[:12],
                 variables_matched=hit is not None, compare_as_set=info.get("structure") == "symmetric",
-                shown=shown)))
+                shown=shown, **({"sidedness": side} if side else {}))))
             continue
         rivals = [c for c in fam_calls if structure(c["family"]) == structure(m.family)]
         if rivals:
@@ -925,7 +958,7 @@ def check_uncertainty(ctx: Context) -> list[FieldVerdict]:
             # TODO(F17): data spread vs uncertainty is undecided in the codebook
             out.append(abstain(f, "pending_codebook:F17", "data spread vs uncertainty is undecided"))
         elif isinstance(ref, str) and re.search(r"tail|sided", ref, re.I):
-            # TODO(CB-12): sidedness / direction
+            # legacy coding: CB-12 moved sidedness to qty.model params.alternative (checked in check_model)
             out.append(abstain(f, "pending_codebook:CB-12", f"sidedness ({ref})"))
         elif ref is NA or ref is None:
             out.append(abstain(f, "reference_not_applicable"))
@@ -1044,13 +1077,14 @@ def _orientation_reversed(ctx: Context, code: Optional[str]) -> bool:
 def ref_arms(ref: Reference) -> Optional[tuple]:
     """The arms of an ordered two-arm contrast, in reference order (CB-16: the first listed
     arm is the minuend / numerator)."""
-    from .executor import ARM_ROLES, _split_set
+    from ..values import cb11_arm_items, cb11_arm_label
+    from .executor import ARM_ROLES
     conds = ref.get("conditions")
     for c in conds if isinstance(conds, list) else []:
-        if isinstance(c, Cond) and c.role in ARM_ROLES and isinstance(c.values, str):
-            items = _split_set(c.values)
+        if isinstance(c, Cond) and c.role in ARM_ROLES:
+            items = cb11_arm_items(c.values, c.attr)
             if items and len(items) == 2:
-                return tuple(items)
+                return tuple(cb11_arm_label(i, c.attr) for i in items)
     return None
 
 

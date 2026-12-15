@@ -117,8 +117,18 @@ class TestExecutorRoles:
         assert r.status == "unexecutable" and r.reason == "arm_label_unresolved"
 
     def test_filter_label_unresolved(self):
-        _, r = _run("MEDIAN(x)", [{"attr": "part", "role": "filter", "values": "top_5_by_record_count"}])
+        _, r = _run("MEDIAN(x)", [{"attr": "part", "role": "filter", "values": "part = zzz"}])
         assert r.reason == "filter_label_unresolved"
+
+    def test_top_filter(self):                                    # CB-11: attr IN TOP(k, BY agg)
+        _, a = _run("MEDIAN(x)", [{"attr": "part", "role": "filter", "values": "part = a"}])
+        for v in ("part IN TOP(1, BY COUNT(*))", "top_1_by_record_count", "part IN TOP(0.25, BY COUNT(*))"):
+            _, b = _run("MEDIAN(x)", [{"attr": "part", "role": "filter", "values": v}])
+            assert _vals(a) == _vals(b), v
+        _, c = _run("COUNT(*)", [{"attr": "part", "role": "filter", "values": "part IN TOP(1, BY MEAN(x))"}])
+        lf, _ = _lf()
+        best = lf.group_by("part").agg(pl.col("x").mean()).sort("x", descending=True).collect()["part"][0]
+        assert _vals(c) == [float(lf.filter(pl.col("part") == best).select(pl.len()).collect().item())]
 
     def test_unit_change_grain(self):
         _, r = _run("COUNT(*)", [{"attr": "ts", "role": "unit-change", "values": "day"}])
@@ -143,9 +153,37 @@ class TestExecutorRoles:
         ratios = [c.value for c in r.cells if c.kind == "ratio" and c.orientation == "primary"]
         assert ratios and math.isclose(ratios[0], mx / q3)
 
-    def test_cb11_pending_value_form(self):
-        q, _ = _run("COUNT(*)", [{"attr": "part", "role": "filter", "values": "nonmissing"}])
-        assert q.unsupported and q.unsupported[0].reason == "pending_codebook:CB-11"
+    def test_nonmissing_filter(self):                             # CB-11: NONMISSING(attr) = True
+        for v in ("nonmissing", "NONMISSING(part) = True"):
+            q, r = _run("COUNT(*)", [{"attr": "part", "role": "filter", "values": v}])
+            assert not q.unsupported and _vals(r) == [200.0], v
+        q, r = _run("MEDIAN(x)", [{"attr": "part", "role": "filter", "values": "NONMISSING(part) = False"}])
+        assert r.reason == "filter_label_unresolved"
+
+    def test_prose_value_is_unsupported(self):
+        q, _ = _run("COUNT(*)", [{"attr": "part", "role": "contrast-arm", "values": ["highest-risk host", "ALL"]}])
+        assert q.unsupported and q.unsupported[0].reason == "unsupported_predicate"
+
+    @pytest.mark.parametrize("legacy,cb11", [
+        ([{"attr": "part", "role": "filter", "values": "{a, b}"}],
+         [{"attr": "part", "role": "filter", "values": "part IN {a, b}"}]),
+        ([{"attr": "part", "role": "filter", "values": "= b"}, {"attr": "part", "role": "partition-key", "values": "each"}],
+         [{"attr": "part", "role": "filter", "values": "part = b"},
+          {"attr": "part", "role": "partition-key", "values": "EACH(part)"}]),
+        ([{"attr": "x", "role": "contrast-arm", "values": "{>= 10, < 10}"}],
+         [{"attr": "x", "role": "contrast-arm", "values": ["x >= 10", "x < 10"]}]),
+        ([{"attr": "part", "role": "contrast-arm", "values": "{a, COMPLEMENT}"}],
+         [{"attr": "part", "role": "contrast-arm", "values": ["part = a", "COMPLEMENT"]}]),
+        ([{"attr": "part", "role": "partition-key", "values": "each as $a"},
+          {"attr": "part", "role": "contrast-arm-outer", "values": "{a, $a}"}],
+         [{"attr": "part", "role": "partition-key", "values": "EACH(part) AS $a"},
+          {"attr": "part", "role": "contrast-arm-outer", "values": ["part = a", "$a"]}]),
+    ])
+    def test_cb11_equals_legacy(self, legacy, cb11):              # same cells, same labels
+        _, a = _run("MEDIAN(x)", legacy)
+        _, b = _run("MEDIAN(x)", cb11)
+        assert a.status == b.status == "ok"
+        assert sorted((c.key, c.agg, c.value) for c in a.cells) == sorted((c.key, c.agg, c.value) for c in b.cells)
 
 
 class TestRootEquivalence:

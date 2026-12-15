@@ -20,7 +20,7 @@ from __future__ import annotations
 import re
 from typing import Optional
 
-from .executor import _split_set
+from ..values import cb11_arm_items, cb11_arm_label
 from .reference import Cross, THORN
 from .witness import FieldVerdict, Witness, abstain
 
@@ -55,9 +55,10 @@ def _arm_labels(ctx) -> list[str]:
     conds = ctx.ref.get("conditions")
     for c in conds if isinstance(conds, list) else []:
         for m in (c.members if isinstance(c, Cross) else [c]):
-            if m.role in ("contrast-arm", "partition-key", "stratification-key"):
-                items = _split_set(str(m.values)) if isinstance(m.values, str) else None
-                labels += [i for i in items or [] if i and i not in ("each", "ALL", "COMPLEMENT")]
+            if m.role == "contrast-arm":
+                items = cb11_arm_items(m.values, m.attr) or []
+                labels += [cb11_arm_label(i, m.attr) for i in items
+                           if isinstance(i, str) and i and i not in ("ALL", "COMPLEMENT")]
     for p in ctx.legacy.get("plotted") or []:
         labels += [str(v) for v in (p.get("lineage") or {}).get("group_values") or []]
     return sorted({l for l in labels if len(l) >= 2}, key=lambda s: (-len(s), s))

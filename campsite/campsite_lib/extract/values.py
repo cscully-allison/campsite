@@ -587,6 +587,189 @@ def canonical_arm_tokens(s: str) -> str:
     return re.sub(r"\b(any|all)\b", "ALL", s)
 
 
+# ── CB-11 condition values ────────────────────────────────────────────────────
+#
+# Canonical (CB-11) condition values are grammar predicates:
+#   partition-key / stratification-key   EACH(attr) [AS $a]
+#   filter                               a full predicate: 'attr = v', 'attr IN {a, b}',
+#                                        'attr IN TOP(k, BY agg)', 'CONTAINS(attr, "s") = True',
+#                                        'NONMISSING(attr) = True'
+#   contrast-arm*                        a JSON list of two predicates / expressions
+#                                        (ALL, COMPLEMENT, aggregates, $vars stay bare)
+# ``cb11_condition`` maps the legacy forms ('each', '= v', '{a, b}', 'contains "s"',
+# 'nonmissing', '{>= 16, = 1}') onto these; it is idempotent on CB-11 values.
+
+_CB11_GROUP_ROLES = {"partition-key", "stratification-key"}
+_CB11_ARM_ROLES = {"contrast-arm", "contrast-arm-inner", "contrast-arm-outer"}
+_LEGACY_EACH = re.compile(r"^each(?:\s+as\s+(\$\w+))?$", re.I)
+_CB11_EACH = re.compile(r"^EACH\((.+)\)(?:\s+AS\s+(\$\w+))?$", re.I)
+_LEAD_OP = re.compile(r"^(<=|>=|!=|==|=|<|>|≥|≤|≠)\s*(.*)$", re.S)
+_FUNC_START = re.compile(r"^[A-Za-z_]\w*\s*\(")
+_PRESENT = {"nonmissing", "notnull", "nonnull", "present", "notmissing"}
+_ABSENT = {"missing", "null", "isnull"}
+_TOP_LEGACY = re.compile(r"^top_(\d+|decile|quartile|quintile)_by_(?:record|observation|row)_count$", re.I)
+_TOP_FRACTION = {"decile": "0.10", "quintile": "0.20", "quartile": "0.25"}
+_LOPS = ("OR", "AND", "v", "^")
+_SIMPLE_TOKEN = re.compile(r"[A-Za-z_]\w*|-?\d+(?:\.\d+)?")
+
+
+def split_set(values: str) -> Optional[list[str]]:
+    """'{a, b(c, d)}' → ['a', 'b(c, d)'] (commas inside parentheses stay with the item); None if not a set."""
+    s = values.strip()
+    if not (s.startswith("{") and s.endswith("}")):
+        return None
+    items, depth, cur = [], 0, ""
+    for ch in s[1:-1]:
+        depth += (ch == "(") - (ch == ")")
+        if ch == "," and depth == 0:
+            items.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    items.append(cur)
+    return [x.strip().strip("\"'") for x in items if x.strip()]
+
+
+def _starts_with_attr(s: str, attr: str) -> Optional[str]:
+    """The rest of ``s`` after a leading ``attr`` (followed by an operator / IN), else None."""
+    if not attr or not s[:len(attr)].lower() == attr.lower():
+        return None
+    rest = s[len(attr):]
+    if re.match(r"^\s*(<=|>=|!=|==|=|<|>|≥|≤|≠)", rest) or re.match(r"^\s+(NOT\s+)?(IN|BETWEEN)\b", rest, re.I):
+        return rest.strip()
+    return None
+
+
+def _cb11_rhs(token: str) -> str:
+    token = token.strip()
+    if _SIMPLE_TOKEN.fullmatch(token) or token in ("Þ", THORN) or token.startswith(('"', "'")):
+        return token.replace("Þ", THORN)
+    return f'"{token}"'
+
+
+def _cb11_predicate(attr: str, item: str) -> str:
+    """One legacy filter / arm item → a CB-11 predicate (CB-11 input is returned unchanged)."""
+    s = re.sub(r"\s+", " ", str(item)).strip().replace("Þ", THORN)
+    if _starts_with_attr(s, attr) is not None or _FUNC_START.match(s):
+        return s
+    if re.search(r"\s(OR|AND|v|\^)\s", s) and not s.startswith("{"):    # grammar LOP: ^ | v
+        parts = re.split(r"\s+(OR|AND|v|\^)\s+", s)
+        return " ".join(p if p in _LOPS else _cb11_predicate(attr, p) for p in parts)
+    m = _LEAD_OP.match(s)
+    if m:
+        op = {"==": "=", "≥": ">=", "≤": "<=", "≠": "!="}.get(m.group(1), m.group(1))
+        return f"{attr} {op} {m.group(2).strip()}"
+    low = s.lower().replace("-", "").replace("_", "").replace(" ", "")
+    if low in _PRESENT:
+        return f"NONMISSING({attr}) = True"
+    if low in _ABSENT:
+        return f"NONMISSING({attr}) = False"
+    if s.lower().startswith("contains "):
+        return f"CONTAINS({attr}, {s.split(None, 1)[1]}) = True"
+    t = _TOP_LEGACY.match(s)
+    if t:
+        k = _TOP_FRACTION.get(t.group(1).lower(), t.group(1))
+        return f"{attr} IN TOP({k}, BY COUNT(*))"
+    items = split_set(s)
+    if items is not None:
+        return f"{attr} IN {{{', '.join(items)}}}"
+    if " " not in s:
+        return f"{attr} = {_cb11_rhs(s)}"
+    return s                                            # prose: left for the consumer to reject
+
+
+def _cb11_arm_item(attr: str, item: Any) -> Any:
+    if not isinstance(item, str):
+        return item
+    s = item.strip().strip("\"'").replace("Þ", THORN)
+    if re.fullmatch(r"all|any|\*", s, re.I):
+        return "ALL"
+    if re.fullmatch(r"complement|all_other_\w+", s, re.I):
+        return "COMPLEMENT"
+    if s.startswith("$") or s == THORN:
+        return s
+    return _cb11_predicate(attr, s)
+
+
+def cb11_arm_items(values: Any, attr: Any = None) -> Optional[list]:
+    """The items of a contrast-arm value (CB-11 list or legacy '{a, b}' string), as CB-11 items."""
+    a = attr if isinstance(attr, str) else ""
+    if isinstance(values, (list, tuple)):
+        return [_cb11_arm_item(a, i) for i in values]
+    if isinstance(values, str):
+        items = split_set(values)
+        return None if items is None else [_cb11_arm_item(a, i) for i in items]
+    return None
+
+
+def cb11_arm_label(item: Any, attr: Any = None) -> str:
+    """Short label of a CB-11 arm item, equal to the legacy item: 'user_hash = c6b628f' → 'c6b628f',
+    'NODES_REQUESTED >= 16' → '>= 16', 'x IN {a, b}' → '{a, b}'; other items unchanged."""
+    s = str(item).strip()
+    parts = re.split(r"\s+(OR|AND|v|\^)\s+", s)
+    if len(parts) > 1:
+        return " ".join(p if p in _LOPS else cb11_arm_label(p, attr) for p in parts)
+    rest = _starts_with_attr(s, attr) if isinstance(attr, str) else None
+    if rest is None:
+        return s
+    m = re.match(r"^=\s*(.*)$", rest)
+    if m and not rest.startswith("=="):
+        return m.group(1).strip().strip("\"'")
+    m = re.match(r"^IN\s+(.*)$", rest, re.I)
+    return m.group(1).strip() if m else rest
+
+
+def cb11_each(values: Any) -> Optional[tuple[str, Optional[str]]]:
+    """(attr, $var or None) of an EACH(attr) [AS $a] value, else None."""
+    m = _CB11_EACH.match(str(values).strip()) if isinstance(values, str) else None
+    return (m.group(1).strip(), m.group(2)) if m else None
+
+
+def cb11_condition(c: Any) -> Any:
+    """Legacy condition values → CB-11 (idempotent); other keys and roles are kept as they are."""
+    from .codebook import _alias
+
+    if not isinstance(c, dict):
+        return c
+    if isinstance(c.get("cross"), list):
+        return {**c, "cross": [cb11_condition(m) for m in c["cross"]]}
+    attr, values = c.get("attr"), c.get("values")
+    if not isinstance(attr, str):
+        return c
+    role = _alias("conditions", str(c.get("role", "")).strip())
+    out = dict(c)
+    if role in _CB11_GROUP_ROLES and isinstance(values, str):
+        m = _LEGACY_EACH.match(values.strip())
+        if m:
+            out["values"] = f"EACH({attr})" + (f" AS {m.group(1)}" if m.group(1) else "")
+    elif role == "filter" and isinstance(values, str) and values.strip():
+        out["values"] = _cb11_predicate(attr, values)
+    elif role in _CB11_ARM_ROLES:
+        if isinstance(values, str) and values.strip().lower() == "pairs":
+            return out
+        items = cb11_arm_items(values, attr)
+        if items is not None:
+            out["values"] = items
+    return out
+
+
+def cb11_filter_parts(values: Any, attr: Any) -> Optional[tuple]:
+    """A CB-11 filter as ('in', [items]) or ('cmp', op, rhs) on ``attr``; None for other forms."""
+    if not (isinstance(values, str) and isinstance(attr, str)):
+        return None
+    rest = _starts_with_attr(_cb11_predicate(attr, values), attr)
+    if rest is None:
+        return None
+    m = re.match(r"^IN\s+(\{.*\})$", rest, re.I)
+    if m:
+        items = split_set(m.group(1))
+        return ("in", items) if items is not None else None
+    m = re.match(r"^(<=|>=|!=|=|<|>)\s*(.+)$", rest)
+    if m and not re.search(r"\s(OR|AND|v|\^)\s", m.group(2)):
+        return ("cmp", m.group(1), m.group(2).strip())
+    return None
+
+
 def _norm_condition_values(values: Any, cols: ColumnIndex) -> str:
     if values is None:
         return ""
@@ -650,8 +833,19 @@ def normalize_conditions(value: Any, cols: ColumnIndex) -> Any:
         if role == "unit-change":                                              # CB-09 column + grain
             attr_r, vals = _unit_change(c, cols)
         else:
+            c = cb11_condition(c)                                              # CB-11 predicates
             attr_r = attr_of(c.get("attr"))
-            vals = "*" if role.startswith("contrast-arm") else _norm_condition_values(c.get("values"), cols)  # V5
+            v = c.get("values")
+            each = cb11_each(v) if role in _CB11_GROUP_ROLES else None
+            if role.startswith("contrast-arm"):
+                vals = "*"                                                     # V5
+            elif each is not None:
+                vals = f"EACH({canonical_expr(each[0], cols)})" + (f" AS {each[1]}" if each[1] else "")
+            elif role == "filter" and isinstance(v, str) and v.strip():
+                node = canonicalize(parse_expr(canonical_arm_tokens(v.replace("Þ", THORN)), cols))
+                vals = _norm_condition_values(v, cols) if isinstance(node, Text) else node.render()
+            else:
+                vals = _norm_condition_values(v, cols)
         out.append("|".join((attr_r, role, vals,
                              str(bool(c.get("ordered", False))).lower())))
     return sorted(out)
@@ -975,9 +1169,10 @@ def _display_condition(c: Any) -> Any:
         if grain:
             out["values"] = grain
     elif isinstance(attr, str):
+        out = cb11_condition(out)                       # CB-11 predicate syntax, on the raw attr
         out["attr"] = display_expr(attr)
-    if role.startswith("contrast-arm") and isinstance(c.get("values"), str):
-        out["values"] = canonical_arm_tokens(c["values"])
+    if role.startswith("contrast-arm") and isinstance(out.get("values"), str):
+        out["values"] = canonical_arm_tokens(out["values"])
     return out
 
 

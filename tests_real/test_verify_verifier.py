@@ -203,13 +203,15 @@ class TestRootAndConditions:
         f = _facts(spec, {"summary": {"value": COMPUTED}}, repro="irreproducible")
         assert _verify(spec, _ref(), f)["qty.root"].reason == "irreproducible_spec"
 
-    def test_pending_cb11_propagates(self):
+    def test_cb11_conditions_execute(self):                        # CB-11 decided: no pending abstain
         df, _, _ = _frame()
-        ref = _ref(conditions=[{"attr": "x", "role": "filter", "values": "nonmissing"},
-                               {"attr": "part", "role": "partition-key", "values": "each"}])
-        spec = _spec({"summary": _summary(df)})
-        v = _verify(spec, ref, _facts(spec, {"summary": {"value": COMPUTED}}))
-        assert v["conditions"].reason == "pending_codebook:CB-11"
+        for conds in ([{"attr": "x", "role": "filter", "values": "nonmissing"},
+                       {"attr": "part", "role": "partition-key", "values": "each"}],
+                      [{"attr": "x", "role": "filter", "values": "NONMISSING(x) = True"},
+                       {"attr": "part", "role": "partition-key", "values": "EACH(part)"}]):
+            spec = _spec({"summary": _summary(df)})
+            v = _verify(spec, _ref(conditions=conds), _facts(spec, {"summary": {"value": COMPUTED}}))
+            assert v["conditions"].outcome == "realized_asserted", (conds, v["conditions"])
 
 
 KRUSKAL = {"name": "kruskal", "module": "scipy.stats", "family": "kruskal_wallis", "columns": ["x", "part"],
@@ -242,6 +244,24 @@ class TestOtherFields:
                                      "predictors": [], "spec": []}]})
         v = _verify(spec, ref, _facts(spec, calls=[KRUSKAL], computed=[[1234.5]]))
         assert v["qty.model"].outcome == "computed_not_shown"
+
+    def test_model_sidedness(self):                                # CB-12: params.alternative vs the call
+        spec = self._spec()
+        ref = lambda fam, alt: _ref(**{"qty.model": [{"family": fam, "params": {"alternative": alt},
+                                                      "outcome": ["x"], "predictors": [], "spec": []}]})
+        mwu = {**KRUSKAL, "name": "mannwhitneyu", "family": "mann_whitney_u"}
+        sp = {**KRUSKAL, "name": "spearmanr", "family": "spearman_rank", "columns": ["x", "y"]}
+        run = lambda r, call: _verify(spec, r, _facts(spec, calls=[call], computed=[[1234.5]]))["qty.model"]
+        v = run(ref("mann_whitney_u", "two-sided"), mwu)                        # scipy default: two-sided
+        assert v.outcome == "computed_not_shown" and v.witness.data["sidedness"]["status"] == "matched"
+        v = run(ref("mann_whitney_u", "two-sided"), {**mwu, "kwargs": {"alternative": "'greater'"}})
+        assert v.outcome == "contradicted" and "CB-12" in v.witness.data["explanation"]
+        v = run(ref("mann_whitney_u", "less"), {**mwu, "kwargs": {"alternative": "'greater'"}})
+        assert v.outcome == "computed_not_shown"                                # arm order unknown
+        assert v.witness.data["sidedness"]["status"] == "orientation_unknown"
+        assert run(ref("spearman_rank", "less"), {**sp, "kwargs": {"alternative": "greater"}}).outcome == "contradicted"
+        assert run(ref("spearman_rank", "greater"), {**sp, "kwargs": {"alternative": "greater"}}).outcome == \
+            "computed_not_shown"
 
     def test_ref_value_claim_and_rule(self):
         spec = self._spec()

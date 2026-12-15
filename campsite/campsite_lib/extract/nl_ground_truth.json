@@ -18,13 +18,13 @@
         {
           "attr": "QUEUE_NAME",
           "role": "filter",
-          "values": "{tiny, nre-priority, diag, debug, lustre_scaling}",
+          "values": "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
           "ordered": false
         },
         {
           "attr": "QUEUE_NAME",
           "role": "partition-key",
-          "values": "each",
+          "values": "EACH(QUEUE_NAME)",
           "ordered": false
         }
       ]
@@ -58,13 +58,13 @@
         {
           "attr": "QUEUE_NAME",
           "role": "filter",
-          "values": "{tiny, nre-priority, diag, debug, lustre_scaling}",
+          "values": "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
           "ordered": false
         },
         {
           "attr": "QUEUE_NAME",
           "role": "partition-key",
-          "values": "each",
+          "values": "EACH(QUEUE_NAME)",
           "ordered": false
         }
       ]
@@ -88,7 +88,10 @@
         {
           "attr": "COUNT(*)",
           "role": "contrast-arm",
-          "values": "{above_75th_percentile, COMPLEMENT}",
+          "values": [
+            "COUNT(*) > QUANTILE(COUNT(*), 0.75)",
+            "COMPLEMENT"
+          ],
           "ordered": true
         },
         {
@@ -130,13 +133,16 @@
         {
           "attr": "ALLOCATION_AWARD_CATEGORY",
           "role": "partition-key",
-          "values": "each as $a",
+          "values": "EACH(ALLOCATION_AWARD_CATEGORY) AS $a",
           "ordered": false
         },
         {
           "attr": "ALLOCATION_AWARD_CATEGORY",
           "role": "contrast-arm-outer",
-          "values": "{Discretionary, $a}",
+          "values": [
+            "ALLOCATION_AWARD_CATEGORY = Discretionary",
+            "ALLOCATION_AWARD_CATEGORY = $a"
+          ],
           "ordered": false
         }
       ]
@@ -160,13 +166,13 @@
         {
           "attr": "partition",
           "role": "filter",
-          "values": "{standard, short, shared, gpu-h100}",
+          "values": "partition IN {standard, short, shared, gpu-h100}",
           "ordered": false
         },
         {
           "attr": "partition",
           "role": "partition-key",
-          "values": "each",
+          "values": "EACH(partition)",
           "ordered": false
         }
       ]
@@ -200,13 +206,13 @@
         {
           "attr": "partition",
           "role": "filter",
-          "values": "{standard, short, shared, gpu-h100}",
+          "values": "partition IN {standard, short, shared, gpu-h100}",
           "ordered": false
         },
         {
           "attr": "partition",
           "role": "partition-key",
-          "values": "each",
+          "values": "EACH(partition)",
           "ordered": false
         }
       ]
@@ -230,13 +236,13 @@
         {
           "attr": "partition",
           "role": "filter",
-          "values": "top_5_by_record_count",
+          "values": "partition IN TOP(5, BY COUNT(*))",
           "ordered": false
         },
         {
           "attr": "partition",
           "role": "partition-key",
-          "values": "each",
+          "values": "EACH(partition)",
           "ordered": false
         }
       ]
@@ -273,7 +279,7 @@
         {
           "attr": "partition",
           "role": "partition-key",
-          "values": "each",
+          "values": "EACH(partition)",
           "ordered": false
         }
       ]
@@ -297,7 +303,7 @@
         {
           "attr": "HOST",
           "role": "filter",
-          "values": "= x3001c0s1b0n0",
+          "values": "HOST = x3001c0s1b0n0",
           "ordered": false
         }
       ]
@@ -319,7 +325,8 @@
         {
           "family": "wilcoxon_signed_rank",
           "params": {
-            "samples": 1
+            "samples": 1,
+            "alternative": "two-sided"
           },
           "outcome": [
             "GPU_TEMPERATURE_AVG"
@@ -333,7 +340,7 @@
         {
           "attr": "HOST",
           "role": "filter",
-          "values": "= x3001c0s1b0n0",
+          "values": "HOST = x3001c0s1b0n0",
           "ordered": false
         }
       ]
@@ -357,7 +364,10 @@
         {
           "attr": "HOST",
           "role": "contrast-arm",
-          "values": "{top_decile_by_observation_count, COMPLEMENT}",
+          "values": [
+            "HOST IN TOP(0.10, BY COUNT(*))",
+            "COMPLEMENT"
+          ],
           "ordered": true
         }
       ]
@@ -397,7 +407,10 @@
         {
           "attr": "HOST",
           "role": "contrast-arm",
-          "values": "{highest-risk host, fleet-average}",
+          "values": [
+            "HOST IN TOP(1, BY P(GPU_TEMPERATURE_AVG >= 54.25))",
+            "ALL"
+          ],
           "ordered": false
         }
       ]
@@ -421,14 +434,17 @@
         {
           "attr": "NODES_REQUESTED",
           "role": "contrast-arm",
-          "values": "{>= 16, = 1}",
+          "values": [
+            "NODES_REQUESTED >= 16",
+            "NODES_REQUESTED = 1"
+          ],
           "ordered": true
         }
       ]
     }
   },
   "H14": {
-    "hypothesis_text": "A Spearman rank test between log1p(NODES_REQUESTED) and log1p(RUNTIME_SECONDS) for jobs with NODES_REQUESTED > 0 will estimate positive association with p < 0.01.",
+    "hypothesis_text": "A one-sided Spearman rank test for positive association between log1p(NODES_REQUESTED) and log1p(RUNTIME_SECONDS), for jobs with NODES_REQUESTED > 0, will give p < 0.01.",
     "fields": {
       "comparator": "<",
       "ref.type": "threshold",
@@ -436,13 +452,15 @@
       "qty.type": "association",
       "qty.root": "ASSOCIATION(log1p(NODES_REQUESTED), log1p(RUNTIME_SECONDS))",
       "qty.uncertainty.type": "modeled",
-      "qty.uncertainty.value": "one tailed p-value",
+      "qty.uncertainty.value": "p-value",
       "qty.uncertainty.form": "p-value",
       "qty.uncertainty.propagation": "captured",
       "qty.model": [
         {
           "family": "spearman_rank",
-          "params": {},
+          "params": {
+            "alternative": "greater"
+          },
           "outcome": [
             "log1p(NODES_REQUESTED)",
             "log1p(RUNTIME_SECONDS)"
@@ -456,7 +474,7 @@
         {
           "attr": "NODES_REQUESTED",
           "role": "filter",
-          "values": "> 0",
+          "values": "NODES_REQUESTED > 0",
           "ordered": true
         }
       ]
@@ -480,14 +498,14 @@
         {
           "attr": "WALLTIME_SECONDS",
           "role": "filter",
-          "values": ">= 5400",
+          "values": "WALLTIME_SECONDS >= 5400",
           "ordered": true
         }
       ]
     }
   },
   "H16": {
-    "hypothesis_text": "A segmented regression of log1p(RUNTIME_SECONDS) on log1p(NODES_REQUESTED) will estimate a post-breakpoint slope smaller than the pre-breakpoint slope, with the 95% confidence interval for the slope difference below 0.",
+    "hypothesis_text": "A segmented regression of log1p(RUNTIME_SECONDS) on log1p(NODES_REQUESTED) will estimate a 95% confidence interval for the post-breakpoint slope minus the pre-breakpoint slope that lies entirely below 0.",
     "fields": {
       "comparator": "<",
       "ref.type": "threshold",
@@ -495,7 +513,7 @@
       "qty.type": "diff-of-diff-contrast",
       "qty.root": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))",
       "qty.uncertainty.type": "modeled",
-      "qty.uncertainty.value": "pre- and post-breakpoint slopes",
+      "qty.uncertainty.value": "slope difference (post minus pre)",
       "qty.uncertainty.form": "interval",
       "qty.uncertainty.propagation": "captured",
       "qty.model": [
@@ -516,7 +534,10 @@
         {
           "attr": "log1p(NODES_REQUESTED)",
           "role": "contrast-arm",
-          "values": "{< ᚦ, >= ᚦ}",
+          "values": [
+            "log1p(NODES_REQUESTED) >= ᚦ",
+            "log1p(NODES_REQUESTED) < ᚦ"
+          ],
           "ordered": true
         }
       ]
@@ -540,13 +561,16 @@
         {
           "attr": "state_simple",
           "role": "filter",
-          "values": "= COMPLETED",
+          "values": "state_simple = COMPLETED",
           "ordered": false
         },
         {
           "attr": "cpu_eff",
           "role": "contrast-arm",
-          "values": "{<= 0.030006, ALL}",
+          "values": [
+            "cpu_eff <= 0.030006",
+            "ALL"
+          ],
           "ordered": true
         }
       ]
@@ -567,7 +591,9 @@
       "qty.model": [
         {
           "family": "mann_whitney_u",
-          "params": {},
+          "params": {
+            "alternative": "two-sided"
+          },
           "outcome": [
             "queue_wait"
           ],
@@ -580,13 +606,16 @@
         {
           "attr": "state_simple",
           "role": "filter",
-          "values": "= COMPLETED",
+          "values": "state_simple = COMPLETED",
           "ordered": false
         },
         {
           "attr": "cpu_eff",
           "role": "contrast-arm",
-          "values": "{<= 0.030006, >= 0.922936}",
+          "values": [
+            "cpu_eff <= 0.030006",
+            "cpu_eff >= 0.922936"
+          ],
           "ordered": true
         }
       ]
@@ -610,20 +639,23 @@
         {
           "attr": "partition",
           "role": "filter",
-          "values": "contains \"gpu\"",
+          "values": "CONTAINS(partition, \"gpu\") = True",
           "ordered": false
         },
         {
           "attr": "gpus_requested",
           "role": "contrast-arm",
-          "values": "{> 1, = 1}",
+          "values": [
+            "gpus_requested > 1",
+            "gpus_requested = 1"
+          ],
           "ordered": true
         }
       ]
     }
   },
   "H20": {
-    "hypothesis_text": "A robust regression among state_simple = COMPLETED jobs of log1p(cpu_used) on log1p(processors_req) will estimate a slope below 1, with the 95% confidence interval upper bound below 1.",
+    "hypothesis_text": "A robust regression of log1p(cpu_used) on log1p(processors_req), among jobs with state_simple = COMPLETED, will estimate a slope whose 95% confidence interval upper bound is below 1.",
     "fields": {
       "comparator": "<",
       "ref.type": "threshold",
@@ -652,7 +684,7 @@
         {
           "attr": "state_simple",
           "role": "filter",
-          "values": "= COMPLETED",
+          "values": "state_simple = COMPLETED",
           "ordered": false
         }
       ]
@@ -676,14 +708,14 @@
         {
           "attr": "GPU_UTILIZATION_AVG",
           "role": "filter",
-          "values": ">= 98.5",
+          "values": "GPU_UTILIZATION_AVG >= 98.5",
           "ordered": true
         }
       ]
     }
   },
   "H22": {
-    "hypothesis_text": "A Spearman rank test between GPU_UTILIZATION_AVG and GPU_POWER_USAGE_AVG will estimate positive association with p < 0.01.",
+    "hypothesis_text": "A one-sided Spearman rank test for positive association between GPU_UTILIZATION_AVG and GPU_POWER_USAGE_AVG will give p < 0.01.",
     "fields": {
       "comparator": "<",
       "ref.type": "threshold",
@@ -691,13 +723,15 @@
       "qty.type": "association",
       "qty.root": "ASSOCIATION(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG)",
       "qty.uncertainty.type": "modeled",
-      "qty.uncertainty.value": "one tailed p-value",
+      "qty.uncertainty.value": "p-value",
       "qty.uncertainty.form": "p-value",
       "qty.uncertainty.propagation": "captured",
       "qty.model": [
         {
           "family": "spearman_rank",
-          "params": {},
+          "params": {
+            "alternative": "greater"
+          },
           "outcome": [
             "GPU_UTILIZATION_AVG",
             "GPU_POWER_USAGE_AVG"
@@ -744,7 +778,10 @@
         {
           "attr": "GPU_MEMORY_UTILIZATION_AVG",
           "role": "contrast-arm",
-          "values": "{>= 24, < 24}",
+          "values": [
+            "GPU_MEMORY_UTILIZATION_AVG >= 24",
+            "GPU_MEMORY_UTILIZATION_AVG < 24"
+          ],
           "ordered": true
         }
       ]
@@ -812,21 +849,24 @@
       "qty.uncertainty.type": "derived",
       "qty.uncertainty.value": "REQUESTED_CORE_HOURS",
       "qty.uncertainty.form": "variance",
-      "qty.uncertainty.propagation": "collapsed",
+      "qty.uncertainty.propagation": "captured",
       "qty.model": [],
       "event.partition": "single",
       "conditions": [
         {
           "attr": "REQUESTED_CORE_HOURS",
           "role": "contrast-arm",
-          "values": "{MAX(REQUESTED_CORE_HOURS), QUANTILE(REQUESTED_CORE_HOURS, 0.75)}",
+          "values": [
+            "MAX(REQUESTED_CORE_HOURS)",
+            "QUANTILE(REQUESTED_CORE_HOURS, 0.75)"
+          ],
           "ordered": true
         }
       ]
     }
   },
   "H26": {
-    "hypothesis_text": "A Hill-tail estimator applied to positive REQUESTED_CORE_HOURS above 327.11104 will estimate a Pareto tail index below 2, with a 95% confidence interval upper bound below 2.",
+    "hypothesis_text": "A Hill-tail estimator applied to positive REQUESTED_CORE_HOURS above 327.11104 will estimate a Pareto tail index whose 95% confidence interval upper bound is below 2.",
     "fields": {
       "comparator": "<",
       "ref.type": "threshold",
@@ -853,7 +893,7 @@
         {
           "attr": "REQUESTED_CORE_HOURS",
           "role": "filter",
-          "values": "> 327.11104",
+          "values": "REQUESTED_CORE_HOURS > 327.11104",
           "ordered": true
         }
       ]
@@ -949,7 +989,10 @@
         {
           "attr": "user_hash",
           "role": "contrast-arm",
-          "values": "{c6b628f, ALL}",
+          "values": [
+            "user_hash = c6b628f",
+            "ALL"
+          ],
           "ordered": false
         }
       ]
@@ -985,7 +1028,7 @@
         {
           "attr": "month",
           "role": "partition-key",
-          "values": "each",
+          "values": "EACH(month)",
           "ordered": true
         }
       ]
@@ -1009,13 +1052,16 @@
         {
           "attr": "queue_wait",
           "role": "filter",
-          "values": "nonmissing",
-          "ordered": true
+          "values": "NONMISSING(queue_wait) = True",
+          "ordered": false
         },
         {
           "attr": "queue_wait",
           "role": "contrast-arm",
-          "values": "{MAX(queue_wait), QUANTILE(queue_wait, 0.75)}",
+          "values": [
+            "MAX(queue_wait)",
+            "QUANTILE(queue_wait, 0.75)"
+          ],
           "ordered": true
         }
       ]
@@ -1150,7 +1196,10 @@
         {
           "attr": "GPU_UTILIZATION_AVG",
           "role": "contrast-arm",
-          "values": "{<= 5 OR >= 95, ALL}",
+          "values": [
+            "GPU_UTILIZATION_AVG <= 5 v GPU_UTILIZATION_AVG >= 95",
+            "ALL"
+          ],
           "ordered": true
         }
       ]

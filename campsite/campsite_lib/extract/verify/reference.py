@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any, Optional, Union
 
 from ..codebook import ROOT_FUNCTIONS
-from ..values import ColumnIndex, Func, Node, Text, _ParseError, _Parser, _tokenize
+from ..values import ColumnIndex, Func, Node, Text, _ParseError, _Parser, _tokenize, cb11_condition
 from .lint import CODED, JSON_FIELDS, lint
 
 NL_GT_PATH = Path(__file__).resolve().parent.parent / "nl_ground_truth.json"
@@ -214,10 +214,10 @@ def _conditions(v: Any) -> Any:
         v = [v]
     out = []
     for el in v:
-        if isinstance(el, dict) and "cross" in el:
-            out.append(Cross([Cond.from_dict(m) for m in el["cross"]]))
+        if isinstance(el, dict) and "cross" in el:                     # values in CB-11 syntax
+            out.append(Cross([Cond.from_dict(cb11_condition(m)) for m in el["cross"]]))
         elif isinstance(el, dict):
-            out.append(Cond.from_dict(el))
+            out.append(Cond.from_dict(cb11_condition(el)))
         else:
             raise ValueError(f"condition is not an object: {el!r}")
     return out

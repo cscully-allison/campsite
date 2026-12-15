@@ -5,7 +5,10 @@ Grown from the ``si_exec`` prototype (kept frozen for reproducibility). Differen
   - failures carry a **reason code** (``Unsupported.code``): ``prose_root``,
     ``nested_aggregate``, ``unknown_column``, ``unsupported_function``,
     ``unsupported_predicate``, ``unsupported_role``, ``arm_label_unresolved``,
-    ``model_estimated_unsupported``, ``pending_codebook:CB-11``;
+    ``model_estimated_unsupported``;
+  - conditions in CB-11 syntax (``values.cb11_condition`` converts legacy values first):
+    full-predicate filters including ``attr IN TOP(k, BY agg)`` and ``NONMISSING(attr)``,
+    ``EACH(attr) [AS $a]`` group keys, contrast arms as a list of two predicates;
   - the CB-06 functions QUANTILE, STANDARDIZE, LOGIT and ``PROPORTION(x = each)``;
     ``DISTRIBUTION`` / ``FUNCTION`` / bare-column roots return status ``depicted``
     with their source columns (the verifier checks them by recoverability);
@@ -15,7 +18,7 @@ Grown from the ``si_exec`` prototype (kept frozen for reproducibility). Differen
   - roles: unit-change with a time grain (CB-09), ``cross`` (CB-13), contrast arms in
     CB-16 order (first arm is the minuend / numerator; the reversed contrast is kept,
     labelled ``orientation="reversed"``), an outer arm against every level of a
-    partition key (``{Discretionary, $a}``), and arms that are aggregates of the root;
+    partition key (``["ALLOCATION_AWARD_CATEGORY = Discretionary", "$a"]``), and arms that are aggregates of the root;
   - ``roots_equivalent``: extensional NL→IR root equivalence on the full data and on K
     seeded subsamples.
 """
@@ -44,8 +47,13 @@ from ..values import (
     Str,
     Text,
     Where,
+    cb11_arm_items,
+    cb11_arm_label,
+    cb11_condition,
+    cb11_each,
     decode_json,
     parse_expr,
+    split_set,
 )
 from .families import structure
 
@@ -58,7 +66,7 @@ _TRUNC = {"hour": "1h", "day": "1d", "week": "1w", "month": "1mo"}
 
 REASON_CODES = ("prose_root", "nested_aggregate", "unknown_column", "unsupported_function",
                 "unsupported_predicate", "unsupported_role", "arm_label_unresolved",
-                "filter_label_unresolved", "model_estimated_unsupported", "pending_codebook:CB-11",
+                "filter_label_unresolved", "model_estimated_unsupported",
                 "empty_result", "polars_error")
 
 
@@ -189,8 +197,15 @@ class Compiler:
         if isinstance(node, Func) and node.name.upper() == "CONTAINS" and len(node.args) == 2:
             return self.column(node.args[0].name).cast(pl.Utf8).str.contains(
                 str(self.literal(node.args[1])), literal=True)
+        if isinstance(node, Func) and node.name.upper() == "NONMISSING" and len(node.args) == 1:
+            if not self.is_column(node.args[0]):
+                raise Unsupported("unsupported_predicate", f"NONMISSING of {node.args[0].render()!r}")
+            col = self.column(node.args[0].name)
+            dtype = self.schema.get(self.cols.snap(node.args[0].name))
+            nn = col.is_not_null()
+            return nn & col.is_not_nan() if dtype is not None and dtype.is_float() else nn
         if isinstance(node, Cmp):
-            if isinstance(node.lhs, Func) and node.lhs.name.upper() == "CONTAINS":
+            if isinstance(node.lhs, Func) and node.lhs.name.upper() in ("CONTAINS", "NONMISSING"):
                 p = self.predicate(node.lhs)
                 return p if self.literal(node.rhs) is True else ~p
             col_name = node.lhs.name if self.is_column(node.lhs) else None
@@ -281,25 +296,39 @@ class Compiler:
 
 GROUP_ROLES = {"partition-key", "stratification-key", "pairwise-key"}
 ARM_ROLES = {"contrast-arm", "contrast-arm-outer", "contrast-arm-inner"}
-_LEADING_OP = re.compile(r"^\s*(<=|>=|!=|==|=|<|>|≥|≤|≠)")
-_KEYWORD_FORMS = {"nonmissing", "missing", "notnull", "null", "nonnull", "nonzero", "present"}
-_EACH_AS = re.compile(r"^each(?:\s+as\s+(\$\w+))?$", re.I)
+_TOP = re.compile(r"^(.+?)\s+IN\s+TOP\(\s*([0-9]*\.?[0-9]+)\s*,\s*BY\s+(.+)\)$", re.I)
+_IN_SET = re.compile(r"^(.+?)\s+IN\s+(\{.*\})$", re.I)
+_split_set = split_set                                  # kept for callers that import it from here
 
 
-def _split_set(values: str) -> Optional[list[str]]:
-    s = values.strip()
-    if not (s.startswith("{") and s.endswith("}")):
-        return None
-    items, depth, cur = [], 0, ""
-    for ch in s[1:-1]:                                  # commas inside parentheses stay with the item
-        depth += (ch == "(") - (ch == ")")
-        if ch == "," and depth == 0:
-            items.append(cur)
-            cur = ""
-        else:
-            cur += ch
-    items.append(cur)
-    return [x.strip().strip("\"'") for x in items if x.strip()]
+def _top(comp: Compiler, attr: str, k: float, by: str) -> pl.Expr:
+    """``attr IN TOP(k, BY agg)``: the k levels of ``attr`` with the largest ``agg`` (k < 1: that
+    fraction of the levels, rounded up). Levels tied at the cut-off are all kept."""
+    col = comp.column(attr)
+    aggs = comp.aggregate(parse_expr(by, comp.cols))
+    if len(aggs) != 1:
+        raise Unsupported("unsupported_predicate", f"TOP BY {by!r} has {len(aggs)} readings")
+    rank = aggs[0][1].over(col).rank("dense", descending=True)
+    n = (pl.lit(k) * col.n_unique()).ceil() if k < 1 else pl.lit(k)
+    return rank <= n
+
+
+def _predicate(comp: Compiler, text: str) -> pl.Expr:
+    """A CB-11 predicate ('attr = v', 'attr IN {a, b}', 'attr IN TOP(k, BY agg)',
+    'CONTAINS(attr, "s") = True', 'NONMISSING(attr) = True', AND / OR of these) → polars."""
+    s = text.strip()
+    m = _TOP.match(s)
+    if m:
+        return _top(comp, m.group(1).strip(), float(m.group(2)), m.group(3).strip())
+    m = _IN_SET.match(s)
+    if m and comp.is_column(parse_expr(m.group(1).strip(), comp.cols)):     # set items as written
+        attr = m.group(1).strip()
+        like = comp.cols.snap(attr)
+        return comp.column(attr).is_in([comp.literal(Name(i), like) for i in split_set(m.group(2))])
+    node = parse_expr(s, comp.cols)
+    if isinstance(node, Text):
+        raise Unsupported("unsupported_predicate", f"condition value {s!r}")
+    return comp.predicate(node)
 
 
 @dataclass
@@ -312,36 +341,14 @@ class Condition:
     group: Optional[tuple] = None      # (alias, expr)
     arms: list = field(default_factory=list)       # [(label, pred or None for ALL)]
     pairwise: bool = False
-    binds: Optional[str] = None        # "$a" bound by "each as $a"
-    vs_each: Optional[str] = None      # arms {label, $a}: the label arm against every level
+    binds: Optional[str] = None        # "$a" bound by "EACH(attr) AS $a"
+    vs_each: Optional[str] = None      # arms [label, $a]: the label arm against every level
     agg_arms: list = field(default_factory=list)   # arms that are aggregates of the root column
     reason: str = ""
     detail: str = ""
 
     def describe(self) -> str:
         return f"{self.role}:{self.attr}={self.raw.get('values')}"
-
-
-def _item_predicate(comp: Compiler, attr: str, item: str) -> Optional[pl.Expr]:
-    """One filter / arm item ('>= 16', '= COMPLETED', 'tiny', 'ALL') → predicate (None = all rows)."""
-    item = item.strip()
-    if item.upper() in ("ALL", "ANY", "*"):
-        return None
-    if item.lower().replace("-", "").replace(" ", "") in _KEYWORD_FORMS:     # CB-11 is open
-        raise Unsupported("pending_codebook:CB-11", f"condition value form {item!r}")
-    if _LEADING_OP.match(item):
-        text = f"{attr} {item}"
-    elif item.lower().startswith("contains"):
-        text = f"CONTAINS({attr}, {item.split(None, 1)[1]})"
-    elif re.search(r"\s(OR|AND)\s", item):
-        parts = re.split(r"\s+(OR|AND)\s+", item)
-        text = " ".join(p if p in ("OR", "AND") else (f"{attr} {p}" if _LEADING_OP.match(p) else p) for p in parts)
-    else:
-        text = f"{attr} = \"{item}\""
-    node = parse_expr(text, comp.cols)
-    if isinstance(node, Text):
-        raise Unsupported("pending_codebook:CB-11", f"condition value form {item!r}")
-    return comp.predicate(node)
 
 
 def _time_group(comp: Compiler, attr: str, grain: str) -> tuple:
@@ -361,9 +368,11 @@ def _is_aggregate_text(item: str, comp: Compiler) -> Optional[Node]:
 
 
 def compile_condition(comp: Compiler, cond: dict) -> Condition:
+    """One condition (CB-11 values; legacy values are converted first by ``cb11_condition``)."""
+    cond = cb11_condition(cond)
     role = str(cond.get("role", "")).strip()
     attr = cond.get("attr")
-    values = str(cond.get("values", "")).strip()
+    values = cond.get("values")
     attr_s = ", ".join(attr) if isinstance(attr, list) else str(attr)
     c = Condition(raw=cond, role=role, attr=attr_s, kind="unsupported")
     try:
@@ -372,45 +381,44 @@ def compile_condition(comp: Compiler, cond: dict) -> Condition:
         if isinstance(parse_expr(attr_s, comp.cols), Func):
             raise Unsupported("nested_aggregate", f"condition attribute {attr_s!r}")
         if role == "filter":
-            items = _split_set(values)
-            if items is not None:
-                c.pred = comp.column(attr).is_in([comp.literal(Name(i), comp.cols.snap(attr)) for i in items])
-            else:
-                c.pred = _item_predicate(comp, attr, values)
-            c.kind = "filter" if c.pred is not None else "unsupported"
+            if not isinstance(values, str) or not values.strip():
+                raise Unsupported("unsupported_predicate", f"filter values {values!r}")
+            c.pred, c.kind = _predicate(comp, values), "filter"
         elif role in GROUP_ROLES:
-            m = _EACH_AS.match(values)
-            pairwise = role == "pairwise-key" and bool(re.fullmatch(r"\{\s*\$\w+\s*,\s*\$\w+\s*\}", values))
-            if not (m or pairwise):
-                raise Unsupported("pending_codebook:CB-11", f"group values {values!r}")
+            each = cb11_each(values)
+            vs = str(values or "").strip()
+            pairwise = role == "pairwise-key" and bool(re.fullmatch(r"\{\s*\$\w+\s*,\s*\$\w+\s*\}", vs))
+            if not (each or pairwise):
+                raise Unsupported("unsupported_predicate", f"group values {values!r} (CB-11: EACH(attr))")
             comp.column(attr)
             snapped = comp.cols.snap(attr)
-            c.pairwise, c.binds = pairwise, (m.group(1) if m else None)
+            c.pairwise, c.binds = pairwise, (each[1] if each else None)
             c.group, c.kind = (snapped, pl.col(snapped)), "group"
         elif role == "unit-change":
-            if values.lower() not in TIME_GRAINS:
-                raise Unsupported("pending_codebook:CB-11", f"unit-change grain {values!r}")
-            c.group, c.kind = _time_group(comp, attr, values.lower()), "group"
-        elif role in ARM_ROLES and values.lower() == "pairs":
+            if str(values).lower() not in TIME_GRAINS:
+                raise Unsupported("unsupported_role", f"unit-change grain {values!r} (non-time unit)")
+            c.group, c.kind = _time_group(comp, attr, str(values).lower()), "group"
+        elif role in ARM_ROLES and str(values).strip().lower() == "pairs":
             c.kind = "absorbed"
         elif role in ARM_ROLES:
-            items = _split_set(values)
-            if not items or len(items) < 2:
-                raise Unsupported("pending_codebook:CB-11", f"arm values {values!r}")
-            vars_ = [i for i in items if i.startswith("$")]
+            items = cb11_arm_items(values, attr)
+            if not items or len(items) < 2 or not all(isinstance(i, str) for i in items):
+                raise Unsupported("unsupported_predicate", f"arm values {values!r} (CB-11: two predicates)")
+            labels = [cb11_arm_label(i, attr) for i in items]
+            vars_ = [lab for lab in labels if lab.startswith("$")]       # '$a' or 'attr = $a'
             if vars_:
                 if len(items) != 2 or len(vars_) != 1:
                     raise Unsupported("arm_label_unresolved", f"arm values {values!r}")
-                label = items[0] if items[1].startswith("$") else items[1]
-                c.vs_each, c.arms = vars_[0], [(label, _item_predicate(comp, attr, label))]
+                k = 0 if labels[1].startswith("$") else 1
+                c.vs_each, c.arms = vars_[0], [(labels[k], _arm_predicate(comp, items[k]))]
                 c.kind = "arms"
                 return c
             aggs = [_is_aggregate_text(i, comp) for i in items]
             if all(aggs):
                 c.agg_arms, c.kind = list(zip(items, aggs)), "arms"
                 return c
-            c.arms = [(i, None if i.upper() == "COMPLEMENT" else _item_predicate(comp, attr, i)) for i in items]
-            comp_idx = [k for k, (i, _) in enumerate(c.arms) if i.upper() == "COMPLEMENT"]
+            c.arms = [(lab, None if i == "COMPLEMENT" else _arm_predicate(comp, i)) for lab, i in zip(labels, items)]
+            comp_idx = [k for k, i in enumerate(items) if i == "COMPLEMENT"]
             if comp_idx:                                    # CB-08: analysis set minus the other arm
                 others = [pr for k, (_, pr) in enumerate(c.arms) if k not in comp_idx]
                 if len(c.arms) != 2 or len(comp_idx) != 1 or others[0] is None:
@@ -424,6 +432,11 @@ def compile_condition(comp: Compiler, cond: dict) -> Condition:
     except pl.exceptions.PolarsError as e:
         c.kind, c.reason, c.detail = "unsupported", "polars_error", str(e).splitlines()[0]
     return c
+
+
+def _arm_predicate(comp: Compiler, item: str) -> Optional[pl.Expr]:
+    """One CB-11 arm item → predicate (None = ALL, every row)."""
+    return None if item == "ALL" else _predicate(comp, item)
 
 
 def _compile_conditions(comp: Compiler, conditions: Any) -> list[Condition]:

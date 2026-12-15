@@ -33,6 +33,11 @@ MODEL_KEYS = {"family", "params", "outcome", "predictors", "spec"}
 TEST_KINDS = {"group", "symmetric", "one-sample", "comparison"}
 TEST_FAMILIES = {f for f in CLOSED_FAMILIES if MODEL_FAMILIES[f] in TEST_KINDS}
 GROUP_TESTS = {f for f in CLOSED_FAMILIES if MODEL_FAMILIES[f] == "group"}
+# CB-12: families where direction can apply must state params.alternative; elsewhere it's
+# optional (absent = NA). Includes families outside the closed list that the decision names.
+DIRECTIONAL = {"mann_whitney_u", "wilcoxon_signed_rank", "spearman_rank", "welch_t_test", "permutation_test",
+               "mann_kendall", THORN}
+ALTERNATIVES = {"two-sided", "greater", "less", THORN}
 JSON_FIELDS = ("conditions", "qty.model")
 CODED = ["comparator", "ref.type", "ref.value", "qty.type", "qty.root", "qty.uncertainty.type",
          "qty.uncertainty.value", "qty.uncertainty.form", "qty.uncertainty.propagation", "qty.model",
@@ -74,6 +79,15 @@ def lint(hid, rec) -> list[tuple]:
                     out.append((hid, f, f"role '{el.get('role')}' not in closed list"))
                 if re.search(r"\b(all|any|all_other_\w+)\b", str(el.get("values", ""))):
                     out.append((hid, f, "lower-case arm token; use ALL / COMPLEMENT"))
+                # CB-11: grammar predicate syntax for condition values
+                role, v = el.get("role"), el.get("values")
+                if role == "partition-key" and not (isinstance(v, str) and v.startswith("EACH(")):
+                    out.append((hid, f, f"partition-key values '{v}' should be EACH(attr) (CB-11)"))
+                elif role and role.startswith("contrast-arm") and not (isinstance(v, list) and len(v) == 2):
+                    out.append((hid, f, "contrast-arm values should be a JSON list of two predicates/expressions (CB-11)"))
+                elif role == "filter" and (not isinstance(v, str) or v.startswith(("<", ">", "=", "!", "{"))
+                                           or v in ("nonmissing",) or "_by_" in v):
+                    out.append((hid, f, f"filter values '{v}' should be a full predicate, e.g. 'attr = value' (CB-11)"))
         else:
             roles = set()
             try:
@@ -91,6 +105,13 @@ def lint(hid, rec) -> list[tuple]:
                     out.append((hid, f, f"family '{fam}' not in closed list"))
                 if fam in TEST_FAMILIES and m["predictors"]:
                     out.append((hid, f, f"{fam}: predictors must be [] (tests: tested variables go in outcome)"))
+                alt = (m.get("params") or {}).get("alternative")
+                if fam in DIRECTIONAL and alt is None:
+                    out.append((hid, f, f"{fam}: params.alternative required (two-sided | greater | less | {THORN}; CB-12)"))
+                elif fam in DIRECTIONAL and alt not in ALTERNATIVES:
+                    out.append((hid, f, f"{fam}: alternative '{alt}' not in {sorted(ALTERNATIVES)}"))
+                elif fam not in DIRECTIONAL and alt not in (None, "NA"):
+                    out.append((hid, f, f"{fam}: direction doesn't apply to this family; omit alternative (CB-12)"))
                 if fam in TEST_FAMILIES and not m["outcome"]:
                     out.append((hid, f, f"{fam}: tested variables missing from outcome"))
                 if fam in GROUP_TESTS and not roles & {"partition-key", "contrast-arm", "contrast-arm-outer"}:

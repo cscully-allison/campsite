@@ -20,7 +20,7 @@
     },
     {
       "cond": "vis_c2",
-      "detail": "drop partition contains \"gpu\"",
+      "detail": "drop partition CONTAINS(partition, \"gpu\") = True",
       "equivalence": "indistinguishable at the chart's precision (the reference's cells show as the same plotted values)",
       "field": "conditions",
       "hyp": "H19",
@@ -29,12 +29,30 @@
     },
     {
       "cond": "vis_c2",
-      "detail": "GPU_UTILIZATION_AVG: >= 98.5 \u2192 < 98.5",
+      "detail": "GPU_UTILIZATION_AVG: GPU_UTILIZATION_AVG >= 98.5 \u2192 GPU_UTILIZATION_AVG < 98.5",
       "equivalence": "the chart also shows the mutated quantity (data:data-5036ea3aa69ecd36421c6b5f38c232d5:median_power)",
       "field": "conditions",
       "hyp": "H21",
       "ref_source": "nl",
       "variant": "complement#0"
+    },
+    {
+      "cond": "vis_c1",
+      "detail": "drop queue_wait NONMISSING(queue_wait) = True",
+      "equivalence": "indistinguishable at the chart's precision (the reference's cells show as the same plotted values)",
+      "field": "conditions",
+      "hyp": "H31",
+      "ref_source": "nl",
+      "variant": "drop_filter#0"
+    },
+    {
+      "cond": "vis_c2",
+      "detail": "drop queue_wait NONMISSING(queue_wait) = True",
+      "equivalence": "indistinguishable at the chart's precision (the reference's cells show as the same plotted values)",
+      "field": "conditions",
+      "hyp": "H31",
+      "ref_source": "nl",
+      "variant": "drop_filter#0"
     }
   ],
   "false_alarms": [],

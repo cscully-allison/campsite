@@ -1516,6 +1516,43 @@ class TestStandardizedVocabulary:
         assert f("{a, all}") == f("{a, ALL}") == f("{a, any}")
         assert f("{a, all_other_hosts}") == f("{a, COMPLEMENT}") != f("{a, ALL}")
 
+    def test_cb11_condition_values(self):                        # CB-11
+        from campsite.campsite_lib.extract.values import cb11_arm_label, cb11_condition
+        c = lambda attr, role, v: cb11_condition({"attr": attr, "role": role, "values": v})["values"]
+        assert c("Q", "partition-key", "each") == "EACH(Q)"
+        assert c("Q", "partition-key", "each as $a") == "EACH(Q) AS $a"
+        assert c("Q", "filter", "{tiny, nre-priority}") == "Q IN {tiny, nre-priority}"
+        assert c("H", "filter", "= x3001c0s1b0n0") == "H = x3001c0s1b0n0"
+        assert c("N", "filter", "> 0 AND < 5") == "N > 0 AND N < 5"
+        assert c("p", "filter", 'contains "gpu"') == 'CONTAINS(p, "gpu") = True'
+        assert c("w", "filter", "nonmissing") == "NONMISSING(w) = True"
+        assert c("p", "filter", "top_5_by_record_count") == "p IN TOP(5, BY COUNT(*))"
+        assert c("H", "contrast-arm", "{top_decile_by_observation_count, all_other_hosts}") == \
+            ["H IN TOP(0.10, BY COUNT(*))", "COMPLEMENT"]
+        assert c("N", "contrast-arm", "{>= 16, = 1}") == ["N >= 16", "N = 1"]
+        assert c("u", "contrast-arm", "{c6b628f, all}") == ["u = c6b628f", "ALL"]
+        assert c("q", "contrast-arm", "{MAX(q), QUANTILE(q, 0.75)}") == ["MAX(q)", "QUANTILE(q, 0.75)"]
+        assert c("A", "contrast-arm-outer", "{Discretionary, $a}") == ["A = Discretionary", "$a"]
+        for attr, role, v in [("Q", "partition-key", "EACH(Q) AS $a"), ("Q", "filter", "Q IN {a, b}"),
+                              ("p", "filter", "p IN TOP(5, BY COUNT(*))"), ("N", "contrast-arm", ["N >= 16", "N = 1"]),
+                              ("w", "filter", "NONMISSING(w) = True"), ("H", "unit-change", "each")]:
+            assert c(attr, role, v) == v                                  # idempotent on CB-11
+        assert [cb11_arm_label(i, "N") for i in ["N >= 16", "N = 1", "ALL", "MAX(N)"]] == [">= 16", "1", "ALL", "MAX(N)"]
+
+    def test_cb11_normalizes_like_legacy(self):                   # CB-11: legacy and CB-11 compare equal
+        legacy = [{"attr": "Q", "role": "filter", "values": "{tiny, debug}", "ordered": False},
+                  {"attr": "Q", "role": "partition-key", "values": "each as $a", "ordered": False},
+                  {"attr": "N", "role": "filter", "values": ">= 5400", "ordered": True},
+                  {"attr": "N", "role": "contrast-arm", "values": "{>= 16, = 1}", "ordered": True}]
+        cb11 = [{"attr": "Q", "role": "filter", "values": "Q IN {debug, tiny}", "ordered": False},
+                {"attr": "Q", "role": "partition-key", "values": "EACH(Q) AS $a", "ordered": False},
+                {"attr": "N", "role": "filter", "values": "N >= 5400", "ordered": True},
+                {"attr": "N", "role": "contrast-arm", "values": ["N >= 16", "N = 1"], "ordered": True}]
+        assert self._n("conditions", legacy) == self._n("conditions", cb11)
+        assert self._n("conditions", legacy) != self._n("conditions", [{**legacy[2], "values": ">= 5401"}] + legacy[:2] + legacy[3:])
+        from campsite.campsite_lib.extract.codebook import to_canonical
+        assert self._n("conditions", to_canonical("conditions", legacy)) == self._n("conditions", legacy)
+
     def test_model_schema(self):                                 # CB-07
         new = [{"family": "kruskal_wallis", "params": {}, "outcome": ["W"], "predictors": [], "spec": []}]
         old = [{"assumptions": ["Kruskal-Wallis test"], "outcomes": ["W"], "predictors": ["Q"]}]
@@ -1550,7 +1587,7 @@ class TestStandardizedVocabulary:
             {"attr": "WEEK(ts)", "role": "unit-change", "values": "each", "ordered": True}])
         assert conds[0] == {"cross": [{"attr": "HOST", "role": "unit-change", "values": "each", "ordered": False},
                                       {"attr": "TS", "role": "unit-change", "values": "hour", "ordered": True}]}
-        assert conds[1]["values"] == "{<= 3, ALL}"
+        assert conds[1]["values"] == ["x <= 3", "ALL"]                           # CB-11 arm list
         assert (conds[2]["attr"], conds[2]["values"]) == ("ts", "week")
         models = t("qty.model", [{"assumptions": ["two-regime Hidden Markov model", "gaussian emissions"],
                                   "outcomes": "y", "predictors": "Þ"}])
@@ -1986,7 +2023,7 @@ class TestVisRules:
         diff = {**self.MED, "filters": ["N >= 16"], "arithmetic": "difference", "operands": [a, b]}
         f, _ = extract_vis(self._facts([self._p("diff", "estimate", diff)], datasets={"d": {"n_rows": 1}}))
         assert (f["qty.type"], f["qty.root"]) == ("diff-contrast", "MEDIAN(W)")
-        assert f["conditions"][0]["role"] == "contrast-arm" and f["conditions"][0]["values"] == "{>= 16, = 1}"
+        assert f["conditions"][0]["role"] == "contrast-arm" and f["conditions"][0]["values"] == ["N >= 16", "N = 1"]
         assert f["event.partition"] == "single"
 
     def test_tests_pvalue_text_and_alpha(self):
@@ -2232,6 +2269,21 @@ class TestVerifyReference:
         p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         with pytest.raises(ReferenceLoadError):
             load_nl_references(p)
+
+    def test_lint_cb11_cb12(self):
+        from campsite.campsite_lib.extract.verify.lint import lint
+        model = lambda fam, params: json.dumps([{"family": fam, "params": params, "outcome": ["x"],
+                                                 "predictors": [], "spec": []}])
+        conds = json.dumps([{"attr": "p", "role": "partition-key", "values": "EACH(p)", "ordered": False}])
+        issues = lambda rec: {i for _, _, i in lint("H", rec)}
+        ok = issues({"qty.model": model("mann_whitney_u", {"alternative": "two-sided"}), "conditions": conds})
+        assert not any("CB-1" in i for i in ok)
+        assert any("params.alternative required" in i for i in issues({"qty.model": model("spearman_rank", {})}))
+        assert any("omit alternative" in i for i in issues({"qty.model": model("gam", {"alternative": "less"})}))
+        legacy = json.dumps([{"attr": "p", "role": "partition-key", "values": "each", "ordered": False},
+                             {"attr": "n", "role": "contrast-arm", "values": "{>= 16, = 1}", "ordered": True},
+                             {"attr": "s", "role": "filter", "values": "= COMPLETED", "ordered": False}])
+        assert sum("CB-11" in i for i in issues({"conditions": legacy})) == 3
 
     def test_thorn_positions(self):
         from campsite.campsite_lib.extract.verify.reference import load_nl_references

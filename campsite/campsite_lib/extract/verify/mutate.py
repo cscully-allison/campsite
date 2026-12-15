@@ -73,7 +73,6 @@ SPEC_LITERAL_MAX = 3_000_000          # bytes of spec JSON a hardcode_literal va
 DISTINCT_MAX = 200                    # set-valued filters: complement only over ≤ this many levels
 _NEXT_GRAIN = {g: TIME_GRAINS[(i + 1) % len(TIME_GRAINS)] for i, g in enumerate(TIME_GRAINS)}
 _NEG_OP = {">=": "<", "<": ">=", ">": "<=", "<=": ">", "=": "!=", "!=": "="}
-_OP_RE = re.compile(r"^\s*(>=|<=|!=|=|>|<)\s*(.+?)\s*$")
 FINER = "abstain:chart_finer_partition"
 RANK_FAMILIES = {"spearman_rank", "kendall_tau"}
 
@@ -133,8 +132,13 @@ class Env:
 
 
 def _split_items(values: str) -> Optional[list[str]]:
-    from .executor import _split_set
-    return _split_set(values) if isinstance(values, str) else None
+    from ..values import split_set
+    return split_set(values) if isinstance(values, str) else None
+
+
+def _arm_items(c: dict) -> Optional[list]:
+    from ..values import cb11_arm_items
+    return cb11_arm_items(c.get("values"), c.get("attr"))
 
 
 def _rebuild(ref: Reference, fields: dict, env: Env) -> Reference:
@@ -180,19 +184,19 @@ def op_drop_filter(ref, base, env):
 
 
 def _negate(values: Any, attr: Any, env: Env) -> Optional[str]:
-    if not isinstance(values, str):
+    """The complement of a CB-11 filter on ``attr`` ('attr IN {...}' → the other levels;
+    'attr op v' → 'attr ¬op v'); None for other forms."""
+    from ..values import cb11_filter_parts
+    parts = cb11_filter_parts(values, attr)
+    if parts is None:
         return None
-    items = _split_items(values)
-    if items is not None:
+    if parts[0] == "in":
         levels = env.distinct(attr)
         if not levels:
             return None
-        rest = [x for x in levels if x not in set(items)]
-        return "{" + ", ".join(rest) + "}" if rest and len(rest) < len(levels) else None
-    m = _OP_RE.match(values)
-    if m:
-        return f"{_NEG_OP[m.group(1)]} {m.group(2)}"
-    return None
+        rest = [x for x in levels if x not in set(parts[1])]
+        return f"{attr} IN {{{', '.join(rest)}}}" if rest and len(rest) < len(levels) else None
+    return f"{attr} {_NEG_OP[parts[1]]} {parts[2]}"
 
 
 def op_complement(ref, base, env):
@@ -208,10 +212,9 @@ def op_complement(ref, base, env):
         if c.get("role") == "filter":
             new_values = _negate(c.get("values"), c.get("attr"), env)
         elif c.get("role") in ARM_ROLES:
-            items = _split_items(c.get("values"))
-            if items and len(items) == 2 and any(x.upper() in ("ALL", "COMPLEMENT") for x in items):
-                new_values = "{" + ", ".join({"ALL": "COMPLEMENT", "COMPLEMENT": "ALL"}.get(x.upper(), x)
-                                             for x in items) + "}"
+            items = _arm_items(c)
+            if items and len(items) == 2 and any(x in ("ALL", "COMPLEMENT") for x in items):
+                new_values = [{"ALL": "COMPLEMENT", "COMPLEMENT": "ALL"}.get(x, x) for x in items]
         if new_values is None:
             continue
         new = copy.deepcopy(conds)
@@ -232,11 +235,11 @@ def op_reverse_arms(ref, base, env):
     conds = _conds(fields)
     out = []
     for i, c in enumerate(conds):
-        items = _split_items(c.get("values")) if isinstance(c, dict) and c.get("role") in ARM_ROLES else None
+        items = _arm_items(c) if isinstance(c, dict) and c.get("role") in ARM_ROLES else None
         if not items or len(items) != 2:
             continue
         new = copy.deepcopy(conds)
-        new[i]["values"] = "{" + f"{items[1]}, {items[0]}" + "}"
+        new[i]["values"] = [items[1], items[0]]
         out.append(Variant("reverse_arms", "mutation", "reference", targets, ("contradicted",),
                            f"{c.get('attr')}: {c.get('values')} → {new[i]['values']}",
                            _rebuild(ref, _with_conds(fields, new), env), index=len(out)))
@@ -360,13 +363,15 @@ def op_filter_stratify(ref, base, env):
     for c in conds:
         if not (isinstance(c, dict) and c.get("role") == "filter" and isinstance(c.get("values"), str)):
             continue
+        from ..values import cb11_filter_parts
         v = c["values"].strip()
-        items = _split_items(v)
-        single = (items is not None and len(items) == 1) or bool(re.fullmatch(r"=\s*[^=].*", v))
+        parts = cb11_filter_parts(v, c.get("attr"))
+        single = parts is not None and ((parts[0] == "in" and len(parts[1]) == 1) or parts[:2] == ("cmp", "="))
         if not single or any(isinstance(x, dict) and x.get("role") == "partition-key" and x.get("attr") == c.get("attr")
                              for x in conds):
             continue
-        new = conds + [{"attr": c.get("attr"), "role": "partition-key", "values": "each", "ordered": False}]
+        new = conds + [{"attr": c.get("attr"), "role": "partition-key", "values": f"EACH({c.get('attr')})",
+                        "ordered": False}]
         out.append(Variant("filter_stratify", "metamorphic", "reference",
                            detail=f"filter {c.get('attr')} {v} + partition-key {c.get('attr')}",
                            reference=_rebuild(ref, _with_conds(fields, new), env), index=len(out)))
