@@ -51,52 +51,97 @@ def _guard_test_split() -> None:
         sys.exit("--split test needs a clean working tree and a verify-test-* tag on HEAD")
 
 
+class Session:
+    """Shared state for verifying many artifacts of one run (datasets, caches, NL references)."""
+
+    def __init__(self, run_dir: Path, retrace: bool = False):
+        self.run_dir = Path(run_dir)
+        self.retrace = retrace
+        self.exec_cache = self.run_dir / "verification" / "cache" / "exec"
+        self.fp_cache: dict = {}
+        self.lfs: dict = {}
+        self._nl = None
+
+    @property
+    def nl(self) -> dict:
+        if self._nl is None:
+            self._nl = load_nl_references()
+        return self._nl
+
+    def data(self, dataset: str):
+        if dataset not in self.lfs:
+            self.lfs.clear()                     # one dataset in memory at a time
+            lf = scan(dataset)
+            self.lfs[dataset] = (lf, dict(lf.collect_schema()), dataset_fingerprint(dataset))
+        return self.lfs[dataset]
+
+    def reference(self, hyp: str, cond: str, source: str, schema: dict):
+        if source == "nl":
+            return self.nl.get(hyp)
+        ir_path = self.run_dir / ("ir" if cond == "vis_c1" else "no_ir") / hyp / "ir.txt"
+        return ir_reference(hyp, ir_path.read_text(encoding="utf-8"), list(schema)) if ir_path.exists() else None
+
+    def verify_artifact(self, hyp: str, cond: str, dataset: str, sources) -> tuple[dict, dict]:
+        """``(facts, {source: (reference or None, verdicts)})`` for one artifact."""
+        lf, schema, fp = self.data(dataset)
+        facts = ensure_facts(self.run_dir, hyp, cond, dataset, retrace=self.retrace, fp_cache=self.fp_cache)
+        code_path = self.run_dir / ("ir" if cond == "vis_c1" else "no_ir") / hyp / "visualization.py"
+        code = code_path.read_text(encoding="utf-8") if code_path.exists() else None
+        out = {}
+        for source in sources:
+            ref = self.reference(hyp, cond, source, schema)
+            if ref is None:
+                verdicts = [abstain("qty.root", "no_reference")]
+            else:
+                evidence = SpecEvidence(self.run_dir, facts) if not facts.get("error") else None
+                verdicts = verify(facts, evidence, ref, lf, schema, code=code, exec_cache=self.exec_cache,
+                                  dataset_fp=json.dumps(fp, sort_keys=True))
+            out[source] = (ref, verdicts)
+        return facts, out
+
+
+def verdict_row(v) -> dict:
+    row = v.row()
+    if v.field_id.startswith("slot:") and v.witness is not None:
+        row["where"] = v.witness.data.get("where")
+    return row
+
+
 def run(run_dir: Path, hyps: list[str] | None = None, reference: str = "both", retrace: bool = False,
         log=print) -> dict:
     run_dir = Path(run_dir)
     meta = {r["hypothesis_id"]: r for r in json.loads((run_dir / "hypotheses.json").read_text())}
-    nl = load_nl_references()
-    pairs = [(c, s) for c, s in PAIRS if reference == "both" or s == reference]
+    session = Session(run_dir, retrace)
     out_dir = run_dir / "verification"
-    exec_cache = out_dir / "cache" / "exec"
     rows, witnesses, add_rows = [], {}, []
-    fp_cache: dict = {}
-    lfs: dict = {}
     for hyp in sorted(h for h in meta if hyps is None or h in hyps):
         dataset = meta[hyp]["data"]
-        if dataset not in lfs:
-            lf = scan(dataset)
-            lfs[dataset] = (lf, dict(lf.collect_schema()), dataset_fingerprint(dataset))
-        lf, schema, fp = lfs[dataset]
-        fp_s = json.dumps(fp, sort_keys=True)
-        for cond, source in pairs:
-            facts = ensure_facts(run_dir, hyp, cond, dataset, retrace=retrace, fp_cache=fp_cache)
-            art = run_dir / ("ir" if cond == "vis_c1" else "no_ir") / hyp
-            code_path = art / "visualization.py"
-            code = code_path.read_text(encoding="utf-8") if code_path.exists() else None
-            if source == "nl":
-                ref = nl.get(hyp)
-            else:
-                ir_path = art / "ir.txt"
-                ref = ir_reference(hyp, ir_path.read_text(encoding="utf-8"), list(schema)) if ir_path.exists() else None
-            if ref is None:
-                verdicts = [abstain("qty.root", "no_reference")]
-            else:
-                evidence = SpecEvidence(run_dir, facts) if not facts.get("error") else None
-                verdicts = verify(facts, evidence, ref, lf, schema, code=code, exec_cache=exec_cache, dataset_fp=fp_s)
-            for v in verdicts:
-                row = {"run": run_dir.name, "hyp": hyp, "cond": cond, "ref_source": source, **v.row(),
-                       "verifier_version": VERIFIER_VERSION}
-                if v.field_id.startswith("slot:") and v.witness is not None:
-                    row["where"] = v.witness.data.get("where")
-                rows.append(row)
-                if v.witness is not None:
-                    witnesses[v.witness.id] = v.witness.to_dict()
-            if ref is not None and not facts.get("error"):
-                acc = account(facts, verdicts)
-                add_rows.append({"run": run_dir.name, "hyp": hyp, "cond": cond, "ref_source": source, **acc})
-            log(f"{hyp} {cond} {source}: " + ", ".join(f"{v.field_id}={v.outcome}"
-                                                      + (f"({v.reason})" if v.reason else "") for v in verdicts))
+        for cond in ("vis_c1", "vis_c2"):
+            sources = [s for c, s in PAIRS if c == cond and (reference == "both" or s == reference)]
+            if not sources:
+                continue
+            facts, results = session.verify_artifact(hyp, cond, dataset, sources)
+            for source in sources:
+                ref, verdicts = results[source]
+                _collect(run_dir, hyp, cond, source, ref, facts, verdicts, rows, witnesses, add_rows, log)
+    _write(out_dir, rows, witnesses, add_rows)
+    return json.loads((out_dir / "coverage.json").read_text(encoding="utf-8"))
+
+
+def _collect(run_dir, hyp, cond, source, ref, facts, verdicts, rows, witnesses, add_rows, log) -> None:
+    for v in verdicts:
+        rows.append({"run": run_dir.name, "hyp": hyp, "cond": cond, "ref_source": source, **verdict_row(v),
+                     "verifier_version": VERIFIER_VERSION})
+        if v.witness is not None:
+            witnesses[v.witness.id] = v.witness.to_dict()
+    if ref is not None and not facts.get("error"):
+        add_rows.append({"run": run_dir.name, "hyp": hyp, "cond": cond, "ref_source": source,
+                         **account(facts, verdicts)})
+    log(f"{hyp} {cond} {source}: " + ", ".join(f"{v.field_id}={v.outcome}" + (f"({v.reason})" if v.reason else "")
+                                               for v in verdicts))
+
+
+def _write(out_dir: Path, rows: list, witnesses: dict, add_rows: list) -> None:
     rows.sort(key=lambda r: (r["hyp"], r["cond"], r["ref_source"], r["field"]))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "verdicts.jsonl").write_text("".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n"
@@ -114,7 +159,6 @@ def run(run_dir: Path, hyps: list[str] | None = None, reference: str = "both", r
         coverage["mutation"] = {k: m.get(k) for k in ("suite_version", "verifier_version", "totals", "scope")}
         coverage["mutation"]["stale"] = m.get("verifier_version") != VERIFIER_VERSION
     (out_dir / "coverage.json").write_text(json.dumps(coverage, indent=2, sort_keys=True), encoding="utf-8")
-    return coverage
 
 
 def _coverage(rows: list[dict]) -> dict:

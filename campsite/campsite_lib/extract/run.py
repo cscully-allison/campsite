@@ -1,20 +1,30 @@
 """Post-hoc extraction over a finished pipeline run (Stage 7).
 
     python -m campsite.campsite_lib.extract.run results/run_20261016_combined \\
-        [--out DIR] [--comments] [--coder] [--offline] [--retrace] [--hyp H01 H02 ...]
+        [--out DIR] [--comments] [--offline] [--hyp H01 H02 ...] [--split dev|test|all]
+        [--llm-compat-tier] [--legacy-vis-extraction [--coder] [--retrace]]
 
-For every hypothesis this re-extracts IR and VIS semantic invariants with the new
-extractors and compares them structurally (``extract.compare``):
+For every hypothesis this extracts the IR semantic invariants and compares them with the
+NL ground truth (``extract.compare``), and checks each visualization against its
+references with the verifier (``extract.verify``; verification plan, phase 5):
 
   IR   formal extractor (``ir_extractor``); ``--comments`` adds the comment channel
-  VIS  runtime facts (``vis_facts.json``; traced if missing or with ``--retrace``),
-       deterministic rules (``vis_fields``); ``--coder`` adds the LLM coder for the residue
+  VIS  verification against the NL reference (c1, c2) and the IR reference (c1) →
+       ``vis_verdicts.json`` per artifact; the comparison rows show the verdict as the VIS
+       value and ``contradicted`` verdicts as violations. Only hypotheses the split guard
+       allows are verified (``--split``, default dev; test / all need a clean tree and a
+       ``verify-test-*`` tag); the others are marked "not verified (test split locked)".
+       ``--llm-compat-tier`` adds closed compatibility answers on abstained fields
+       (``verify.compat``; stored separately in ``vis_verdicts.json``).
 
-``--offline`` uses cached LLM results only. The source run is never modified (LLM
-caches and traced facts are stored next to its artifacts); output goes to a new run
-directory with the usual layout (si_*.json with ``source_locations`` + ``provenance``,
-comparisons/, violations.json, summary.json, campsite.db), so the review frontend can
-open it.
+``--legacy-vis-extraction`` restores the SI-inversion path instead: runtime facts
+(``vis_facts.json``; ``--retrace``), deterministic rules (``vis_fields``), ``--coder`` for
+the LLM coder, ``si_vis.json`` and the structural NL→IR→VIS comparison.
+
+``--offline`` uses cached LLM results only. The source run is never modified (LLM caches,
+traced facts and verification facts are stored next to its artifacts); output goes to a new
+run directory with the usual layout (si_*.json, comparisons/, violations.json,
+summary.json, campsite.db), so the review frontend can open it.
 """
 
 from __future__ import annotations
@@ -40,7 +50,6 @@ from .compare import StructuralComparator
 from .orientation import orders_for
 from .ground_truth import FIELDS, dataset_columns
 from .ir_extractor import extract_ir
-from .vis_fields import extract_vis
 
 _ARTIFACTS = {"ir": ("ir.txt", "ir_ast.json", "visualization.py", "vega_lite.json", "vega_lite_baked.json",
                      "vega_lite_baked.png", "warnings.json"),
@@ -137,6 +146,7 @@ def _vis_bundle(art: Path, df_loader, ir_text: str, coder: bool, offline: bool, 
         fields, prov, dropped = code_vis(facts, code_path.read_text(encoding="utf-8"), cache_dir=art,
                                          examples=examples, offline=offline)
     else:
+        from .vis_fields import extract_vis
         fields, prov = extract_vis(facts)
         dropped = []
     warnings = [{"field_id": "all", "representation": "vis", "message": f"render failed: {facts['error']}"}] \
@@ -154,8 +164,24 @@ def _nl_bundle(run_dir: Path, h: str) -> Optional[_Bundle]:
     return None
 
 
+def _verify_bundle(session, h: str, cond: int, ds: str, art: Path, compat: bool, offline: bool):
+    """``(vis_verdicts record, results)`` for one artifact on the default path."""
+    from .verify.pipeline import vis_record
+    sources = ("nl", "ir") if cond == 1 else ("nl",)
+    facts, results = session.verify_artifact(h, "vis_c1" if cond == 1 else "vis_c2", ds, sources)
+    answers = None
+    if compat:
+        from .verify.compat import ask
+        answers = {src: ask(facts, ref, verdicts, cache_dir=art, offline=offline)
+                   for src, (ref, verdicts) in results.items()}
+    return vis_record(results, facts, answers), results
+
+
 def run(run_dir: Path, out: Optional[Path] = None, comments: bool = False, coder: bool = False,
-        offline: bool = False, retrace: bool = False, hyp_ids: Optional[list] = None) -> Path:
+        offline: bool = False, retrace: bool = False, hyp_ids: Optional[list] = None,
+        legacy_vis: bool = False, compat: bool = False, verify_hyps: Optional[set] = None) -> Path:
+    """``verify_hyps``: hypotheses the verifier may run on (None = all; the CLI passes the
+    split guard's set)."""
     from .datasets import load_dataset
     from .vis_facts import DEFAULT_SAMPLE
 
@@ -177,6 +203,12 @@ def run(run_dir: Path, out: Optional[Path] = None, comments: bool = False, coder
         if gt_run.exists():                      # worked examples from the human-coded dev split
             examples = build_examples(gt_run, load_split()["dev"])
 
+    if coder and not legacy_vis:
+        raise ValueError("--coder belongs to the legacy VIS extraction (--legacy-vis-extraction)")
+    session = None
+    if not legacy_vis:
+        from .verify.run import Session
+        session = Session(run_dir)
     all_comparisons: dict = {}
     errors: list = []
     ok = {1: 0, 2: 0}
@@ -200,19 +232,35 @@ def run(run_dir: Path, out: Optional[Path] = None, comments: bool = False, coder
                 if (art / fname).exists():
                     shutil.copy2(art / fname, dest / fname)
             try:
-                vis = _vis_bundle(art, loader, ir_text if cond == 1 else "", coder, offline, retrace, examples)
-                if vis is None:
+                if not (art / "visualization.py").exists():
                     errors.append({"hypothesis_id": h, "condition": cond, "message": "no visualization.py"})
                     continue
-                shutil.copy2(art / "vis_facts.json", dest / "vis_facts.json")
                 _write_json(dest / "si_nl.json", nl.to_dict())
-                _write_json(dest / "si_vis.json", vis.to_dict())
+                ir = None
                 if cond == 1:
                     ir = _ir_bundle(ir_text, art, comments, offline)
                     _write_json(dest / "si_ir.json", ir.to_dict())
-                    comps = cmp.compare_ir(nl, ir, vis, orders_for(nl.fields, art, vis.fields))
+                if legacy_vis:
+                    vis = _vis_bundle(art, loader, ir_text if cond == 1 else "", coder, offline, retrace, examples)
+                    shutil.copy2(art / "vis_facts.json", dest / "vis_facts.json")
+                    _write_json(dest / "si_vis.json", vis.to_dict())
+                    if cond == 1:
+                        comps = cmp.compare_ir(nl, ir, vis, orders_for(nl.fields, art, vis.fields))
+                    else:
+                        comps = cmp.compare_no_ir(nl, vis, orders_for(nl.fields, art, vis.fields, with_ir=False))
                 else:
-                    comps = cmp.compare_no_ir(nl, vis, orders_for(nl.fields, art, vis.fields, with_ir=False))
+                    from .verify.pipeline import nl_ir_only, vis_comparisons, vis_record
+                    if verify_hyps is None or h in verify_hyps:
+                        record, results = _verify_bundle(session, h, cond, ds, art, compat, offline)
+                        reason = ""
+                    else:
+                        results, reason = None, "not verified (test split locked)"
+                        record = vis_record(None, reason=reason)
+                    _write_json(dest / "vis_verdicts.json", record)
+                    nl_ir = nl_ir_only(cmp.compare_ir(nl, ir, _Bundle("vis", {}), orders_for(nl.fields, art))) \
+                        if cond == 1 else None
+                    comps = vis_comparisons(nl.fields, ir.fields if ir else None, nl_ir, results,
+                                            reason or "not verified")
                 (out / "comparisons").mkdir(exist_ok=True)
                 _write_json(out / "comparisons" / f"{h}_c{cond}.json", [_comparison_to_dict(c) for c in comps])
                 all_comparisons.setdefault(h, {})[cond] = comps
@@ -231,8 +279,15 @@ def run(run_dir: Path, out: Optional[Path] = None, comments: bool = False, coder
     write_violations_log(out, all_comparisons)
     write_summary(out, summary)
     write_sqlite(out, summary, all_comparisons)
-    _write_json(out / "extraction.json", {"source_run": str(run_dir), "comments": comments, "coder": coder,
-                                          "offline": offline, "retrace": retrace, "created": stamp})
+    extraction = {"source_run": str(run_dir), "comments": comments, "offline": offline, "created": stamp,
+                  "vis": "legacy-si-extraction" if legacy_vis else "verification"}
+    if legacy_vis:
+        extraction.update({"coder": coder, "retrace": retrace})
+    else:
+        from .verify.verifier import VERIFIER_VERSION
+        extraction.update({"verifier_version": VERIFIER_VERSION, "llm_compat_tier": compat,
+                           "verified_hypotheses": sorted(h for h in hyp_ids if verify_hyps is None or h in verify_hyps)})
+    _write_json(out / "extraction.json", extraction)
     return out
 
 
@@ -241,12 +296,28 @@ def main(argv=None) -> int:
     ap.add_argument("run_dir", type=Path)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--comments", action="store_true", help="IR comment channel (LLM)")
-    ap.add_argument("--coder", action="store_true", help="VIS coder for the residue (LLM)")
+    ap.add_argument("--legacy-vis-extraction", action="store_true",
+                    help="VIS SI inversion (vis_fields rules, si_vis.json) instead of verification")
+    ap.add_argument("--coder", action="store_true", help="legacy only: LLM VIS coder for the residue")
+    ap.add_argument("--retrace", action="store_true", help="legacy only: re-trace even if vis_facts.json exists")
+    ap.add_argument("--llm-compat-tier", action="store_true",
+                    help="closed LLM compatibility answers on abstained fields (stored separately)")
+    ap.add_argument("--split", choices=("dev", "test", "all"), default="dev",
+                    help="hypotheses the verifier runs on (test / all need a clean tree and a verify-test-* tag)")
     ap.add_argument("--offline", action="store_true", help="use cached LLM results only")
-    ap.add_argument("--retrace", action="store_true", help="re-trace visualizations even if vis_facts.json exists")
     ap.add_argument("--hyp", nargs="*")
     a = ap.parse_args(argv)
-    out = run(a.run_dir, a.out, a.comments, a.coder, a.offline, a.retrace, a.hyp)
+    if a.coder and not a.legacy_vis_extraction:
+        ap.error("--coder needs --legacy-vis-extraction")
+    verify_hyps = None
+    if not a.legacy_vis_extraction:
+        from .verify.run import _guard_test_split, _split
+        split = _split(a.split)
+        if split is None or a.split == "test":
+            _guard_test_split()
+        verify_hyps = None if split is None else set(split)
+    out = run(a.run_dir, a.out, a.comments, a.coder, a.offline, a.retrace, a.hyp,
+              legacy_vis=a.legacy_vis_extraction, compat=a.llm_compat_tier, verify_hyps=verify_hyps)
     s = json.loads((out / "summary.json").read_text())
     print(f"wrote {out}\n  ir ok {s['ir_success']}, no_ir ok {s['no_ir_success']}, violations {s['total_violations']}, "
           f"errors {len(s['errors'])}")

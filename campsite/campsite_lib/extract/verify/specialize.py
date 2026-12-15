@@ -194,11 +194,11 @@ def predictors(ctx, slot: str, path: str) -> FieldVerdict:
     m, fam = _model_calls(ctx, path)
     if not fam:
         return abstain(slot, "no_traced_model_call", m.family)
-    extra = sorted(_call_columns(fam[0]) - _model_vars(m) - {THORN.text})
+    extra = sorted(_call_columns(fam[0], ctx.legacy) - _model_vars(m) - {THORN.text})
     elements = [f"call:{fam[0].get('name')}@L{fam[0].get('line')}"]
     if extra:
         return _row(slot, extra[:8], "code_only", call=fam[0]["name"], elements=elements)
-    return _open(slot, call=fam[0]["name"], variables=sorted(_call_columns(fam[0]))[:12], elements=elements)
+    return _open(slot, call=fam[0]["name"], variables=sorted(_call_columns(fam[0], ctx.legacy))[:12], elements=elements)
 
 
 def component(ctx, slot: str, path: str) -> FieldVerdict:

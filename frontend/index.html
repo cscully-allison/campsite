@@ -1335,7 +1335,9 @@ function highlightProvenance(fieldId) {
   // Code highlighting — merge automatic si_vis provenance with manual line selections
   const condKey = condDataKey(S.condition)
   const rowKey = S.condition === 1 ? 'vis_c1' : 'vis_c2'
-  const autoLines = S.hypData?.[condKey]?.si_vis?.source_locations?.[fieldId] ?? []
+  // verification runs (phase 5) carry witness-cited lines in vis_verdicts.json
+  const autoLines = S.hypData?.[condKey]?.si_vis?.source_locations?.[fieldId]
+    ?? S.hypData?.[condKey]?.vis_verdicts?.source_locations?.[fieldId] ?? []
   const manualLines = S.corrections._code_lines?.[rowKey]?.[fieldId] ?? []
   const combinedLines = [...new Set([...autoLines, ...manualLines])]
   if (combinedLines.length) {

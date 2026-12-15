@@ -350,7 +350,6 @@ def build_facts(run_dir: Path, hyp: str, cond: str, dataset: str, *, retrace: bo
     # v3 needs the computed pool, which only a fresh trace gives: always trace (``retrace`` is
     # kept for callers; the legacy vis_facts.json is never read here)
     from ..datasets import load_dataset
-    from ..vis_facts import build_vis_facts
     key = (dataset, sample.get(dataset))
     if df_cache is not None and key in df_cache:
         df = df_cache[key]
@@ -360,15 +359,37 @@ def build_facts(run_dir: Path, hyp: str, cond: str, dataset: str, *, retrace: bo
             df_cache.clear()
             df_cache[key] = df
     ir_path = run_dir / "ir" / hyp / "ir.txt"
-    legacy = build_vis_facts((art / "visualization.py").read_text(encoding="utf-8"), df,
-                             ir_text=ir_path.read_text(encoding="utf-8") if cond == "vis_c1" and ir_path.exists() else "",
-                             disk_spec=disk, keep_spec=True, keep_values=True)
+    ir_text = ir_path.read_text(encoding="utf-8") if cond == "vis_c1" and ir_path.exists() else ""
+    code = (art / "visualization.py").read_text(encoding="utf-8")
+
+    def on_executed(executed: Optional[dict]) -> dict:
+        if spec_from_trace:
+            if executed:
+                (art / SPEC_FILES[0]).write_text(json.dumps(executed, sort_keys=True, ensure_ascii=False),
+                                                 encoding="utf-8")
+            rec["hashes"] = current_hashes(art, dataset, fp_cache)
+            return executed or {}
+        return disk
+
+    pools, cpools = assemble(rec, code, df, ir_text, disk, sample.get(dataset) is not None, on_executed)
+    _save_pools(run_dir, rec["hashes"]["spec"], pools)
+    _save_computed(run_dir, hyp, cond, cpools)
+    path = store_path(run_dir, hyp, cond)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str, sort_keys=True), encoding="utf-8")
+    return rec
+
+
+def assemble(rec: dict, code: str, df, ir_text: str, disk: dict, sampled: bool, on_executed=None) -> tuple[dict, dict]:
+    """Trace ``code`` on ``df`` and fill ``rec`` with the facts (in place). ``disk`` is the
+    stored chart; ``on_executed(executed_spec)`` may replace it (constructed variants, the
+    in-memory path). Returns ``(shown pools, computed pools)``."""
+    from ..vis_facts import build_vis_facts
+    from ..vis_views import build_view_tree
+    legacy = build_vis_facts(code, df, ir_text=ir_text, disk_spec=disk, keep_spec=True, keep_values=True)
     executed = legacy.pop("executed_spec", None)
-    if spec_from_trace:
-        if executed:
-            (art / SPEC_FILES[0]).write_text(json.dumps(executed, sort_keys=True, ensure_ascii=False), encoding="utf-8")
-            disk = executed
-        rec["hashes"] = current_hashes(art, dataset, fp_cache)
+    if on_executed is not None:
+        disk = on_executed(executed)
     computed = legacy.pop("computed_values", {"families": [], "truncated": False})
     literals = legacy.pop("code_literals", [])
     rec["traced"] = True
@@ -378,23 +399,51 @@ def build_facts(run_dir: Path, hyp: str, cond: str, dataset: str, *, retrace: bo
     rec["tables"] = table_index(disk)
     pools = build_pools(disk)
     rec["pools_index"] = {pid: {"kind": p["kind"], "n": int(len(p["values"]))} for pid, p in sorted(pools.items())}
-    rec["reproducibility"] = reproducibility(executed, disk, sample.get(dataset) is not None,
-                                             bool(legacy.get("render_failed")))
+    rec["reproducibility"] = reproducibility(executed, disk, sampled, bool(legacy.get("render_failed")))
     cpools = _computed_pools(computed["families"])
-    rec["computed"] = {"truncated": computed["truncated"], "sampled": sample.get(dataset) is not None,
+    rec["computed"] = {"truncated": computed["truncated"], "sampled": sampled,
                        "families": {pid: {k: v for k, v in f.items() if k != "values"} | {"n": len(f["values"])}
                                     for pid, f in zip(cpools, computed["families"])}}
     rec["code_literals"] = literals
-    from ..vis_views import build_view_tree
     rec["shown"] = build_view_tree(disk).to_dict() if disk else {"views": [], "texts": []}
     rec["table_alias"] = table_alias(executed, disk)
     rec["pool_lineage"] = pool_lineage(pools, legacy, cpools, literals, rec["table_alias"])
-    _save_pools(run_dir, rec["hashes"]["spec"], pools)
-    _save_computed(run_dir, hyp, cond, cpools)
-    path = store_path(run_dir, hyp, cond)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str, sort_keys=True), encoding="utf-8")
-    return rec
+    return pools, cpools
+
+
+class MemoryEvidence:
+    """``SpecEvidence`` for an artifact that exists only in memory (the widget path)."""
+
+    def __init__(self, facts: dict, spec: dict, pools: dict, cpools: dict):
+        self.facts, self.spec, self._pools, self._computed = facts, spec, pools, cpools
+
+    def pools(self) -> dict:
+        return self._pools
+
+    def tables(self) -> dict[str, list]:
+        return spec_tables(self.spec)
+
+    def computed_pools(self) -> dict:
+        return self._computed
+
+    def lineage(self, pool_id: str) -> str:
+        return ((self.facts.get("pool_lineage") or {}).get(pool_id) or {}).get("status", "unknown")
+
+
+def facts_in_memory(code: str, df, *, ir_text: str = "", disk_spec: Optional[dict] = None,
+                    hyp: str = "", cond: str = "vis_c1", dataset: str = "") -> tuple[dict, MemoryEvidence]:
+    """Facts for code + DataFrame without a run directory; the stored chart is ``disk_spec``
+    if given, else the executed spec. Nothing is written."""
+    rec: dict = {"schema_version": SCHEMA_VERSION, "run_id": None, "hyp_id": hyp, "condition": cond,
+                 "dataset": {"name": dataset, "sample": None}, "hashes": {}}
+    shown: dict = {}
+
+    def on_executed(executed):
+        shown["spec"] = disk_spec if disk_spec else (executed or {})
+        return shown["spec"]
+
+    pools, cpools = assemble(rec, code, df, ir_text, disk_spec or {}, False, on_executed)
+    return rec, MemoryEvidence(rec, shown.get("spec") or {}, pools, cpools)
 
 
 # ── computed pool and lineage status (rev. 2, A2 / A3) ─────────────────────────

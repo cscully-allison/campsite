@@ -2,7 +2,8 @@
 
 Shared by the interactive paths (``Campsite.check_pipeline``, the server's ``/parse``
 route, ``PipelineDebugger``), so they use the same extractors as the post-hoc
-``extract.run`` command:
+``extract.run`` command. The VIS side is the verifier, run in memory (phase 5);
+``legacy_vis=True`` restores the SI-inversion rules (``vis_fields``):
 
     result = check_artifacts(nl_fields, ir_text, code, df)
     result["failures"]   # violations in the widget's dict format
@@ -39,12 +40,17 @@ def nl_fields_from_text(nl_text: str) -> dict:
 
 def check_artifacts(nl_fields: Optional[dict] = None, ir_text: Optional[str] = None,
                     code: Optional[str] = None, df=None, disk_spec: Optional[dict] = None,
-                    columns: Optional[list] = None) -> dict[str, Any]:
-    """Extract IR / VIS semantic invariants and compare them with the NL values.
+                    columns: Optional[list] = None, legacy_vis: bool = False) -> dict[str, Any]:
+    """Extract the IR semantic invariants, compare them with the NL values, and verify the
+    visualization against the NL fields and the IR.
 
-    Any of the inputs may be missing: with no NL the comparison is IR→VIS only; with no
-    code (or no DataFrame to run it on) only NL→IR is compared.
+    Any of the inputs may be missing: with no code (or no DataFrame to run it on) only NL→IR
+    is compared; with no NL the VIS check is against the IR only. ``out["vis"]``:
+    ``{"fields": verdict per field, "verdicts": {source: rows}, "provenance": {},
+    "render_failed", "error"}``; ``legacy_vis`` gives the old SI-inversion bundle instead.
     """
+    if not legacy_vis:
+        return _check_verified(nl_fields, ir_text, code, df, disk_spec, columns)
     out: dict[str, Any] = {"ir": None, "vis": None, "facts": None, "comparisons": [], "failures": []}
     ir_fields = None
     orders: dict = {"nl": nl_order(nl_fields or {})}
@@ -83,6 +89,51 @@ def check_artifacts(nl_fields: Optional[dict] = None, ir_text: Optional[str] = N
                 c.violations = [v for v in c.violations if not v.violation_type.value.startswith(("ir_vis", "missing_in_vis"))]
     elif vis_fields is not None:
         comps = cmp.compare_no_ir(nl, _Bundle(vis_fields), orders)
+    else:
+        comps = []
+    out["comparisons"] = comps
+    out["failures"] += violation_dicts(comps)
+    return out
+
+
+def _check_verified(nl_fields, ir_text, code, df, disk_spec, columns) -> dict[str, Any]:
+    from .verify.pipeline import field_displays, nl_ir_only, vis_comparisons, verify_in_memory
+    from .verify.run import verdict_row
+    out: dict[str, Any] = {"ir": None, "vis": None, "facts": None, "comparisons": [], "failures": []}
+    ir_fields = None
+    orders: dict = {"nl": nl_order(nl_fields or {})}
+    if ir_text:
+        pr = parse_hypothesis(ir_text)
+        try:
+            orders["ir"] = ir_order(parse_result_to_dict(pr))
+        except Exception:                         # orientation is best-effort
+            orders["ir"] = None
+        x = extract_ir(pr)
+        ir_fields = x.fields
+        out["ir"] = {"fields": x.fields, "provenance": x.provenance, "errors": x.errors}
+        out["failures"] += [{"invariantID": "ir.parse", "violationType": "malformed",
+                             "message": f"IR parse error in {e.boundary}: {e.message}", "criticality": "fail",
+                             "expected": None, "observed": e.text} for e in pr.errors]
+    results = None
+    if code and df is not None and (nl_fields or ir_text):
+        facts, results = verify_in_memory(code, df, nl_fields=nl_fields, ir_text=ir_text, disk_spec=disk_spec)
+        legacy = facts.get("legacy") or {}
+        primary = results.get("nl") or results.get("ir") or (None, [])
+        out["facts"] = facts
+        out["vis"] = {"fields": field_displays(primary[1]), "provenance": {},
+                      "verdicts": {src: [verdict_row(v) for v in vs] for src, (_, vs) in results.items()},
+                      "render_failed": bool(legacy.get("render_failed")), "error": legacy.get("error")}
+    cmp = StructuralComparator(columns or (list(df.columns) if df is not None else None))
+    nl = _Bundle(nl_fields or {})
+    nl_ir = None
+    if ir_fields is not None and nl_fields:
+        nl_ir = nl_ir_only(cmp.compare_ir(nl, _Bundle(ir_fields), _Bundle({}), orders))
+    if nl_ir is not None or results is not None:
+        comps = vis_comparisons(nl_fields or {}, ir_fields, nl_ir, results, "not verified (no code or data)")
+        if results is None:                        # NL→IR only: no VIS column
+            for c in comps:
+                c.vis_value = None
+        comps = [c for c in comps if nl_ir is not None or c.vis_value is not None]
     else:
         comps = []
     out["comparisons"] = comps

@@ -716,10 +716,32 @@ def _grade(q: RefQuery, reading: str) -> str:
 # ── 2: qty.model ──────────────────────────────────────────────────────────────
 
 
-def _call_columns(call: dict) -> set:
+_FUNC_TOKENS = ("LOG1P", "LOG", "MEDIAN", "STANDARDIZE", "P", "PROPORTION", "C", "NP", "T")
+
+
+def _tokens(v) -> set:
+    """Identifiers in a resolved variable expression (string literals and keywords dropped)."""
+    import keyword
+    text = re.sub(r"(['\"]).*?\1", " ", str(v))
+    return {t.lower() for t in re.findall(r"[A-Za-z_][\w]*", text)
+            if t.upper() not in _FUNC_TOKENS and not keyword.iskeyword(t) and t.lower() not in ("true", "false")}
+
+
+def _call_columns(call: dict, legacy: Optional[dict] = None) -> set:
+    """Data columns a traced call uses: its columns and argument names, plus (repurposed from
+    the legacy VIS rule, now ``model_vars._model_vars``, phase 5) the formula / endog / exog
+    variables resolved through the traced model events, dummies collapsed."""
     cols = {str(c).lower() for c in call.get("columns") or []}
     for a in call.get("args") or []:
         cols |= {m.lower() for m in re.findall(r"[A-Za-z_][\w]*", str(a))}
+    if legacy is not None:
+        from ..model_vars import _model_vars as resolve
+        tests = legacy.get("tests") or []
+        ev = next((e for e in tests if e.get("name") == call.get("name") and e.get("line") == call.get("line")), None)
+        if ev is not None and ev.get("kind") in ("model", "model_fit"):
+            outs, preds = resolve(ev, [e for e in tests if e.get("kind") == "model"])
+            for v in outs + preds:
+                cols |= _tokens(v)
     return cols
 
 
@@ -794,12 +816,12 @@ def check_model(ctx: Context) -> FieldVerdict:
         info = family_info(m.family) or {}
         if same:
             want = _model_vars(m)
-            hit = next((c for c in same if not want or want <= _call_columns(c)), None)
+            hit = next((c for c in same if not want or want <= _call_columns(c, ctx.legacy)), None)
             c = hit or same[0]
             shown = _call_shown(ctx, c)
             outcome = {True: "realized_asserted", False: "computed_not_shown", None: "abstain"}[shown]
             verdicts.append((outcome, _call_witness(
-                ctx, c, variables=sorted(want), variables_traced=sorted(_call_columns(c))[:12],
+                ctx, c, variables=sorted(want), variables_traced=sorted(_call_columns(c, ctx.legacy))[:12],
                 variables_matched=hit is not None, compare_as_set=info.get("structure") == "symmetric",
                 shown=shown)))
             continue
