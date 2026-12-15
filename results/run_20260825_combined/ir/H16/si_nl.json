@@ -7,7 +7,7 @@
     "qty.type": "diff-of-diff-contrast",
     "qty.root": "SLOPE(log1p(RUNTIME_SECONDS) ~ log1p(NODES_REQUESTED))",
     "qty.uncertainty.type": "modeled",
-    "qty.uncertainty.value": "pre- and post-breakpoint slopes",
+    "qty.uncertainty.value": "slope difference (post minus pre)",
     "qty.uncertainty.form": "interval",
     "qty.uncertainty.propagation": "captured",
     "qty.model": [
@@ -28,7 +28,10 @@
       {
         "attr": "log1p(NODES_REQUESTED)",
         "role": "contrast-arm",
-        "values": "{< ᚦ, >= ᚦ}",
+        "values": [
+          "log1p(NODES_REQUESTED) >= ᚦ",
+          "log1p(NODES_REQUESTED) < ᚦ"
+        ],
         "ordered": true
       }
     ]

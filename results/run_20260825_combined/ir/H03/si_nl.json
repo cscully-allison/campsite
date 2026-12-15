@@ -16,7 +16,10 @@
       {
         "attr": "COUNT(*)",
         "role": "contrast-arm",
-        "values": "{above_75th_percentile, COMPLEMENT}",
+        "values": [
+          "COUNT(*) > QUANTILE(COUNT(*), 0.75)",
+          "COMPLEMENT"
+        ],
         "ordered": true
       },
       {

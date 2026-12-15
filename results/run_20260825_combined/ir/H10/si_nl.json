@@ -14,7 +14,8 @@
       {
         "family": "wilcoxon_signed_rank",
         "params": {
-          "samples": 1
+          "samples": 1,
+          "alternative": "two-sided"
         },
         "outcome": [
           "GPU_TEMPERATURE_AVG"
@@ -28,7 +29,7 @@
       {
         "attr": "HOST",
         "role": "filter",
-        "values": "= x3001c0s1b0n0",
+        "values": "HOST = x3001c0s1b0n0",
         "ordered": false
       }
     ]

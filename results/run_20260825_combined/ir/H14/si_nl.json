@@ -7,13 +7,15 @@
     "qty.type": "association",
     "qty.root": "ASSOCIATION(log1p(NODES_REQUESTED), log1p(RUNTIME_SECONDS))",
     "qty.uncertainty.type": "modeled",
-    "qty.uncertainty.value": "one tailed p-value",
+    "qty.uncertainty.value": "p-value",
     "qty.uncertainty.form": "p-value",
     "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
         "family": "spearman_rank",
-        "params": {},
+        "params": {
+          "alternative": "greater"
+        },
         "outcome": [
           "log1p(NODES_REQUESTED)",
           "log1p(RUNTIME_SECONDS)"
@@ -27,7 +29,7 @@
       {
         "attr": "NODES_REQUESTED",
         "role": "filter",
-        "values": "> 0",
+        "values": "NODES_REQUESTED > 0",
         "ordered": true
       }
     ]

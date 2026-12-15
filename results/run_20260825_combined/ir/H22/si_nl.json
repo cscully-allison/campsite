@@ -7,13 +7,15 @@
     "qty.type": "association",
     "qty.root": "ASSOCIATION(GPU_UTILIZATION_AVG, GPU_POWER_USAGE_AVG)",
     "qty.uncertainty.type": "modeled",
-    "qty.uncertainty.value": "one tailed p-value",
+    "qty.uncertainty.value": "p-value",
     "qty.uncertainty.form": "p-value",
     "qty.uncertainty.propagation": "captured",
     "qty.model": [
       {
         "family": "spearman_rank",
-        "params": {},
+        "params": {
+          "alternative": "greater"
+        },
         "outcome": [
           "GPU_UTILIZATION_AVG",
           "GPU_POWER_USAGE_AVG"

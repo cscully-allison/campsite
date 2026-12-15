@@ -32,7 +32,10 @@
       {
         "attr": "HOST",
         "role": "contrast-arm",
-        "values": "{highest-risk host, fleet-average}",
+        "values": [
+          "HOST IN TOP(1, BY P(GPU_TEMPERATURE_AVG >= 54.25))",
+          "ALL"
+        ],
         "ordered": false
       }
     ]

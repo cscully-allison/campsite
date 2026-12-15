@@ -16,13 +16,13 @@
       {
         "attr": "partition",
         "role": "filter",
-        "values": "top_5_by_record_count",
+        "values": "partition IN TOP(5, BY COUNT(*))",
         "ordered": false
       },
       {
         "attr": "partition",
         "role": "partition-key",
-        "values": "each",
+        "values": "EACH(partition)",
         "ordered": false
       }
     ]

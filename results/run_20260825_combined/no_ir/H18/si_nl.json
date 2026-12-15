@@ -13,7 +13,9 @@
     "qty.model": [
       {
         "family": "mann_whitney_u",
-        "params": {},
+        "params": {
+          "alternative": "two-sided"
+        },
         "outcome": [
           "queue_wait"
         ],
@@ -26,13 +28,16 @@
       {
         "attr": "state_simple",
         "role": "filter",
-        "values": "= COMPLETED",
+        "values": "state_simple = COMPLETED",
         "ordered": false
       },
       {
         "attr": "cpu_eff",
         "role": "contrast-arm",
-        "values": "{<= 0.030006, >= 0.922936}",
+        "values": [
+          "cpu_eff <= 0.030006",
+          "cpu_eff >= 0.922936"
+        ],
         "ordered": true
       }
     ]

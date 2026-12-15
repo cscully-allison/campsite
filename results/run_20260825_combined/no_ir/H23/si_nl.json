@@ -32,7 +32,10 @@
       {
         "attr": "GPU_MEMORY_UTILIZATION_AVG",
         "role": "contrast-arm",
-        "values": "{>= 24, < 24}",
+        "values": [
+          "GPU_MEMORY_UTILIZATION_AVG >= 24",
+          "GPU_MEMORY_UTILIZATION_AVG < 24"
+        ],
         "ordered": true
       }
     ]

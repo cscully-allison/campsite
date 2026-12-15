@@ -185,4 +185,17 @@ The extractors now emit the standardized vocabulary.
 
 ## Open flags from the review workbook
 
-F01–F18 in the Flags sheet are still undecided. CB-11 (condition value form) and CB-12 (test sidedness) are still open. None of these were applied.
+F01–F18 in the Flags sheet are still undecided. None of these were applied. CB-11 and CB-12 were decided in review v4 (see below).
+
+## Review v4: CB-11 / CB-12 (2026-12-15)
+
+- `NL_Extractions_Vocabulary_Review_v4.xlsx` applied (140 rows); `nl_ground_truth.json` and the CSV rebuilt (commit a614327).
+  - CB-11: condition values are grammar predicates: `EACH(attr) [AS $a]`, full-predicate filters (`attr IN {...}`, `attr IN TOP(k, BY agg)`, `NONMISSING(attr) = True`), contrast arms as a list of two predicates.
+  - CB-12: directional test families state `params.alternative`; H14 / H22 `qty.uncertainty.value` "one tailed p-value" → "p-value" with `alternative: greater`.
+  - Legacy forms still compare equal: `values.cb11_condition` converts them in the loader, `to_canonical` and `normalize`.
+- `si_nl.json` was rewritten from the rebuilt ground truth in the same source runs as before (216 of 258 files changed; the rest had no changed field):
+  - `run_20260825_combined` (tracked in git);
+  - `run_20261016_combined` and `run_20261016_124026`, where H29 keeps the hash `24b498e`;
+  - the `run_20261015_*` runs.
+- In the untracked runs, the pre-refresh files are in `results/<run>/_si_nl_pre_cb11.tar.gz`.
+- Derived runs (`*_nlstd_*`, `*_v2_*`) were not regenerated.

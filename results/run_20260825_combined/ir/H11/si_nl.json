@@ -16,7 +16,10 @@
       {
         "attr": "HOST",
         "role": "contrast-arm",
-        "values": "{top_decile_by_observation_count, COMPLEMENT}",
+        "values": [
+          "HOST IN TOP(0.10, BY COUNT(*))",
+          "COMPLEMENT"
+        ],
         "ordered": true
       }
     ]

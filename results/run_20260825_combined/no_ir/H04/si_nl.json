@@ -28,13 +28,16 @@
       {
         "attr": "ALLOCATION_AWARD_CATEGORY",
         "role": "partition-key",
-        "values": "each as $a",
+        "values": "EACH(ALLOCATION_AWARD_CATEGORY) AS $a",
         "ordered": false
       },
       {
         "attr": "ALLOCATION_AWARD_CATEGORY",
         "role": "contrast-arm-outer",
-        "values": "{Discretionary, $a}",
+        "values": [
+          "ALLOCATION_AWARD_CATEGORY = Discretionary",
+          "ALLOCATION_AWARD_CATEGORY = $a"
+        ],
         "ordered": false
       }
     ]

@@ -16,7 +16,10 @@
       {
         "attr": "NODES_REQUESTED",
         "role": "contrast-arm",
-        "values": "{>= 16, = 1}",
+        "values": [
+          "NODES_REQUESTED >= 16",
+          "NODES_REQUESTED = 1"
+        ],
         "ordered": true
       }
     ]

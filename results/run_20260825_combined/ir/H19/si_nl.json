@@ -16,13 +16,16 @@
       {
         "attr": "partition",
         "role": "filter",
-        "values": "contains \"gpu\"",
+        "values": "CONTAINS(partition, \"gpu\") = True",
         "ordered": false
       },
       {
         "attr": "gpus_requested",
         "role": "contrast-arm",
-        "values": "{> 1, = 1}",
+        "values": [
+          "gpus_requested > 1",
+          "gpus_requested = 1"
+        ],
         "ordered": true
       }
     ]

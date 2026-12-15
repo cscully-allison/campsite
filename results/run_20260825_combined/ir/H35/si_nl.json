@@ -32,7 +32,10 @@
       {
         "attr": "GPU_UTILIZATION_AVG",
         "role": "contrast-arm",
-        "values": "{<= 5 OR >= 95, ALL}",
+        "values": [
+          "GPU_UTILIZATION_AVG <= 5 v GPU_UTILIZATION_AVG >= 95",
+          "ALL"
+        ],
         "ordered": true
       }
     ]

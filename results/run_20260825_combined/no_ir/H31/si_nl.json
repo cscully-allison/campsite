@@ -16,13 +16,16 @@
       {
         "attr": "queue_wait",
         "role": "filter",
-        "values": "nonmissing",
-        "ordered": true
+        "values": "NONMISSING(queue_wait) = True",
+        "ordered": false
       },
       {
         "attr": "queue_wait",
         "role": "contrast-arm",
-        "values": "{MAX(queue_wait), QUANTILE(queue_wait, 0.75)}",
+        "values": [
+          "MAX(queue_wait)",
+          "QUANTILE(queue_wait, 0.75)"
+        ],
         "ordered": true
       }
     ]

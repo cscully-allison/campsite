@@ -9,14 +9,17 @@
     "qty.uncertainty.type": "derived",
     "qty.uncertainty.value": "REQUESTED_CORE_HOURS",
     "qty.uncertainty.form": "variance",
-    "qty.uncertainty.propagation": "collapsed",
+    "qty.uncertainty.propagation": "captured",
     "qty.model": [],
     "event.partition": "single",
     "conditions": [
       {
         "attr": "REQUESTED_CORE_HOURS",
         "role": "contrast-arm",
-        "values": "{MAX(REQUESTED_CORE_HOURS), QUANTILE(REQUESTED_CORE_HOURS, 0.75)}",
+        "values": [
+          "MAX(REQUESTED_CORE_HOURS)",
+          "QUANTILE(REQUESTED_CORE_HOURS, 0.75)"
+        ],
         "ordered": true
       }
     ]

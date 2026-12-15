@@ -26,13 +26,13 @@
       {
         "attr": "partition",
         "role": "filter",
-        "values": "{standard, short, shared, gpu-h100}",
+        "values": "partition IN {standard, short, shared, gpu-h100}",
         "ordered": false
       },
       {
         "attr": "partition",
         "role": "partition-key",
-        "values": "each",
+        "values": "EACH(partition)",
         "ordered": false
       }
     ]

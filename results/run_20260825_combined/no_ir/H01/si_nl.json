@@ -16,13 +16,13 @@
       {
         "attr": "QUEUE_NAME",
         "role": "filter",
-        "values": "{tiny, nre-priority, diag, debug, lustre_scaling}",
+        "values": "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}",
         "ordered": false
       },
       {
         "attr": "QUEUE_NAME",
         "role": "partition-key",
-        "values": "each",
+        "values": "EACH(QUEUE_NAME)",
         "ordered": false
       }
     ]
