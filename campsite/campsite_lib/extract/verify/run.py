@@ -10,6 +10,8 @@ Writes ``results/<run>/verification/``:
   coverage.json    outcome counts per (cond, ref_source, field), slot rows by where
                    (chart / code_only), abstain reasons, additions summary, and the phase-7
                    mutation summary if ``verify.mutate`` has been run
+  then the phase-6 report (``verify.report``): verdict_table.csv/.json, nl_ir.jsonl,
+  drift.jsonl, report.json, report.md
 
 Pairs: (artifact, NL) for vis_c1 and vis_c2; (artifact, IR) for vis_c1. The output is
 deterministic (sorted rows, cached polars executions, seeded subsamples). ``--split test``
@@ -125,6 +127,8 @@ def run(run_dir: Path, hyps: list[str] | None = None, reference: str = "both", r
                 ref, verdicts = results[source]
                 _collect(run_dir, hyp, cond, source, ref, facts, verdicts, rows, witnesses, add_rows, log)
     _write(out_dir, rows, witnesses, add_rows)
+    from .report import build as build_report              # phase 6 outputs, derived from the files above
+    build_report(run_dir, session=session, log=log)
     return json.loads((out_dir / "coverage.json").read_text(encoding="utf-8"))
 
 

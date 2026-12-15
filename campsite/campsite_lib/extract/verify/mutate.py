@@ -856,6 +856,9 @@ def run(run_dir: Path, hyps: Optional[list[str]] = None, reference: str = "both"
         cov = json.loads(cov_path.read_text(encoding="utf-8"))
         cov["mutation"] = {k: summary[k] for k in ("suite_version", "verifier_version", "totals", "scope")}
         cov_path.write_text(json.dumps(cov, indent=2, sort_keys=True), encoding="utf-8")
+    if (out_dir / "verdicts.jsonl").exists() and (out_dir / "nl_ir.jsonl").exists():
+        from .report import build as build_report          # phase 6 report picks up the new summary
+        build_report(run_dir, with_nl_ir=False, log=lambda *_: None)
     return summary
 
 
