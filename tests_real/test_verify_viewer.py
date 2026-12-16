@@ -126,6 +126,10 @@ def test_rulings_roundtrip_and_validation(env):
     r = c.post(url, json={"ref_source": "nl", "field": "comparator", "action": "override",
                           "outcome": "contradicted", "reason": "", "note": "title says p<0.01"}).get_json()
     assert r["nl|comparator"]["outcome"] == "contradicted" and r["nl|comparator"]["machine"]["outcome"] == "abstain"
+    r = c.post(url, json={"ref_source": "nl", "field": "qty.root", "action": "override", "outcome": "added",
+                          "note": "the chart adds a CI the reference marks absent"}).get_json()
+    assert r["nl|qty.root"]["outcome"] == "added"
+    c.post(url, json={"ref_source": "nl", "field": "qty.root", "action": "confirm"})
     assert c.post(url, json={"ref_source": "nl", "field": "nope", "action": "confirm"}).status_code == 404
     assert c.post(url, json={"ref_source": "nl", "field": "qty.root", "action": "bless"}).status_code == 400
     # stored next to the artifact; the verifier's record is untouched

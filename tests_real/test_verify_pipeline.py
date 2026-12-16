@@ -78,6 +78,20 @@ def test_vis_comparisons_rows_and_violations():
     assert comps["qty.type"].vis_value == NOT_CHECKED
 
 
+def test_added_is_its_own_violation_kind():
+    from campsite.campsite_lib.extract.verify.run import verdict_row
+    added = lambda f, where: FieldVerdict(f, "added", Witness("search", {"where": where, "elements": []}), detail="interval")
+    verdicts = [added("qty.uncertainty.form", "chart"), added("qty.model", "code_only")]
+    comps = {c.field_id: c for c in vis_comparisons({}, {}, None, {"nl": (None, verdicts), "ir": (None, verdicts)})}
+    c = comps["qty.uncertainty.form"]
+    assert c.nl_vis_pass is False and c.ir_vis_pass is False and c.vis_value == "IR: added (chart) | NL: added (chart)"
+    assert sorted((v.violation_type.value, v.criticality.value) for v in c.violations) == \
+        [("ir_vis_added", "warn"), ("nl_vis_added", "warn")]
+    m = comps["qty.model"]                                   # code only: tracked, not a chart violation
+    assert m.nl_vis_pass is None and not m.violations and m.vis_value.endswith("added (code only)")
+    assert verdict_row(verdicts[1])["where"] == "code_only"
+
+
 def test_not_verified_marker_and_record():
     comps = vis_comparisons({}, None, None, None, "not verified (test split locked)")
     assert {c.vis_value for c in comps} == {"not verified (test split locked)"}

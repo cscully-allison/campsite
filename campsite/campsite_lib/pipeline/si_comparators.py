@@ -14,6 +14,8 @@ class DriftViolationType(str, Enum):
     NL_IR_MISMATCH      = "nl_ir_mismatch"
     IR_VIS_MISMATCH     = "ir_vis_mismatch"
     NL_VIS_MISMATCH     = "nl_vis_mismatch"
+    IR_VIS_ADDED        = "ir_vis_added"      # chart shows what the reference marks absent (verify-v4)
+    NL_VIS_ADDED        = "nl_vis_added"
     MISSING_IN_IR       = "missing_in_ir"
     MISSING_IN_VIS      = "missing_in_vis"
 

@@ -34,7 +34,7 @@ from typing import Any, Optional
 
 from .verifier import VERIFIER_VERSION
 
-REPORT_VERSION = "report-v1"
+REPORT_VERSION = "report-v2"
 FIELDS = ("comparator", "ref.value", "qty.root", "conditions", "qty.model", "qty.uncertainty.type",
           "qty.uncertainty.value", "qty.uncertainty.form", "qty.uncertainty.propagation")
 CODED = ("comparator", "ref.type", "ref.value", "qty.type", "qty.root", "qty.uncertainty.type",
@@ -42,7 +42,7 @@ CODED = ("comparator", "ref.type", "ref.value", "qty.type", "qty.root", "qty.unc
          "event.partition", "conditions")
 REALIZED = {"realized_asserted", "realized_recoverable"}
 OUTCOMES = ("realized_asserted", "realized_recoverable", "computed_not_shown", "asserted_unsupported",
-            "contradicted", "unencoded", "abstain", "not_applicable", "open_slot")
+            "contradicted", "added", "unencoded", "abstain", "not_applicable", "open_slot")
 SLOT_OUTCOMES = ("specialized", "left_open", "abstain")
 PAIRS = (("vis_c1", "nl"), ("vis_c2", "nl"), ("vis_c1", "ir"))
 
@@ -53,6 +53,9 @@ ATTRIBUTION = {
     ("differ", "realized", "contradicted"): "drift_at_nl_ir_carried_by_vis",
     ("match", "contradicted", "contradicted"): "drift_at_ir_vis",
     ("differ", "contradicted", "realized"): "vis_recovered_nl_inspect",
+    # ``added`` (v4): the reference marks the field absent and the chart / script supplies it
+    ("match", "added", "added"): "added_at_ir_vis",
+    ("differ", "realized", "added"): "added_at_nl_ir_carried_by_vis",
 }
 
 
@@ -143,7 +146,9 @@ def bounds(rows: list[dict]) -> dict:
     (every non-abstain verdict) are the denominator. ``realized`` is a lower bound on
     preservation and ``contradicted`` a lower bound on distortion; abstentions are reported
     beside them, never in the denominator. Fields the reference marks NA (``not_applicable``)
-    and field rows that defer to a slot row (``open_slot``) are counted apart from abstentions."""
+    and field rows that defer to a slot row (``open_slot``) are counted apart from abstentions.
+    ``added`` (information the reference marks absent) is decided drift of its own class, split
+    by where it is (``chart`` / ``code_only``); its bound counts the chart additions only."""
     acc: dict = defaultdict(Counter)
     for r in rows:
         if _is_slot(r):
@@ -151,6 +156,8 @@ def bounds(rows: list[dict]) -> dict:
         for k in (f"{r['cond']}/{r['ref_source']}/{r['field']}", f"{r['cond']}/{r['ref_source']}/*"):
             acc[k]["cells"] += 1
             acc[k][_kind(r)] += 1
+            if r["outcome"] == "added":
+                acc[k][f"added:{r.get('where') or 'unknown'}"] += 1
     out = {}
     for k, c in sorted(acc.items()):
         decided = c["cells"] - c["abstain"] - c["not_applicable"] - c["open_slot"]
@@ -158,10 +165,12 @@ def bounds(rows: list[dict]) -> dict:
         out[k] = {"cells": c["cells"], "not_applicable": c["not_applicable"], "open_slot": c["open_slot"],
                   "abstain": c["abstain"], "decided": decided,
                   "realized": realized, "contradicted": c["contradicted"],
+                  "added": c["added"], "added_chart": c["added:chart"], "added_code_only": c["added:code_only"],
                   "computed_not_shown": c["computed_not_shown"], "asserted_unsupported": c["asserted_unsupported"],
                   "unencoded": c["unencoded"],
                   "realized_lower_bound": _share(realized, decided),
-                  "contradicted_lower_bound": _share(c["contradicted"], decided)}
+                  "contradicted_lower_bound": _share(c["contradicted"], decided),
+                  "added_lower_bound": _share(c["added:chart"], decided)}
     return out
 
 
@@ -375,20 +384,22 @@ def render_md(rep: dict) -> str:
     s = [f"# Verification report: {rep['run']}\n\n",
          f"{rep['verifier_version']}, {rep['report_version']}. Hypotheses: {', '.join(rep['hypotheses'])}.\n\n",
          "## Rates as bounds (decided cells as denominator)\n\n",
-         "Realized is a lower bound on preservation, contradicted a lower bound on distortion. "
+         "Realized is a lower bound on preservation, contradicted a lower bound on distortion, "
+         "added (in chart) a lower bound on information the reference marks absent. "
          "Abstentions are listed beside the rates, never divided in; n/a (the reference marks the field NA) "
          "and open slot (the verdict is on the slot row) are not abstentions.\n\n"]
     b = rep["bounds"]
     s.append(_md_table(["cond / reference / field", "cells", "n/a", "open slot", "abstain", "decided", "realized",
-                        "contradicted", "computed_not_shown", "asserted_unsupported", "unencoded", "realized ≥",
-                        "contradicted ≥"],
+                        "contradicted", "added (chart)", "added (code only)", "computed_not_shown",
+                        "asserted_unsupported", "unencoded", "realized ≥", "contradicted ≥", "added ≥"],
                        [[k, v["cells"], v["not_applicable"], v["open_slot"], v["abstain"], v["decided"], v["realized"],
-                         v["contradicted"],
+                         v["contradicted"], v["added_chart"], v["added_code_only"],
                          v["computed_not_shown"], v["asserted_unsupported"], v["unencoded"],
-                         v["realized_lower_bound"], v["contradicted_lower_bound"]] for k, v in b.items()]))
+                         v["realized_lower_bound"], v["contradicted_lower_bound"], v["added_lower_bound"]]
+                        for k, v in b.items()]))
     s.append("\n## Outcome profiles, c1 vs c2 (NL reference)\n\n")
     s.append(_md_table(["field"] + [f"{c} {o}" for c in ("c1", "c2")
-                                    for o in ("realized", "contradicted", "other", "abstain", "n/a or slot")],
+                                    for o in ("realized", "contradicted", "added", "other", "abstain", "n/a or slot")],
                        [[f] + [x for c in ("vis_c1", "vis_c2") for x in _profile_cells(p[c])]
                         for f, p in rep["profiles"].items()]))
     s.append("\n## Drift attribution (c1)\n\n")
@@ -433,9 +444,9 @@ def _profile_cells(p: dict) -> list:
     c, n = p["counts"], p["cells"]
     realized = sum(c.get(o, 0) for o in REALIZED)
     na = c.get("not_applicable", 0) + c.get("open_slot", 0)
-    other = n - realized - c.get("contradicted", 0) - c.get("abstain", 0) - na
-    return [f"{realized}/{n}", f"{c.get('contradicted', 0)}/{n}", f"{other}/{n}", f"{c.get('abstain', 0)}/{n}",
-            f"{na}/{n}"]
+    other = n - realized - c.get("contradicted", 0) - c.get("added", 0) - c.get("abstain", 0) - na
+    return [f"{realized}/{n}", f"{c.get('contradicted', 0)}/{n}", f"{c.get('added', 0)}/{n}", f"{other}/{n}",
+            f"{c.get('abstain', 0)}/{n}", f"{na}/{n}"]
 
 
 def main(argv=None) -> None:

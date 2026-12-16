@@ -313,6 +313,8 @@ def op_open_slot(ref, base, env):
                       ("qty.uncertainty.type", UNDERSPECIFIED.text), ("qty.uncertainty.form", UNDERSPECIFIED.text)):
         if not realized(base.get(f)):
             continue
+        if str(fields.get(f)).strip().lower() in ("none", "na", "null", "[]"):
+            continue                    # a confirmed absence (v4): nothing in the chart to specialize to
         if f == "comparator" and fields.get(f) not in ("<", ">", "<=", ">="):
             continue
         new = copy.deepcopy(fields)

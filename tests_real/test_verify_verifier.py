@@ -226,8 +226,15 @@ class TestOtherFields:
     def test_model_empty_reference(self):
         spec = self._spec()
         assert _verify(spec, _ref(), _facts(spec))["qty.model"].outcome == "realized_asserted"
-        v = _verify(spec, _ref(), _facts(spec, calls=[KRUSKAL]))["qty.model"]
-        assert v.outcome == "abstain" and v.reason == "calls_added"           # an addition, not drift
+        # a test the reference does not name is added information (v4), not drift
+        v = _verify(spec, _ref(), _facts(spec, calls=[KRUSKAL], computed=[[1234.5]]))["qty.model"]
+        assert v.outcome == "added" and v.witness.data["where"] == "code_only"
+        assert v.witness.data["elements"] == ["call:kruskal@L7"] and v.detail == "kruskal"
+        plotted = [{"lineage": {"lineage": {"kind": "test", "name": "kruskal"}}}]   # its output is plotted
+        v = _verify(spec, _ref(), _facts(spec, calls=[KRUSKAL], computed=[[1234.5]], plotted=plotted))["qty.model"]
+        assert v.outcome == "added" and v.witness.data["where"] == "chart"
+        v = _verify(spec, _ref(), _facts(spec, calls=[KRUSKAL]))["qty.model"]  # no computed pool
+        assert v.outcome == "abstain" and v.reason == "shown_undetermined"
 
     def test_model_same_structure_other_family_contradicts(self):
         from campsite.campsite_lib.extract.verify.families import structure
@@ -274,7 +281,7 @@ class TestOtherFields:
         v = _verify(ruled, _ref(), _facts(ruled, literals=[10.0]))
         assert v["ref.value"].outcome == "realized_asserted"           # exempt from the lineage gate
 
-    def test_uncertainty_none_with_ci_is_addition_not_contradiction(self):
+    def test_uncertainty_none_with_ci_is_added_not_contradicted(self):
         from campsite.campsite_lib.extract.verify.additions import additions
         df, _, _ = _frame()
         rows = [{**r, "lo": r["value"] - 1, "hi": r["value"] + 1} for r in _summary(df)]
@@ -282,10 +289,31 @@ class TestOtherFields:
             "summary", "lo", "rule", {"y2": {"field": "hi"}})])
         facts = _facts(spec, {"summary": {"value": COMPUTED, "lo": COMPUTED, "hi": COMPUTED}})
         v = _verify(spec, _ref(), facts)
-        assert v["qty.uncertainty.type"].outcome == "abstain"
-        assert v["qty.uncertainty.type"].reason == "reference_none"
+        for f in ("qty.uncertainty.type", "qty.uncertainty.value", "qty.uncertainty.form"):
+            assert v[f].outcome == "added" and v[f].witness.data["where"] == "chart", f
+            assert "unit:$.layer[1]" in v[f].witness.data["elements"]
+        assert v["qty.uncertainty.form"].witness.data["what"] == ["interval"]
+        assert v["qty.uncertainty.propagation"].reason == "no_check_implemented"   # one CI, not four rows
+        # the added verdict accounts for the interval: it is no longer in the additions inventory
         acc = additions(facts[0], list(v.values()))
-        assert any(a["class"] == "added_uncertainty" and a["element"] == "unit:$.layer[1]" for a in acc["added"])
+        assert not any(a["element"] == "unit:$.layer[1]" for a in acc["added"])
+
+    def test_uncertainty_absent_block(self):
+        spec = self._spec()
+        unc = ("qty.uncertainty.type", "qty.uncertainty.value", "qty.uncertainty.form", "qty.uncertainty.propagation")
+        v = _verify(spec, _ref(), _facts(spec))                                   # nothing anywhere: confirmed
+        assert all(v[f].outcome == "realized_asserted" for f in unc)
+        assert v["qty.uncertainty.type"].witness.data["elements"] == []
+        v = _verify(spec, _ref(), _facts(spec, calls=[KRUSKAL], computed=[[1234.5]]))    # test run, not shown
+        assert v["qty.uncertainty.type"].outcome == "added"
+        assert v["qty.uncertainty.type"].witness.data == {**v["qty.uncertainty.type"].witness.data,
+                                                          "where": "code_only", "what": ["modeled"]}
+        assert v["qty.uncertainty.form"].witness.data["what"] == ["p-value"]
+        # NA subfields under a modeled type are not an absent block
+        v = _verify(spec, _ref(**{"qty.uncertainty.type": "modeled", "qty.uncertainty.form": "p-value"}),
+                    _facts(spec, calls=[KRUSKAL]))
+        assert v["qty.uncertainty.value"].reason == "reference_not_applicable"
+        assert v["qty.uncertainty.type"].outcome == "computed_not_shown"
 
     def test_uncertainty_unencoded_and_computed_not_shown(self):
         spec = self._spec()

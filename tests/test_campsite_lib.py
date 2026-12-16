@@ -2320,6 +2320,6 @@ class TestVerifyReference:
 
     def test_outcome_precedence(self):
         from campsite.campsite_lib.extract.verify.witness import OUTCOMES, PRECEDENCE
-        assert PRECEDENCE == ("contradicted", "asserted_unsupported", "realized_asserted",
+        assert PRECEDENCE == ("contradicted", "asserted_unsupported", "added", "realized_asserted",
                               "realized_recoverable", "computed_not_shown", "unencoded")
         assert set(PRECEDENCE) < set(OUTCOMES)

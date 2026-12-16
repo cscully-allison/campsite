@@ -28,7 +28,7 @@ from flask import Blueprint, jsonify, request, send_file
 
 # verdict vocabulary (extract/verify/witness.py)
 OUTCOMES = ("realized_asserted", "realized_recoverable", "computed_not_shown",
-            "asserted_unsupported", "contradicted", "unencoded", "abstain")
+            "asserted_unsupported", "contradicted", "added", "unencoded", "abstain")
 SLOT_OUTCOMES = ("specialized", "left_open", "abstain")
 ACTIONS = ("confirm", "override", "clear")
 COND_DIR = {1: "ir", 2: "no_ir"}

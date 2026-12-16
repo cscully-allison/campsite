@@ -109,3 +109,28 @@ def test_build_writes_outputs(tmp_path):
     header = (out / "verdict_table.csv").read_text().splitlines()[0].split(",")
     assert header[:4] == ["hyp", "cond", "ref_source", "comparator"] and header[-1] == "slots"
     assert "## Drift attribution (c1)" in (out / "report.md").read_text()
+
+
+def test_added_is_its_own_drift_class():
+    from campsite.campsite_lib.extract.verify.report import bounds, drift, profiles, render_md
+    rows = [_row("H5", "vis_c1", "nl", "qty.uncertainty.form", "added", where="chart", witness="a1"),
+            _row("H5", "vis_c1", "ir", "qty.uncertainty.form", "added", where="chart", witness="a1"),
+            _row("H5", "vis_c1", "nl", "qty.model", "added", where="code_only", witness="a2"),
+            _row("H5", "vis_c1", "ir", "qty.model", "realized_asserted", witness="a3"),
+            _row("H5", "vis_c1", "nl", "qty.root", "realized_asserted", witness="a4"),
+            _row("H5", "vis_c1", "nl", "qty.uncertainty.value", "abstain", reason="reference_not_applicable")]
+    b = bounds(rows)["vis_c1/nl/*"]
+    assert (b["decided"], b["added"], b["added_chart"], b["added_code_only"]) == (3, 2, 1, 1)
+    assert b["added_lower_bound"] == round(1 / 3, 3) and b["contradicted"] == 0     # chart additions only
+    assert b["not_applicable"] == 1
+    assert profiles(rows)["qty.model"]["vis_c1"]["counts"] == {"added": 1}
+    nlir = [{"hyp": "H5", "field": "qty.uncertainty.form", "nl_ir": "match"},
+            {"hyp": "H5", "field": "qty.model", "nl_ir": "differ"}]
+    d = {r["field"]: r["attribution"] for r in drift(rows, nlir)}
+    assert d == {"qty.uncertainty.form": "added_at_ir_vis", "qty.model": "added_at_nl_ir_carried_by_vis",
+                 "qty.root": "other:none/none/realized", "qty.uncertainty.value": "other:none/none/not_applicable"}
+    md = render_md({"run": "r", "verifier_version": "v", "report_version": "r", "hypotheses": ["H5"],
+                    "bounds": bounds(rows), "profiles": profiles(rows), "drift": {}, "commitments": {},
+                    "specialization_stages": {}, "additions": {}, "coverage": {},
+                    "nl_ir": {"by_field": {}, "root_extensional": {}, "thorn_diff": {}}})
+    assert "added (chart)" in md and "added ≥" in md

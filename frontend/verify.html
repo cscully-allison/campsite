@@ -19,6 +19,7 @@
   /* status palette (fixed): good / warning / serious / critical, plus info and neutral */
   --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d;
   --info: #257de0; --neutral: #9a9aa6;
+  --added: #6a4ce2;   /* added information: its own drift class, kept apart from the status hues */
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px;
@@ -124,6 +125,8 @@ td.vcell .ruling { display: block; margin-top: 3px; font-size: 11px; }
 .chip.critical { border-color: var(--critical); background: #fde9e9; } .chip.critical i { color: var(--critical); }
 .chip.info { border-color: var(--info); background: #eaf2fd; } .chip.info i { color: var(--info); }
 .chip.neutral { border-color: var(--neutral); } .chip.neutral i { color: #6c6f85; }
+.chip.added { border-color: var(--added); background: #efebfc; } .chip.added i { color: var(--added); }
+.chip.added2 { border-color: var(--added); background: #f7f5fe; border-left-style: dashed; } .chip.added2 i { color: var(--added); }
 
 /* evidence */
 #evidence { position: sticky; top: 10px; max-height: calc(100vh - 80px); display: flex; flex-direction: column; }
@@ -194,6 +197,7 @@ table.mini td.num { text-align: right; }
       <select id="filter">
         <option value="all">All hypotheses</option>
         <option value="contradicted">With a contradiction</option>
+        <option value="added">With added information</option>
         <option value="ruled">With rulings</option>
         <option value="unruled">No rulings yet</option>
         <option value="stale">With stale rulings</option>
@@ -251,14 +255,15 @@ const OUTCOME = {
   unencoded:            { cls: 'warning',  icon: '∅', desc: 'The chart does not encode this field.' },
   asserted_unsupported: { cls: 'serious',  icon: '!', desc: 'The chart shows the value, but as a literal rather than a computed result.' },
   contradicted:         { cls: 'critical', icon: '✕', desc: 'The chart contradicts the reference.' },
+  added:                { cls: 'added',    icon: '+', desc: 'The reference marks this field absent (no uncertainty, no model), but the chart (where = chart) or only the script (where = code_only) supplies it. Drift of its own kind.' },
   abstain:              { cls: 'neutral',  icon: '–', desc: 'The verifier could not decide; the reason says why.' },
   specialized:          { cls: 'info',     icon: '◆', desc: 'An open slot in the reference was filled (where = chart or code_only).' },
   left_open:            { cls: 'neutral',  icon: '○', desc: 'An open slot in the reference was left open.' },
 }
 const OUTCOME_ORDER = ['realized_asserted', 'realized_recoverable', 'specialized', 'computed_not_shown', 'unencoded',
-  'asserted_unsupported', 'contradicted', 'left_open', 'abstain']
+  'asserted_unsupported', 'contradicted', 'added', 'left_open', 'abstain']
 const BAR_COLOR = { good: '#0aac23', good2: '#7fd38c', warning: '#fbb315', serious: '#f18a59', critical: '#dc3c3d',
-  info: '#257de0', neutral: '#c4c4cf' }
+  info: '#257de0', neutral: '#c4c4cf', added: '#6a4ce2', added2: '#b3a6f0' }
 const FIELD_ORDER = ['comparator', 'ref.value', 'qty.root', 'qty.model', 'qty.uncertainty.type',
   'qty.uncertainty.value', 'qty.uncertainty.form', 'qty.uncertainty.propagation', 'conditions']
 
@@ -276,9 +281,11 @@ async function getJSON(url, opts) {
   if (!r.ok) { const e = new Error(j.error || r.statusText); e.status = r.status; throw e }
   return j
 }
-function chip(outcome) {
+function chip(outcome, where) {
   const o = OUTCOME[outcome] || { cls: 'neutral', icon: '?' }
-  return `<span class="chip ${o.cls}" title="${esc(o.desc || '')}"><i>${o.icon}</i>${esc(String(outcome).replace(/_/g, ' '))}</span>`
+  const codeOnly = outcome === 'added' && where === 'code_only'
+  const label = String(outcome).replace(/_/g, ' ') + (outcome === 'added' && where ? ` · ${where.replace(/_/g, ' ')}` : '')
+  return `<span class="chip ${codeOnly ? 'added2' : o.cls}" title="${esc(o.desc || '')}"><i>${o.icon}</i>${esc(label)}</span>`
 }
 // compact, readable forms for the structured fields; the full JSON is in the tooltip
 function fmtModel(m) {
@@ -365,6 +372,7 @@ function visibleIndex() {
   return S.index.filter(h => {
     const cs = Object.values(h.conds)
     if (f === 'contradicted') return cs.some(c => c.counts.contradicted)
+    if (f === 'added') return cs.some(c => c.counts.added)
     if (f === 'ruled') return cs.some(c => c.rulings)
     if (f === 'unruled') return !cs.some(c => c.rulings)
     if (f === 'stale') return cs.some(c => c.stale)
@@ -580,7 +588,7 @@ function renderTable() {
       if (!row) { html += '<td class="na">—</td>'; continue }
       const ru = S.data.rulings[`${s}|${f}`]
       html += `<td class="vcell${S.sel?.src === s && S.sel?.field === f ? ' sel' : ''}" data-src="${s}" data-field="${esc(f)}">
-        ${chip(row.outcome)}${row.reason ? `<span class="reason">${esc(row.reason)}</span>` : ''}${row.where ? `<span class="reason">where: ${esc(row.where)}</span>` : ''}${rulingLine(ru)}</td>`
+        ${chip(row.outcome, row.where)}${row.reason ? `<span class="reason">${esc(row.reason)}</span>` : ''}${row.where && row.outcome !== 'added' ? `<span class="reason">where: ${esc(row.where)}</span>` : ''}${row.outcome === 'added' && row.detail ? `<span class="reason">${esc(row.detail)}</span>` : ''}${rulingLine(ru)}</td>`
     }
     html += '</tr>'
   }
@@ -731,7 +739,7 @@ function renderEvidence() {
   const lines = witnessLines(w, row)
   highlightLines(lines)
   const o = OUTCOME[row.outcome] || {}
-  let h = `<div class="ev-head"><span class="f">${esc(field)}</span><span class="badge">vs ${src.toUpperCase()}</span>${chip(row.outcome)}</div>`
+  let h = `<div class="ev-head"><span class="f">${esc(field)}</span><span class="badge">vs ${src.toUpperCase()}</span>${chip(row.outcome, row.where)}</div>`
   h += `<p class="desc">${esc(o.desc || '')}</p>`
   h += '<div class="ev-sec" style="margin-top:8px"><dl class="kv">'
   if (row.reason) h += `<dt>reason</dt><dd>${esc(row.reason)}</dd>`

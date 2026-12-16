@@ -56,7 +56,7 @@ from .facts import SCALES
 from .reference import EMPTY, NA, THORN, UNDERSPECIFIED, Cond, Cross, Model, Reference, is_marker, is_open
 from .witness import PRECEDENCE, FieldVerdict, Witness, abstain
 
-VERIFIER_VERSION = "verify-v3"
+VERIFIER_VERSION = "verify-v4"
 FINER = "reference + chart groups"
 REL_TOL = 1e-6
 ALPHA = 0.05
@@ -829,8 +829,20 @@ def check_model(ctx: Context) -> FieldVerdict:
             return FieldVerdict(f, "realized_asserted", Witness("search", {
                 "explanation": "complete trace, no model or test calls",
                 "calls": [c["name"] for c in ctx.facts.get("calls") or []]}))
-        # a test / model the reference does not name is an addition (phase 4b), not drift
-        return abstain(f, "calls_added", ", ".join(sorted({c["name"] for c in fam_calls})))
+        # a test / model the reference does not name: added information (v4), on the chart
+        # when some call's output reaches it, else code only
+        shown = [_call_shown(ctx, c) for c in fam_calls]
+        if not any(shown) and None in shown:
+            return abstain(f, "shown_undetermined", "sampled trace: cannot tell whether the added call's output is shown")
+        where = "chart" if any(shown) else "code_only"
+        return FieldVerdict(f, "added", Witness("call", {
+            "explanation": "the reference names no test or model; the script runs "
+                           + ", ".join(sorted({c["name"] for c in fam_calls})),
+            "where": where,
+            "models": [{"call": c["name"], "module": c.get("module"), "family": c.get("family"),
+                        "line": c.get("line"), "shown": s} for c, s in zip(fam_calls, shown)],
+            "elements": sorted({call_id(c) for c in fam_calls})}),
+            detail=", ".join(sorted({c["name"] for c in fam_calls})))
     if is_open(ref):
         return abstain(f, "open_slot")
     if not isinstance(ref, list):
@@ -960,6 +972,8 @@ def check_uncertainty(ctx: Context) -> list[FieldVerdict]:
         elif isinstance(ref, str) and re.search(r"tail|sided", ref, re.I):
             # legacy coding: CB-12 moved sidedness to qty.model params.alternative (checked in check_model)
             out.append(abstain(f, "pending_codebook:CB-12", f"sidedness ({ref})"))
+        elif _uncertainty_absent(ctx.ref, ref):
+            out.append(_absent_uncertainty_field(ctx, f, ev))
         elif ref is NA or ref is None:
             out.append(abstain(f, "reference_not_applicable"))
         elif is_open(ref):
@@ -970,6 +984,50 @@ def check_uncertainty(ctx: Context) -> list[FieldVerdict]:
         else:
             out.append(_uncertainty_field(ctx, f, _uncertainty_values(ref), ev))
     return out
+
+
+def _uncertainty_absent(reference: Reference, ref: Any) -> bool:
+    """The reference has no uncertainty block: the type is ``none`` (or NA) and this subfield
+    is NA / ``none`` too. A NA subfield under a modeled / derived type is not this case."""
+    t = reference.get("qty.uncertainty.type")
+    if not (t is NA or t is None or (isinstance(t, str) and _uncertainty_values(t) and
+                                     _uncertainty_values(t) <= {"none"})):
+        return False
+    return ref is NA or ref is None or (isinstance(ref, str) and bool(_uncertainty_values(ref))
+                                        and _uncertainty_values(ref) <= {"none"})
+
+
+def _absent_uncertainty_field(ctx: Context, f: str, ev: dict) -> FieldVerdict:
+    """No uncertainty in the reference (v4): uncertainty in the chart is ``added`` (where=chart),
+    uncertainty only in the trace is ``added`` (where=code_only), neither confirms the absence."""
+    sh, co = ev["shown"], ev["computed"]
+    if ctx.legacy.get("render_failed"):
+        return abstain(f, "render_failed")
+    shown_any = bool(ev["forms_shown"])
+    computed_any = bool(co["interval_calls"] or co["test_calls"] or co["model_calls"] or co["resampling"])
+    calls = [c for c in ctx.facts.get("calls") or [] if c.get("interval") or
+             (c.get("family") and (family_info(c["family"]) or {}).get("kind") in ("test", "model"))]
+    base = {**sh, **co, "lineage": ev["lineage"]}
+    if not shown_any and not computed_any:
+        return FieldVerdict(f, "realized_asserted", Witness("search", {
+            **base, "explanation": "the reference has no uncertainty; neither the chart nor the trace shows any",
+            "elements": []}))
+    if f == "qty.uncertainty.propagation":
+        return abstain(f, "no_check_implemented", "uncertainty added; propagation is not checked")
+    where = "chart" if shown_any else "code_only"
+    forms = ev["forms_shown"] if shown_any else ev["forms_computed"]
+    if f == "qty.uncertainty.type":
+        what = sorted({"modeled"} if co["model_calls"] or co["test_calls"] else set()) + \
+            sorted({"derived"} if co["resampling"] or co["interval_calls"] else set()) or ["undetermined"]
+    else:
+        what = forms
+    elements = (ev["elements"] if shown_any else []) + [call_id(c) for c in calls]
+    return FieldVerdict(f, "added", Witness("search", {
+        **base, "explanation": "the reference has no uncertainty; the " + ("chart shows" if shown_any else
+                                                                         "script computes (not shown)")
+        + " " + ", ".join(forms or ["uncertainty"]),
+        "where": where, "what": what, "forms_shown": ev["forms_shown"], "forms_computed": ev["forms_computed"],
+        "elements": sorted(set(elements))}), detail=", ".join(what))
 
 
 def _uncertainty_field(ctx: Context, f: str, values: set, ev: dict) -> FieldVerdict:

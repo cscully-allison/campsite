@@ -16,7 +16,10 @@ Elements (from the stored chart, D1, plus the trace's calls):
 Links propagate between a text mark and its unit, and from a field to the units that
 encode it. The accounting is *complete* only when ``qty.root`` was decided (a non-abstain
 verdict): when it abstained, the root's own elements are unlinked for lack of a witness,
-not because they are additions. Incomplete pairs are stored but left out of the summary. Each addition gets one class from a closed list; anything else is
+not because they are additions. Incomplete pairs are stored but left out of the summary.
+Elements an ``added`` field verdict lists (verify-v4: uncertainty or a test the reference marks
+absent) are linked like any other witness's, so that information is tracked as a field verdict
+and this inventory keeps what no field accounts for. Each addition gets one class from a closed list; anything else is
 ``added_other`` (listed for review, the list is not extended in code).
 """
 

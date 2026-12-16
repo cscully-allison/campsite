@@ -10,9 +10,10 @@ those paths emit:
     section);
   - ``vis_comparisons``: the comparison rows the review UI / ``campsite.db`` read. NL→IR
     stays the structural comparison; the VIS column shows the verdict (``vis_value``), the
-    VIS pass flags are True for ``realized_*``, False for ``contradicted``, None otherwise,
-    and only ``contradicted`` verdicts become violations (``nl_vis_mismatch`` /
-    ``ir_vis_mismatch``, ERROR);
+    VIS pass flags are True for ``realized_*``, False for ``contradicted`` and for ``added``
+    in the chart, None otherwise. ``contradicted`` verdicts become violations
+    (``nl_vis_mismatch`` / ``ir_vis_mismatch``, ERROR); ``added`` in the chart becomes its own
+    kind (``nl_vis_added`` / ``ir_vis_added``, WARN), code-only additions none;
   - ``verify_in_memory``: facts from code + DataFrame and verdicts, no run directory.
 """
 
@@ -38,6 +39,8 @@ def display(v: FieldVerdict) -> str:
     if v.outcome == "specialized" and v.witness is not None:
         d = v.witness.data
         return f"specialized: {d.get('value')} ({d.get('where')})"
+    if v.outcome == "added" and v.witness is not None:
+        return f"added ({str(v.witness.data.get('where') or '').replace('_', ' ')})"
     return v.outcome
 
 
@@ -62,7 +65,13 @@ def _passed(v: Optional[FieldVerdict]) -> Optional[bool]:
         return True
     if v.outcome == "contradicted":
         return False
+    if v.outcome == "added" and v.witness is not None and v.witness.data.get("where") == "chart":
+        return False
     return None
+
+
+def _added_in_chart(v: Optional[FieldVerdict]) -> bool:
+    return v is not None and v.outcome == "added" and v.witness is not None and v.witness.data.get("where") == "chart"
 
 
 def source_locations(verdicts: list[FieldVerdict]) -> dict[str, list[int]]:
@@ -136,6 +145,12 @@ def vis_comparisons(nl_fields: dict, ir_fields: Optional[dict], nl_ir: Optional[
                 c.violations.append(DriftViolation(f, kind, DriftCriticality.ERROR, expected, "contradicted",
                                                    f"VIS contradicts the {label} reference on {f} "
                                                    f"(witness {v.witness.id})"))
+        for v, kind, label, expected in ((nl_v, DriftViolationType.NL_VIS_ADDED, "NL", c.nl_value),
+                                         (ir_v, DriftViolationType.IR_VIS_ADDED, "IR", c.ir_value)):
+            if _added_in_chart(v):
+                c.violations.append(DriftViolation(f, kind, DriftCriticality.WARN, expected, "added",
+                                                   f"VIS shows {f} that the {label} reference marks absent "
+                                                   f"({v.detail or 'added'}; witness {v.witness.id})"))
         out.append(c)
     return out
 

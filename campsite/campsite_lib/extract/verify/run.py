@@ -104,7 +104,7 @@ class Session:
 
 def verdict_row(v) -> dict:
     row = v.row()
-    if v.field_id.startswith("slot:") and v.witness is not None:
+    if (v.field_id.startswith("slot:") or v.outcome == "added") and v.witness is not None:
         row["where"] = v.witness.data.get("where")
     return row
 
