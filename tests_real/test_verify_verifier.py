@@ -309,11 +309,31 @@ class TestOtherFields:
         assert v["qty.uncertainty.type"].witness.data == {**v["qty.uncertainty.type"].witness.data,
                                                           "where": "code_only", "what": ["modeled"]}
         assert v["qty.uncertainty.form"].witness.data["what"] == ["p-value"]
-        # NA subfields under a modeled type are not an absent block
+        # v5: a NA subfield means "not mentioned" and is read as none, whatever the type
         v = _verify(spec, _ref(**{"qty.uncertainty.type": "modeled", "qty.uncertainty.form": "p-value"}),
                     _facts(spec, calls=[KRUSKAL]))
-        assert v["qty.uncertainty.value"].reason == "reference_not_applicable"
+        assert v["qty.uncertainty.value"].outcome == "added"
+        assert v["qty.uncertainty.value"].witness.data["where"] == "code_only"
         assert v["qty.uncertainty.type"].outcome == "computed_not_shown"
+        v = _verify(spec, _ref(**{"qty.uncertainty.type": "modeled"}), _facts(spec))   # nothing anywhere
+        assert v["qty.uncertainty.form"].outcome == "realized_asserted"
+        assert v["qty.uncertainty.type"].outcome == "unencoded"
+        assert not any(x.reason == "reference_not_applicable" for k, x in v.items() if "uncertainty" in k)
+
+    def test_uncertainty_na_under_open_type_is_added(self):              # H01 c1 vs the NL reference
+        df, _, _ = _frame()
+        rows = [{**r, "lo": r["value"] - 1, "hi": r["value"] + 1} for r in _summary(df)]
+        spec = _spec({"summary": rows}, layers=[_layer("summary"), _layer(
+            "summary", "lo", "rule", {"y2": {"field": "hi"}})], title="median with 95% bootstrap CI")
+        facts = _facts(spec, {"summary": {"value": COMPUTED, "lo": COMPUTED, "hi": COMPUTED}})
+        v = _verify(spec, _ref(**{"qty.uncertainty.type": "underspecified"}), facts)
+        for f in ("qty.uncertainty.value", "qty.uncertainty.form"):
+            assert v[f].outcome == "added" and v[f].witness.data["where"] == "chart", f
+            assert "does not mention uncertainty" in v[f].witness.data["explanation"]
+        assert v["qty.uncertainty.propagation"].reason == "no_check_implemented"
+        assert v["qty.uncertainty.type"].outcome == "abstain" and v["qty.uncertainty.type"].reason == "open_slot"
+        slot = next(x for k, x in v.items() if k.startswith("slot:qty.uncertainty.type"))
+        assert slot.outcome == "specialized" and slot.witness.data["where"] == "chart"
 
     def test_uncertainty_unencoded_and_computed_not_shown(self):
         spec = self._spec()

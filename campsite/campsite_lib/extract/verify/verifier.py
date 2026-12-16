@@ -56,7 +56,7 @@ from .facts import SCALES
 from .reference import EMPTY, NA, THORN, UNDERSPECIFIED, Cond, Cross, Model, Reference, is_marker, is_open
 from .witness import PRECEDENCE, FieldVerdict, Witness, abstain
 
-VERIFIER_VERSION = "verify-v4"
+VERIFIER_VERSION = "verify-v5"
 FINER = "reference + chart groups"
 REL_TOL = 1e-6
 ALPHA = 0.05
@@ -972,7 +972,7 @@ def check_uncertainty(ctx: Context) -> list[FieldVerdict]:
         elif isinstance(ref, str) and re.search(r"tail|sided", ref, re.I):
             # legacy coding: CB-12 moved sidedness to qty.model params.alternative (checked in check_model)
             out.append(abstain(f, "pending_codebook:CB-12", f"sidedness ({ref})"))
-        elif _uncertainty_absent(ctx.ref, ref):
+        elif _absent_uncertainty(ref):
             out.append(_absent_uncertainty_field(ctx, f, ev))
         elif ref is NA or ref is None:
             out.append(abstain(f, "reference_not_applicable"))
@@ -986,19 +986,16 @@ def check_uncertainty(ctx: Context) -> list[FieldVerdict]:
     return out
 
 
-def _uncertainty_absent(reference: Reference, ref: Any) -> bool:
-    """The reference has no uncertainty block: the type is ``none`` (or NA) and this subfield
-    is NA / ``none`` too. A NA subfield under a modeled / derived type is not this case."""
-    t = reference.get("qty.uncertainty.type")
-    if not (t is NA or t is None or (isinstance(t, str) and _uncertainty_values(t) and
-                                     _uncertainty_values(t) <= {"none"})):
-        return False
+def _absent_uncertainty(ref: Any) -> bool:
+    """This uncertainty subfield is absent from the reference: NA / null (the hypothesis does
+    not mention it, read as ``none``, v5) or ``none``, whatever the other subfields say."""
     return ref is NA or ref is None or (isinstance(ref, str) and bool(_uncertainty_values(ref))
                                         and _uncertainty_values(ref) <= {"none"})
 
 
 def _absent_uncertainty_field(ctx: Context, f: str, ev: dict) -> FieldVerdict:
-    """No uncertainty in the reference (v4): uncertainty in the chart is ``added`` (where=chart),
+    """This subfield absent from the reference (v4; NA read as ``none``, v5): uncertainty in the
+    chart is ``added`` (where=chart),
     uncertainty only in the trace is ``added`` (where=code_only), neither confirms the absence."""
     sh, co = ev["shown"], ev["computed"]
     if ctx.legacy.get("render_failed"):
@@ -1008,9 +1005,11 @@ def _absent_uncertainty_field(ctx: Context, f: str, ev: dict) -> FieldVerdict:
     calls = [c for c in ctx.facts.get("calls") or [] if c.get("interval") or
              (c.get("family") and (family_info(c["family"]) or {}).get("kind") in ("test", "model"))]
     base = {**sh, **co, "lineage": ev["lineage"]}
+    sub = f.rsplit(".", 1)[-1]
     if not shown_any and not computed_any:
         return FieldVerdict(f, "realized_asserted", Witness("search", {
-            **base, "explanation": "the reference has no uncertainty; neither the chart nor the trace shows any",
+            **base, "explanation": f"the reference does not mention uncertainty {sub}; neither the chart nor "
+                                   "the trace shows any uncertainty",
             "elements": []}))
     if f == "qty.uncertainty.propagation":
         return abstain(f, "no_check_implemented", "uncertainty added; propagation is not checked")
@@ -1023,7 +1022,7 @@ def _absent_uncertainty_field(ctx: Context, f: str, ev: dict) -> FieldVerdict:
         what = forms
     elements = (ev["elements"] if shown_any else []) + [call_id(c) for c in calls]
     return FieldVerdict(f, "added", Witness("search", {
-        **base, "explanation": "the reference has no uncertainty; the " + ("chart shows" if shown_any else
+        **base, "explanation": f"the reference does not mention uncertainty {sub}; the " + ("chart shows" if shown_any else
                                                                          "script computes (not shown)")
         + " " + ", ".join(forms or ["uncertainty"]),
         "where": where, "what": what, "forms_shown": ev["forms_shown"], "forms_computed": ev["forms_computed"],

@@ -255,7 +255,7 @@ const OUTCOME = {
   unencoded:            { cls: 'warning',  icon: '∅', desc: 'The chart does not encode this field.' },
   asserted_unsupported: { cls: 'serious',  icon: '!', desc: 'The chart shows the value, but as a literal rather than a computed result.' },
   contradicted:         { cls: 'critical', icon: '✕', desc: 'The chart contradicts the reference.' },
-  added:                { cls: 'added',    icon: '+', desc: 'The reference marks this field absent (no uncertainty, no model), but the chart (where = chart) or only the script (where = code_only) supplies it. Drift of its own kind.' },
+  added:                { cls: 'added',    icon: '+', desc: 'The reference does not mention this field (uncertainty NA / none, qty.model []), but the chart (where = chart) or only the script (where = code_only) supplies it. Drift of its own kind.' },
   abstain:              { cls: 'neutral',  icon: '–', desc: 'The verifier could not decide; the reason says why.' },
   specialized:          { cls: 'info',     icon: '◆', desc: 'An open slot in the reference was filled (where = chart or code_only).' },
   left_open:            { cls: 'neutral',  icon: '○', desc: 'An open slot in the reference was left open.' },

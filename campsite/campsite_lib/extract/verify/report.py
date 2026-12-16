@@ -386,7 +386,7 @@ def render_md(rep: dict) -> str:
          "## Rates as bounds (decided cells as denominator)\n\n",
          "Realized is a lower bound on preservation, contradicted a lower bound on distortion, "
          "added (in chart) a lower bound on information the reference marks absent. "
-         "Abstentions are listed beside the rates, never divided in; n/a (the reference marks the field NA) "
+         "Abstentions are listed beside the rates, never divided in; n/a (the reference marks ref.value / comparator NA; uncertainty NA reads as none) "
          "and open slot (the verdict is on the slot row) are not abstentions.\n\n"]
     b = rep["bounds"]
     s.append(_md_table(["cond / reference / field", "cells", "n/a", "open slot", "abstain", "decided", "realized",
