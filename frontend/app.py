@@ -397,6 +397,18 @@ def save_code(run_id: str, hyp_id: str, condition: int):
     return jsonify({"ok": True})
 
 
+# ── VIS verdict viewer (/verify) ───────────────────────────────────────────────
+if str(FRONTEND_DIR) not in sys.path:
+    sys.path.insert(0, str(FRONTEND_DIR))
+from verify_api import make_blueprint  # noqa: E402
+
+app.register_blueprint(make_blueprint(
+    RESULTS_DIR, BASE_DIR, FRONTEND_DIR, read_only=READ_ONLY,
+    s3_read=_s3_read_json if S3_BUCKET else None,
+    s3_write=_s3_write_json if S3_BUCKET else None,
+))
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5001))
     print(f"Starting campsite review server at http://localhost:{port}")

@@ -587,6 +587,7 @@ body {
   <button id="prev-btn" title="Previous hypothesis">◀</button>
   <select id="hyp-select" title="Select hypothesis"></select>
   <button id="next-btn" title="Next hypothesis">▶</button>
+  <button id="verdicts-btn" title="Open the VIS verdicts for this hypothesis">Verdicts ↗</button>
   <button id="export-all-btn" title="Download all visualizations for this run as a ZIP of PNGs">Export All PNGs</button>
   <button id="save-btn">Save Corrections</button>
   <span id="status"></span>
@@ -768,7 +769,15 @@ async function init() {
   if (READ_ONLY) applyReadOnly()
   const runs = await fetchJSON('/api/runs')
   runSel.innerHTML = runs.map(r => `<option value="${r}">${r}</option>`).join('')
-  if (runs.length) await selectRun(runs[0])
+  // ?run=&hyp= (links from the verdict viewer)
+  const q = new URLSearchParams(location.search)
+  const run = runs.includes(q.get('run')) ? q.get('run') : runs[0]
+  if (run) {
+    runSel.value = run
+    await selectRun(run)
+    const idx = S.hypList.findIndex(h => h.hypothesis_id === q.get('hyp'))
+    if (idx > 0) await selectHyp(idx)
+  }
 }
 
 async function selectRun(runId) {
@@ -1691,6 +1700,11 @@ hypSel.addEventListener('change', () => {
 $('prev-btn').addEventListener('click', () => selectHyp(S.hypIndex - 1))
 $('next-btn').addEventListener('click', () => selectHyp(S.hypIndex + 1))
 $('save-btn').addEventListener('click', saveCorrections)
+$('verdicts-btn').addEventListener('click', () => {
+  const hyp = S.hypList[S.hypIndex]?.hypothesis_id
+  const q = new URLSearchParams({ run: S.runId, ...(hyp ? { hyp } : {}), cond: S.condition === 2 ? 2 : 1 })
+  window.open(`/verify?${q}`, '_blank')
+})
 $('code-edit-btn').addEventListener('click', enterCodeEditMode)
 $('code-save-btn').addEventListener('click', saveCode)
 $('code-discard-btn').addEventListener('click', discardCode)

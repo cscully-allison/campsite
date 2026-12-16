@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campsite — VIS verdicts</title>
+<!-- v6 to match the specs Altair writes (vega-lite v6.x schema) -->
+<script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #1a1a2e; --ink-2: #5c5f77; --ink-3: #8c8fa1;
+  --line: #dcdce6; --surface: #ffffff; --bg: #f0f0f5;
+  /* status palette (fixed): good / warning / serious / critical, plus info and neutral */
+  --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d;
+  --info: #257de0; --neutral: #9a9aa6;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px;
+  height: 100vh; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--ink); }
+code, pre, .mono { font-family: var(--mono); font-size: 12px; }
+
+/* header */
+#header { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+  background: #1e1e2e; color: #cdd6f4; border-bottom: 2px solid #313244; }
+#header .title { font-weight: 600; margin-right: 6px; }
+#header select, #header button, #header a.btn { background: #313244; color: #cdd6f4; border: 1px solid #45475a;
+  border-radius: 5px; padding: 4px 9px; font-size: 12px; cursor: pointer; text-decoration: none; }
+#header button:hover, #header a.btn:hover { background: #45475a; }
+#header button.on { background: #2e4a7a; border-color: #4a72c4; }
+#run-select { max-width: 300px; }
+#status { font-size: 11px; color: #a6adc8; }
+#header .spacer { flex: 1; }
+#header .keys { font-size: 11px; color: #7f849c; }
+
+#app { flex: 1; display: flex; min-height: 0; }
+
+/* sidebar */
+#sidebar { width: 250px; flex: 0 0 auto; background: var(--surface); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; min-height: 0; }
+#side-controls { padding: 8px 10px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+#side-controls select { font-size: 12px; padding: 3px 5px; border: 1px solid var(--line); border-radius: 4px; }
+#legend { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 10.5px; color: var(--ink-2); }
+#legend span { display: inline-flex; align-items: center; gap: 3px; }
+#legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+#hyp-list { overflow-y: auto; flex: 1; }
+.hyp-item { padding: 6px 10px; border-bottom: 1px solid #f0f0f4; cursor: pointer; }
+.hyp-item:hover { background: #f6f6fb; }
+.hyp-item.active { background: #e8eefb; box-shadow: inset 3px 0 0 var(--info); }
+.hyp-item .top { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.hyp-item .top .meta { margin-left: auto; font-weight: 400; font-size: 10.5px; color: var(--ink-2); }
+.bars { margin-top: 4px; display: grid; grid-template-columns: 18px 1fr; gap: 2px 6px; align-items: center;
+  font-size: 10px; color: var(--ink-3); }
+.bar { display: flex; gap: 2px; height: 8px; }
+.bar > i { display: block; height: 100%; border-radius: 2px; min-width: 2px; }
+.bar.none { background: repeating-linear-gradient(45deg, #eee, #eee 3px, #fafafa 3px, #fafafa 6px); border-radius: 2px; }
+.badge { font-size: 10px; font-weight: 500; padding: 0 5px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink-2); }
+.badge.test { border-color: #e9b6b6; color: #a33; }
+.badge.dev { border-color: #b6d0e9; color: #2a5d93; }
+
+/* main */
+#main { flex: 1; overflow-y: auto; min-width: 0; }
+#hyp-band { background: var(--surface); padding: 10px 16px; border-bottom: 1px solid var(--line); }
+#hyp-text { font-size: 15px; font-weight: 500; line-height: 1.45; }
+#hyp-meta { margin-top: 4px; font-size: 11.5px; color: var(--ink-2); display: flex; gap: 10px; flex-wrap: wrap; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.panel-h { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line);
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.panel-h .right { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.panel-h button { font-size: 11px; padding: 1px 7px; border: 1px solid var(--line); background: #fafafa; border-radius: 4px; cursor: pointer; }
+.panel-h button.on { background: #e8eefb; border-color: #9db8e8; }
+
+#top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px; padding: 10px 12px 0; height: 460px; }
+#top.tall { height: 760px; }
+#top .panel { display: flex; flex-direction: column; min-height: 0; }
+#chart-note { padding: 6px 10px; font-size: 11.5px; border-bottom: 1px solid var(--line); display: none; }
+#chart-note.ok { display: block; background: #eefaf0; color: #1d5e2a; }
+#chart-note.warn { display: block; background: #fff6e0; color: #7a4b00; }
+#chart-note.bad { display: block; background: #fdecec; color: #8a1f1f; }
+#chart { flex: 1; overflow: auto; padding: 8px; }
+#code { flex: 1; overflow: auto; background: #fbfbfd; }
+.code-line { display: flex; line-height: 18px; white-space: pre; }
+.code-line .ln { flex: 0 0 38px; text-align: right; padding-right: 8px; color: #b0b3c2; user-select: none; }
+.code-line .src { padding-right: 12px; }
+.code-line.hi { background: #fff3c4; }
+.code-line.hi .ln { color: #8a6d00; font-weight: 600; }
+#code pre.ir { padding: 10px; white-space: pre-wrap; }
+
+#bottom { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(380px, 1fr); gap: 10px; padding: 10px 12px; align-items: start; }
+
+/* verdict table */
+table.vt { width: 100%; border-collapse: collapse; }
+table.vt th { text-align: left; font-size: 11px; font-weight: 600; color: var(--ink-2); padding: 6px 8px;
+  border-bottom: 1px solid var(--line); background: #fafafc; position: sticky; top: 0; }
+table.vt td { padding: 6px 8px; border-bottom: 1px solid #f0f0f4; vertical-align: top; }
+table.vt td.field { font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
+table.vt tr.slot td.field { padding-left: 22px; color: var(--ink-2); }
+table.vt td.ref { max-width: 260px; }
+table.vt td.ref pre { white-space: pre-wrap; word-break: break-word; max-height: 120px; overflow: auto; font-size: 11px; color: var(--ink); }
+td.vcell { cursor: pointer; min-width: 170px; }
+td.vcell:hover { background: #f6f8fd; }
+td.vcell.sel { background: #e8eefb; box-shadow: inset 0 0 0 2px #9db8e8; }
+td.vcell .reason { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-2); font-family: var(--mono); }
+td.vcell .ruling { display: block; margin-top: 3px; font-size: 11px; }
+.ruled-confirm { color: #1d5e2a; }
+.ruled-override { color: #7a2e8c; font-weight: 600; }
+.stale { color: #a35a00; font-weight: 600; }
+.na { color: var(--ink-3); }
+
+/* chips: colored mark + text in text ink, never color alone */
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px 1px 5px; border-radius: 4px;
+  font-size: 11.5px; font-weight: 500; color: var(--ink); background: #f3f3f7; border-left: 3px solid var(--neutral); white-space: nowrap; }
+.chip i { font-style: normal; font-weight: 700; width: 11px; text-align: center; }
+.chip.good { border-color: var(--good); background: #e9f8ec; } .chip.good i { color: #0a7a1c; }
+.chip.good2 { border-color: var(--good); background: #f3fbf4; border-left-style: dashed; } .chip.good2 i { color: #0a7a1c; }
+.chip.warning { border-color: var(--warning); background: #fff6df; } .chip.warning i { color: #9a6a00; }
+.chip.serious { border-color: var(--serious); background: #fdeee6; } .chip.serious i { color: #b4521f; }
+.chip.critical { border-color: var(--critical); background: #fde9e9; } .chip.critical i { color: var(--critical); }
+.chip.info { border-color: var(--info); background: #eaf2fd; } .chip.info i { color: var(--info); }
+.chip.neutral { border-color: var(--neutral); } .chip.neutral i { color: #6c6f85; }
+
+/* evidence */
+#evidence { position: sticky; top: 10px; max-height: calc(100vh - 80px); display: flex; flex-direction: column; }
+#ev-body { overflow-y: auto; padding: 10px 12px; }
+#ev-body .empty { color: var(--ink-3); padding: 20px 0; text-align: center; }
+.ev-sec { margin-bottom: 14px; }
+.ev-sec h4 { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); margin-bottom: 5px; }
+.ev-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.ev-head .f { font-family: var(--mono); font-weight: 600; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; font-size: 12px; }
+.kv dt { color: var(--ink-2); }
+.kv dd { font-family: var(--mono); font-size: 11.5px; word-break: break-word; }
+.ev-sec pre.json { background: #fafafc; border: 1px solid #ececf2; border-radius: 4px; padding: 6px 8px;
+  white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; font-size: 11px; }
+.desc { color: var(--ink-2); font-size: 12px; line-height: 1.4; }
+table.mini { border-collapse: collapse; width: 100%; font-size: 11.5px; }
+table.mini th { text-align: left; color: var(--ink-2); font-weight: 600; padding: 3px 6px; border-bottom: 1px solid var(--line); }
+table.mini td { padding: 3px 6px; border-bottom: 1px solid #f2f2f6; font-family: var(--mono); font-size: 11px; vertical-align: top; }
+table.mini td.num { text-align: right; }
+.el { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px dashed #eee; font-size: 12px; }
+.el .k { flex: 0 0 64px; color: var(--ink-3); font-size: 11px; }
+.el .d { flex: 1; }
+.el .id { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); word-break: break-all; }
+.el.line { cursor: pointer; } .el.line:hover { background: #fff8db; }
+.metric-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.metric { display: flex; flex-direction: column; }
+.metric b { font-size: 15px; font-weight: 600; }
+.metric span { font-size: 10.5px; color: var(--ink-2); }
+
+/* ruling form */
+#rule-box { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: #fcfcfe; }
+#rule-box .cur { margin-bottom: 8px; font-size: 12px; }
+#rule-box textarea { width: 100%; min-height: 54px; font: inherit; font-size: 12px; padding: 5px; border: 1px solid var(--line); border-radius: 4px; resize: vertical; }
+#rule-box .row { display: flex; gap: 6px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+#rule-box select, #rule-box input { font-size: 12px; padding: 3px 5px; border: 1px solid var(--line); border-radius: 4px; }
+#rule-box button { font-size: 12px; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+#rule-box button.primary { background: #1e6f4a; color: #fff; border-color: #1e6f4a; }
+#rule-box button.over { background: #6b3b8a; color: #fff; border-color: #6b3b8a; }
+#rule-box button:disabled { opacity: .5; cursor: not-allowed; }
+
+#extras { padding: 0 12px 16px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(380px, 1fr); gap: 10px; align-items: start; }
+#extras .panel > div.body { padding: 8px 10px; }
+.warnline { background: #fff6e0; color: #7a4b00; padding: 4px 8px; border-radius: 4px; font-size: 11.5px; margin-bottom: 6px; }
+
+#toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #1e1e2e; color: #cdd6f4;
+  padding: 8px 14px; border-radius: 6px; font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+#toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <span class="title">VIS verdicts</span>
+  <select id="run-select" title="Run"></select>
+  <button id="prev-btn" title="Previous hypothesis (←)">◀</button>
+  <button id="next-btn" title="Next hypothesis (→)">▶</button>
+  <button id="c1-btn" title="Condition 1: generated through the IR (key 1)">c1 · via IR</button>
+  <button id="c2-btn" title="Condition 2: generated without the IR (key 2)">c2 · no IR</button>
+  <a id="review-link" class="btn" href="/" target="_blank" title="Open this hypothesis in the coding interface">Review page ↗</a>
+  <span id="status"></span>
+  <span class="spacer"></span>
+  <span class="keys">← → hypothesis · 1 2 condition · j k verdict</span>
+</div>
+
+<div id="app">
+  <div id="sidebar">
+    <div id="side-controls">
+      <select id="filter">
+        <option value="all">All hypotheses</option>
+        <option value="contradicted">With a contradiction</option>
+        <option value="ruled">With rulings</option>
+        <option value="unruled">No rulings yet</option>
+        <option value="stale">With stale rulings</option>
+        <option value="dev">Dev split</option>
+        <option value="test">Test split</option>
+      </select>
+      <div id="legend"></div>
+    </div>
+    <div id="hyp-list"></div>
+  </div>
+
+  <div id="main">
+    <div id="hyp-band"><div id="hyp-text">Select a run.</div><div id="hyp-meta"></div></div>
+
+    <div id="top">
+      <div class="panel">
+        <div class="panel-h">Chart <span class="right" id="chart-file"></span><button id="tall-btn" title="Taller chart and code">⇕</button></div>
+        <div id="chart-note"></div>
+        <div id="chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-h">
+          <button id="tab-code" class="on">Code</button><button id="tab-ir">IR</button>
+          <span class="right" id="code-note"></span>
+        </div>
+        <div id="code"></div>
+      </div>
+    </div>
+
+    <div id="bottom">
+      <div class="panel">
+        <div class="panel-h">Verdicts <span class="right" id="vt-note"></span></div>
+        <div id="vt-wrap"></div>
+      </div>
+      <div class="panel" id="evidence">
+        <div class="panel-h">Evidence <span class="right"><button id="raw-btn" title="Show the raw verdict row and witness">raw</button></span></div>
+        <div id="ev-body"><div class="empty">Click a verdict to see its evidence.</div></div>
+      </div>
+    </div>
+
+    <div id="extras">
+      <div class="panel"><div class="panel-h">Additions <span class="right" id="add-note"></span></div><div class="body" id="additions"></div></div>
+      <div class="panel"><div class="panel-h">Facts</div><div class="body" id="facts"></div></div>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+// ── vocabulary ─────────────────────────────────────────────────────────────
+const OUTCOME = {
+  realized_asserted:    { cls: 'good',     icon: '✓', desc: 'The chart shows the reference value, and the value was computed by the script.' },
+  realized_recoverable: { cls: 'good2',    icon: '✓', desc: 'The reference value can be recovered from what the chart shows.' },
+  computed_not_shown:   { cls: 'warning',  icon: '◐', desc: 'The script computes the reference value but the chart does not show it.' },
+  unencoded:            { cls: 'warning',  icon: '∅', desc: 'The chart does not encode this field.' },
+  asserted_unsupported: { cls: 'serious',  icon: '!', desc: 'The chart shows the value, but as a literal rather than a computed result.' },
+  contradicted:         { cls: 'critical', icon: '✕', desc: 'The chart contradicts the reference.' },
+  abstain:              { cls: 'neutral',  icon: '–', desc: 'The verifier could not decide; the reason says why.' },
+  specialized:          { cls: 'info',     icon: '◆', desc: 'An open slot in the reference was filled (where = chart or code_only).' },
+  left_open:            { cls: 'neutral',  icon: '○', desc: 'An open slot in the reference was left open.' },
+}
+const OUTCOME_ORDER = ['realized_asserted', 'realized_recoverable', 'specialized', 'computed_not_shown', 'unencoded',
+  'asserted_unsupported', 'contradicted', 'left_open', 'abstain']
+const BAR_COLOR = { good: '#0aac23', good2: '#7fd38c', warning: '#fbb315', serious: '#f18a59', critical: '#dc3c3d',
+  info: '#257de0', neutral: '#c4c4cf' }
+const FIELD_ORDER = ['comparator', 'ref.value', 'qty.root', 'qty.model', 'qty.uncertainty.type',
+  'qty.uncertainty.value', 'qty.uncertainty.form', 'qty.uncertainty.propagation', 'conditions']
+
+// ── state ──────────────────────────────────────────────────────────────────
+const S = { runs: [], run: null, index: [], hyp: null, cond: 1, data: null, sel: null, raw: false,
+  spec: null, specIsJudged: false, readOnly: false, tab: 'code', lines: [] }
+const $ = id => document.getElementById(id)
+
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600) }
+function status(msg) { $('status').textContent = msg || '' }
+async function getJSON(url, opts) {
+  const r = await fetch(url, opts)
+  const j = await r.json().catch(() => ({ error: r.statusText }))
+  if (!r.ok) { const e = new Error(j.error || r.statusText); e.status = r.status; throw e }
+  return j
+}
+function chip(outcome) {
+  const o = OUTCOME[outcome] || { cls: 'neutral', icon: '?' }
+  return `<span class="chip ${o.cls}" title="${esc(o.desc || '')}"><i>${o.icon}</i>${esc(String(outcome).replace(/_/g, ' '))}</span>`
+}
+// compact, readable forms for the structured fields; the full JSON is in the tooltip
+function fmtModel(m) {
+  if (!m || typeof m !== 'object' || !m.family) return null
+  const out = [].concat(m.outcome || []).join(', ')
+  const pred = [].concat(m.predictors || []).map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' + ')
+  const params = Object.entries(m.params || {}).map(([k, v]) => `${k}=${typeof v === 'string' ? v : JSON.stringify(v)}`).join(', ')
+  const spec = (m.spec || []).length ? ` spec=${JSON.stringify(m.spec)}` : ''
+  return `${m.family}(${out}${pred ? ' ~ ' + pred : ''})${params ? ' {' + params + '}' : ''}${spec}`
+}
+function fmtCond(c) {
+  if (!c || typeof c !== 'object') return null
+  if (Array.isArray(c.cross)) return `cross[${c.cross.map(x => fmtCond(x) || JSON.stringify(x)).join('; ')}]`
+  if (!c.role) return null
+  const v = c.values
+  let vs = typeof v === 'string' ? v : Array.isArray(v) ? v.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' | ') : JSON.stringify(v)
+  if (c.attr && !String(vs).includes(c.attr)) vs = `${c.attr} ${vs}`
+  return `${c.role}: ${vs}${c.ordered ? ' (ordered)' : ''}`
+}
+function fmtVal(v) {
+  if (v === undefined) return '<span class="na">—</span>'
+  if (v === null) return '<span class="na">null</span>'
+  if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') return `<pre>${esc(v)}</pre>`
+  const full = JSON.stringify(v, null, 1)
+  const items = Array.isArray(v) ? v : [v]
+  const lines = items.map(x => fmtModel(x) || fmtCond(x))
+  if (items.length && lines.every(Boolean)) return `<pre title="${esc(full)}">${lines.map(esc).join('\n')}</pre>`
+  return `<pre title="${esc(full)}">${esc(full.replace(/\n\s*/g, ' ').replace(/\[ /g, '[').replace(/ \]/g, ']'))}</pre>`
+}
+function num(x, d = 4) {
+  if (typeof x !== 'number') return esc(x)
+  if (x !== 0 && (Math.abs(x) < 1e-3 || Math.abs(x) >= 1e6)) return x.toExponential(2)
+  return String(+x.toFixed(d))
+}
+
+// ── field ids / slot paths ─────────────────────────────────────────────────
+function baseField(fid) {
+  const f = fid.replace(/^slot:/, '')
+  const known = [...FIELD_ORDER].sort((a, b) => b.length - a.length)
+  return known.find(k => f === k || f.startsWith(k + '[') || f.startsWith(k + '.')) || f.split('[')[0]
+}
+function slotPath(fid) { return fid.replace(/^slot:/, '').slice(baseField(fid).length) }
+function atPath(v, path) {
+  const re = /\[(\d+)\]|\.([^.\[]+)/g
+  let m
+  while ((m = re.exec(path)) && v != null) v = m[1] !== undefined ? v[+m[1]] : v[m[2]]
+  return v
+}
+function refValue(src, fid) {
+  const fields = S.data.references?.[src]
+  if (!fields) return undefined
+  const b = baseField(fid)
+  return fid.startsWith('slot:') ? atPath(fields[b], slotPath(fid)) : fields[b]
+}
+
+// ── init / navigation ──────────────────────────────────────────────────────
+async function init() {
+  $('legend').innerHTML = OUTCOME_ORDER.map(o =>
+    `<span title="${esc(OUTCOME[o].desc)}"><i style="background:${BAR_COLOR[OUTCOME[o].cls]}"></i>${o.replace(/_/g, ' ')}</span>`).join('')
+  const cfg = await getJSON('/api/config').catch(() => ({}))
+  S.readOnly = !!cfg.read_only
+  S.runs = await getJSON('/api/verify/runs')
+  $('run-select').innerHTML = S.runs.map(r => `<option>${esc(r)}</option>`).join('')
+  const q = new URLSearchParams(location.search)
+  const run = S.runs.includes(q.get('run')) ? q.get('run') : S.runs[0]
+  if (!run) { $('hyp-text').textContent = 'No run with stored verdicts (vis_verdicts.json) under results/.'; return }
+  S.cond = q.get('cond') === '2' ? 2 : 1
+  await selectRun(run, q.get('hyp'), q.get('sel'))
+}
+
+async function selectRun(run, hyp, sel) {
+  S.run = run
+  $('run-select').value = run
+  status('Loading…')
+  S.index = await getJSON(`/api/verify/${run}/index`)
+  renderSidebar()
+  const h = S.index.find(x => x.hyp === hyp) ? hyp : S.index[0]?.hyp
+  if (h) await selectHyp(h, sel)
+  status('')
+}
+
+function visibleIndex() {
+  const f = $('filter').value
+  return S.index.filter(h => {
+    const cs = Object.values(h.conds)
+    if (f === 'contradicted') return cs.some(c => c.counts.contradicted)
+    if (f === 'ruled') return cs.some(c => c.rulings)
+    if (f === 'unruled') return !cs.some(c => c.rulings)
+    if (f === 'stale') return cs.some(c => c.stale)
+    if (f === 'dev' || f === 'test') return h.split === f
+    return true
+  })
+}
+
+function bar(c) {
+  if (!c || c.status !== 'verified') return `<div class="bar none" title="${esc(c?.status || 'no record')}"></div>`
+  const total = Object.values(c.counts).reduce((a, b) => a + b, 0) || 1
+  const segs = OUTCOME_ORDER.filter(o => c.counts[o]).map(o =>
+    `<i style="flex:${c.counts[o]};background:${BAR_COLOR[OUTCOME[o].cls]}" title="${o.replace(/_/g, ' ')}: ${c.counts[o]}"></i>`)
+  const tip = OUTCOME_ORDER.filter(o => c.counts[o]).map(o => `${o}: ${c.counts[o]}`).join('\n') + `\n(${total} rows)`
+  return `<div class="bar" title="${esc(tip)}">${segs.join('')}</div>`
+}
+
+function renderSidebar() {
+  const items = visibleIndex()
+  $('hyp-list').innerHTML = items.map(h => {
+    const ru = Object.values(h.conds).reduce((a, c) => a + c.rulings, 0)
+    const st = Object.values(h.conds).reduce((a, c) => a + c.stale, 0)
+    const meta = [ru ? `${ru} ruled` : '', st ? `<span class="stale">${st} stale</span>` : ''].filter(Boolean).join(' · ')
+    return `<div class="hyp-item${h.hyp === S.hyp ? ' active' : ''}" data-hyp="${esc(h.hyp)}" title="${esc(h.text)}">
+      <div class="top">${esc(h.hyp)} ${h.split ? `<span class="badge ${h.split}">${h.split}</span>` : ''}<span class="meta">${meta}</span></div>
+      <div class="bars"><span>c1</span>${bar(h.conds.vis_c1)}<span>c2</span>${bar(h.conds.vis_c2)}</div></div>`
+  }).join('') || '<div class="desc" style="padding:10px">No hypotheses match.</div>'
+  $('hyp-list').querySelectorAll('.hyp-item').forEach(el => el.addEventListener('click', () => selectHyp(el.dataset.hyp)))
+}
+
+function step(d) {
+  const items = visibleIndex()
+  const i = items.findIndex(h => h.hyp === S.hyp)
+  const n = items[Math.max(0, Math.min(items.length - 1, i + d))]
+  if (n && n.hyp !== S.hyp) selectHyp(n.hyp)
+}
+
+async function selectHyp(hyp, sel) {
+  S.hyp = hyp
+  S.sel = null
+  document.querySelectorAll('.hyp-item').forEach(el => el.classList.toggle('active', el.dataset.hyp === hyp))
+  document.querySelector('.hyp-item.active')?.scrollIntoView({ block: 'nearest' })
+  await loadArtifact(sel)
+}
+
+async function setCond(c) {
+  if (c === S.cond) return
+  S.cond = c
+  const keep = S.sel?.field
+  await loadArtifact(keep ? `nl|${keep}` : null)
+}
+
+function syncUrl() {
+  const q = new URLSearchParams({ run: S.run, hyp: S.hyp, cond: S.cond })
+  if (S.sel) q.set('sel', `${S.sel.src}|${S.sel.field}`)
+  history.replaceState(null, '', `/verify?${q}`)
+  $('review-link').href = `/?run=${encodeURIComponent(S.run)}&hyp=${encodeURIComponent(S.hyp)}`
+}
+
+async function loadArtifact(sel) {
+  status('Loading…')
+  $('c1-btn').classList.toggle('on', S.cond === 1)
+  $('c2-btn').classList.toggle('on', S.cond === 2)
+  try {
+    S.data = await getJSON(`/api/verify/${S.run}/${S.hyp}/${S.cond}`)
+  } catch (e) { status(''); toast(e.message); return }
+  renderBand()
+  renderCode()
+  renderTable()
+  renderAdditions()
+  renderFacts()
+  if (sel) { const [src, ...f] = sel.split('|'); selectVerdict(src, f.join('|'), false) }
+  else renderEvidence()
+  syncUrl()
+  status('')
+  await renderChart()
+}
+
+// ── band, code, chart ──────────────────────────────────────────────────────
+function renderBand() {
+  const d = S.data, r = d.record || {}
+  $('hyp-text').textContent = `${d.hyp}: ${d.text}`
+  const facts = r.facts || {}
+  $('hyp-meta').innerHTML = [
+    `dataset <b>${esc(d.dataset)}</b>`,
+    d.split ? `split <span class="badge ${d.split}">${d.split}</span>` : '',
+    `${esc(d.cond_name)} (${d.cond === 1 ? 'generated through the IR' : 'generated without the IR'})`,
+    r.verifier_version ? `verifier <b>${esc(r.verifier_version)}</b>` : '',
+    `status <b>${esc(r.status || 'no vis_verdicts.json')}</b>${r.reason ? ' — ' + esc(r.reason) : ''}`,
+    facts.reproducibility ? `reproducibility <b>${esc(facts.reproducibility)}</b>` : '',
+    facts.render_failed ? '<span class="stale">render failed</span>' : '',
+  ].filter(Boolean).join('<span style="color:#ccc">·</span>')
+}
+
+function renderCode() {
+  const d = S.data
+  $('tab-ir').style.display = d.cond === 1 && d.ir_text ? '' : 'none'
+  if (S.tab === 'ir' && d.cond === 1 && d.ir_text) {
+    $('code').innerHTML = `<pre class="ir">${esc(d.ir_text.trim())}</pre>`
+    $('code-note').textContent = 'ir.txt'
+    return
+  }
+  const code = d.code || ''
+  $('code-note').textContent = code ? 'visualization.py' : 'no visualization.py'
+  $('code').innerHTML = code.split('\n').map((ln, i) => {
+    let h
+    try { h = hljs.highlight(ln, { language: 'python', ignoreIllegals: true }).value } catch { h = esc(ln) }
+    return `<div class="code-line" data-line="${i + 1}"><span class="ln">${i + 1}</span><span class="src">${h || ' '}</span></div>`
+  }).join('')
+  highlightLines(S.lines)
+}
+
+function highlightLines(lines) {
+  S.lines = lines || []
+  const set = new Set(S.lines)
+  let first = null
+  $('code').querySelectorAll('.code-line').forEach(el => {
+    const on = set.has(+el.dataset.line)
+    el.classList.toggle('hi', on)
+    if (on && !first) first = el
+  })
+  if (first) {
+    const box = $('code'), top = first.offsetTop - box.offsetTop
+    if (top < box.scrollTop || top > box.scrollTop + box.clientHeight - 40) box.scrollTop = Math.max(0, top - 60)
+  }
+}
+
+async function renderChart() {
+  const info = S.data.chart, note = $('chart-note')
+  const token = `${S.run}/${S.hyp}/${S.cond}`
+  S.spec = null; S.specIsJudged = false
+  $('chart').innerHTML = '<div class="desc" style="padding:20px">Loading chart…</div>'
+  note.className = ''; note.textContent = ''
+  const base = `/api/verify/${S.run}/${S.hyp}/${S.cond}/spec`
+  let res = null, warn = ''
+  if (info.judged_displayable) {
+    try { res = await getJSON(`${base}?which=judged`) } catch (e) { warn = e.message }
+  } else if (info.judged_file) {
+    const mb = ((info.files[info.judged_file] || 0) / 1e6).toFixed(0)
+    warn = info.files[info.judged_file] ? `${info.judged_file} is ${mb} MB, too large for the browser` : `${info.judged_file} is not in this run`
+  } else warn = 'no judged spec recorded'
+  if (!res && info.files['vega_lite_baked.json']) {
+    try { res = await getJSON(`${base}?which=baked`) } catch (e) { warn += `; baked spec failed: ${e.message}` }
+  }
+  if (token !== `${S.run}/${S.hyp}/${S.cond}`) return     // navigated away meanwhile
+  if (!res) {
+    note.className = 'bad'; note.textContent = `No chart to display: ${warn}.`
+    $('chart').innerHTML = ''; $('chart-file').textContent = ''
+    return
+  }
+  S.spec = res.spec; S.specIsJudged = res.is_judged
+  $('chart-file').textContent = res.file
+  if (res.is_judged) {
+    note.className = 'ok'
+    note.textContent = `This is the chart the verifier judged (${res.file}, hash matches the facts record).`
+  } else if (res.file === info.judged_file) {
+    note.className = 'bad'
+    note.textContent = `${res.file} has changed since verification (hash differs from the facts record). Witness values describe the old file.`
+  } else {
+    note.className = 'warn'
+    note.textContent = `Not the judged chart: ${warn}. Showing ${res.file}, a re-render on a 50,000-row sample, so plotted values and order can differ. Use the witness values.`
+  }
+  try {
+    await vegaEmbed('#chart', res.spec, { renderer: 'svg', actions: { export: true, source: false, compiled: false, editor: false } })
+  } catch (e) {
+    $('chart').innerHTML = `<div class="desc" style="padding:20px">Vega could not render this spec: ${esc(e.message)}</div>`
+  }
+  renderAdditions()                    // element descriptions depend on the displayed spec
+  if (S.sel) renderEvidence()
+}
+
+// ── verdict table ──────────────────────────────────────────────────────────
+function rowsByField() {
+  const refs = S.data.record?.references || {}
+  const ids = new Set()
+  for (const r of Object.values(refs)) Object.keys(r.fields || {}).forEach(f => ids.add(f))
+  const order = f => {
+    const b = FIELD_ORDER.indexOf(baseField(f))
+    return [(b < 0 ? 99 : b), f.startsWith('slot:') ? 1 : 0, f]
+  }
+  return [...ids].sort((a, b) => {
+    const x = order(a), y = order(b)
+    return x[0] - y[0] || x[1] - y[1] || x[2].localeCompare(y[2])
+  })
+}
+function sources() { return S.data.cond === 1 ? ['nl', 'ir'] : ['nl'] }
+
+function rulingLine(r) {
+  if (!r) return ''
+  const st = r.stale ? ' <span class="stale" title="The machine verdict changed since this ruling">⚠ stale</span>' : ''
+  if (r.action === 'confirm') return `<span class="ruling ruled-confirm">✓ confirmed${st}</span>`
+  return `<span class="ruling ruled-override">✎ ruled ${esc(r.outcome.replace(/_/g, ' '))}${st}</span>`
+}
+
+function renderTable() {
+  const rec = S.data.record
+  if (!rec || rec.status !== 'verified') {
+    $('vt-wrap').innerHTML = `<div class="desc" style="padding:12px">Not verified${rec?.reason ? ': ' + esc(rec.reason) : ''}.</div>`
+    $('vt-note').textContent = ''
+    return
+  }
+  const srcs = sources()
+  const refs = rec.references
+  let html = '<table class="vt"><thead><tr><th>Field</th>'
+  for (const s of srcs) html += `<th>${s.toUpperCase()} reference</th><th>VIS vs ${s.toUpperCase()}</th>`
+  html += '</tr></thead><tbody>'
+  const fields = rowsByField()
+  for (const f of fields) {
+    html += `<tr class="${f.startsWith('slot:') ? 'slot' : ''}"><td class="field" title="${esc(f)}">${esc(f.startsWith('slot:') ? '↳ open slot ' + slotPath(f) : f)}</td>`
+    for (const s of srcs) {
+      const row = refs[s]?.fields?.[f]
+      html += `<td class="ref">${fmtVal(refValue(s, f))}</td>`
+      if (!row) { html += '<td class="na">—</td>'; continue }
+      const ru = S.data.rulings[`${s}|${f}`]
+      html += `<td class="vcell${S.sel?.src === s && S.sel?.field === f ? ' sel' : ''}" data-src="${s}" data-field="${esc(f)}">
+        ${chip(row.outcome)}${row.reason ? `<span class="reason">${esc(row.reason)}</span>` : ''}${row.where ? `<span class="reason">where: ${esc(row.where)}</span>` : ''}${rulingLine(ru)}</td>`
+    }
+    html += '</tr>'
+  }
+  html += '</tbody></table>'
+  $('vt-wrap').innerHTML = html
+  $('vt-wrap').querySelectorAll('td.vcell').forEach(td => td.addEventListener('click', () => selectVerdict(td.dataset.src, td.dataset.field)))
+  const n = Object.values(S.data.rulings).length
+  const nf = srcs.reduce((a, s) => a + Object.keys(refs[s]?.fields || {}).length, 0)
+  $('vt-note').textContent = `${nf} verdicts · ${n} ruled`
+}
+
+function selectVerdict(src, field, scroll = true) {
+  if (!S.data.record?.references?.[src]?.fields?.[field]) { S.sel = null; renderEvidence(); return }
+  S.sel = { src, field }
+  document.querySelectorAll('td.vcell').forEach(td => td.classList.toggle('sel', td.dataset.src === src && td.dataset.field === field))
+  if (scroll) document.querySelector('td.vcell.sel')?.scrollIntoView({ block: 'nearest' })
+  renderEvidence()
+  syncUrl()
+}
+
+function moveSel(d) {
+  const cells = [...document.querySelectorAll('td.vcell')]
+  if (!cells.length) return
+  const i = cells.findIndex(td => td.classList.contains('sel'))
+  const n = cells[Math.max(0, Math.min(cells.length - 1, i < 0 ? 0 : i + d))]
+  selectVerdict(n.dataset.src, n.dataset.field)
+}
+
+// ── evidence ───────────────────────────────────────────────────────────────
+function resolveJsonPath(spec, path) {
+  if (!spec || !path || !path.startsWith('$')) return undefined
+  return atPath(spec, path.slice(1))
+}
+function describeUnit(u) {
+  if (!u || typeof u !== 'object') return null
+  const mark = typeof u.mark === 'string' ? u.mark : u.mark?.type
+  if (!mark) {
+    const comp = ['layer', 'vconcat', 'hconcat', 'concat', 'facet', 'repeat'].find(k => u[k])
+    return comp ? `${comp} composition` : null
+  }
+  const enc = Object.entries(u.encoding || {}).map(([ch, e]) => {
+    if (!e || typeof e !== 'object') return null
+    const f = e.field ? (e.aggregate ? `${e.aggregate}(${e.field})` : e.field) : (e.value !== undefined ? `value ${JSON.stringify(e.value)}` : e.datum !== undefined ? `datum ${JSON.stringify(e.datum)}` : e.aggregate || '')
+    return f ? `${ch}=${f}` : null
+  }).filter(Boolean)
+  const tf = (u.transform || []).length ? ` · ${u.transform.length} transform${u.transform.length > 1 ? 's' : ''}` : ''
+  return `<b>${esc(mark)}</b> mark${enc.length ? ' · ' + esc(enc.join(', ')) : ''}${tf}`
+}
+function describeElement(e) {
+  let m
+  const where = S.specIsJudged ? '' : (S.spec ? ' <span class="na">(looked up in the displayed sampled chart)</span>' : '')
+  if ((m = e.match(/^unit:(\$.*)$/))) {
+    const d = describeUnit(resolveJsonPath(S.spec, m[1]))
+    return { k: 'mark', d: (d || `<span class="na">not found in the displayed chart</span>`) + (d ? where : ''), line: null }
+  }
+  if ((m = e.match(/^text:([^@]*)@(\$.*)$/))) {
+    const u = resolveJsonPath(S.spec, m[2])
+    if (m[1] === 'title' && u?.title) {
+      const t = typeof u.title === 'string' ? u.title : [].concat(u.title.text || []).join(' ')
+      return { k: 'title', d: `“${esc(t)}”${where}`, line: null }
+    }
+    const d = describeUnit(u)
+    return { k: 'text', d: `${esc(m[1])}${d ? ' — ' + d + where : ''}`, line: null }
+  }
+  if ((m = e.match(/^field:([^:]+):(.*)$/))) {
+    const rows = S.spec?.datasets?.[m[1]]
+    const n = Array.isArray(rows) ? ` (${rows.length} rows)` : (S.spec && !S.specIsJudged ? ' <span class="na">(dataset not in the displayed chart)</span>' : '')
+    return { k: 'column', d: `<b>${esc(m[2])}</b> in ${esc(m[1].slice(0, 13))}…${n}`, line: null }
+  }
+  if ((m = e.match(/^call:(.*)@L(\d+)$/))) return { k: 'call', d: `traced call <b>${esc(m[1])}</b>, line ${m[2]}`, line: +m[2] }
+  if ((m = e.match(/^computed:(\d+)$/))) return { k: 'computed', d: `value computed at line ${m[1]}`, line: +m[1] }
+  return { k: '', d: '', line: null }
+}
+
+function witnessLines(w, row) {
+  const out = new Set()
+  const scan = x => {
+    if (Array.isArray(x)) x.forEach(scan)
+    else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) { if (k === 'line' && Number.isInteger(v)) out.add(v); else scan(v) }
+    else if (typeof x === 'string') { const m = x.match(/@L(\d+)$|^computed:(\d+)$/); if (m) out.add(+(m[1] || m[2])) }
+  }
+  if (w) scan(w.data)
+  ;(S.data.record?.source_locations?.[baseField(row.field)] || []).forEach(l => out.add(l))
+  return [...out].sort((a, b) => a - b)
+}
+
+const SHOWN_KEYS = { value_match: ['query', 'pool', 'reading', 'config', 'contrast', 'hits', 'n', 'coverage', 'p', 'tail', 'lineage', 'matched', 'orientations', 'explanation', 'elements'] }
+
+function kvList(obj, skip) {
+  const rows = Object.entries(obj).filter(([k, v]) => !skip.has(k) && v !== null && v !== undefined && !(Array.isArray(v) && !v.length) && !(typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length))
+  if (!rows.length) return ''
+  let html = '<dl class="kv">'
+  const tables = []
+  for (const [k, v] of rows) {
+    if (Array.isArray(v) && v.length && v.every(x => x && typeof x === 'object' && !Array.isArray(x))) { tables.push([k, v]); continue }
+    if (v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every(x => x === null || typeof x !== 'object')) {
+      // flat object (e.g. a claim): one line per key
+      html += `<dt>${esc(k)}</dt><dd>${Object.entries(v).map(([a, b]) => `<span class="na">${esc(a)}</span> ${esc(typeof b === 'number' ? num(b, 6) : b)}`).join('<br>')}</dd>`
+      continue
+    }
+    const s = typeof v === 'object' ? JSON.stringify(v) : (typeof v === 'number' ? num(v) : String(v))
+    html += `<dt>${esc(k)}</dt><dd>${esc(s)}</dd>`
+  }
+  html += '</dl>'
+  for (const [k, v] of tables) html += objTable(k, v)
+  return html
+}
+function objTable(title, arr) {
+  const cols = [...new Set(arr.flatMap(o => Object.keys(o)))]
+  let h = `<div style="margin-top:6px"><div class="desc" style="margin-bottom:2px">${esc(title)} (${arr.length})</div><table class="mini"><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>`
+  for (const o of arr.slice(0, 200)) h += `<tr>${cols.map(c => { const v = o[c]; return `<td class="${typeof v === 'number' ? 'num' : ''}">${esc(typeof v === 'number' ? num(v) : typeof v === 'object' && v !== null ? JSON.stringify(v) : v ?? '')}</td>` }).join('')}</tr>`
+  if (arr.length > 200) h += `<tr><td colspan="${cols.length}" class="na">… ${arr.length - 200} more</td></tr>`
+  return h + '</table></div>'
+}
+
+function valueMatch(d) {
+  let h = '<div class="metric-row">'
+  if (d.n !== undefined) h += `<div class="metric"><b>${d.hits ?? '–'} / ${d.n}</b><span>cells matched</span></div>`
+  if (d.coverage !== undefined) h += `<div class="metric"><b>${num(d.coverage, 3)}</b><span>coverage</span></div>`
+  if (d.p !== undefined) h += `<div class="metric"><b>${num(d.p)}</b><span>p (chance match)</span></div>`
+  if (d.tail !== undefined) h += `<div class="metric"><b>${num(d.tail)}</b><span>tail</span></div>`
+  if (d.lineage) h += `<div class="metric"><b>${esc(d.lineage)}</b><span>lineage</span></div>`
+  h += '</div>'
+  if (d.explanation) h += `<p class="desc" style="margin-bottom:6px">${esc(d.explanation)}</p>`
+  const kv = {}
+  for (const k of ['query', 'pool', 'reading', 'config', 'contrast']) if (d[k] !== undefined) kv[k] = d[k]
+  if (d.orientations?.length) kv.orientations = d.orientations
+  h += kvList(kv, new Set())
+  if (d.matched?.length) {
+    h += `<div style="margin-top:8px"><div class="desc" style="margin-bottom:2px">Reference cells and the plotted values they matched</div><table class="mini">
+      <tr><th>cell</th><th>computed</th><th>scale</th><th>plotted</th></tr>`
+    for (const m of d.matched) {
+      const rest = Object.entries(m).filter(([k]) => !['cell', 'value', 'scale', 'plotted'].includes(k)).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(' ')
+      h += `<tr><td>${esc(m.cell)}${rest ? `<br><span class="na">${esc(rest)}</span>` : ''}</td><td class="num">${num(m.value, 6)}</td><td class="num">${m.scale === 1 ? '1' : num(m.scale)}</td><td class="num">${num(m.plotted, 6)}</td></tr>`
+    }
+    h += '</table></div>'
+  }
+  return h
+}
+
+function renderEvidence() {
+  const body = $('ev-body')
+  if (!S.sel) { body.innerHTML = '<div class="empty">Click a verdict to see its evidence.</div>'; highlightLines([]); return }
+  const { src, field } = S.sel
+  const ref = S.data.record.references[src]
+  const row = ref.fields[field]
+  const w = row.witness_id ? ref.witnesses?.[row.witness_id] : null
+  const lines = witnessLines(w, row)
+  highlightLines(lines)
+  const o = OUTCOME[row.outcome] || {}
+  let h = `<div class="ev-head"><span class="f">${esc(field)}</span><span class="badge">vs ${src.toUpperCase()}</span>${chip(row.outcome)}</div>`
+  h += `<p class="desc">${esc(o.desc || '')}</p>`
+  h += '<div class="ev-sec" style="margin-top:8px"><dl class="kv">'
+  if (row.reason) h += `<dt>reason</dt><dd>${esc(row.reason)}</dd>`
+  if (row.detail !== null && row.detail !== undefined) h += `<dt>detail</dt><dd>${esc(typeof row.detail === 'object' ? JSON.stringify(row.detail) : row.detail)}</dd>`
+  if (row.where) h += `<dt>where</dt><dd>${esc(row.where)}</dd>`
+  h += `<dt>reference</dt><dd>${esc(JSON.stringify(refValue(src, field)) ?? '—')}</dd>`
+  if (lines.length) h += `<dt>code lines</dt><dd>${lines.join(', ')}</dd>`
+  h += '</dl></div>'
+
+  h += `<div class="ev-sec"><h4>Your ruling</h4>${rulingForm(src, field, row)}</div>`
+
+  if (w) {
+    const d = w.data || {}
+    h += `<div class="ev-sec"><h4>Witness · ${esc(w.kind)} <span class="mono" style="text-transform:none;color:var(--ink-3)">${esc(w.witness_id)}</span></h4>`
+    if (w.kind === 'value_match') h += valueMatch(d)
+    else {
+      if (d.explanation) h += `<p class="desc" style="margin-bottom:6px">${esc(d.explanation)}</p>`
+      h += kvList(d, new Set(['explanation', 'elements']))
+    }
+    h += '</div>'
+    const els = d.elements || []
+    h += `<div class="ev-sec"><h4>Chart elements this witness accounts for (${els.length})</h4>`
+    if (!els.length) h += '<p class="desc">None.</p>'
+    for (const e of els) {
+      const x = describeElement(e)
+      h += `<div class="el${x.line ? ' line' : ''}"${x.line ? ` data-line="${x.line}"` : ''}><span class="k">${esc(x.k)}</span><span class="d">${x.d}<span class="id">${esc(e)}</span></span></div>`
+    }
+    h += '</div>'
+  } else if (row.witness_id) {
+    h += `<div class="ev-sec"><p class="desc">Witness ${esc(row.witness_id)} is not in this record.</p></div>`
+  } else {
+    h += '<div class="ev-sec"><p class="desc">No witness: abstentions and open-slot rows carry only a reason and detail.</p></div>'
+  }
+  if (S.raw) h += `<div class="ev-sec"><h4>Raw</h4><pre class="json">${esc(JSON.stringify({ row, witness: w }, null, 2))}</pre></div>`
+  body.innerHTML = h
+  body.querySelectorAll('.el.line').forEach(el => el.addEventListener('click', () => { S.tab = 'code'; setTab(); highlightLines([+el.dataset.line]) }))
+  wireRulingForm(src, field, row)
+}
+
+// ── rulings ────────────────────────────────────────────────────────────────
+function rulingForm(src, field, row) {
+  const r = S.data.rulings[`${src}|${field}`]
+  const allowed = field.startsWith('slot:') ? S.data.outcomes.slot : S.data.outcomes.field
+  let cur = '<span class="na">No ruling yet.</span>'
+  if (r) {
+    cur = r.action === 'confirm'
+      ? `<span class="ruled-confirm">✓ You confirmed the machine verdict</span>`
+      : `<span class="ruled-override">✎ You ruled ${esc(r.outcome)}${r.reason ? ` (${esc(r.reason)})` : ''}</span>`
+    cur += ` <span class="na">· ${esc(r.updated)}</span>`
+    if (r.note) cur += `<div class="desc" style="margin-top:3px">“${esc(r.note)}”</div>`
+    if (r.stale) {
+      const a = r.machine || {}, b = r.current_machine || {}
+      cur += `<div class="warnline" style="margin-top:5px">⚠ Stale: you ruled against ${esc(a.outcome)}${a.reason ? '/' + esc(a.reason) : ''} (${esc(a.verifier_version)}, witness ${esc(a.witness_id || '—')}); the verdict is now ${esc(b.outcome)}${b.reason ? '/' + esc(b.reason) : ''} (${esc(b.verifier_version)}, witness ${esc(b.witness_id || '—')}). Re-check and save again.</div>`
+    }
+  }
+  if (S.readOnly) return `<div id="rule-box"><div class="cur">${cur}</div><div class="desc">Read-only mode.</div></div>`
+  const def = r?.action === 'override' ? r.outcome : row.outcome
+  return `<div id="rule-box"><div class="cur">${cur}</div>
+    <textarea id="rule-note" placeholder="Note (required for an override)">${esc(r?.note || '')}</textarea>
+    <div class="row">
+      <button class="primary" id="rule-confirm" title="The machine verdict is right">Confirm verdict</button>
+      <span class="na">or rule</span>
+      <select id="rule-outcome">${allowed.map(o => `<option value="${o}"${o === def ? ' selected' : ''}>${o}</option>`).join('')}</select>
+      <input id="rule-reason" placeholder="reason (optional)" size="16" value="${esc(r?.action === 'override' ? r.reason || '' : '')}">
+      <button class="over" id="rule-override">Save ruling</button>
+      ${r ? '<button id="rule-clear">Clear</button>' : ''}
+    </div></div>`
+}
+
+function wireRulingForm(src, field, row) {
+  if (S.readOnly) return
+  const send = async body => {
+    try {
+      S.data.rulings = await getJSON(`/api/verify/${S.run}/${S.hyp}/${S.cond}/rulings`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref_source: src, field, ...body }) })
+    } catch (e) { toast(e.message); return }
+    toast(body.action === 'clear' ? 'Ruling cleared' : 'Ruling saved')
+    renderTable(); renderEvidence(); refreshIndexEntry()
+  }
+  $('rule-confirm').onclick = () => send({ action: 'confirm', note: $('rule-note').value })
+  $('rule-override').onclick = () => {
+    const outcome = $('rule-outcome').value
+    if (outcome === row.outcome && !$('rule-reason').value.trim()) { toast('That is the machine verdict: use Confirm, or pick a different outcome'); return }
+    if (!$('rule-note').value.trim()) { toast('An override needs a note'); $('rule-note').focus(); return }
+    send({ action: 'override', outcome, reason: $('rule-reason').value, note: $('rule-note').value })
+  }
+  if ($('rule-clear')) $('rule-clear').onclick = () => send({ action: 'clear' })
+}
+
+async function refreshIndexEntry() {
+  try { S.index = await getJSON(`/api/verify/${S.run}/index`) } catch { return }
+  renderSidebar()
+}
+
+// ── additions, facts ───────────────────────────────────────────────────────
+function renderAdditions() {
+  const adds = S.data.additions || {}
+  const srcs = sources().filter(s => S.data.record?.references?.[s])
+  if (!srcs.length) { $('additions').innerHTML = '<p class="desc">—</p>'; $('add-note').textContent = ''; return }
+  let h = '<p class="desc" style="margin-bottom:6px">Chart content no witness accounts for, in closed classes (never counted as drift).</p>'
+  for (const s of srcs) {
+    const a = adds[s]
+    h += `<div style="margin-bottom:10px"><b>vs ${s.toUpperCase()}</b> `
+    if (!a) { h += '<span class="na">no additions record found for this run</span></div>'; continue }
+    h += `<span class="desc">${a.linked} of ${a.total} chart elements accounted for${a.complete ? '' : ' · incomplete'} · from ${esc(a.from)}</span>`
+    if (!a.matches_verdicts) h += '<div class="warnline" style="margin-top:4px">This additions record comes from a verification run whose verdicts differ from the ones shown here; it may not describe this chart.</div>'
+    if (!a.added?.length) h += '<p class="desc">Nothing added.</p>'
+    else {
+      h += '<table class="mini" style="margin-top:4px"><tr><th>class</th><th>element</th><th>what</th></tr>'
+      for (const x of a.added) {
+        const d = describeElement(x.element)
+        const what = [x.type, x.mark, x.role].filter(Boolean).join(' · ')
+        h += `<tr><td>${esc(x.class)}</td><td>${d.d || ''}<span class="id" style="display:block;color:var(--ink-3)">${esc(x.element)}</span></td><td>${esc(what)}</td></tr>`
+      }
+      h += '</table>'
+    }
+    h += '</div>'
+  }
+  $('additions').innerHTML = h
+  $('add-note').textContent = ''
+}
+
+function renderFacts() {
+  const r = S.data.record || {}, f = r.facts || {}, hs = f.hashes || {}, c = S.data.chart
+  const files = Object.entries(c.files).map(([n, b]) => `${n} (${(b / 1e6).toFixed(b < 1e6 ? 2 : 0)} MB)`).join(', ')
+  $('facts').innerHTML = `<dl class="kv">
+    <dt>judged spec</dt><dd>${esc(hs.spec_file || '—')}</dd>
+    <dt>spec sha256</dt><dd>${esc(hs.spec || '—')}</dd>
+    <dt>script sha256</dt><dd>${esc(hs.script || '—')}</dd>
+    <dt>dataset sha256</dt><dd>${esc(hs.dataset || '—')}</dd>
+    <dt>dataset rows</dt><dd>${esc(hs.dataset_rows ?? '—')}</dd>
+    <dt>spec files</dt><dd>${esc(files || '—')}</dd>
+    <dt>reproducibility</dt><dd>${esc(f.reproducibility || '—')}</dd>
+  </dl>`
+}
+
+// ── wiring ─────────────────────────────────────────────────────────────────
+function setTab() {
+  $('tab-code').classList.toggle('on', S.tab === 'code')
+  $('tab-ir').classList.toggle('on', S.tab === 'ir')
+  renderCode()
+}
+$('run-select').addEventListener('change', e => selectRun(e.target.value))
+$('prev-btn').onclick = () => step(-1)
+$('next-btn').onclick = () => step(1)
+$('c1-btn').onclick = () => setCond(1)
+$('c2-btn').onclick = () => setCond(2)
+$('filter').addEventListener('change', renderSidebar)
+$('tab-code').onclick = () => { S.tab = 'code'; setTab() }
+$('tab-ir').onclick = () => { S.tab = 'ir'; setTab() }
+$('tall-btn').onclick = () => { $('top').classList.toggle('tall'); $('tall-btn').classList.toggle('on') }
+$('raw-btn').onclick = () => { S.raw = !S.raw; $('raw-btn').classList.toggle('on', S.raw); renderEvidence() }
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) || e.metaKey || e.ctrlKey || e.altKey) return
+  if (e.key === 'ArrowLeft') step(-1)
+  else if (e.key === 'ArrowRight') step(1)
+  else if (e.key === '1') setCond(1)
+  else if (e.key === '2') setCond(2)
+  else if (e.key === 'j') moveSel(1)
+  else if (e.key === 'k') moveSel(-1)
+  else return
+  e.preventDefault()
+})
+init().catch(e => { status(''); toast(e.message) })
+</script>
+</body>
+</html>
