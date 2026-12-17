@@ -261,7 +261,7 @@ table.mini td.num { text-align: right; }
 // ── vocabulary ─────────────────────────────────────────────────────────────
 const OUTCOME = {
   realized_asserted:    { cls: 'good',     icon: '✓', desc: 'The chart shows the reference value, and the value was computed by the script. Also: a field the reference marks absent is confirmed absent, and an open slot is kept open (detail "kept open").' },
-  realized_recoverable: { cls: 'good2',    icon: '✓', desc: 'The reference value can be recovered from what the chart shows. For the comparator: every reference cell is plotted (and a threshold, if any, is drawn or stated), so the comparison can be read off the chart; holds = whether it does.' },
+  realized_recoverable: { cls: 'good2',    icon: '✓', desc: 'The reference value can be recovered from what the chart shows. For the comparator: every reference cell is plotted (and a threshold, if any, is drawn or stated), so the comparison can be read off the chart; holds = whether it does. A neutral ref.value (0 / 1) recovered with it.' },
   computed_not_shown:   { cls: 'warning',  icon: '◐', desc: 'The script computes the reference value but the chart does not show it.' },
   unencoded:            { cls: 'warning',  icon: '∅', desc: 'The chart does not encode this field.' },
   asserted_unsupported: { cls: 'serious',  icon: '!', desc: 'The chart shows the value, but as a literal rather than a computed result.' },
@@ -596,7 +596,7 @@ function rulingLine(r) {
 
 function showDetail(f, row) {
   return !!row.detail && (row.outcome === 'added' || row.detail === 'kept open' ||
-    (f === 'comparator' && row.outcome === 'realized_recoverable'))
+    (['comparator', 'ref.value'].includes(f) && row.outcome === 'realized_recoverable'))
 }
 
 function renderTable() {

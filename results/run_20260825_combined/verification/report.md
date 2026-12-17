@@ -28,7 +28,7 @@ Realized is a lower bound on preservation, contradicted a lower bound on distort
 | vis_c1/nl/qty.uncertainty.type | 10 | 0 | 1 | 9 | 2 | 0 | 7 | 0 | 0 | 0 | 0 | 0.222 | 0.000 | 0.778 |
 | vis_c1/nl/qty.uncertainty.value | 10 | 0 | 1 | 9 | 2 | 0 | 7 | 0 | 0 | 0 | 0 | 0.222 | 0.000 | 0.778 |
 | vis_c1/nl/ref.value | 10 | 0 | 3 | 7 | 4 | 0 | 1 | 0 | 0 | 0 | 2 | 0.571 | 0.000 | 0.143 |
-| vis_c2/nl/* | 90 | 0 | 20 | 70 | 36 | 1 | 26 | 2 | 0 | 0 | 5 | 0.514 | 0.014 | 0.371 |
+| vis_c2/nl/* | 90 | 0 | 20 | 70 | 37 | 1 | 26 | 2 | 0 | 0 | 4 | 0.529 | 0.014 | 0.371 |
 | vis_c2/nl/comparator | 10 | 0 | 3 | 7 | 5 | 0 | 0 | 0 | 0 | 0 | 2 | 0.714 | 0.000 | 0.000 |
 | vis_c2/nl/conditions | 10 | 0 | 4 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 1.000 | 0.000 | 0.000 |
 | vis_c2/nl/qty.model | 10 | 0 | 4 | 6 | 2 | 1 | 1 | 2 | 0 | 0 | 0 | 0.333 | 0.167 | 0.167 |
@@ -37,14 +37,14 @@ Realized is a lower bound on preservation, contradicted a lower bound on distort
 | vis_c2/nl/qty.uncertainty.propagation | 10 | 0 | 0 | 10 | 3 | 0 | 7 | 0 | 0 | 0 | 0 | 0.300 | 0.000 | 0.700 |
 | vis_c2/nl/qty.uncertainty.type | 10 | 0 | 1 | 9 | 3 | 0 | 6 | 0 | 0 | 0 | 0 | 0.333 | 0.000 | 0.667 |
 | vis_c2/nl/qty.uncertainty.value | 10 | 0 | 1 | 9 | 3 | 0 | 6 | 0 | 0 | 0 | 0 | 0.333 | 0.000 | 0.667 |
-| vis_c2/nl/ref.value | 10 | 0 | 3 | 7 | 4 | 0 | 0 | 0 | 0 | 0 | 3 | 0.571 | 0.000 | 0.000 |
+| vis_c2/nl/ref.value | 10 | 0 | 3 | 7 | 5 | 0 | 0 | 0 | 0 | 0 | 2 | 0.714 | 0.000 | 0.000 |
 
 ## Outcome profiles, c1 vs c2 (NL reference)
 
 | field | c1 realized | c1 contradicted | c1 added | c1 other | c1 abstain | c1 n/a | c2 realized | c2 contradicted | c2 added | c2 other | c2 abstain | c2 n/a |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | comparator | 4/10 | 0/10 | 0/10 | 2/10 | 4/10 | 0/10 | 5/10 | 0/10 | 0/10 | 2/10 | 3/10 | 0/10 |
-| ref.value | 4/10 | 0/10 | 1/10 | 2/10 | 3/10 | 0/10 | 4/10 | 0/10 | 0/10 | 3/10 | 3/10 | 0/10 |
+| ref.value | 4/10 | 0/10 | 1/10 | 2/10 | 3/10 | 0/10 | 5/10 | 0/10 | 0/10 | 2/10 | 3/10 | 0/10 |
 | qty.root | 5/10 | 0/10 | 0/10 | 0/10 | 5/10 | 0/10 | 6/10 | 0/10 | 0/10 | 0/10 | 4/10 | 0/10 |
 | conditions | 4/10 | 0/10 | 0/10 | 0/10 | 6/10 | 0/10 | 6/10 | 0/10 | 0/10 | 0/10 | 4/10 | 0/10 |
 | qty.model | 7/10 | 0/10 | 0/10 | 0/10 | 3/10 | 0/10 | 2/10 | 1/10 | 3/10 | 0/10 | 4/10 | 0/10 |
@@ -123,4 +123,4 @@ Where the NL reference's open slots got a value (first stage where the ᚦ disap
 
 ## Mutation suite (phase 7)
 
-sensitivity 0.949, false-alarm rate 0.0.
+sensitivity 0.959, false-alarm rate 0.0.

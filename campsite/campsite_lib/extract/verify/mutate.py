@@ -314,8 +314,9 @@ def op_open_slot(ref, base, env):
     out = []
     for f, opened in (("ref.value", THORN.text), ("comparator", "!="),
                       ("qty.uncertainty.type", UNDERSPECIFIED.text), ("qty.uncertainty.form", UNDERSPECIFIED.text)):
-        if not realized(base.get(f)):
-            continue
+        if base.get(f) != "realized_asserted":
+            continue                    # only a value the chart commits to can be specialized; one the
+            #                             reader recovers (v6: comparator / neutral ref.value) is not drawn
         if str(fields.get(f)).strip().lower() in ("none", "na", "null", "[]"):
             continue                    # a confirmed absence (v4): nothing in the chart to specialize to
         if any(s[0] == f for s in ref.open_slots()):

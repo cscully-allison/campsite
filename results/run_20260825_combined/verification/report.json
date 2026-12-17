@@ -392,9 +392,9 @@
       "contradicted_lower_bound": 0.014,
       "decided": 70,
       "not_applicable": 0,
-      "realized": 36,
-      "realized_lower_bound": 0.514,
-      "unencoded": 5
+      "realized": 37,
+      "realized_lower_bound": 0.529,
+      "unencoded": 4
     },
     "vis_c2/nl/comparator": {
       "abstain": 3,
@@ -545,9 +545,9 @@
       "contradicted_lower_bound": 0.0,
       "decided": 7,
       "not_applicable": 0,
-      "realized": 4,
-      "realized_lower_bound": 0.571,
-      "unencoded": 3
+      "realized": 5,
+      "realized_lower_bound": 0.714,
+      "unencoded": 2
     }
   },
   "commitments": {
@@ -872,7 +872,8 @@
         "outcomes": {
           "abstain": 3,
           "realized_asserted": 4,
-          "unencoded": 3
+          "realized_recoverable": 1,
+          "unencoded": 2
         }
       },
       "slot:qty.uncertainty.type": {
@@ -1004,9 +1005,9 @@
         "detected": 94,
         "false_alarm_rate": 0.0,
         "false_alarm_variants": 0,
-        "flagged": 5,
-        "mutation_cells": 99,
-        "sensitivity": 0.949
+        "flagged": 4,
+        "mutation_cells": 98,
+        "sensitivity": 0.959
       },
       "vis_c1": {
         "changed_variants": 0,
@@ -1024,9 +1025,8 @@
         "detected": 36,
         "false_alarm_rate": 0.0,
         "false_alarm_variants": 0,
-        "flagged": 1,
-        "mutation_cells": 37,
-        "sensitivity": 0.973
+        "mutation_cells": 36,
+        "sensitivity": 1.0
       }
     }
   },
@@ -1323,12 +1323,14 @@
         "counts": {
           "abstain": 3,
           "realized_asserted": 4,
-          "unencoded": 3
+          "realized_recoverable": 1,
+          "unencoded": 2
         },
         "shares": {
           "abstain": 0.3,
           "realized_asserted": 0.4,
-          "unencoded": 0.3
+          "realized_recoverable": 0.1,
+          "unencoded": 0.2
         }
       }
     }

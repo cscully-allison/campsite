@@ -32,6 +32,9 @@ Field checks:
      is ``realized_recoverable`` when every reference cell is plotted under the reference
      analysis set and every operand is in the chart (among cells, or the quantity plus a
      drawn / stated threshold); whether it holds is recorded, not judged. Otherwise ``unencoded``.
+     A neutral ref.value (0 / 1) is ``realized_recoverable`` with such a comparator. An association
+     / slope recovered from plotted points is readable only with a line of best fit or a reference
+     line in the chart (``trend_lines``); a bare point cloud stays ``unencoded``.
   6. ᚦ positions: an artifact that commits to a value is ``specialized`` on the slot row; v6
      composes the slot into its field (``compose_slots``): kept open → ``realized_asserted``,
      specialized → ``added``.
@@ -1250,6 +1253,79 @@ def _arm_pairs(cells: list[dict], labels: Optional[tuple]) -> list[tuple[float, 
     return [(g[labels[0]], g[labels[1]]) for g in groups.values() if labels[0] in g and labels[1] in g]
 
 
+FIT_OUTPUTS = {"predict", "get_prediction", "summary_frame"}     # traced model outputs (vis_trace)
+
+
+def trend_lines(ctx: Context) -> list[dict]:
+    """Lines in the stored chart that make a trend over plotted points readable (v6): a line of
+    best fit (a Vega-Lite ``regression`` transform, or a line of traced model predictions) or a
+    reference line (a reference rule, or a diagonal). A loess smoother is not a fit: its trend
+    can be as ambiguous as the points."""
+    from ..vis_views import build_view_tree
+    spec = getattr(ctx.evidence, "spec", None)
+    units = [u for v in build_view_tree(spec).views for u in v.units] if isinstance(spec, dict) and spec else []
+    preds = {(r["table"], r["column"]) for r in _lineage_records(ctx.legacy) if str(r["agg"]) in FIT_OUTPUTS}
+    out = []
+    for u in units:
+        el = f"unit:{u.path}"
+        reg = next((t for t in u.transforms if isinstance(t, dict) and "regression" in t), None)
+        fields = [e.get("field") for c, e in u.encoding.items() if c in ("x", "y") and isinstance(e, dict)]
+        if reg is not None:
+            out.append({"kind": "fit", "how": f"regression ({reg.get('method', 'linear')})", "element": el})
+        elif u.mark in ("line", "rule") and any((u.data, fd) in preds for fd in fields):
+            out.append({"kind": "fit", "how": "model prediction", "element": el})
+        elif u.role in ("reference", "reference-series"):
+            out.append({"kind": "reference", "how": f"{u.mark} at {u.datum_values or 'data'}", "element": el})
+        elif u.mark == "line" and _diagonal(ctx, u):
+            out.append({"kind": "reference", "how": "diagonal y = x", "element": el})
+    return out
+
+
+def _diagonal(ctx: Context, u) -> bool:
+    x, y = (u.encoding.get(c, {}).get("field") if isinstance(u.encoding.get(c), dict) else None for c in ("x", "y"))
+    rows = ctx.evidence.tables().get(u.data) or [] if u.data else []
+    if not x or not y or not 2 <= len(rows) <= 3:
+        return False
+    try:
+        return all(_same(float(r[x]), float(r[y])) for r in rows)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def _trend_recoverable(ctx: Context, cmp_: str, k: Any, claims: list[dict],
+                       rules: list[dict]) -> Optional[FieldVerdict]:
+    """v6: an association / slope recovered from plotted points. The trend of a point cloud is
+    ambiguous and depends on how the points fall, so the comparison is readable only when the
+    chart encodes a line of best fit or a reference line; against a non-neutral threshold the
+    threshold must also be drawn or stated. Otherwise None (the caller keeps ``unencoded``)."""
+    lines = trend_lines(ctx)
+    if not lines:
+        return None
+    rw = ctx.root.witness.data
+    num = float(k) if isinstance(k, (int, float)) and not isinstance(k, bool) else None
+    among = ctx.ref.among_cells()
+    threshold = None
+    if not among:
+        if num is None:
+            return None
+        hit = next(({"claim": c} for c in claims if _same(c["value"], num)), None) or \
+            next(({"rule": r} for r in rules for s_ in SCALES if _same(r["value"], num * s_)), None)
+        if hit is None:
+            return None
+        threshold = {**hit, "element": hit["claim"]["element"] if "claim" in hit else f"unit:{hit['rule']['unit']}"}
+    x = rw.get("recomputed")
+    holds = _holds(cmp_, [float(x)], num) if num is not None and x is not None and math.isfinite(float(x)) else None
+    kinds = sorted({l["kind"] for l in lines})
+    elements = sorted(set(rw.get("elements") or []) | {l["element"] for l in lines}
+                      | ({threshold["element"]} if threshold else set()))
+    return FieldVerdict("comparator", "realized_recoverable", Witness("recompute", {
+        "explanation": f"the comparison '{cmp_}' can be read off the "
+                       + " and ".join("line of best fit" if k_ == "fit" else "reference line" for k_ in kinds)
+                       + " over the plotted points" + (" and the threshold" if threshold else ""),
+        "comparison": "trend line" if among else "threshold", "lines": lines, "reading": rw.get("reading"),
+        "recomputed": x, "threshold": threshold, "holds": holds, "elements": elements}), detail=f"holds={holds}")
+
+
 def comparator_recoverable(ctx: Context, cmp_: str, k: Any, st: dict, claims: list[dict],
                            rules: list[dict]) -> Optional[FieldVerdict]:
     """v6: the comparator can be read off the chart. Every reference cell is plotted under the
@@ -1259,6 +1335,9 @@ def comparator_recoverable(ctx: Context, cmp_: str, k: Any, st: dict, claims: li
     not judged. None when not recoverable (the caller keeps ``unencoded``)."""
     f = "comparator"
     root, rc = ctx.root, ctx.root_cells
+    if root is not None and root.outcome == "realized_recoverable" and root.witness is not None \
+            and "recomputed" in root.witness.data:
+        return _trend_recoverable(ctx, cmp_, k, claims, rules)
     if root is None or not root.outcome.startswith("realized_") or not rc:
         return None
     if rc.get("orientation_unknown"):
@@ -1443,7 +1522,24 @@ def check_reference(ctx: Context, code: Optional[str] = None) -> list[FieldVerdi
     else:
         out.append(abstain(f, "reference_not_applicable" if cmp_ in (NA, None) else "non_standard_comparator",
                            str(cmp_)))
-    return out
+    return _neutral_ref_value(out, k)
+
+
+def _neutral_ref_value(out: list[FieldVerdict], k: Any) -> list[FieldVerdict]:
+    """v6: a neutral ref.value (0 for a difference / association, 1 for a ratio) is the point at
+    which the cells are compared with each other; when that comparison can be read off the
+    plotted cells (comparator ``realized_recoverable`` among cells), so can the value."""
+    by = {v.field_id: v for v in out}
+    rv, cmp_v = by.get("ref.value"), by.get("comparator")
+    if rv is None or rv.outcome != "unencoded" or cmp_v is None or cmp_v.outcome != "realized_recoverable" \
+            or cmp_v.witness.data.get("comparison") not in ("among cells", "trend line"):
+        return out
+    rec = FieldVerdict("ref.value", "realized_recoverable", Witness("recompute", {
+        "explanation": f"{_fmt(k)} is the neutral point of the comparison; the comparison can be read off "
+                       "the chart",
+        "comparison": cmp_v.witness.data["comparison"], "neutral": k, "comparator_witness": cmp_v.witness.id,
+        "elements": cmp_v.witness.data.get("elements") or []}), detail=f"neutral {_fmt(k)}")
+    return [rec if v is rv else v for v in out]
 
 
 # ── entry point ───────────────────────────────────────────────────────────────

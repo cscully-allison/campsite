@@ -551,7 +551,9 @@ class TestV6:
         spec = _spec({"summary": _summary(df)})
         assert _verify(spec, _ref(), _facts(spec, lin))["comparator"].outcome == "unencoded"
         ruled = _spec(spec["datasets"], layers=[_layer("summary"), {"mark": "rule", "encoding": {"y": {"datum": 10}}}])
-        v = _verify(ruled, _ref(), _facts(ruled, lin, literals=[10.0]))["comparator"]
+        out = _verify(ruled, _ref(), _facts(ruled, lin, literals=[10.0]))
+        v = out["comparator"]
+        assert out["ref.value"].outcome == "realized_asserted"           # a drawn threshold is asserted
         assert v.outcome == "realized_recoverable" and v.witness.data["comparison"] == "threshold"
         assert v.witness.data["threshold"]["element"] == "unit:$.layer[1]" and v.witness.data["holds"] is True
 
@@ -566,6 +568,9 @@ class TestV6:
         assert c.outcome == "realized_recoverable" and c.witness.data["comparison"] == "among cells"
         a, b = (float(df[df.part == p].x.median()) for p in ("a", "b"))
         assert c.witness.data["holds"] is (a < b)
+        r = v["ref.value"]                       # the neutral 0 is read off with the comparison
+        assert r.outcome == "realized_recoverable" and r.detail == "neutral 0"
+        assert r.witness.data["comparator_witness"] == c.witness.id
 
     def test_comparator_plotted_contrast_orientation(self):
         df, _, _ = _frame()
@@ -580,3 +585,51 @@ class TestV6:
         assert fwd.outcome == rev.outcome == "realized_recoverable"
         assert fwd.witness.data["holds"] is rev.witness.data["holds"] is (a < b)     # read in the reference's order
         assert rev.witness.data["orientation"] == "reversed"
+
+    def test_comparator_trend_needs_a_line(self):                          # association from a scatter
+        df, _, _ = _frame()
+        lineage = {"raw": {"x": RAW, "y": {"method": "carried", "lineage": {"kind": "data", "columns": ["y"]}}}}
+        pts = {"mark": "point", "data": {"name": "raw"}, "encoding": {
+            "x": {"field": "x", "type": "quantitative"}, "y": {"field": "y", "type": "quantitative"}}}
+        ref = _ref(**{"qty.root": "ASSOCIATION(x, y)", "conditions": [], "ref.value": 0, "qty.type": "association"})
+        run = lambda *extra: _verify(_spec({"raw": _raw(df)}, layers=[pts, *extra]), ref,
+                                     _facts(_spec({"raw": _raw(df)}, layers=[pts, *extra]), lineage))
+        v = run()                                                            # a bare point cloud: ambiguous
+        assert v["qty.root"].outcome == "realized_recoverable"
+        assert v["comparator"].outcome == "unencoded" and v["ref.value"].outcome == "unencoded"
+        loess = {**pts, "mark": "line", "transform": [{"loess": "y", "on": "x"}]}
+        assert run(loess)["comparator"].outcome == "unencoded"               # a smoother is not a fit
+        fit = {**pts, "mark": "line", "transform": [{"regression": "y", "on": "x"}]}
+        v = run(fit)
+        c = v["comparator"]
+        assert c.outcome == "realized_recoverable" and c.witness.data["comparison"] == "trend line"
+        assert c.witness.data["lines"][0]["kind"] == "fit" and "unit:$.layer[1]" in c.witness.data["elements"]
+        assert c.witness.data["holds"] is True                               # y = 2x + noise: positive
+        assert v["ref.value"].outcome == "realized_recoverable" and v["ref.value"].detail == "neutral 0"
+        rule = {"mark": "rule", "encoding": {"y": {"datum": 0}}}
+        c = run(rule)["comparator"]
+        assert c.outcome == "realized_recoverable" and c.witness.data["lines"][0]["kind"] == "reference"
+        # against a non-neutral threshold the threshold must be drawn or stated as well
+        ref5 = _ref(**{"qty.root": "ASSOCIATION(x, y)", "conditions": [], "ref.value": 0.5, "qty.type": "association"})
+        spec = _spec({"raw": _raw(df)}, layers=[pts, fit])
+        assert _verify(spec, ref5, _facts(spec, lineage))["comparator"].outcome == "unencoded"
+        drawn = _spec({"raw": _raw(df)}, layers=[pts, fit, {"mark": "rule", "encoding": {"y": {"datum": 0.5}}}])
+        c = _verify(drawn, ref5, _facts(drawn, lineage))["comparator"]
+        assert c.outcome == "realized_recoverable" and c.witness.data["comparison"] == "threshold"
+        assert c.witness.data["threshold"]["element"] == "unit:$.layer[2]"
+
+    def test_trend_line_from_model_predictions(self):
+        from campsite.campsite_lib.extract.verify.verifier import trend_lines
+        df, _, _ = _frame()
+        line = [{"x": float(a), "yhat": 2.0 * float(a)} for a in sorted(df["x"])[:: 40]]
+        pred = {"method": "value-match", "lineage": {"kind": "model", "agg": "predict", "columns": ["x", "y"]}}
+        spec = _spec({"raw": _raw(df), "fit": line}, layers=[
+            {"mark": "point", "data": {"name": "raw"}, "encoding": {"x": {"field": "x", "type": "quantitative"},
+                                                                    "y": {"field": "y", "type": "quantitative"}}},
+            {"mark": "line", "data": {"name": "fit"}, "encoding": {"x": {"field": "x", "type": "quantitative"},
+                                                                   "y": {"field": "yhat", "type": "quantitative"}}}])
+        facts, cp = _facts(spec, {"raw": {"x": RAW}, "fit": {"yhat": pred}})
+
+        class Ctx:                                            # trend_lines needs only evidence + legacy
+            evidence, legacy = _Evidence(spec, cp), facts["legacy"]
+        assert [l["how"] for l in trend_lines(Ctx)] == ["model prediction"]
