@@ -88,6 +88,15 @@ class TestExecutorFunctions:
         _, r = _run("P(EXIT_CODE != 0)", models=[{"family": "bayesian_binomial"}])
         assert math.isclose(_vals(r)[0], (100 + 1) / (200 + 2))
 
+    def test_p_of_a_column_is_a_model_prediction(self):
+        from campsite.campsite_lib.extract.verify.executor import Unsupported
+        with pytest.raises(Unsupported) as e:
+            _run("P(wait)", models=[{"family": "logistic_regression"}])
+        assert e.value.code == "model_prediction_unsupported"
+        with pytest.raises(Unsupported) as e:
+            _run("P(wait)")
+        assert e.value.code == "unsupported_function"
+
     def test_regression_root_without_fitter(self):
         from campsite.campsite_lib.extract.verify.executor import Unsupported
         with pytest.raises(Unsupported) as e:

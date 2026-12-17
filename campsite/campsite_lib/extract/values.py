@@ -552,6 +552,8 @@ def canonicalize(node: Node) -> Node:
         return SetLit(tuple(canonicalize(i) for i in node.items))
     if isinstance(node, ListLit):
         return ListLit(tuple(canonicalize(i) for i in node.items))
+    if isinstance(node, Name) and node.name.lower() in ("true", "false"):
+        return Name(node.name.capitalize())            # boolean literals: True / False (CB-11)
     return node
 
 
@@ -1173,7 +1175,22 @@ def _display_condition(c: Any) -> Any:
         out["attr"] = display_expr(attr)
     if role.startswith("contrast-arm") and isinstance(out.get("values"), str):
         out["values"] = canonical_arm_tokens(out["values"])
+    v = out.get("values")
+    if isinstance(v, str):
+        out["values"] = _display_booleans(v)
+    elif isinstance(v, list):
+        out["values"] = [_display_booleans(x) if isinstance(x, str) else x for x in v]
     return out
+
+
+_QUOTED = re.compile(r"(\"[^\"]*\"|'[^']*')")
+_BOOL = re.compile(r"\b(true|false)\b", re.I)
+
+
+def _display_booleans(s: str) -> str:
+    """Boolean literals outside quoted strings as True / False (``canonicalize`` does the same)."""
+    return "".join(p if _QUOTED.fullmatch(p) else _BOOL.sub(lambda m: m.group(1).capitalize(), p)
+                   for p in _QUOTED.split(s))
 
 
 def canonical_conditions(value: Any) -> Any:

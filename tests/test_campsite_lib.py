@@ -1769,6 +1769,29 @@ class TestIRExtractor:
             {"attr": "q", "role": "contrast-arm", "values": "{max, Q3}", "ordered": True}])
         assert f["qty.uncertainty.type"] == "none"                # A4
 
+    def test_aggregates_of_one_model_output(self):              # rule 1 for model output, H12
+        f = self._x("LET SUBJECT @s.m := prediction(logistic_regression([h], [t])); "
+                    "EXPR @e.hp := MEDIAN(@s.m) BY EACH(h) WHERE t >= 54.25; "
+                    "EXPR @e.fp := AVG(@s.m) WHERE t >= 54.25 IN (MAX(@e.hp) - @e.fp) >= 0.10")
+        assert (f["qty.type"], f["qty.root"]) == ("diff-contrast", "P(t)")
+
+    def test_max_of_a_non_interval_is_an_aggregate(self):
+        f = self._x("LET SUBJECT @s.m := prediction(logistic_regression([h], [t])); "
+                    "EXPR @e.hp := MEDIAN(@s.m) BY EACH(h) IN MAX(@e.hp) > 0.5")
+        assert f["qty.root"] == "MAX(MEDIAN(P(t)))"
+        f = self._x("LET EXPR @e.ci := confidence_interval(segmented_regression([x], [y])) IN MAX(@e.ci) < 0")
+        assert f["qty.root"] == "SLOPE(y ~ x)"                      # MAX of an interval: the bound
+
+    def test_boolean_literal_case(self):                        # H19: = true vs = True
+        f = self._x('MEDIAN(c) > 0 WITHIN EACH(p) WHERE CONTAINS(p, "gpu") = true')
+        filt = next(c for c in f["conditions"] if c["role"] == "filter")
+        assert filt["values"].endswith("= True")
+        assert self._conds(f) == self._n("conditions", [
+            {"attr": "p", "role": "stratification-key", "values": "each", "ordered": False},
+            {"attr": "CONTAINS(p, gpu)", "role": "filter", "values": "= TRUE", "ordered": False}])
+        assert self._n("conditions", [{"attr": "s", "role": "filter", "values": 's = "true"'}]) != \
+            self._n("conditions", [{"attr": "s", "role": "filter", "values": "s = True"}])  # a string stays a string
+
     def test_iqr_is_level_with_interval(self):                  # rule 1 exception, H33
         f = self._x("PERCENTILE(u, 0.75) - PERCENTILE(u, 0.25) >= 90")
         assert (f["qty.type"], f["qty.root"]) == ("level", "u")

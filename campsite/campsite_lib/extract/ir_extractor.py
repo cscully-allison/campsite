@@ -241,6 +241,26 @@ def _contains_extract(n: Node) -> bool:
     return any(isinstance(x, ExtractCall) for x, _ in _walk(n))
 
 
+def _is_interval(n: Node) -> bool:
+    """An interval: ``CI(...)`` or an ``*_interval`` model extraction. MAX / MIN of one is a
+    bound of the interval (the estimate is kept); MAX / MIN of anything else is an aggregate."""
+    n = _strip_top_where(n)[0]
+    return (isinstance(n, ExtractCall) and "interval" in n.kind) or (isinstance(n, Func) and n.name == "CI")
+
+
+def _extraction_core(n: Node) -> Optional[ExtractCall]:
+    """The model extraction an aggregate chain reduces to (through aggregates, ``BY`` and
+    ``WHERE``), or None: ``MAX(MEDIAN(prediction(m)) BY HOST WHERE p)`` → ``prediction(m)``."""
+    while True:
+        n = _strip_top_where(n)[0]
+        if isinstance(n, ExtractCall):
+            return n if isinstance(n.model, ModelCall) and not _is_interval(n) else None
+        if isinstance(n, Func) and n.args and n.name != "CI":
+            n = n.args[0]
+            continue
+        return None
+
+
 def _is_contrast(n: Node) -> bool:
     return isinstance(n, BinOp) and n.op in ("-", "/")
 
@@ -321,7 +341,7 @@ def _finish_root(n: Node) -> Node:
         inner = n.args[0]
         if isinstance(inner, Where) and _contains_extract(inner.pred):
             inner = inner.expr                                      # claim predicate, not a filter
-        if n.name in C.BOUND_ACCESSORS and len(n.args) == 1 and _contains_extract(inner):
+        if n.name in C.BOUND_ACCESSORS and len(n.args) == 1 and _is_interval(inner):
             return _finish_root(inner)                              # MAX/MIN of an interval
         if _contains_extract(inner) or (isinstance(inner, Func) and inner.name == "BY"):
             inner = _finish_root(inner)
@@ -360,6 +380,9 @@ def qty_root(q: Node) -> Node:
         if (isinstance(fa, Func) and isinstance(fb, Func) and fa.name != fb.name
                 and fa.args[:1] == fb.args[:1] and fa.args and not _contains_extract(fa)):
             return _finish_root(fa.args[0])        # MAX(x)/PERCENTILE(x,75), VARIANCE(d)/MEAN(d) → x, d
+        ea, eb = _extraction_core(a), _extraction_core(b)
+        if ea is not None and ea == eb:
+            return _finish_root(ea)                # different aggregates of one model output (H12) → P(y)
         if _is_extract(_strip_top_where(a)[0]) and _is_extract(_strip_top_where(b)[0]):
             ma, mb = _strip_top_where(a)[0].model, _strip_top_where(b)[0].model
             if isinstance(ma, ModelCall) and isinstance(mb, ModelCall):
@@ -390,8 +413,9 @@ def qty_type(q: Node) -> tuple[str, str]:
     q = _strip_thorn_call(_strip_dist(q))
     q, _ = _strip_top_where(q)
     probe = q
-    while isinstance(probe, Func) and probe.name in C.BOUND_ACCESSORS | {"CI"} and probe.args \
-            and _contains_extract(probe.args[0]):
+    while isinstance(probe, Func) and probe.args and (
+            (probe.name == "CI" and _contains_extract(probe.args[0]))
+            or (probe.name in C.BOUND_ACCESSORS and _is_interval(probe.args[0]))):
         probe = _strip_top_where(probe.args[0])[0]
     if _is_contrast(probe):
         q = probe                                    # MAX(CI(a - b)) is about a - b
@@ -408,7 +432,7 @@ def qty_type(q: Node) -> tuple[str, str]:
         return f"{outer}-contrast", "high"
     target = q
     while isinstance(target, Func) and target.name in C.BOUND_ACCESSORS and len(target.args) == 1 \
-            and _contains_extract(target.args[0]):
+            and _is_interval(target.args[0]):
         target = _strip_top_where(target.args[0])[0]
     if isinstance(target, ExtractCall) and isinstance(target.model, ModelCall):
         fam = _model_family(target.model)

@@ -117,7 +117,7 @@ Where the NL reference's open slots got a value (first stage where the ᚦ disap
 
 ## Abstentions by reason
 
-- vis_c1/ir: unexecuted_conditions=5, orientation_unknown=3, no_match=2, unsupported_function=2, model_estimated_unsupported=2, shown_undetermined=2, depicted_root=1, no_traced_model_call=1, form_not_confirmed=1, type_not_confirmed=1
+- vis_c1/ir: unexecuted_conditions=5, orientation_unknown=3, no_match=2, unsupported_function=2, model_prediction_unsupported=2, shown_undetermined=2, depicted_root=1, no_traced_model_call=1, form_not_confirmed=1, type_not_confirmed=1
 - vis_c1/nl: orientation_unknown=5, no_match=4, model_estimated_unsupported=4, unexecuted_conditions=2, shown_undetermined=2, non_standard_comparator=1, chart_finer_partition=1, no_traced_model_call=1, form_not_confirmed=1, type_not_confirmed=1, value_not_confirmed=1, non_numeric_reference=1
 - vis_c2/nl: orientation_unknown=4, model_estimated_unsupported=4, shown_undetermined=3, no_match=2, unexecuted_conditions=2, non_standard_comparator=1, no_traced_model_call=1, type_not_confirmed=1, value_not_confirmed=1, non_numeric_reference=1
 

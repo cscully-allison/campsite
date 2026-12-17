@@ -50,7 +50,7 @@
 {"field": "ref.type", "hyp": "H12", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
 {"field": "ref.value", "hyp": "H12", "ir": 0.1, "nl": 0.1, "nl_ir": "match", "structural": "match"}
 {"field": "qty.type", "hyp": "H12", "ir": "diff-contrast", "nl": "diff-of-ratio-contrast", "nl_ir": "differ", "structural": "differ"}
-{"extensional": {"detail": "MEDIAN(P(GPU_TEMPERATURE_AVG >= 54.25)) (P under logistic_regression)", "equivalent": null, "reason": "model_estimated_unsupported"}, "field": "qty.root", "hyp": "H12", "ir": "(MEDIAN(P(GPU_TEMPERATURE_AVG)) - MEAN(P(GPU_TEMPERATURE_AVG)))", "nl": "MEDIAN(P(GPU_TEMPERATURE_AVG >= 54.25))", "nl_ir": "differ", "structural": "differ"}
+{"extensional": {"detail": "MEDIAN(P(GPU_TEMPERATURE_AVG >= 54.25)) (P under logistic_regression)", "equivalent": null, "reason": "model_estimated_unsupported"}, "field": "qty.root", "hyp": "H12", "ir": "P(GPU_TEMPERATURE_AVG)", "nl": "MEDIAN(P(GPU_TEMPERATURE_AVG >= 54.25))", "nl_ir": "differ", "structural": "differ"}
 {"field": "qty.uncertainty.type", "hyp": "H12", "ir": "modeled", "nl": "modeled", "nl_ir": "match", "structural": "match"}
 {"field": "qty.uncertainty.value", "hyp": "H12", "ir": null, "nl": "P(GPU_TEMPERATURE_AVG >= 54.25)", "nl_ir": "not_compared", "structural": null}
 {"field": "qty.uncertainty.form", "hyp": "H12", "ir": "probability", "nl": "probability", "nl_ir": "match", "structural": "match"}
@@ -81,7 +81,7 @@
 {"field": "qty.uncertainty.propagation", "hyp": "H19", "ir": "NA", "nl": "NA", "nl_ir": "match", "structural": "match"}
 {"field": "qty.model", "hyp": "H19", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
 {"field": "event.partition", "hyp": "H19", "ir": "stratified", "nl": "single", "nl_ir": "differ", "structural": "differ"}
-{"field": "conditions", "hyp": "H19", "ir": [{"attr": "gpus_requested", "ordered": true, "role": "contrast-arm", "values": ["gpus_requested > 1", "gpus_requested = 1"]}, {"attr": "partition", "ordered": false, "role": "stratification-key", "values": "EACH(partition)"}, {"attr": "CONTAINS(partition, gpu)", "ordered": false, "role": "filter", "values": "CONTAINS(partition, gpu) = true"}], "nl": [{"attr": "partition", "ordered": false, "role": "filter", "values": "CONTAINS(partition, \"gpu\") = True"}, {"attr": "gpus_requested", "ordered": true, "role": "contrast-arm", "values": ["gpus_requested > 1", "gpus_requested = 1"]}], "nl_ir": "differ", "structural": "differ"}
+{"field": "conditions", "hyp": "H19", "ir": [{"attr": "gpus_requested", "ordered": true, "role": "contrast-arm", "values": ["gpus_requested > 1", "gpus_requested = 1"]}, {"attr": "partition", "ordered": false, "role": "stratification-key", "values": "EACH(partition)"}, {"attr": "CONTAINS(partition, gpu)", "ordered": false, "role": "filter", "values": "CONTAINS(partition, gpu) = True"}], "nl": [{"attr": "partition", "ordered": false, "role": "filter", "values": "CONTAINS(partition, \"gpu\") = True"}, {"attr": "gpus_requested", "ordered": true, "role": "contrast-arm", "values": ["gpus_requested > 1", "gpus_requested = 1"]}], "nl_ir": "differ", "structural": "differ"}
 {"field": "comparator", "hyp": "H21", "ir": ">", "nl": ">", "nl_ir": "match", "structural": "match"}
 {"field": "ref.type", "hyp": "H21", "ir": "threshold", "nl": "threshold", "nl_ir": "match", "structural": "match"}
 {"field": "ref.value", "hyp": "H21", "ir": 221.9125, "nl": 221.9125, "nl_ir": "match", "structural": "match"}

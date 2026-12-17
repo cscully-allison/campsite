@@ -5,7 +5,7 @@ Grown from the ``si_exec`` prototype (kept frozen for reproducibility). Differen
   - failures carry a **reason code** (``Unsupported.code``): ``prose_root``,
     ``nested_aggregate``, ``unknown_column``, ``unsupported_function``,
     ``unsupported_predicate``, ``unsupported_role``, ``arm_label_unresolved``,
-    ``model_estimated_unsupported``;
+    ``model_estimated_unsupported``, ``model_prediction_unsupported``;
   - conditions in CB-11 syntax (``values.cb11_condition`` converts legacy values first):
     full-predicate filters including ``attr IN TOP(k, BY agg)`` and ``NONMISSING(attr)``,
     ``EACH(attr) [AS $a]`` group keys, contrast arms as a list of two predicates;
@@ -14,7 +14,9 @@ Grown from the ``si_exec`` prototype (kept frozen for reproducibility). Differen
     with their source columns (the verifier checks them by recoverability);
   - **model-estimated roots** (CB-04 ``P(...)``, CB-20 roots under a regression-structure
     model) are fitted only where a fitter exists (``FITTERS``); otherwise
-    ``model_estimated_unsupported``. The raw share is never substituted for ``P``;
+    ``model_estimated_unsupported``. The raw share is never substituted for ``P``.
+    ``P(y)`` of a column under a model (the model's predicted outcome, the IR extractor's
+    rule 5) is ``model_prediction_unsupported``; without a model it stays ``unsupported_function``;
   - roles: unit-change with a time grain (CB-09), ``cross`` (CB-13), contrast arms in
     CB-16 order (first arm is the minuend / numerator; the reversed contrast is kept,
     labelled ``orientation="reversed"``), an outer arm against every level of a
@@ -68,7 +70,7 @@ _TRUNC = {"hour": "1h", "day": "1d", "week": "1w", "month": "1mo"}
 REASON_CODES = ("prose_root", "nested_aggregate", "unknown_column", "unsupported_function",
                 "unsupported_predicate", "unsupported_role", "arm_label_unresolved",
                 "filter_label_unresolved", "model_estimated_unsupported",
-                "empty_result", "polars_error")
+                "model_prediction_unsupported", "empty_result", "polars_error")
 
 
 class Unsupported(Exception):
@@ -252,6 +254,9 @@ class Compiler:
             raise Unsupported("unsupported_function", f"COUNT of {a.render()!r}")
         if name in ("P", "PROPORTION"):
             if len(node.args) != 1 or not isinstance(node.args[0], (Cmp, BoolOp, Not)):
+                if name == "P" and self.family:            # a model's predicted outcome, P(y) (IR rule 5)
+                    raise Unsupported("model_prediction_unsupported",
+                                      f"{node.render()}: predicted outcome of {self.family}")
                 raise Unsupported("unsupported_function", f"{name} of a non-predicate: {node.render()!r}")
             p = arg(self.predicate(node.args[0]).cast(pl.Float64))
             if name == "P" or self.model_estimated:       # CB-04 / CB-20: the value comes from the model
