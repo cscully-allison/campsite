@@ -4,11 +4,8 @@
       "depicted_root": 1,
       "form_not_confirmed": 1,
       "model_estimated_unsupported": 2,
-      "no_check_implemented": 10,
-      "no_closed_pattern": 2,
       "no_match": 2,
       "no_traced_model_call": 1,
-      "open_slot": 1,
       "orientation_unknown": 3,
       "shown_undetermined": 2,
       "type_not_confirmed": 1,
@@ -19,13 +16,10 @@
       "chart_finer_partition": 1,
       "form_not_confirmed": 1,
       "model_estimated_unsupported": 4,
-      "no_check_implemented": 10,
-      "no_closed_pattern": 2,
       "no_match": 4,
       "no_traced_model_call": 1,
       "non_numeric_reference": 1,
       "non_standard_comparator": 1,
-      "open_slot": 6,
       "orientation_unknown": 5,
       "shown_undetermined": 2,
       "type_not_confirmed": 1,
@@ -34,13 +28,10 @@
     },
     "vis_c2/nl": {
       "model_estimated_unsupported": 4,
-      "no_check_implemented": 9,
-      "no_closed_pattern": 2,
       "no_match": 2,
       "no_traced_model_call": 1,
       "non_numeric_reference": 1,
       "non_standard_comparator": 1,
-      "open_slot": 6,
       "orientation_unknown": 4,
       "shown_undetermined": 3,
       "type_not_confirmed": 1,
@@ -91,7 +82,8 @@
     "vis_c1/ir/comparator": {
       "abstain": 2,
       "realized_asserted": 5,
-      "unencoded": 3
+      "realized_recoverable": 1,
+      "unencoded": 2
     },
     "vis_c1/ir/conditions": {
       "abstain": 7,
@@ -112,7 +104,8 @@
       "realized_asserted": 2
     },
     "vis_c1/ir/qty.uncertainty.propagation": {
-      "abstain": 10
+      "added:chart": 8,
+      "realized_asserted": 2
     },
     "vis_c1/ir/qty.uncertainty.type": {
       "abstain": 1,
@@ -123,12 +116,10 @@
       "added:chart": 10
     },
     "vis_c1/ir/ref.value": {
-      "abstain": 2,
+      "abstain": 1,
+      "added:chart": 1,
       "realized_asserted": 6,
       "unencoded": 2
-    },
-    "vis_c1/ir/slot:comparator": {
-      "abstain": 2
     },
     "vis_c1/ir/slot:ref.value": {
       "specialized:chart": 1
@@ -136,7 +127,8 @@
     "vis_c1/nl/comparator": {
       "abstain": 4,
       "realized_asserted": 3,
-      "unencoded": 3
+      "realized_recoverable": 1,
+      "unencoded": 2
     },
     "vis_c1/nl/conditions": {
       "abstain": 6,
@@ -156,11 +148,12 @@
       "realized_asserted": 2
     },
     "vis_c1/nl/qty.uncertainty.propagation": {
-      "abstain": 10
+      "added:chart": 8,
+      "realized_asserted": 2
     },
     "vis_c1/nl/qty.uncertainty.type": {
-      "abstain": 5,
-      "added:chart": 3,
+      "abstain": 1,
+      "added:chart": 7,
       "realized_asserted": 2
     },
     "vis_c1/nl/qty.uncertainty.value": {
@@ -169,12 +162,10 @@
       "realized_asserted": 2
     },
     "vis_c1/nl/ref.value": {
-      "abstain": 5,
-      "realized_asserted": 3,
+      "abstain": 3,
+      "added:chart": 1,
+      "realized_asserted": 4,
       "unencoded": 2
-    },
-    "vis_c1/nl/slot:comparator": {
-      "abstain": 2
     },
     "vis_c1/nl/slot:qty.uncertainty.type": {
       "specialized:chart": 4
@@ -186,7 +177,8 @@
     "vis_c2/nl/comparator": {
       "abstain": 3,
       "realized_asserted": 2,
-      "unencoded": 5
+      "realized_recoverable": 3,
+      "unencoded": 2
     },
     "vis_c2/nl/conditions": {
       "abstain": 4,
@@ -208,12 +200,12 @@
       "realized_asserted": 4
     },
     "vis_c2/nl/qty.uncertainty.propagation": {
-      "abstain": 9,
-      "realized_asserted": 1
+      "added:chart": 7,
+      "realized_asserted": 3
     },
     "vis_c2/nl/qty.uncertainty.type": {
-      "abstain": 5,
-      "added:chart": 2,
+      "abstain": 1,
+      "added:chart": 6,
       "realized_asserted": 3
     },
     "vis_c2/nl/qty.uncertainty.value": {
@@ -222,12 +214,9 @@
       "realized_asserted": 3
     },
     "vis_c2/nl/ref.value": {
-      "abstain": 5,
-      "realized_asserted": 2,
+      "abstain": 3,
+      "realized_asserted": 4,
       "unencoded": 3
-    },
-    "vis_c2/nl/slot:comparator": {
-      "abstain": 2
     },
     "vis_c2/nl/slot:qty.uncertainty.type": {
       "specialized:chart": 4
@@ -265,9 +254,9 @@
         "detected": 94,
         "false_alarm_rate": 0.0,
         "false_alarm_variants": 0,
-        "flagged": 4,
-        "mutation_cells": 98,
-        "sensitivity": 0.959
+        "flagged": 5,
+        "mutation_cells": 99,
+        "sensitivity": 0.949
       },
       "vis_c1": {
         "changed_variants": 0,
@@ -285,22 +274,23 @@
         "detected": 36,
         "false_alarm_rate": 0.0,
         "false_alarm_variants": 0,
-        "mutation_cells": 36,
-        "sensitivity": 1.0
+        "flagged": 1,
+        "mutation_cells": 37,
+        "sensitivity": 0.973
       }
     },
-    "verifier_version": "verify-v5"
+    "verifier_version": "verify-v6"
   },
   "outcomes": {
-    "abstain": 112,
-    "added": 58,
+    "abstain": 64,
+    "added": 91,
     "contradicted": 1,
     "left_open": 3,
-    "realized_asserted": 86,
-    "realized_recoverable": 1,
+    "realized_asserted": 95,
+    "realized_recoverable": 6,
     "specialized": 10,
-    "unencoded": 18
+    "unencoded": 13
   },
-  "rows": 289,
-  "verifier_version": "verify-v5"
+  "rows": 283,
+  "verifier_version": "verify-v6"
 }

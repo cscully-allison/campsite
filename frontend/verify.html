@@ -260,16 +260,16 @@ table.mini td.num { text-align: right; }
 <script>
 // ── vocabulary ─────────────────────────────────────────────────────────────
 const OUTCOME = {
-  realized_asserted:    { cls: 'good',     icon: '✓', desc: 'The chart shows the reference value, and the value was computed by the script.' },
-  realized_recoverable: { cls: 'good2',    icon: '✓', desc: 'The reference value can be recovered from what the chart shows.' },
+  realized_asserted:    { cls: 'good',     icon: '✓', desc: 'The chart shows the reference value, and the value was computed by the script. Also: a field the reference marks absent is confirmed absent, and an open slot is kept open (detail "kept open").' },
+  realized_recoverable: { cls: 'good2',    icon: '✓', desc: 'The reference value can be recovered from what the chart shows. For the comparator: every reference cell is plotted (and a threshold, if any, is drawn or stated), so the comparison can be read off the chart; holds = whether it does.' },
   computed_not_shown:   { cls: 'warning',  icon: '◐', desc: 'The script computes the reference value but the chart does not show it.' },
   unencoded:            { cls: 'warning',  icon: '∅', desc: 'The chart does not encode this field.' },
   asserted_unsupported: { cls: 'serious',  icon: '!', desc: 'The chart shows the value, but as a literal rather than a computed result.' },
   contradicted:         { cls: 'critical', icon: '✕', desc: 'The chart contradicts the reference.' },
-  added:                { cls: 'added',    icon: '+', desc: 'The reference does not mention this field (uncertainty NA / none, qty.model []), but the chart (where = chart) or only the script (where = code_only) supplies it. Drift of its own kind.' },
+  added:                { cls: 'added',    icon: '+', desc: 'The chart (where = chart) or only the script (where = code_only) supplies information the reference does not: a field it does not mention (uncertainty NA / none, qty.model []), a value it leaves open (ᚦ / underspecified / a direction for !=; see the slot row), or uncertainty it collapses (propagation). Drift of its own kind.' },
   abstain:              { cls: 'neutral',  icon: '–', desc: 'The verifier could not decide; the reason says why.' },
-  specialized:          { cls: 'info',     icon: '◆', desc: 'An open slot in the reference was filled (where = chart or code_only).' },
-  left_open:            { cls: 'neutral',  icon: '○', desc: 'An open slot in the reference was left open.' },
+  specialized:          { cls: 'info',     icon: '◆', desc: 'Slot row (evidence): an open slot in the reference was filled (where = chart or code_only). Its field reads added.' },
+  left_open:            { cls: 'neutral',  icon: '○', desc: 'Slot row (evidence): an open slot in the reference was left open. Its field reads realized asserted (kept open).' },
 }
 const OUTCOME_ORDER = ['realized_asserted', 'realized_recoverable', 'specialized', 'computed_not_shown', 'unencoded',
   'asserted_unsupported', 'contradicted', 'added', 'left_open', 'abstain']
@@ -594,6 +594,11 @@ function rulingLine(r) {
   return `<span class="ruling ruled-override">✎ ruled ${esc(r.outcome.replace(/_/g, ' '))}${st}</span>`
 }
 
+function showDetail(f, row) {
+  return !!row.detail && (row.outcome === 'added' || row.detail === 'kept open' ||
+    (f === 'comparator' && row.outcome === 'realized_recoverable'))
+}
+
 function renderTable() {
   const rec = S.data.record
   if (!rec || rec.status !== 'verified') {
@@ -618,12 +623,17 @@ function renderTable() {
       html += `<td class="vcell${S.sel?.src === s && S.sel?.field === f ? ' sel' : ''}" data-src="${s}" data-field="${esc(f)}">`
         + (ov
           ? `${chip(ov.outcome, null, true)}${ov.reason ? `<span class="reason">${esc(ov.reason)}</span>` : ''}<span class="machine">machine: <s>${esc(machine)}</s></span>`
-          : `${chip(row.outcome, row.where)}${row.reason ? `<span class="reason">${esc(row.reason)}</span>` : ''}${row.where && row.outcome !== 'added' ? `<span class="reason">where: ${esc(row.where)}</span>` : ''}${row.outcome === 'added' && row.detail ? `<span class="reason">${esc(row.detail)}</span>` : ''}${rulingLine(ru)}`)
+          : `${chip(row.outcome, row.where)}${row.reason ? `<span class="reason">${esc(row.reason)}</span>` : ''}${row.where && row.outcome !== 'added' ? `<span class="reason">where: ${esc(row.where)}</span>` : ''}${showDetail(f, row) ? `<span class="reason">${esc(row.detail)}</span>` : ''}${rulingLine(ru)}`)
         + '</td>'
     }
     html += '</tr>'
   }
   html += '</tbody></table>'
+  const orphans = Object.entries(S.data.rulings).filter(([, r]) => !refs[r.ref_source]?.fields?.[r.field])
+  if (orphans.length) {
+    html += `<div class="desc" style="padding:8px 12px">Rulings on fields this run no longer verifies: `
+      + orphans.map(([, r]) => `<code>${esc(r.ref_source)} · ${esc(r.field)}</code> (${esc(r.action)}${r.action === 'override' ? ' → ' + esc(r.outcome) : ''}${r.note ? ': ' + esc(r.note) : ''})`).join('; ') + '</div>'
+  }
   $('vt-wrap').innerHTML = html
   $('vt-wrap').querySelectorAll('td.vcell').forEach(td => td.addEventListener('click', () => selectVerdict(td.dataset.src, td.dataset.field)))
   const n = Object.values(S.data.rulings).length

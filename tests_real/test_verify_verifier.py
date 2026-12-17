@@ -293,7 +293,8 @@ class TestOtherFields:
             assert v[f].outcome == "added" and v[f].witness.data["where"] == "chart", f
             assert "unit:$.layer[1]" in v[f].witness.data["elements"]
         assert v["qty.uncertainty.form"].witness.data["what"] == ["interval"]
-        assert v["qty.uncertainty.propagation"].reason == "no_check_implemented"   # one CI, not four rows
+        prop = v["qty.uncertainty.propagation"]                                  # v6: captured in the chart
+        assert prop.outcome == "added" and prop.witness.data["what"] == ["captured"]
         # the added verdict accounts for the interval: it is no longer in the additions inventory
         acc = additions(facts[0], list(v.values()))
         assert not any(a["element"] == "unit:$.layer[1]" for a in acc["added"])
@@ -330,10 +331,13 @@ class TestOtherFields:
         for f in ("qty.uncertainty.value", "qty.uncertainty.form"):
             assert v[f].outcome == "added" and v[f].witness.data["where"] == "chart", f
             assert "does not mention uncertainty" in v[f].witness.data["explanation"]
-        assert v["qty.uncertainty.propagation"].reason == "no_check_implemented"
-        assert v["qty.uncertainty.type"].outcome == "abstain" and v["qty.uncertainty.type"].reason == "open_slot"
+        assert v["qty.uncertainty.propagation"].outcome == "added"
         slot = next(x for k, x in v.items() if k.startswith("slot:qty.uncertainty.type"))
         assert slot.outcome == "specialized" and slot.witness.data["where"] == "chart"
+        # v6: the open type is composed with its slot: specialized in the chart → added
+        t = v["qty.uncertainty.type"]
+        assert t.outcome == "added" and t.witness.data["where"] == "chart"
+        assert t.witness.data["slot"] == "slot:qty.uncertainty.type"
 
     def test_uncertainty_unencoded_and_computed_not_shown(self):
         spec = self._spec()
@@ -355,10 +359,12 @@ class TestDetectors:
         return {"summary": _summary(df)}
 
     def test_direction(self):
-        ref = _ref(comparator="!=", **{"ref.value": "ᚦ"})
+        ref = _ref(comparator="!=", **{"ref.value": "ᚦ"}, conditions=[
+            {"attr": "part", "role": "contrast-arm", "values": "{a, b}"}])
         tests = [{**KRUSKAL, "name": "mannwhitneyu", "family": "mann_whitney_u", "kwargs": {"alternative": "greater"}}]
-        v = self._run(_spec(self._base()), ref, calls=tests)["slot:comparator"]
-        assert v.outcome == "specialized" and v.witness.data["where"] == "code_only"
+        v = self._run(_spec(self._base()), ref, calls=tests)
+        assert v["slot:comparator"].outcome == "specialized" and v["slot:comparator"].witness.data["where"] == "code_only"
+        assert v["comparator"].outcome == "added" and v["comparator"].witness.data["where"] == "code_only"  # v6
         text = _spec(self._base(), title="queue a higher than queue b")
         ref2 = _ref(comparator="!=", conditions=[{"attr": "part", "role": "contrast-arm",
                                                   "values": "{queue a, queue b}"}])
@@ -366,15 +372,23 @@ class TestDetectors:
         assert v.outcome == "specialized" and v.witness.data["where"] == "chart"
         v = self._run(_spec(self._base(), title="medians by part"), ref)["slot:comparator"]
         assert v.outcome == "abstain" and v.reason == "no_closed_pattern"
+        # v6: != across a partition has no direction slot
+        v = self._run(_spec(self._base()), _ref(comparator="!=", **{"ref.value": "ᚦ"}), calls=tests)
+        assert not any(k.startswith("slot:comparator") for k in v)
 
     def test_extent(self):
         ref = _ref(comparator="!=", **{"ref.value": "ᚦ"})
         ruled = _spec(self._base(), layers=[_layer("summary"), {"mark": "rule", "encoding": {"y": {"datum": 40}}}])
-        v = self._run(ruled, ref)["slot:ref.value"]
+        out = self._run(ruled, ref)
+        v = out["slot:ref.value"]
         assert v.outcome == "specialized" and v.witness.data["value"] == 40 and v.witness.data["where"] == "chart"
         assert v.witness.data["elements"] == ["unit:$.layer[1]"]
-        v = self._run(_spec(self._base()), ref)["slot:ref.value"]
-        assert v.outcome == "left_open"
+        f = out["ref.value"]                                    # v6: composed into the field
+        assert f.outcome == "added" and f.witness.data["where"] == "chart" and f.detail == "40"
+        assert f.witness.data["elements"] == ["unit:$.layer[1]"]
+        out = self._run(_spec(self._base()), ref)
+        assert out["slot:ref.value"].outcome == "left_open"
+        assert out["ref.value"].outcome == "realized_asserted" and out["ref.value"].detail == "kept open"
 
     def test_breakpoint(self):
         ref = _ref(conditions=[{"attr": "x", "role": "contrast-arm", "values": "{< ᚦ, >= ᚦ}"}])
@@ -452,4 +466,117 @@ class TestWitnessInvariants:
         spec = _spec({"summary": _summary(df)})
         v = _verify(spec, _ref(comparator="!=", **{"ref.value": "ᚦ"}), _facts(spec, {"summary": {"value": COMPUTED}}))
         assert set(VERIFIED_FIELDS) <= set(v)
-        assert {"slot:comparator", "slot:ref.value"} <= set(v)
+        assert "slot:ref.value" in v and "slot:comparator" not in v      # v6: != across a partition
+
+
+class TestV6:
+    """verify-v6: composed open slots, the propagation check, comparator recoverability."""
+
+    def _ci_spec(self):
+        df, _, _ = _frame()
+        rows = [{**r, "lo": r["value"] - 1, "hi": r["value"] + 1} for r in _summary(df)]
+        spec = _spec({"summary": rows}, layers=[_layer("summary"), _layer("summary", "lo", "rule", {"y2": {"field": "hi"}})])
+        return spec, _facts(spec, {"summary": {"value": COMPUTED, "lo": COMPUTED, "hi": COMPUTED}})
+
+    def test_propagation(self):
+        prop = "qty.uncertainty.propagation"
+        ci, ci_facts = self._ci_spec()
+        bare = TestOtherFields()._spec()
+        modeled = lambda p: _ref(**{"qty.uncertainty.type": "derived", "qty.uncertainty.form": "interval", prop: p})
+        # captured: shown → realized, code only → computed_not_shown, none → unencoded
+        assert _verify(ci, modeled("captured"), ci_facts)[prop].outcome == "realized_asserted"
+        v = _verify(bare, modeled("captured"), _facts(bare, calls=[KRUSKAL]))[prop]
+        assert v.outcome == "computed_not_shown" and v.witness.data["propagation"] == "collapsed"
+        assert _verify(bare, modeled("captured"), _facts(bare))[prop].outcome == "unencoded"
+        # collapsed: code only → realized, shown → added (chart), none → unencoded
+        assert _verify(bare, modeled("collapsed"), _facts(bare, calls=[KRUSKAL]))[prop].outcome == "realized_asserted"
+        v = _verify(ci, modeled("collapsed"), ci_facts)[prop]
+        assert v.outcome == "added" and v.witness.data["where"] == "chart" and v.witness.data["what"] == ["captured"]
+        assert _verify(bare, modeled("collapsed"), _facts(bare))[prop].outcome == "unencoded"
+        # absent (NA): added with what, or confirmed absent
+        v = _verify(bare, _ref(), _facts(bare, calls=[KRUSKAL], computed=[[1234.5]]))[prop]
+        assert v.outcome == "added" and v.witness.data["where"] == "code_only" and v.witness.data["what"] == ["collapsed"]
+        assert _verify(bare, _ref(), _facts(bare))[prop].outcome == "realized_asserted"
+
+    def test_partial_slot_keeps_contradiction(self):
+        from campsite.campsite_lib.extract.verify.verifier import compose_slots
+        from campsite.campsite_lib.extract.verify.witness import FieldVerdict, Witness
+        slot = FieldVerdict("slot:comparator", "specialized", Witness("commitment", {"value": ">", "where": "chart",
+                                                                                      "elements": ["text:title@$"]}))
+        concrete = lambda o: FieldVerdict("comparator", o, Witness("claim", {"elements": ["text:x"]}))
+        out = {v.field_id: v for v in compose_slots([concrete("contradicted"), slot])}
+        assert out["comparator"].outcome == "contradicted"
+        out = {v.field_id: v for v in compose_slots([concrete("unencoded"), slot])}
+        c = out["comparator"]
+        assert c.outcome == "added" and c.witness.data["concrete"]["outcome"] == "unencoded"
+        assert c.witness.data["elements"] == ["text:title@$", "text:x"] and "slot:comparator" in out
+        left = FieldVerdict("slot:comparator", "left_open", Witness("search", {}))
+        assert compose_slots([concrete("realized_asserted"), left])[0].outcome == "realized_asserted"
+
+    def test_two_operand(self):
+        assert not _ref(comparator="!=", **{"ref.value": "ᚦ"}).two_operand()   # H01: cells among themselves
+        assert _ref(comparator="!=").two_operand()                           # each cell vs a threshold (H09)
+        assert _ref(comparator="!=", conditions=[]).two_operand()            # quantity vs threshold
+        assert not _ref(comparator="!=", **{"qty.type": "diff-contrast", "ref.value": 0}).two_operand()
+        arms = [{"attr": "part", "role": "contrast-arm", "values": "{a, b}"}]
+        assert _ref(comparator="!=", conditions=arms, **{"ref.value": "ᚦ"}).two_operand()
+        pairs = [{"attr": "part", "role": "contrast-arm", "values": "pairs"}]   # IR pairwise: a partition
+        assert not _ref(comparator="!=", conditions=pairs, **{"ref.value": 0, "qty.type": "diff-contrast"}).two_operand()
+
+    def test_holds(self):
+        from campsite.campsite_lib.extract.verify.verifier import _holds
+        assert _holds("!=", [1.0, 2.0, 3.0], None) is True
+        assert _holds("!=", [1.0, 1.0, 3.0], None) is False                 # a tie: still recoverable
+        assert _holds(">", [11.0, 12.0], 10.0) is True and _holds(">", [9.0, 12.0], 10.0) is False
+        assert _holds("<", [1.0, 2.0], None) is None
+
+    def test_comparator_among_cells(self):                                     # H01: != across the queues
+        df, _, _ = _frame()
+        spec = _spec({"summary": _summary(df)})
+        lin = {"summary": {"value": COMPUTED}}
+        v = _verify(spec, _ref(comparator="!=", **{"ref.value": "ᚦ"}), _facts(spec, lin))["comparator"]
+        assert v.outcome == "realized_recoverable" and v.witness.kind == "recompute"
+        assert v.witness.data["comparison"] == "among cells" and v.witness.data["n_cells"] == 3
+        assert v.witness.data["holds"] is True and "unit:$.layer[0]" in v.witness.data["elements"]
+        # without computed lineage the root is not realized: nothing to read the comparison off
+        assert _verify(spec, _ref(comparator="!=", **{"ref.value": "ᚦ"}), _facts(spec))["comparator"].outcome == "unencoded"
+        # two of three cells plotted: the comparison cannot be read off the chart
+        part = _spec({"summary": [r for r in _summary(df) if r["part"] != "c"]})
+        v = _verify(part, _ref(comparator="!=", **{"ref.value": "ᚦ"}), _facts(part, lin))["comparator"]
+        assert v.outcome != "realized_recoverable"
+
+    def test_comparator_threshold_needs_the_threshold(self):
+        df, _, _ = _frame()
+        lin = {"summary": {"value": COMPUTED}}
+        spec = _spec({"summary": _summary(df)})
+        assert _verify(spec, _ref(), _facts(spec, lin))["comparator"].outcome == "unencoded"
+        ruled = _spec(spec["datasets"], layers=[_layer("summary"), {"mark": "rule", "encoding": {"y": {"datum": 10}}}])
+        v = _verify(ruled, _ref(), _facts(ruled, lin, literals=[10.0]))["comparator"]
+        assert v.outcome == "realized_recoverable" and v.witness.data["comparison"] == "threshold"
+        assert v.witness.data["threshold"]["element"] == "unit:$.layer[1]" and v.witness.data["holds"] is True
+
+    def test_comparator_arms(self):
+        df, _, _ = _frame()
+        arms = [{"attr": "part", "role": "contrast-arm", "values": "{a, b}"}]
+        ref = _ref(comparator="<", conditions=arms, **{"ref.value": 0, "qty.type": "diff-contrast"})
+        spec = _spec({"summary": [r for r in _summary(df) if r["part"] in ("a", "b")]})
+        v = _verify(spec, ref, _facts(spec, {"summary": {"value": COMPUTED}}))
+        assert v["qty.root"].outcome == "realized_asserted"
+        c = v["comparator"]
+        assert c.outcome == "realized_recoverable" and c.witness.data["comparison"] == "among cells"
+        a, b = (float(df[df.part == p].x.median()) for p in ("a", "b"))
+        assert c.witness.data["holds"] is (a < b)
+
+    def test_comparator_plotted_contrast_orientation(self):
+        df, _, _ = _frame()
+        arms = [{"attr": "part", "role": "contrast-arm", "values": "{a, b}"}]
+        ref = _ref(comparator="<", conditions=arms, **{"ref.value": 0, "qty.type": "diff-contrast"})
+        a, b = (float(df[df.part == p].x.median()) for p in ("a", "b"))
+        run = lambda rows: _verify(_spec({"summary": rows}), ref,
+                                   _facts(_spec({"summary": rows}), {"summary": {"value": COMPUTED}}))["comparator"]
+        both = run([{"part": "a-b", "value": a - b}, {"part": "b-a", "value": b - a}])
+        assert both.outcome == "abstain" and both.reason == "orientation_unknown"
+        fwd, rev = run([{"part": "a-b", "value": a - b}]), run([{"part": "b-a", "value": b - a}])
+        assert fwd.outcome == rev.outcome == "realized_recoverable"
+        assert fwd.witness.data["holds"] is rev.witness.data["holds"] is (a < b)     # read in the reference's order
+        assert rev.witness.data["orientation"] == "reversed"

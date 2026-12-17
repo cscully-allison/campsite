@@ -24,9 +24,17 @@ Field checks:
      the Families sheet.
   3. ``conditions``: relaxation search; ``contradicted`` only when a relaxation matches.
   4. ``qty.uncertainty.*``: traced intervals / tests / resampling / information criteria.
-  5. ``ref.value`` / ``comparator``: only an explicit witness (a stated claim in the
-     chart text, or a reference rule at the value) realizes them; otherwise ``unencoded``.
-  6. ᚦ positions: an artifact that commits to a value is ``specialized``.
+     Propagation (v6): uncertainty in the chart is ``captured``, computed but not shown
+     ``collapsed``; reference captured + collapsed → ``computed_not_shown``, reference
+     collapsed + captured → ``added``.
+  5. ``ref.value`` / ``comparator``: an explicit witness (a stated claim in the chart text, or
+     a reference rule at the value) realizes them (``realized_asserted``). v6: the comparator
+     is ``realized_recoverable`` when every reference cell is plotted under the reference
+     analysis set and every operand is in the chart (among cells, or the quantity plus a
+     drawn / stated threshold); whether it holds is recorded, not judged. Otherwise ``unencoded``.
+  6. ᚦ positions: an artifact that commits to a value is ``specialized`` on the slot row; v6
+     composes the slot into its field (``compose_slots``): kept open → ``realized_asserted``,
+     specialized → ``added``.
 
 ``qty.type`` and ``event.partition`` are not verified (see ``derivability``).
 """
@@ -56,7 +64,7 @@ from .facts import SCALES
 from .reference import EMPTY, NA, THORN, UNDERSPECIFIED, Cond, Cross, Model, Reference, is_marker, is_open
 from .witness import PRECEDENCE, FieldVerdict, Witness, abstain
 
-VERIFIER_VERSION = "verify-v5"
+VERIFIER_VERSION = "verify-v6"
 FINER = "reference + chart groups"
 REL_TOL = 1e-6
 ALPHA = 0.05
@@ -248,6 +256,8 @@ class Context:
         # root matched plotted contrast cells of one orientation (phase 7: reverse_arms)
         self.orientation: Optional[dict] = None
         self.code: Optional[str] = None
+        self.root: Optional[FieldVerdict] = None          # the qty.root verdict (comparator recoverability, v6)
+        self.root_cells: Optional[dict] = None            # reference cells plotted under the reference set (v6)
 
     @property
     def pools(self) -> dict:
@@ -604,6 +614,7 @@ def check_root_and_conditions(ctx: Context) -> list[FieldVerdict]:
     # 1. root shown under the reference analysis set
     if ref_m is not None:
         note_orientation(ref_m, ref_res)
+        ctx.root_cells = _root_cells(ref_m, ref_res, pools)
         root = _gate(ctx, "qty.root", "realized_asserted", root_witness(ref_m, "reference"), ref_m["pool"],
                      _grade(q, ref_m["reading"]), ref_m["matched"])
         # (a chart that also plots the complement or other groups shows context; that is not a contradiction)
@@ -683,6 +694,28 @@ def check_root_and_conditions(ctx: Context) -> list[FieldVerdict]:
         "sampled_trace" if ctx.repro == "sampled" and not pools else "no_match"
     return [abstain("qty.root", reason, "reference values not found in any pool"),
             out.get("conditions") or abstain("conditions", reason, "root not realised; conditions undetermined")]
+
+
+def _root_cells(m: dict, res: ExecResult, pools: dict) -> dict:
+    """The reference cells the chart plots under the reference analysis set (v6: the operands a
+    reader compares). Primary cells, or the derived contrast cells of the one orientation / kind
+    the root matched; ``complete`` when every one of them is plotted (one plotted value per cell)."""
+    if m["contrast"] and (len(m.get("orientations") or []) != 1 or len(m.get("contrast_kinds") or []) != 1):
+        return {"contrast": True, "orientation_unknown": True, "complete": False, "cells": []}
+    if m["contrast"]:
+        kind, orient = m["contrast_kinds"][0], m["orientations"][0]
+        sel = [c for c in res.cells if c.derived and c.agg == m["reading"] and c.kind == kind and c.orientation == orient]
+    else:
+        kind, orient = "", ""
+        sel = [c for c in res.cells if not c.derived and c.agg == m["reading"]]
+    sel = [c for c in sel if c.value != 0 and math.isfinite(c.value)]
+    pool = pools.get(m["pool"]) or {"values": [], "kind": "exact"}
+    cells = []
+    for c in sel:
+        h = locate(pool, c.value)
+        cells.append({"cell": _cell_key(c), "value": c.value, "plotted": h[1] if h else None})
+    complete = bool(sel) and (m["coverage"] == 1.0 if not m["contrast"] else m["hits"] >= len(sel))
+    return {"contrast": m["contrast"], "kind": kind, "orientation": orient, "complete": complete, "cells": cells}
 
 
 def _relaxed_conditions(ctx, q, configs, pools, ref_m, pending, unsupported, relax_witness) -> FieldVerdict:
@@ -1011,11 +1044,11 @@ def _absent_uncertainty_field(ctx: Context, f: str, ev: dict) -> FieldVerdict:
             **base, "explanation": f"the reference does not mention uncertainty {sub}; neither the chart nor "
                                    "the trace shows any uncertainty",
             "elements": []}))
-    if f == "qty.uncertainty.propagation":
-        return abstain(f, "no_check_implemented", "uncertainty added; propagation is not checked")
     where = "chart" if shown_any else "code_only"
     forms = ev["forms_shown"] if shown_any else ev["forms_computed"]
-    if f == "qty.uncertainty.type":
+    if f == "qty.uncertainty.propagation":          # v6: captured in the chart, collapsed in code
+        what = ["captured" if shown_any else "collapsed"]
+    elif f == "qty.uncertainty.type":
         what = sorted({"modeled"} if co["model_calls"] or co["test_calls"] else set()) + \
             sorted({"derived"} if co["resampling"] or co["interval_calls"] else set()) or ["undetermined"]
     else:
@@ -1067,7 +1100,23 @@ def _uncertainty_field(ctx: Context, f: str, values: set, ev: dict) -> FieldVerd
         if tokens and any(t in blob for t in tokens):
             return FieldVerdict(f, "computed_not_shown", w(value=sorted(values)))
         return abstain(f, "value_not_confirmed")
-    return abstain(f, "no_check_implemented", "propagation is not observable in the chart")
+    # propagation (v6): uncertainty in the chart is carried to the reader (captured); computed
+    # but not shown, it is collapsed; read as information carried, not as a value to match
+    vis = "captured" if shown_any else "collapsed"
+    if values == {"captured"}:
+        if vis == "captured":
+            return gated("realized_asserted", w(propagation=vis, explanation="the chart shows the uncertainty"))
+        return FieldVerdict(f, "computed_not_shown", w(
+            propagation=vis, explanation="the script computes uncertainty but the chart does not carry it"))
+    if values == {"collapsed"}:
+        if vis == "collapsed":
+            return FieldVerdict(f, "realized_asserted", w(
+                propagation=vis, explanation="the script computes uncertainty and the chart shows none of it"))
+        return FieldVerdict(f, "added", w(
+            propagation=vis, where="chart", what=["captured"],
+            explanation="the reference collapses the uncertainty; the chart shows "
+            + ", ".join(ev["forms_shown"])), detail="captured")
+    return abstain(f, "reference_invalid", f"propagation {sorted(values)}")
 
 
 # ── 5: ref.value and comparator ───────────────────────────────────────────────
@@ -1166,6 +1215,104 @@ def _reflect(v: float, kind: str) -> Optional[float]:
     if kind == "ratio":
         return 1.0 / v if v else None
     return -v
+
+
+_CMP = {"<": lambda a, b: a < b, ">": lambda a, b: a > b, "<=": lambda a, b: a <= b, ">=": lambda a, b: a >= b}
+
+
+def _same(a: float, b: float) -> bool:
+    return abs(a - b) <= REL_TOL * max(abs(a), abs(b), 1e-12)
+
+
+def _holds(cmp_: str, xs: list[float], k: Optional[float]) -> Optional[bool]:
+    """Does the comparison hold on the plotted values (informational; v6)?"""
+    if k is None:                                   # among cells: != / = over all of them
+        if len(xs) < 2 or cmp_ not in ("!=", "="):
+            return None
+        distinct = all(not _same(a, b) for i, a in enumerate(xs) for b in xs[i + 1:])
+        return distinct if cmp_ == "!=" else all(_same(a, xs[0]) for a in xs)
+    if cmp_ == "!=":
+        return all(not _same(x, k) for x in xs)
+    if cmp_ == "=":
+        return all(_same(x, k) for x in xs)
+    return all(_CMP[cmp_](x, k) for x in xs) if cmp_ in _CMP else None
+
+
+def _arm_pairs(cells: list[dict], labels: Optional[tuple]) -> list[tuple[float, float]]:
+    """(minuend, subtrahend) values of the plotted arm cells, one pair per stratum."""
+    if not labels:
+        return []
+    groups: dict[str, dict] = defaultdict(dict)
+    for c in cells:
+        parts = c["cell"].split("|")
+        arm = next((p[4:] for p in parts if p.startswith("arm=")), None)
+        groups["|".join(p for p in parts if not p.startswith("arm="))][arm] = c["value"]
+    return [(g[labels[0]], g[labels[1]]) for g in groups.values() if labels[0] in g and labels[1] in g]
+
+
+def comparator_recoverable(ctx: Context, cmp_: str, k: Any, st: dict, claims: list[dict],
+                           rules: list[dict]) -> Optional[FieldVerdict]:
+    """v6: the comparator can be read off the chart. Every reference cell is plotted under the
+    reference analysis set, and every operand of the comparison is in the chart: among cells
+    (ref.value ᚦ / NA or the contrast's neutral value) the cells suffice; against a threshold the
+    threshold must be drawn (a reference rule) or stated (D1). Whether it holds is recorded,
+    not judged. None when not recoverable (the caller keeps ``unencoded``)."""
+    f = "comparator"
+    root, rc = ctx.root, ctx.root_cells
+    if root is None or not root.outcome.startswith("realized_") or not rc:
+        return None
+    if rc.get("orientation_unknown"):
+        return abstain(f, "orientation_unknown", "the chart plots the contrast, but its operand order is not established")
+    if not rc["complete"]:
+        return None
+    num = float(k) if isinstance(k, (int, float)) and not isinstance(k, bool) else None
+    neutral = ctx.ref.neutral_value()
+    open_k = is_open(k) or k is NA or k is None
+    arms = ref_arms(ctx.ref) is not None
+    among = ctx.ref.among_cells()
+    cells = rc["cells"]
+    if not (among or num is not None):
+        return None                                 # a computed reference value: not an operand in the chart
+    rev = rc["orientation"] == "reversed"
+    kind = rc["kind"] or ("ratio" if neutral == 1.0 else "difference")
+    threshold = None
+    if among:
+        if not arms and len(cells) < 2:
+            return None                             # one cell and no second operand
+    else:
+        targets = [_reflect(num, kind) if rev else num] if rc["contrast"] else [num]
+        targets = [t for t in targets if t is not None]
+        hit = next(({"claim": c} for c in claims for t in targets if _same(c["value"], t)), None) or \
+            next(({"rule": r} for r in rules for t in targets for s_ in SCALES if _same(r["value"], t * s_)), None)
+        if hit is None:
+            return None                             # the threshold is not in the chart
+        threshold = {**hit, "element": hit["claim"]["element"] if "claim" in hit else f"unit:{hit['rule']['unit']}"}
+    # holds, on the executor values of the plotted cells, in the reference's operand order
+    xs = [c["value"] for c in cells]
+    if rc["contrast"] and rev:
+        xs = [_reflect(x, kind) for x in xs]
+    if arms and not rc["contrast"]:                 # arm cells: minuend vs subtrahend per stratum
+        pairs = _arm_pairs(cells, ref_arms(ctx.ref))
+        if not pairs or (open_k and cmp_ not in ("!=", "=")):
+            holds = None                            # no pair plotted, or an open extent
+        elif among:
+            holds = all(_holds(cmp_, [a], b) for a, b in pairs)          # a - b vs 0  ⟺  a vs b
+        else:
+            holds = all(_holds(cmp_, [a / b if kind == "ratio" else a - b], num)
+                        for a, b in pairs if b or kind != "ratio")
+    elif open_k:                                    # cells compared with each other (an open extent: unknown)
+        holds = None if rc["contrast"] else _holds(cmp_, xs, None)
+    else:                                           # against the neutral value or the threshold
+        holds = _holds(cmp_, xs, num)
+    elements = sorted(set((root.witness.data.get("elements") or []) if root.witness else [])
+                      | ({threshold["element"]} if threshold else set()))
+    what = "the plotted cells" + (" and the threshold" if threshold else "")
+    return FieldVerdict(f, "realized_recoverable", Witness("recompute", {
+        "explanation": f"the comparison '{cmp_}' can be read off {what}",
+        "comparison": "threshold" if threshold else "among cells",
+        "operands": [{"cell": c["cell"], "plotted": c["plotted"]} for c in cells[:24]],
+        "n_cells": len(cells), "contrast": rc["contrast"], "orientation": rc["orientation"] or None,
+        "threshold": threshold, "holds": holds, "elements": elements}), detail=f"holds={holds}")
 
 
 def check_reference(ctx: Context, code: Optional[str] = None) -> list[FieldVerdict]:
@@ -1292,7 +1439,7 @@ def check_reference(ctx: Context, code: Optional[str] = None) -> list[FieldVerdi
                 "claim": contra[0], "reference": cmp_, "elements": [contra[0]["element"]],
                 **({"orientation": orient} if orient.get("ordered") else {})})))
         else:
-            out.append(FieldVerdict(f, "unencoded", search))
+            out.append(comparator_recoverable(ctx, cmp_, k, st, claims, rules) or FieldVerdict(f, "unencoded", search))
     else:
         out.append(abstain(f, "reference_not_applicable" if cmp_ in (NA, None) else "non_standard_comparator",
                            str(cmp_)))
@@ -1319,10 +1466,82 @@ def verify(facts: dict, evidence, reference: Reference, lf, schema: dict, *, cod
     except Exception as e:                                # a verifier bug must not hide other fields
         verdicts += [abstain("qty.root", "verifier_error", repr(e)[:200]),
                      abstain("conditions", "verifier_error", repr(e)[:200])]
+    ctx.root = next((v for v in verdicts if v.field_id == "qty.root"), None)
     for name, fn in (("qty.model", lambda: [check_model(ctx)]), ("qty.uncertainty", lambda: check_uncertainty(ctx)),
                      ("ref.value", lambda: check_reference(ctx, code)), ("slot", lambda: detect_slots(ctx))):
         try:
             verdicts += fn()
         except Exception as e:
             verdicts.append(abstain(f"verifier:{name}", "verifier_error", repr(e)[:200]))
-    return verdicts
+    return compose_slots(verdicts)
+
+
+# ── open slots composed into their field (v6) ─────────────────────────────────
+
+_SLOT_PARENT = re.compile(r"slot:([\w.]+?)(?:\[|\.underspecified|$)")
+
+
+def slot_parent(slot_id: str) -> str:
+    return _SLOT_PARENT.match(slot_id).group(1)
+
+
+def compose_slots(verdicts: list[FieldVerdict]) -> list[FieldVerdict]:
+    """One verdict per field: an open slot is part of its field's invariant (v6).
+
+    Whole-field slot (the field row defers with ``abstain(open_slot)``): kept open →
+    ``realized_asserted``, specialized → ``added`` (same ``where``), undecided → the slot's
+    abstention. Partial slot (``!=`` direction, ᚦ breakpoint, model param, ``modeled,
+    underspecified``): the field's own verdict, raised to ``added`` when a slot was specialized
+    unless it is contradicted / asserted_unsupported / abstained. Slot rows stay as evidence."""
+    slots: dict[str, list[FieldVerdict]] = {}
+    for v in verdicts:
+        if v.field_id.startswith("slot:"):
+            slots.setdefault(slot_parent(v.field_id), []).append(v)
+    out = []
+    for v in verdicts:
+        mine = slots.get(v.field_id) if not v.field_id.startswith(("slot:", "verifier:")) else None
+        out.append(_compose(v, mine) if mine else v)
+    return out
+
+
+def _fmt(value: Any) -> str:
+    if isinstance(value, (list, tuple)):
+        return ", ".join(map(_fmt, value))
+    return f"{value:g}" if isinstance(value, float) else str(value)
+
+
+def _compose(v: FieldVerdict, slots: list[FieldVerdict]) -> FieldVerdict:
+    f = v.field_id
+    if v.outcome == "abstain" and v.reason == "open_slot":
+        s = slots[0]
+        data = {**(s.witness.data if s.witness else {}), "slot": s.field_id}
+        if s.outcome == "specialized":
+            value = data.get("value")
+            where = data.get("where")
+            return FieldVerdict(f, "added", Witness("commitment", {
+                **data, "explanation": f"the reference leaves {f} open; the "
+                + ("chart" if where == "chart" else "script") + f" commits to {_fmt(value)}"}),
+                detail=_fmt(value))
+        if s.outcome == "left_open":
+            return FieldVerdict(f, "realized_asserted", Witness("search", {
+                **data, "elements": data.get("elements") or [],
+                "explanation": f"kept open: the reference leaves {f} open and the artifact commits to no value"}),
+                detail="kept open")
+        return abstain(f, s.reason, s.detail)
+    if v.outcome in ("contradicted", "asserted_unsupported", "abstain"):
+        return v
+    spec = [s for s in slots if s.outcome == "specialized"]
+    if not spec:
+        return v
+    where = "chart" if any(s.witness.data.get("where") == "chart" for s in spec) else "code_only"
+    elements = set((v.witness.data.get("elements") or []) if v.witness else [])
+    for s in spec:
+        elements |= set(s.witness.data.get("elements") or [])
+    values = [s.witness.data.get("value") for s in spec]
+    return FieldVerdict(f, "added", Witness("commitment", {
+        "explanation": f"the reference leaves part of {f} open; the "
+        + ("chart" if where == "chart" else "script") + " commits to " + ", ".join(map(_fmt, values)),
+        "where": where, "concrete": {"outcome": v.outcome, "witness_id": v.witness.id if v.witness else None,
+                                     "detail": v.detail or None},
+        "slots": [{"slot": s.field_id, **s.witness.data} for s in spec],
+        "elements": sorted(elements)}), detail=", ".join(map(_fmt, values)))

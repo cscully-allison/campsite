@@ -15,11 +15,13 @@ from typing import Any, Optional
 
 OUTCOMES = ("realized_asserted", "realized_recoverable", "computed_not_shown", "asserted_unsupported",
             "contradicted", "added", "specialized", "unencoded", "left_open", "abstain")
-# ``added`` (v4): the reference marks the field absent (no uncertainty block, qty.model []) and
-# the chart (witness ``where=chart``) or only the script (``where=code_only``) supplies it.
-# Its own drift class, never folded into ``contradicted``.
-# when several apply to one field (rev. 2); ``specialized`` / ``left_open`` belong to open-slot
-# rows (``slot:<field><path>``) and are evaluated separately
+# ``added`` (v4): the reference marks the field absent (no uncertainty block, qty.model []), leaves
+# it open (v6: a specialized slot) or collapses it (v6: propagation), and the chart (witness
+# ``where=chart``) or only the script (``where=code_only``) supplies it. Its own drift class, never
+# folded into ``contradicted``.
+# PRECEDENCE: when several apply to one field (rev. 2). ``specialized`` / ``left_open`` belong to
+# open-slot rows (``slot:<field><path>``), kept as evidence; v6 composes them into the field's
+# verdict (``verifier.compose_slots``)
 PRECEDENCE = ("contradicted", "asserted_unsupported", "added", "realized_asserted", "realized_recoverable",
               "computed_not_shown", "unencoded")
 SLOT_OUTCOMES = ("specialized", "left_open", "abstain")

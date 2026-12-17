@@ -2316,7 +2316,9 @@ class TestVerifyReference:
         for h in und:
             assert ("qty.uncertainty.type", "", "uncertainty_form") in refs[h].open_slots()
             assert refs[h].to_json()["qty.uncertainty.type"] == "underspecified"
-        assert ("comparator", "", "direction") in refs["H05"].open_slots()        # '!=' leaves direction open
+        # v6: '!=' across a partition asserts the cells differ collectively: no direction to open
+        assert refs["H05"].get("comparator") == "!=" and not refs["H05"].two_operand()
+        assert not any(f == "comparator" for f, _, _ in refs["H05"].open_slots())
 
     def test_outcome_precedence(self):
         from campsite.campsite_lib.extract.verify.witness import OUTCOMES, PRECEDENCE

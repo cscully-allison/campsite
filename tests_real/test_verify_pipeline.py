@@ -104,6 +104,10 @@ def test_slot_rows_shown_with_their_field():
     slot = FieldVerdict("slot:ref.value", "specialized", Witness("commitment", {"value": 5.0, "where": "chart"}))
     shown = field_displays([abstain("ref.value", "open_slot"), slot])
     assert shown["ref.value"] == "abstain: open_slot · slot specialized: 5.0 (chart)"
+    # v6: the verifier composes the slot into its field
+    from campsite.campsite_lib.extract.verify.verifier import compose_slots
+    shown = field_displays(compose_slots([abstain("ref.value", "open_slot"), slot]))
+    assert shown["ref.value"] == "added (chart) · slot specialized: 5.0 (chart)"
 
 
 # ── compatibility tier ────────────────────────────────────────────────────────

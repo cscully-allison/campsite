@@ -228,7 +228,10 @@ def op_complement(ref, base, env):
 def op_reverse_arms(ref, base, env):
     k = ref.get("ref.value")
     zero = isinstance(k, (int, float)) and not isinstance(k, bool) and k == 0     # 0 reads the same reversed
-    targets = tuple(f for f in ("comparator", "ref.value") if realized(base.get(f)) and not (f == "ref.value" and zero))
+    # only a stated claim can be contradicted by reversing the arms: a comparator read off the
+    # plotted arm cells (v6 realized_recoverable) stays readable reversed (its ``holds`` flips)
+    targets = tuple(f for f in ("comparator", "ref.value") if base.get(f) == "realized_asserted"
+                    and not (f == "ref.value" and zero))
     if not targets:
         return []
     fields = ref.to_json()
@@ -315,8 +318,10 @@ def op_open_slot(ref, base, env):
             continue
         if str(fields.get(f)).strip().lower() in ("none", "na", "null", "[]"):
             continue                    # a confirmed absence (v4): nothing in the chart to specialize to
-        if f == "comparator" and fields.get(f) not in ("<", ">", "<=", ">="):
-            continue
+        if any(s[0] == f for s in ref.open_slots()):
+            continue                    # already open (v6: a kept-open slot reads realized_asserted)
+        if f == "comparator" and (fields.get(f) not in ("<", ">", "<=", ">=") or not ref.two_operand()):
+            continue                    # v6: != opens a direction slot only for two operands
         new = copy.deepcopy(fields)
         new[f] = opened
         out.append(Variant("open_slot", "mutation", "reference", (f"slot:{f}",), ("specialized",),

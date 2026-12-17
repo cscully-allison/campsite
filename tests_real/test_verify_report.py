@@ -54,6 +54,11 @@ def test_bounds_use_decided_cells():
     assert (b["cells"], b["abstain"], b["decided"]) == (4, 1, 3)       # slot rows are not cells
     assert b["realized_lower_bound"] == round(1 / 3, 3) and b["contradicted_lower_bound"] == round(2 / 3, 3)
     assert bounds(ROWS)["vis_c2/nl/conditions"]["realized_lower_bound"] is None   # nothing decided
+    # v6: an open slot is part of its field's verdict; the composed field row is a decided cell
+    composed = ROWS + [_row("H3", "vis_c1", "nl", "ref.value", "added", where="chart", witness="w8"),
+                       _row("H3", "vis_c1", "nl", "slot:ref.value", "specialized", where="chart", witness="w9")]
+    b = bounds(composed)["vis_c1/nl/ref.value"]
+    assert "open_slot" not in b and (b["cells"], b["decided"], b["added_chart"]) == (1, 1, 1)
 
 
 def test_profiles_commitments_coverage():

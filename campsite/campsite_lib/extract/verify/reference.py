@@ -34,6 +34,8 @@ from ..codebook import ROOT_FUNCTIONS
 from ..values import ColumnIndex, Func, Node, Text, _ParseError, _Parser, _tokenize, cb11_condition
 from .lint import CODED, JSON_FIELDS, lint
 
+ARM_ROLES = {"contrast-arm", "contrast-arm-outer", "contrast-arm-inner"}
+
 NL_GT_PATH = Path(__file__).resolve().parent.parent / "nl_ground_truth.json"
 FIELDS = tuple(CODED)          # all 12 coded fields, including qty.uncertainty.value
 
@@ -280,12 +282,51 @@ class Reference:
     def get(self, field_id: str, default: Any = None) -> Any:
         return self.fields.get(field_id, default)
 
+    def condition_roles(self) -> set:
+        """Condition roles; a ``contrast-arm`` over ``pairs`` (IR pairwise contrast) is a
+        partition across cells, read as ``pairwise-key``."""
+        conds = self.fields.get("conditions")
+        return {"pairwise-key" if m.role in ARM_ROLES and str(m.values).strip().lower() == "pairs" else m.role
+                for c in (conds if isinstance(conds, list) else [])
+                for m in (c.members if isinstance(c, Cross) else [c]) if isinstance(m, Cond)}
+
+    def neutral_value(self) -> Optional[float]:
+        """The ref.value at which a contrast / association compares its operands with each other
+        (0 for a difference or association, 1 for a ratio); None for levels."""
+        t = str(self.fields.get("qty.type") or "")
+        if t.startswith("ratio"):
+            return 1.0
+        if t == "association" or t.endswith("contrast"):
+            return 0.0
+        return None
+
+    def among_cells(self) -> bool:
+        """No threshold operand: ref.value is open / NA, or the contrast's neutral value (the
+        cells are compared with each other)."""
+        k = self.fields.get("ref.value")
+        if is_open(k) or k is NA or k is None:
+            return True
+        n = self.neutral_value()
+        try:
+            return n is not None and float(k) == n
+        except (TypeError, ValueError):
+            return False
+
+    def two_operand(self) -> bool:
+        """The comparison relates two operands: two contrast arms, or the quantity (per cell)
+        and a threshold. Cells compared with each other across a partition (EACH / pairwise,
+        no threshold) differ collectively: ``!=`` there has no direction (v6)."""
+        if self.condition_roles() & ARM_ROLES:
+            return True
+        return not self.among_cells()
+
     def open_slots(self) -> list[tuple[str, str, str]]:
         """(field, path, slot_type) of every open slot (ᚦ / ``underspecified``; D2). The
-        comparator ``!=`` leaves the direction of a difference open (project decision)."""
+        comparator ``!=`` leaves the direction of a two-operand difference open (project
+        decision; v6: not across a partition)."""
         out = []
         for f, v in self.fields.items():
-            if f == "comparator" and (is_open(v) or v == "!="):
+            if f == "comparator" and (is_open(v) or (v == "!=" and self.two_operand())):
                 out.append((f, "", "direction"))
             elif f == "ref.value" and is_open(v):
                 out.append((f, "", "extent"))

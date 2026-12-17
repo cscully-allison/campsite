@@ -1,4 +1,4 @@
-{"field": "comparator", "hyp": "H01", "ir": "!=", "nl": "!=", "nl_ir": "match", "structural": "match", "thorn": "open_in_both"}
+{"field": "comparator", "hyp": "H01", "ir": "!=", "nl": "!=", "nl_ir": "match", "structural": "match"}
 {"field": "ref.type", "hyp": "H01", "ir": "absent", "nl": "absent", "nl_ir": "match", "structural": "match"}
 {"field": "ref.value", "hyp": "H01", "ir": "ᚦ", "nl": "ᚦ", "nl_ir": "match", "structural": "match", "thorn": "open_in_both"}
 {"field": "qty.type", "hyp": "H01", "ir": "level", "nl": "level", "nl_ir": "match", "structural": "match"}
@@ -10,7 +10,7 @@
 {"field": "qty.model", "hyp": "H01", "ir": [], "nl": [], "nl_ir": "match", "structural": "match"}
 {"field": "event.partition", "hyp": "H01", "ir": "omnibus", "nl": "omnibus", "nl_ir": "match", "structural": "match"}
 {"field": "conditions", "hyp": "H01", "ir": [{"attr": "QUEUE_NAME", "ordered": false, "role": "partition-key", "values": "EACH(QUEUE_NAME)"}, {"attr": "QUEUE_NAME", "ordered": false, "role": "filter", "values": "QUEUE_NAME IN {debug, diag, lustre_scaling, nre-priority, tiny}"}], "nl": [{"attr": "QUEUE_NAME", "ordered": false, "role": "filter", "values": "QUEUE_NAME IN {tiny, nre-priority, diag, debug, lustre_scaling}"}, {"attr": "QUEUE_NAME", "ordered": false, "role": "partition-key", "values": "EACH(QUEUE_NAME)"}], "nl_ir": "match", "structural": "match"}
-{"field": "comparator", "hyp": "H05", "ir": "!=", "nl": "!=", "nl_ir": "match", "structural": "match", "thorn": "open_in_both"}
+{"field": "comparator", "hyp": "H05", "ir": "!=", "nl": "!=", "nl_ir": "match", "structural": "match"}
 {"field": "ref.type", "hyp": "H05", "ir": "threshold", "nl": "absent", "nl_ir": "differ", "structural": "differ"}
 {"field": "ref.value", "hyp": "H05", "ir": 0, "nl": "ᚦ", "nl_ir": "differ", "structural": "differ", "thorn": "specialized_at_nl_ir"}
 {"field": "qty.type", "hyp": "H05", "ir": "diff-contrast", "nl": "level", "nl_ir": "differ", "structural": "differ"}

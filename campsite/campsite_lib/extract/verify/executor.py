@@ -56,6 +56,7 @@ from ..values import (
     split_set,
 )
 from .families import structure
+from .reference import ARM_ROLES  # noqa: F401  (re-exported)
 
 AGGREGATES = {"MEDIAN", "MEAN", "SUM", "MIN", "MAX", "STDDEV", "VARIANCE", "COUNT", "P", "SLOPE",
               "PROPORTION", "ASSOCIATION", "CORR", "QUANTILE", "PERCENTILE", "LOGIT"}
@@ -295,7 +296,6 @@ class Compiler:
 # ── Conditions ────────────────────────────────────────────────────────────────
 
 GROUP_ROLES = {"partition-key", "stratification-key", "pairwise-key"}
-ARM_ROLES = {"contrast-arm", "contrast-arm-outer", "contrast-arm-inner"}
 _TOP = re.compile(r"^(.+?)\s+IN\s+TOP\(\s*([0-9]*\.?[0-9]+)\s*,\s*BY\s+(.+)\)$", re.I)
 _IN_SET = re.compile(r"^(.+?)\s+IN\s+(\{.*\})$", re.I)
 _split_set = split_set                                  # kept for callers that import it from here
