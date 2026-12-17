@@ -287,13 +287,20 @@ class Viewer:
                 record = _read_json(art / "vis_verdicts.json")
                 if record is None:
                     continue
-                counts: dict = {}
-                for ref in (record.get("references") or {}).values():
-                    for row in (ref.get("fields") or {}).values():
-                        counts[row["outcome"]] = counts.get(row["outcome"], 0) + 1
                 rulings = self.annotated_rulings(run, cond, hyp, record)
+                # effective outcome: a current (non-stale) override replaces the machine verdict
+                counts, human, machine = {}, {}, {}
+                for src, ref in (record.get("references") or {}).items():
+                    for fid, row in (ref.get("fields") or {}).items():
+                        o = row["outcome"]
+                        machine[o] = machine.get(o, 0) + 1
+                        r = rulings.get(f"{src}|{fid}")
+                        if r and r["action"] == "override" and not r["stale"]:
+                            o = r["outcome"]
+                            human[o] = human.get(o, 0) + 1
+                        counts[o] = counts.get(o, 0) + 1
                 conds[COND_NAME[cond]] = {
-                    "status": record.get("status"), "counts": counts,
+                    "status": record.get("status"), "counts": counts, "human": human, "machine_counts": machine,
                     "rulings": len(rulings),
                     "overrides": sum(r["action"] == "override" for r in rulings.values()),
                     "stale": sum(r["stale"] for r in rulings.values())}

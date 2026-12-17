@@ -127,6 +127,17 @@ td.vcell .ruling { display: block; margin-top: 3px; font-size: 11px; }
 .chip.neutral { border-color: var(--neutral); } .chip.neutral i { color: #6c6f85; }
 .chip.added { border-color: var(--added); background: #efebfc; } .chip.added i { color: var(--added); }
 .chip.added2 { border-color: var(--added); background: #f7f5fe; border-left-style: dashed; } .chip.added2 i { color: var(--added); }
+/* a current human override: the ruled outcome, striped (texture + ✎, never colour alone) */
+.chip.good, .chip.good2 { --c: var(--good); } .chip.warning { --c: var(--warning); } .chip.serious { --c: var(--serious); }
+.chip.critical { --c: var(--critical); } .chip.info { --c: var(--info); } .chip.neutral { --c: var(--neutral); }
+.chip.added, .chip.added2 { --c: var(--added); }
+.chip.ruled { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 34%, white) 0 3px,
+  color-mix(in srgb, var(--c) 8%, white) 3px 6px); border-left-style: solid; }
+.chip .hm { font-weight: 700; margin-left: 2px; color: #6b3b8a; }
+.machine { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-2); }
+.machine s { color: var(--ink-3); }
+.bar > i.h { opacity: 1; }
+#legend .hum i { background: repeating-linear-gradient(135deg, #8c8fa1 0 2px, #dcdce6 2px 4px); }
 
 /* evidence */
 #evidence { position: sticky; top: 10px; max-height: calc(100vh - 80px); display: flex; flex-direction: column; }
@@ -281,12 +292,20 @@ async function getJSON(url, opts) {
   if (!r.ok) { const e = new Error(j.error || r.statusText); e.status = r.status; throw e }
   return j
 }
-function chip(outcome, where) {
+function chip(outcome, where, ruled = false) {
   const o = OUTCOME[outcome] || { cls: 'neutral', icon: '?' }
   const codeOnly = outcome === 'added' && where === 'code_only'
   const label = String(outcome).replace(/_/g, ' ') + (outcome === 'added' && where ? ` · ${where.replace(/_/g, ' ')}` : '')
-  return `<span class="chip ${codeOnly ? 'added2' : o.cls}" title="${esc(o.desc || '')}"><i>${o.icon}</i>${esc(label)}</span>`
+  const title = (ruled ? 'Human ruling (overrides the machine verdict). ' : '') + (o.desc || '')
+  return `<span class="chip ${codeOnly ? 'added2' : o.cls}${ruled ? ' ruled' : ''}" title="${esc(title)}"><i>${o.icon}</i>${esc(label)}${ruled ? '<span class="hm">✎</span>' : ''}</span>`
 }
+// a ruling that currently replaces the machine verdict (stale overrides do not)
+function activeOverride(r) { return r && r.action === 'override' && !r.stale ? r : null }
+function lighten(hex, t) {
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map(x => Math.round(x + (255 - x) * t))
+  return '#' + c.map(x => x.toString(16).padStart(2, '0')).join('')
+}
+function stripes(hex) { return `repeating-linear-gradient(135deg, ${hex} 0 2px, ${lighten(hex, 0.6)} 2px 4px)` }
 // compact, readable forms for the structured fields; the full JSON is in the tooltip
 function fmtModel(m) {
   if (!m || typeof m !== 'object' || !m.family) return null
@@ -345,6 +364,7 @@ function refValue(src, fid) {
 async function init() {
   $('legend').innerHTML = OUTCOME_ORDER.map(o =>
     `<span title="${esc(OUTCOME[o].desc)}"><i style="background:${BAR_COLOR[OUTCOME[o].cls]}"></i>${o.replace(/_/g, ' ')}</span>`).join('')
+    + '<span class="hum" title="Striped: the outcome comes from a human override ruling"><i></i>striped = human ruling</span>'
   const cfg = await getJSON('/api/config').catch(() => ({}))
   S.readOnly = !!cfg.read_only
   S.runs = await getJSON('/api/verify/runs')
@@ -384,9 +404,16 @@ function visibleIndex() {
 function bar(c) {
   if (!c || c.status !== 'verified') return `<div class="bar none" title="${esc(c?.status || 'no record')}"></div>`
   const total = Object.values(c.counts).reduce((a, b) => a + b, 0) || 1
-  const segs = OUTCOME_ORDER.filter(o => c.counts[o]).map(o =>
-    `<i style="flex:${c.counts[o]};background:${BAR_COLOR[OUTCOME[o].cls]}" title="${o.replace(/_/g, ' ')}: ${c.counts[o]}"></i>`)
-  const tip = OUTCOME_ORDER.filter(o => c.counts[o]).map(o => `${o}: ${c.counts[o]}`).join('\n') + `\n(${total} rows)`
+  const human = c.human || {}
+  const nh = Object.values(human).reduce((a, b) => a + b, 0)
+  const segs = []
+  for (const o of OUTCOME_ORDER.filter(o => c.counts[o])) {
+    const col = BAR_COLOR[OUTCOME[o].cls], h = human[o] || 0, m = c.counts[o] - h
+    if (m) segs.push(`<i style="flex:${m};background:${col}"></i>`)
+    if (h) segs.push(`<i class="h" style="flex:${h};background:${stripes(col)}"></i>`)
+  }
+  const tip = OUTCOME_ORDER.filter(o => c.counts[o]).map(o => `${o}: ${c.counts[o]}${human[o] ? ` (${human[o]} by ruling)` : ''}`).join('\n')
+    + `\n(${total} rows${nh ? `; ${nh} overridden by a human ruling, ${Math.round(100 * nh / total)}%` : ''})`
   return `<div class="bar" title="${esc(tip)}">${segs.join('')}</div>`
 }
 
@@ -586,9 +613,13 @@ function renderTable() {
       const row = refs[s]?.fields?.[f]
       html += `<td class="ref">${fmtVal(refValue(s, f))}</td>`
       if (!row) { html += '<td class="na">—</td>'; continue }
-      const ru = S.data.rulings[`${s}|${f}`]
-      html += `<td class="vcell${S.sel?.src === s && S.sel?.field === f ? ' sel' : ''}" data-src="${s}" data-field="${esc(f)}">
-        ${chip(row.outcome, row.where)}${row.reason ? `<span class="reason">${esc(row.reason)}</span>` : ''}${row.where && row.outcome !== 'added' ? `<span class="reason">where: ${esc(row.where)}</span>` : ''}${row.outcome === 'added' && row.detail ? `<span class="reason">${esc(row.detail)}</span>` : ''}${rulingLine(ru)}</td>`
+      const ru = S.data.rulings[`${s}|${f}`], ov = activeOverride(ru)
+      const machine = `${row.outcome.replace(/_/g, ' ')}${row.reason ? ': ' + row.reason : ''}`
+      html += `<td class="vcell${S.sel?.src === s && S.sel?.field === f ? ' sel' : ''}" data-src="${s}" data-field="${esc(f)}">`
+        + (ov
+          ? `${chip(ov.outcome, null, true)}${ov.reason ? `<span class="reason">${esc(ov.reason)}</span>` : ''}<span class="machine">machine: <s>${esc(machine)}</s></span>`
+          : `${chip(row.outcome, row.where)}${row.reason ? `<span class="reason">${esc(row.reason)}</span>` : ''}${row.where && row.outcome !== 'added' ? `<span class="reason">where: ${esc(row.where)}</span>` : ''}${row.outcome === 'added' && row.detail ? `<span class="reason">${esc(row.detail)}</span>` : ''}${rulingLine(ru)}`)
+        + '</td>'
     }
     html += '</tr>'
   }
@@ -596,8 +627,9 @@ function renderTable() {
   $('vt-wrap').innerHTML = html
   $('vt-wrap').querySelectorAll('td.vcell').forEach(td => td.addEventListener('click', () => selectVerdict(td.dataset.src, td.dataset.field)))
   const n = Object.values(S.data.rulings).length
+  const ov = Object.values(S.data.rulings).filter(activeOverride).length
   const nf = srcs.reduce((a, s) => a + Object.keys(refs[s]?.fields || {}).length, 0)
-  $('vt-note').textContent = `${nf} verdicts · ${n} ruled`
+  $('vt-note').textContent = `${nf} verdicts · ${n} ruled` + (ov ? ` · ${ov} overridden (${Math.round(100 * ov / nf)}% human-assisted)` : '')
 }
 
 function selectVerdict(src, field, scroll = true) {
@@ -739,7 +771,10 @@ function renderEvidence() {
   const lines = witnessLines(w, row)
   highlightLines(lines)
   const o = OUTCOME[row.outcome] || {}
-  let h = `<div class="ev-head"><span class="f">${esc(field)}</span><span class="badge">vs ${src.toUpperCase()}</span>${chip(row.outcome, row.where)}</div>`
+  const ov = activeOverride(S.data.rulings[`${src}|${field}`])
+  let h = `<div class="ev-head"><span class="f">${esc(field)}</span><span class="badge">vs ${src.toUpperCase()}</span>`
+    + (ov ? `${chip(ov.outcome, null, true)}<span class="desc">machine verdict</span>${chip(row.outcome, row.where)}` : chip(row.outcome, row.where))
+    + '</div>'
   h += `<p class="desc">${esc(o.desc || '')}</p>`
   h += '<div class="ev-sec" style="margin-top:8px"><dl class="kv">'
   if (row.reason) h += `<dt>reason</dt><dd>${esc(row.reason)}</dd>`

@@ -172,3 +172,20 @@ def test_s3_store_used_when_configured(env):
     c.post(f"/api/verify/{RUN}/H01/1/rulings", json={"ref_source": "nl", "field": "qty.root", "action": "confirm"})
     assert list(store) == [f"results/{RUN}/ir/H01/{verify_api.REVIEW_FILE}"]
     assert not (env["art"] / verify_api.REVIEW_FILE).exists()
+
+
+def test_index_counts_human_overrides(env):
+    c, url = env["client"], f"/api/verify/{RUN}/H01/1/rulings"
+    c.post(url, json={"ref_source": "nl", "field": "comparator", "action": "override", "outcome": "contradicted",
+                      "note": "title states the opposite direction"})
+    c.post(url, json={"ref_source": "nl", "field": "qty.root", "action": "confirm"})
+    cc = c.get(f"/api/verify/{RUN}/index").get_json()[0]["conds"]["vis_c1"]
+    assert cc["counts"] == {"realized_asserted": 1, "contradicted": 1, "left_open": 1}     # effective
+    assert cc["human"] == {"contradicted": 1}                                             # confirm is not an override
+    assert cc["machine_counts"] == {"realized_asserted": 1, "abstain": 1, "left_open": 1}
+    # a stale override no longer replaces the machine verdict
+    rec = json.loads((env["art"] / "vis_verdicts.json").read_text())
+    rec["references"]["nl"]["fields"]["comparator"]["reason"] = "no_match"
+    _w(env["art"] / "vis_verdicts.json", rec)
+    cc = c.get(f"/api/verify/{RUN}/index").get_json()[0]["conds"]["vis_c1"]
+    assert cc["human"] == {} and cc["counts"]["abstain"] == 1 and cc["stale"] == 1
