@@ -536,6 +536,32 @@
         "sensitivity": 1.0
       }
     },
+    "swap_contrast_kind": {
+      "all": {
+        "detected": 2,
+        "n": 2,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1": {
+        "detected": 2,
+        "n": 2,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/ir": {
+        "detected": 1,
+        "n": 1,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/nl": {
+        "detected": 1,
+        "n": 1,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      }
+    },
     "swap_family": {
       "all": {
         "detected": 3,
@@ -573,6 +599,44 @@
         "not_missed": 1.0,
         "sensitivity": 1.0
       }
+    },
+    "swap_ref_type": {
+      "all": {
+        "detected": 17,
+        "n": 17,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1": {
+        "detected": 13,
+        "n": 13,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/ir": {
+        "detected": 7,
+        "n": 7,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c1/nl": {
+        "detected": 6,
+        "n": 6,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2": {
+        "detected": 4,
+        "n": 4,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      },
+      "vis_c2/nl": {
+        "detected": 4,
+        "n": 4,
+        "not_missed": 1.0,
+        "sensitivity": 1.0
+      }
     }
   },
   "scope": {
@@ -595,37 +659,37 @@
     "ops": "all",
     "reference": "both"
   },
-  "suite_version": "mutate-v1",
+  "suite_version": "mutate-v2",
   "totals": {
     "all": {
       "changed_variants": 1,
       "control_variants": 61,
-      "detected": 94,
+      "detected": 113,
       "false_alarm_rate": 0.0,
       "false_alarm_variants": 0,
       "flagged": 4,
-      "mutation_cells": 98,
-      "sensitivity": 0.959
+      "mutation_cells": 117,
+      "sensitivity": 0.966
     },
     "vis_c1": {
       "changed_variants": 0,
       "control_variants": 41,
-      "detected": 58,
+      "detected": 73,
       "false_alarm_rate": 0.0,
       "false_alarm_variants": 0,
       "flagged": 4,
-      "mutation_cells": 62,
-      "sensitivity": 0.935
+      "mutation_cells": 77,
+      "sensitivity": 0.948
     },
     "vis_c2": {
       "changed_variants": 1,
       "control_variants": 20,
-      "detected": 36,
+      "detected": 40,
       "false_alarm_rate": 0.0,
       "false_alarm_variants": 0,
-      "mutation_cells": 36,
+      "mutation_cells": 40,
       "sensitivity": 1.0
     }
   },
-  "verifier_version": "verify-v6"
+  "verifier_version": "verify-v7"
 }

@@ -1,9 +1,10 @@
 """Are ``qty.type`` and ``event.partition`` derivable from the other fields?
 
-The verifier does not check these two fields: they describe the hypothesis rather than
-anything a chart encodes. If they were functions of the other fields, two references that
-agree on every other field would agree on them as well. This report lists the pairs of NL
-references for which that fails (the evidence that they carry information of their own).
+Plan rev. 2 deferred verifying these two fields until this was known: if they were
+functions of the other fields, two references that agree on every other field would agree on
+them as well. This report lists the pairs of NL references for which that fails (the evidence
+that they carry information of their own). On the 36 references it is untestable (no two agree
+on every other field), so verify-v7 checks them directly (``verifier.check_types``).
 
     python -m campsite.campsite_lib.extract.verify.derivability [--out PATH]
 """

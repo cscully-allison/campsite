@@ -43,7 +43,7 @@ def _jsonable(x: Any) -> Any:
 
 @dataclass(frozen=True)
 class Witness:
-    kind: str                  # value_match | recompute | lineage | relaxation | call | claim | search | commitment
+    kind: str                  # value_match | recompute | lineage | relaxation | call | claim | search | commitment | type
     data: dict = field(default_factory=dict)
 
     @property

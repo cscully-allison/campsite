@@ -633,3 +633,110 @@ class TestV6:
         class Ctx:                                            # trend_lines needs only evidence + legacy
             evidence, legacy = _Evidence(spec, cp), facts["legacy"]
         assert [l["how"] for l in trend_lines(Ctx)] == ["model prediction"]
+
+
+class TestV7:
+    """verify-v7: qty.type, ref.type and event.partition read off the collected evidence."""
+
+    LIN = {"summary": {"value": COMPUTED}}
+    ARMS = [{"attr": "part", "role": "contrast-arm", "values": "{a, b}"}]
+
+    def _arm_values(self):
+        df, _, _ = _frame()
+        return tuple(float(df[df.part == p].x.median()) for p in ("a", "b"))
+
+    def _run(self, rows, ref, layers=None, lineage=None, **kw):
+        spec = _spec({"summary": rows}, layers=layers)
+        return _verify(spec, ref, _facts(spec, lineage or self.LIN, **kw))
+
+    def test_qty_type_contrast(self):
+        a, b = self._arm_values()
+        ref = _ref(comparator="<", conditions=self.ARMS, **{"ref.value": 0, "qty.type": "diff-contrast"})
+        v = self._run([{"part": "a-b", "value": a - b}], ref)["qty.type"]
+        assert v.outcome == "realized_asserted" and v.witness.data["kinds_shown"] == ["difference"]
+        v = self._run([{"part": "a/b", "value": a / b}], ref)["qty.type"]
+        assert v.outcome == "contradicted" and v.detail == "ratio shown, difference expected"
+        v = self._run([{"part": "a", "value": a}, {"part": "b", "value": b}], ref)["qty.type"]
+        assert v.outcome == "realized_recoverable" and v.detail == "operands only"
+        ratio = _ref(comparator=">", conditions=self.ARMS, **{"ref.value": 1, "qty.type": "ratio-contrast"})
+        assert self._run([{"part": "a/b", "value": a / b}], ratio)["qty.type"].outcome == "realized_asserted"
+
+    def test_qty_type_level(self):
+        df, _, _ = _frame()
+        ref = _ref(**{"qty.type": "level"})
+        assert self._run(_summary(df), ref)["qty.type"].outcome == "realized_asserted"
+        med = {r["part"]: r["value"] for r in _summary(df)}
+        diffs = [{"part": f"{p}-{q}", "value": med[p] - med[q]} for p, q in (("a", "b"), ("a", "c"), ("b", "c"))]
+        v = self._run(diffs, ref)
+        assert v["qty.root"].outcome == "abstain"
+        assert v["qty.type"].outcome == "contradicted" and v["qty.type"].witness.data["kinds_shown"] == ["difference"]
+        # root not realized and no contrast shown: abstain with the root's state
+        v = self._run(_summary(df), ref, lineage={"summary": {}})["qty.type"]
+        assert v.outcome == "abstain" and v.reason == "root_not_realized"
+
+    def test_qty_type_association_needs_a_trend_line(self):
+        df, _, _ = _frame()
+        lineage = {"raw": {"x": RAW, "y": {"method": "carried", "lineage": {"kind": "data", "columns": ["y"]}}}}
+        pts = {"mark": "point", "data": {"name": "raw"}, "encoding": {
+            "x": {"field": "x", "type": "quantitative"}, "y": {"field": "y", "type": "quantitative"}}}
+        ref = _ref(**{"qty.root": "ASSOCIATION(x, y)", "conditions": [], "ref.value": 0, "qty.type": "association"})
+        bare = _spec({"raw": _raw(df)}, layers=[pts])
+        assert _verify(bare, ref, _facts(bare, lineage))["qty.type"].outcome == "unencoded"
+        fit = _spec({"raw": _raw(df)}, layers=[pts, {**pts, "mark": "line", "transform": [{"regression": "y", "on": "x"}]}])
+        v = _verify(fit, ref, _facts(fit, lineage))["qty.type"]
+        assert v.outcome == "realized_recoverable" and "unit:$.layer[1]" in v.witness.data["elements"]
+
+    def test_ref_type(self):
+        df, _, _ = _frame()
+        rows = _summary(df)
+        rule = lambda y: {"mark": "rule", "encoding": {"y": {"datum": y}}}
+        absent = _ref(comparator="!=", **{"ref.value": "ᚦ", "ref.type": "absent"})
+        v = self._run(rows, absent)["ref.type"]
+        assert v.outcome == "realized_asserted" and v.detail == "confirmed absent"
+        v = self._run(rows, absent, layers=[_layer("summary"), rule(50.0)])["ref.type"]
+        assert v.outcome == "added" and v.witness.data["where"] == "chart" and v.witness.data["what"] == ["unit:$.layer[1]"]
+        # a rule at one of the quantity's own values marks the estimate, not a referent
+        v = self._run(rows, absent, layers=[_layer("summary"), rule(rows[0]["value"])])["ref.type"]
+        assert v.outcome == "realized_asserted"
+        thr = _ref(**{"ref.type": "threshold"})
+        assert self._run(rows, thr)["ref.type"].outcome == "unencoded"
+        v = self._run(rows, thr, layers=[_layer("summary"), rule(10.0)], literals=[10.0])["ref.type"]
+        assert v.outcome == "realized_asserted"
+        comp = _ref(**{"ref.type": "computed"})
+        v = self._run(rows, comp, layers=[_layer("summary"), rule(10.0)], literals=[10.0])["ref.type"]
+        assert v.outcome == "contradicted" and v.detail == "threshold shown, computed expected"
+
+    def test_ref_type_computed_referent(self):
+        df, _, _ = _frame()
+        fleet = float(df.x.mean())
+        tables = {"summary": _summary(df), "ref": [{"y": fleet}]}
+        layers = [_layer("summary"), {"mark": "rule", "data": {"name": "ref"}, "encoding": {"y": {"field": "y", "type": "quantitative"}}}]
+        spec = _spec(tables, layers=layers)
+        lin = {"summary": {"value": COMPUTED}, "ref": {"y": COMPUTED}}
+        out = _verify(spec, _ref(**{"ref.type": "computed"}), _facts(spec, lin))
+        assert out["ref.type"].outcome == "realized_asserted"
+        out = _verify(spec, _ref(**{"ref.type": "threshold"}), _facts(spec, lin))
+        assert out["ref.type"].outcome == "contradicted"
+        # a literal rule at ref.value next to the computed rule: the rule at the value is the
+        # referent, the computed one is context
+        layers2 = layers + [{"mark": "rule", "encoding": {"y": {"datum": 10.0}}}]
+        spec2 = _spec(tables, layers=layers2)
+        out = _verify(spec2, _ref(**{"ref.type": "computed"}), _facts(spec2, lin, literals=[10.0]))
+        assert out["ref.value"].outcome == "realized_asserted"
+        v = out["ref.type"]
+        assert v.outcome == "contradicted" and v.witness.data["context"] == ["unit:$.layer[1]"]
+        out = _verify(spec2, _ref(**{"ref.type": "threshold"}), _facts(spec2, lin, literals=[10.0]))
+        assert out["ref.type"].outcome == "realized_asserted"
+
+    def test_event_partition(self):
+        df, _, _ = _frame()
+        omni = _ref(comparator="!=", **{"ref.value": "ᚦ", "event.partition": "omnibus"})
+        assert self._run(_summary(df), omni)["event.partition"].outcome == "realized_asserted"
+        pooled = self._run([{"part": "all", "value": float(df.x.median())}], omni)
+        assert pooled["event.partition"].outcome == "contradicted" and pooled["event.partition"].detail == "groups pooled"
+        for kind in ("pairwise", "stratified"):                 # every partition cell, like omnibus
+            assert self._run(_summary(df), _ref(**{"event.partition": kind}))["event.partition"].outcome == "realized_asserted"
+        plotted = [{"field": "value", "data": "summary", "lineage": {"group_keys": ["part"], "lineage": {}}}]
+        v = self._run(_summary(df), _ref(conditions=[], **{"event.partition": "single"}), plotted=plotted)
+        assert v["event.partition"].outcome == "added" and v["event.partition"].witness.data["where"] == "chart"
+        assert self._run(_summary(df), _ref(**{"event.partition": "bogus"}))["event.partition"].reason == "reference_invalid"

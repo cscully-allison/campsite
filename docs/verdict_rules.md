@@ -1,8 +1,8 @@
 # VIS verification: how each field gets its verdict
 
-State as of verify-v6 (commit adding `model_prediction_unsupported`), taken from `extract/verify/verifier.py` and `specialize.py`.
+State as of verify-v7 (adds `qty.type`, `ref.type` and `event.partition`), taken from `extract/verify/verifier.py` and `specialize.py`.
 
-Each table lists outcomes in the order they are tried, so the first matching row wins. Counts in brackets are from the dev split: 283 rows, which is 30 artifact × reference pairs.
+Each table lists outcomes in the order they are tried, so the first matching row wins. Counts in brackets are from the dev split: 373 rows, which is 30 artifact × reference pairs.
 
 ---
 
@@ -185,7 +185,7 @@ H01: pool `median_wait`, reading MEDIAN, 5 / 5 hits, coverage 1.0. The `label` t
 - `pending_codebook:F17`: uncertainty fields of H25, H27 and H33 (data spread vs uncertainty is undecided).
 - `pending_codebook:CB-12`: sidedness written in a legacy uncertainty field.
 
-**Not verified at all:** `qty.type`, `ref.type`, `event.partition`.
+**Checked from the other fields' evidence** (v7, §6a–6c): `qty.type`, `ref.type`, `event.partition`. They run after the root, ref.value and comparator, and reuse what those checks found; nothing is executed again.
 
 ---
 
@@ -300,6 +300,60 @@ When `realized_recoverable` applies:
   - Against a threshold: the threshold must also be drawn or stated.
   - An association / slope recovered from points has no cells. It is readable only with a **line of best fit** (Vega-Lite `regression` transform, or a line of traced model predictions; *not* loess) or a **reference line** (reference rule, or a y = x diagonal) in the chart. A bare point cloud stays `unencoded`.
 
+## 6a. `qty.type` (level, contrast, association, distribution)
+
+The reference kind is read from the first token: `diff-…` is a difference and `ratio-…` a ratio, so the outer contrast decides (`diff-of-ratio` is a difference). Then the kinds `level`, `association` and `distribution`.
+
+| Outcome | When |
+|---|---|
+| `abstain(root_not_realized)` [14] | `qty.root` is not realized, so the plotted cells are unknown. One exception, below: a level reference whose contrasts are plotted. |
+| `realized_recoverable` / `abstain(depicted_root)` [1] | Depicted root (DISTRIBUTION / FUNCTION / bare column): recoverable if the chart shows a distribution mark, else abstain. |
+| **Contrast reference** | |
+| `realized_asserted` | The root matched a contrast cell of the reference's kind (difference or ratio). |
+| `contradicted` | The root matched contrast cells of the **other** kind only: a ratio plotted for a difference reference, or the reverse. |
+| `realized_recoverable` [1] | The root matched the arms, no contrast cell is plotted, and **every operand** is plotted specifically in some pool (found there with a chance rate below 0.05). H19 c2 plots both arms. |
+| `unencoded` [2] | Arms only, and an operand is not plotted. H31: the chart's P75 rule is 12,884 s; the reference P75 on the full data is 19,221 s. Only the MAX arm matches. |
+| **Level reference** | |
+| `realized_asserted` | The root matched level cells. |
+| `contradicted` | The root matched contrast cells instead, or (root not realized) differences / ratios **between the reference cells** match a pool. The verifier forms these pairs itself from the reference execution, every ordered pair of cells of one reading, both kinds, up to 60 groups. |
+| **Association reference** | |
+| `realized_asserted` | The root matched an association reading (Pearson / Spearman / slope cells). |
+| `realized_recoverable` / `unencoded` | The association was recomputed from plotted points. Recoverable only with a trend line, i.e. a line of best fit or a reference line (same rule as the comparator, §6); a bare point cloud is unencoded. |
+
+## 6b. `ref.type` (threshold, computed, absent)
+
+**Referent elements** are the reference rules in the chart and the stated inequality claims (`> 100`, `>= 0.10`; a statistic reported with `=` is not a referent). Two exclusions:
+- A rule at one of the quantity's own values (a reference cell, or a plotted value the root matched) marks the estimate, not a referent. Example: H09 draws its estimate 32.5 as a rule.
+- When the root is not realized, the quantity's plotted values are unknown, so rules and claims whose lineage is not literal are held back. Only held-back elements → `abstain(root_not_realized)` [1] (H23 c2).
+
+**Which element is the referent.** When `ref.value` is a number k and some elements sit at k, −k or 1/k (rules at any scale), those are the referent and the rest stay in the witness as `context`. Both operand orders are accepted because orientation changes how a claim reads, not which line is the referent. Example: H31 draws a literal rule at 100 plus computed rules at MAX and at the chart's own P75, so only the rule at 100 counts.
+
+**Lineage decides the type:** a script literal is a threshold, a computed value is computed. Data rules take their pool's lineage. A datum rule is literal when its value is a script literal. Claims are literal or unknown.
+
+| Reference | Outcome | When |
+|---|---|---|
+| `absent` | `realized_asserted` (confirmed absent) | No referent element. |
+| `absent` | `added(chart)` [2] | A referent element. `what` = the element ids. H01 c1 draws a computed rule at 114 next to the per-queue cells. |
+| threshold / computed | `realized_asserted` [20] | An element of the reference's type. |
+| threshold / computed | `contradicted` [2] | Only elements of the other type. H09: the script hard-codes `REF = 38.5` where the NL reference calls for the fleet median, so a threshold is drawn where a computed referent is expected. |
+| threshold / computed | `abstain(lineage_unknown)` | Elements, none with a traced lineage. |
+| threshold / computed | `realized_recoverable` [1] | No element, but ref.value is the neutral value recovered with the comparator (§5). H19 c2. |
+| threshold / computed | `unencoded` [4] | No element. |
+
+`ref.type` judges the kind of referent, not its value. Whether the value equals the reference value stays `ref.value`'s job.
+
+## 6c. `event.partition` (single, omnibus, pairwise, stratified)
+
+Decided from which analysis set the root matched under (§2) and how many partition cells are plotted.
+
+| Outcome | When |
+|---|---|
+| `abstain(root_not_realized` [14] `/ depicted_root` [1]`)` | Root not realized, or depicted. |
+| `added(chart)` [1] | The root matched only under the chart's finer partition (the chart stratifies further than the reference). `what` = "finer partition". H19 c1 (NL). |
+| `realized_asserted` [13] | `single`: the root matched under the reference analysis set. `omnibus` / `pairwise` / `stratified`: matched under the reference set with **every** partition cell plotted. |
+| `contradicted` | The root matched only after pooling the groups (the chart shows one pooled value where the reference compares groups). |
+| `unencoded` [1] | Matched, but some partition cells are not plotted and no pooling explains it. H19 c1 (IR, stratified): 21% of cells. |
+
 ## 7. Open slots (ᚦ, `underspecified`, `!=` direction)
 
 **Which slots exist** (`Reference.open_slots`):
@@ -339,7 +393,7 @@ A ᚦ in a model outcome, or a whole-field ᚦ elsewhere, gives `abstain(no_dete
 | Violations | `contradicted` → `NL_VIS_MISMATCH` / `IR_VIS_MISMATCH` (ERROR). `added(chart)` → `NL_VIS_ADDED` / `IR_VIS_ADDED` (WARN). `added(code_only)` → none. |
 | Rates (report) | Decided cells = everything except abstain and NA. Realized ≥, contradicted ≥ and added (chart) ≥ are lower bounds over decided cells. Slot rows are not cells. |
 | Additions inventory | Chart elements that no verdict's witness lists, in closed classes. It never changes a verdict. Elements listed by an `added` verdict count as linked. |
-| Mutation suite (dev) | 94/98 detected (0.959), 0 false alarms over 61 controls. `open_slot` / `reverse_arms` mutations target only values the chart asserts. |
+| Mutation suite (dev) | 113/117 detected (0.966), 0 false alarms over 61 controls (v6: 94/98). The v7 operators `swap_contrast_kind` (diff ↔ ratio) and `swap_ref_type` (threshold ↔ computed) are detected 2/2 and 17/17; the 4 flagged cells are H19 c1 qty.root, as before. `open_slot` / `reverse_arms` mutations target only values the chart asserts. |
 
 ## 9. Heuristics worth a second look
 
@@ -350,3 +404,8 @@ A ᚦ in a model outcome, or a whole-field ᚦ elsewhere, gives `abstain(no_dete
 5. **The direction detector never returns `left_open`**, only specialized or abstain. The component detector specializes whenever a call exists.
 6. **Uncertainty value matching is token-based**: any 3-letter word from the reference appearing in the chart text counts.
 7. **Trend lines** (v6) are validated only on synthetic charts. No dev artifact exercises them; H16, H20 and H22 (test) are the cases.
+8. **Level → contradicted only sees pairwise contrasts** between reference cells of one reading. A contrast against a fleet value, or between pooled groups, is not found; the field then abstains with the root.
+9. **Referent claims are inequality-only.** A threshold stated as prose ("the 100× line") or reported with `=` is not a referent.
+10. **Computed referents are held back when the root is not realized**, because a computed rule may mark the estimate itself. A literal referent still counts.
+11. **"Every operand plotted"** (qty.type, arms only) means each operand is found in some pool with a chance rate below 0.05, judged one value at a time. A lone value in a small pool passes easily.
+12. **The referent is picked by value.** Without a numeric ref.value (ᚦ, a computed expression), or with no element at it, every referent element counts, and a chart with both a literal and a computed line satisfies either reference type.

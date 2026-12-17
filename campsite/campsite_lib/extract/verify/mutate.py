@@ -18,6 +18,8 @@ realizes the targeted field, and the verifier is re-run on it.
     swap_family        model family → another of the same structure  → qty.model contradicted
     open_slot          a realized value → ᚦ / underspecified / ``!=`` → slot specialized
                        (the chart now resolves a slot the reference leaves open)
+    swap_contrast_kind diff ↔ ratio in qty.type (outer contrast)     → qty.type contradicted
+    swap_ref_type      ref.type threshold ↔ computed                 → ref.type contradicted
   code side (the script is changed and re-traced; the variant's executed spec is its chart)
     hardcode_literal   the chart built from the spec as a code literal → qty.root asserted_unsupported
     drop_from_chart    computed, then the chart replaced by a placeholder → computed_not_shown
@@ -68,7 +70,7 @@ from .reference import THORN, UNDERSPECIFIED, Reference, _build, ir_reference, l
 from .verifier import VERIFIED_FIELDS, VERIFIER_VERSION, verify
 from .witness import FieldVerdict
 
-SUITE_VERSION = "mutate-v1"
+SUITE_VERSION = "mutate-v2"
 SPEC_LITERAL_MAX = 3_000_000          # bytes of spec JSON a hardcode_literal variant may inline
 DISTINCT_MAX = 200                    # set-valued filters: complement only over ≤ this many levels
 _NEXT_GRAIN = {g: TIME_GRAINS[(i + 1) % len(TIME_GRAINS)] for i, g in enumerate(TIME_GRAINS)}
@@ -386,10 +388,36 @@ def op_filter_stratify(ref, base, env):
     return out
 
 
+def op_swap_contrast_kind(ref, base, env):
+    """v7: the outer contrast kind of qty.type, diff ↔ ratio (the chart plots the original kind)."""
+    fields = ref.to_json()
+    t = str(fields.get("qty.type") or "")
+    head, _, rest = t.partition("-")
+    if base.get("qty.type") != "realized_asserted" or head not in ("diff", "ratio") or not t.endswith("contrast"):
+        return []
+    new = copy.deepcopy(fields)
+    new["qty.type"] = ("ratio" if head == "diff" else "diff") + "-" + rest
+    return [Variant("swap_contrast_kind", "mutation", "reference", ("qty.type",), ("contradicted",),
+                    f"qty.type: {t} → {new['qty.type']}", _rebuild(ref, new, env))]
+
+
+def op_swap_ref_type(ref, base, env):
+    """v7: ref.type threshold ↔ computed (the chart's referent keeps its lineage)."""
+    fields = ref.to_json()
+    t = str(fields.get("ref.type") or "")
+    if base.get("ref.type") != "realized_asserted" or t not in ("threshold", "computed"):
+        return []
+    new = copy.deepcopy(fields)
+    new["ref.type"] = "computed" if t == "threshold" else "threshold"
+    return [Variant("swap_ref_type", "mutation", "reference", ("ref.type",), ("contradicted",),
+                    f"ref.type: {t} → {new['ref.type']}", _rebuild(ref, new, env))]
+
+
 REFERENCE_OPS: dict[str, Callable] = {
     "median_mean": op_median_mean, "drop_filter": op_drop_filter, "complement": op_complement,
     "reverse_arms": op_reverse_arms, "time_grain": op_time_grain, "pool_partition": op_pool_partition,
     "swap_family": op_swap_family, "open_slot": op_open_slot,
+    "swap_contrast_kind": op_swap_contrast_kind, "swap_ref_type": op_swap_ref_type,
     "proportion_spelling": op_proportion_spelling, "log1p_rank": op_log1p_rank, "filter_stratify": op_filter_stratify,
 }
 

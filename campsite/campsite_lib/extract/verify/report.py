@@ -34,9 +34,10 @@ from typing import Any, Optional
 
 from .verifier import VERIFIER_VERSION
 
-REPORT_VERSION = "report-v3"
-FIELDS = ("comparator", "ref.value", "qty.root", "conditions", "qty.model", "qty.uncertainty.type",
-          "qty.uncertainty.value", "qty.uncertainty.form", "qty.uncertainty.propagation")
+REPORT_VERSION = "report-v4"
+FIELDS = ("comparator", "ref.type", "ref.value", "qty.type", "qty.root", "conditions", "qty.model",
+          "qty.uncertainty.type", "qty.uncertainty.value", "qty.uncertainty.form", "qty.uncertainty.propagation",
+          "event.partition")
 CODED = ("comparator", "ref.type", "ref.value", "qty.type", "qty.root", "qty.uncertainty.type",
          "qty.uncertainty.value", "qty.uncertainty.form", "qty.uncertainty.propagation", "qty.model",
          "event.partition", "conditions")

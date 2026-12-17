@@ -261,12 +261,12 @@ table.mini td.num { text-align: right; }
 // ── vocabulary ─────────────────────────────────────────────────────────────
 const OUTCOME = {
   realized_asserted:    { cls: 'good',     icon: '✓', desc: 'The chart shows the reference value, and the value was computed by the script. Also: a field the reference marks absent is confirmed absent, and an open slot is kept open (detail "kept open").' },
-  realized_recoverable: { cls: 'good2',    icon: '✓', desc: 'The reference value can be recovered from what the chart shows. For the comparator: every reference cell is plotted (and a threshold, if any, is drawn or stated), so the comparison can be read off the chart; holds = whether it does. A neutral ref.value (0 / 1) recovered with it.' },
+  realized_recoverable: { cls: 'good2',    icon: '✓', desc: 'The reference value can be recovered from what the chart shows. For the comparator: every reference cell is plotted (and a threshold, if any, is drawn or stated), so the comparison can be read off the chart; holds = whether it does. A neutral ref.value (0 / 1) recovered with it. qty.type: only the operands of a contrast are plotted, so the difference / ratio can be computed.' },
   computed_not_shown:   { cls: 'warning',  icon: '◐', desc: 'The script computes the reference value but the chart does not show it.' },
   unencoded:            { cls: 'warning',  icon: '∅', desc: 'The chart does not encode this field.' },
   asserted_unsupported: { cls: 'serious',  icon: '!', desc: 'The chart shows the value, but as a literal rather than a computed result.' },
-  contradicted:         { cls: 'critical', icon: '✕', desc: 'The chart contradicts the reference.' },
-  added:                { cls: 'added',    icon: '+', desc: 'The chart (where = chart) or only the script (where = code_only) supplies information the reference does not: a field it does not mention (uncertainty NA / none, qty.model []), a value it leaves open (ᚦ / underspecified / a direction for !=; see the slot row), or uncertainty it collapses (propagation). Drift of its own kind.' },
+  contradicted:         { cls: 'critical', icon: '✕', desc: 'The chart contradicts the reference. qty.type: the chart plots another kind of quantity (a ratio for a difference, contrasts for levels). ref.type: the chart\'s referent is computed where the reference fixes it, or fixed where it is computed. event.partition: the partition cells are pooled.' },
+  added:                { cls: 'added',    icon: '+', desc: 'The chart (where = chart) or only the script (where = code_only) supplies information the reference does not: a field it does not mention (uncertainty NA / none, qty.model []), a value it leaves open (ᚦ / underspecified / a direction for !=; see the slot row), or uncertainty it collapses (propagation), a referent where it has none (ref.type), a finer partition (event.partition). Drift of its own kind.' },
   abstain:              { cls: 'neutral',  icon: '–', desc: 'The verifier could not decide; the reason says why.' },
   specialized:          { cls: 'info',     icon: '◆', desc: 'Slot row (evidence): an open slot in the reference was filled (where = chart or code_only). Its field reads added.' },
   left_open:            { cls: 'neutral',  icon: '○', desc: 'Slot row (evidence): an open slot in the reference was left open. Its field reads realized asserted (kept open).' },
@@ -275,8 +275,8 @@ const OUTCOME_ORDER = ['realized_asserted', 'realized_recoverable', 'specialized
   'asserted_unsupported', 'contradicted', 'added', 'left_open', 'abstain']
 const BAR_COLOR = { good: '#0aac23', good2: '#7fd38c', warning: '#fbb315', serious: '#f18a59', critical: '#dc3c3d',
   info: '#257de0', neutral: '#c4c4cf', added: '#6a4ce2', added2: '#b3a6f0' }
-const FIELD_ORDER = ['comparator', 'ref.value', 'qty.root', 'qty.model', 'qty.uncertainty.type',
-  'qty.uncertainty.value', 'qty.uncertainty.form', 'qty.uncertainty.propagation', 'conditions']
+const FIELD_ORDER = ['comparator', 'ref.type', 'ref.value', 'qty.type', 'qty.root', 'qty.model', 'qty.uncertainty.type',
+  'qty.uncertainty.value', 'qty.uncertainty.form', 'qty.uncertainty.propagation', 'conditions', 'event.partition']
 
 // ── state ──────────────────────────────────────────────────────────────────
 const S = { runs: [], run: null, index: [], hyp: null, cond: 1, data: null, sel: null, raw: false,
@@ -595,8 +595,9 @@ function rulingLine(r) {
 }
 
 function showDetail(f, row) {
-  return !!row.detail && (row.outcome === 'added' || row.detail === 'kept open' ||
-    (['comparator', 'ref.value'].includes(f) && row.outcome === 'realized_recoverable'))
+  return !!row.detail && (row.outcome === 'added' || row.detail === 'kept open' || row.detail === 'confirmed absent' ||
+    (['comparator', 'ref.value', 'ref.type', 'qty.type'].includes(f) && row.outcome === 'realized_recoverable') ||
+    (['qty.type', 'ref.type', 'event.partition'].includes(f) && ['contradicted', 'unencoded'].includes(row.outcome)))
 }
 
 function renderTable() {

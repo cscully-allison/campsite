@@ -1,12 +1,13 @@
 {
   "abstain_reasons": {
     "vis_c1/ir": {
-      "depicted_root": 1,
+      "depicted_root": 3,
       "form_not_confirmed": 1,
       "model_prediction_unsupported": 2,
       "no_match": 2,
       "no_traced_model_call": 1,
       "orientation_unknown": 3,
+      "root_not_realized": 10,
       "shown_undetermined": 2,
       "type_not_confirmed": 1,
       "unexecuted_conditions": 5,
@@ -21,6 +22,7 @@
       "non_numeric_reference": 1,
       "non_standard_comparator": 1,
       "orientation_unknown": 5,
+      "root_not_realized": 10,
       "shown_undetermined": 2,
       "type_not_confirmed": 1,
       "unexecuted_conditions": 2,
@@ -33,6 +35,7 @@
       "non_numeric_reference": 1,
       "non_standard_comparator": 1,
       "orientation_unknown": 4,
+      "root_not_realized": 9,
       "shown_undetermined": 3,
       "type_not_confirmed": 1,
       "unexecuted_conditions": 2,
@@ -43,9 +46,9 @@
     "vis_c1/ir": {
       "artifacts": 5,
       "classes": {
-        "added_claim_text": 3,
+        "added_claim_text": 2,
         "added_other": 13,
-        "added_referent": 6,
+        "added_referent": 5,
         "added_uncertainty": 11
       },
       "incomplete_pairs": 5,
@@ -55,9 +58,9 @@
     "vis_c1/nl": {
       "artifacts": 5,
       "classes": {
-        "added_claim_text": 3,
+        "added_claim_text": 2,
         "added_other": 12,
-        "added_referent": 6,
+        "added_referent": 4,
         "added_uncertainty": 11
       },
       "incomplete_pairs": 5,
@@ -67,9 +70,8 @@
     "vis_c2/nl": {
       "artifacts": 6,
       "classes": {
-        "added_claim_text": 1,
-        "added_other": 17,
-        "added_referent": 3,
+        "added_other": 16,
+        "added_referent": 2,
         "added_test_or_model": 1,
         "added_uncertainty": 9
       },
@@ -89,6 +91,11 @@
       "abstain": 7,
       "realized_asserted": 3
     },
+    "vis_c1/ir/event.partition": {
+      "abstain": 6,
+      "realized_asserted": 3,
+      "unencoded": 1
+    },
     "vis_c1/ir/qty.model": {
       "abstain": 3,
       "realized_asserted": 7
@@ -97,6 +104,10 @@
       "abstain": 5,
       "realized_asserted": 4,
       "realized_recoverable": 1
+    },
+    "vis_c1/ir/qty.type": {
+      "abstain": 6,
+      "realized_asserted": 4
     },
     "vis_c1/ir/qty.uncertainty.form": {
       "abstain": 1,
@@ -114,6 +125,11 @@
     },
     "vis_c1/ir/qty.uncertainty.value": {
       "added:chart": 10
+    },
+    "vis_c1/ir/ref.type": {
+      "added:chart": 1,
+      "realized_asserted": 7,
+      "unencoded": 2
     },
     "vis_c1/ir/ref.value": {
       "abstain": 1,
@@ -134,6 +150,11 @@
       "abstain": 6,
       "realized_asserted": 4
     },
+    "vis_c1/nl/event.partition": {
+      "abstain": 5,
+      "added:chart": 1,
+      "realized_asserted": 4
+    },
     "vis_c1/nl/qty.model": {
       "abstain": 3,
       "realized_asserted": 7
@@ -141,6 +162,11 @@
     "vis_c1/nl/qty.root": {
       "abstain": 5,
       "realized_asserted": 5
+    },
+    "vis_c1/nl/qty.type": {
+      "abstain": 5,
+      "realized_asserted": 4,
+      "unencoded": 1
     },
     "vis_c1/nl/qty.uncertainty.form": {
       "abstain": 1,
@@ -160,6 +186,12 @@
       "abstain": 1,
       "added:chart": 7,
       "realized_asserted": 2
+    },
+    "vis_c1/nl/ref.type": {
+      "added:chart": 1,
+      "contradicted": 1,
+      "realized_asserted": 7,
+      "unencoded": 1
     },
     "vis_c1/nl/ref.value": {
       "abstain": 3,
@@ -184,6 +216,10 @@
       "abstain": 4,
       "realized_asserted": 6
     },
+    "vis_c2/nl/event.partition": {
+      "abstain": 4,
+      "realized_asserted": 6
+    },
     "vis_c2/nl/qty.model": {
       "abstain": 4,
       "added:chart": 1,
@@ -194,6 +230,12 @@
     "vis_c2/nl/qty.root": {
       "abstain": 4,
       "realized_asserted": 6
+    },
+    "vis_c2/nl/qty.type": {
+      "abstain": 4,
+      "realized_asserted": 4,
+      "realized_recoverable": 1,
+      "unencoded": 1
     },
     "vis_c2/nl/qty.uncertainty.form": {
       "added:chart": 6,
@@ -212,6 +254,13 @@
       "abstain": 1,
       "added:chart": 6,
       "realized_asserted": 3
+    },
+    "vis_c2/nl/ref.type": {
+      "abstain": 1,
+      "contradicted": 1,
+      "realized_asserted": 6,
+      "realized_recoverable": 1,
+      "unencoded": 1
     },
     "vis_c2/nl/ref.value": {
       "abstain": 3,
@@ -247,51 +296,50 @@
       "ops": "all",
       "reference": "both"
     },
-    "stale": false,
-    "suite_version": "mutate-v1",
+    "suite_version": "mutate-v2",
     "totals": {
       "all": {
         "changed_variants": 1,
         "control_variants": 61,
-        "detected": 94,
+        "detected": 113,
         "false_alarm_rate": 0.0,
         "false_alarm_variants": 0,
         "flagged": 4,
-        "mutation_cells": 98,
-        "sensitivity": 0.959
+        "mutation_cells": 117,
+        "sensitivity": 0.966
       },
       "vis_c1": {
         "changed_variants": 0,
         "control_variants": 41,
-        "detected": 58,
+        "detected": 73,
         "false_alarm_rate": 0.0,
         "false_alarm_variants": 0,
         "flagged": 4,
-        "mutation_cells": 62,
-        "sensitivity": 0.935
+        "mutation_cells": 77,
+        "sensitivity": 0.948
       },
       "vis_c2": {
         "changed_variants": 1,
         "control_variants": 20,
-        "detected": 36,
+        "detected": 40,
         "false_alarm_rate": 0.0,
         "false_alarm_variants": 0,
-        "mutation_cells": 36,
+        "mutation_cells": 40,
         "sensitivity": 1.0
       }
     },
-    "verifier_version": "verify-v6"
+    "verifier_version": "verify-v7"
   },
   "outcomes": {
-    "abstain": 64,
-    "added": 91,
-    "contradicted": 1,
+    "abstain": 95,
+    "added": 94,
+    "contradicted": 3,
     "left_open": 3,
-    "realized_asserted": 95,
-    "realized_recoverable": 7,
+    "realized_asserted": 140,
+    "realized_recoverable": 9,
     "specialized": 10,
-    "unencoded": 12
+    "unencoded": 19
   },
-  "rows": 283,
-  "verifier_version": "verify-v6"
+  "rows": 373,
+  "verifier_version": "verify-v7"
 }

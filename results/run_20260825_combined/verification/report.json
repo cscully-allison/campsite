@@ -3,9 +3,9 @@
     "vis_c1/ir": {
       "artifacts": 5,
       "classes": {
-        "added_claim_text": 3,
+        "added_claim_text": 2,
         "added_other": 13,
-        "added_referent": 6,
+        "added_referent": 5,
         "added_uncertainty": 11
       },
       "incomplete_pairs": 5,
@@ -15,9 +15,9 @@
     "vis_c1/nl": {
       "artifacts": 5,
       "classes": {
-        "added_claim_text": 3,
+        "added_claim_text": 2,
         "added_other": 12,
-        "added_referent": 6,
+        "added_referent": 4,
         "added_uncertainty": 11
       },
       "incomplete_pairs": 5,
@@ -27,9 +27,8 @@
     "vis_c2/nl": {
       "artifacts": 6,
       "classes": {
-        "added_claim_text": 1,
-        "added_other": 17,
-        "added_referent": 3,
+        "added_other": 16,
+        "added_referent": 2,
         "added_test_or_model": 1,
         "added_uncertainty": 9
       },
@@ -40,21 +39,21 @@
   },
   "bounds": {
     "vis_c1/ir/*": {
-      "abstain": 20,
-      "added": 33,
-      "added_chart": 33,
+      "abstain": 32,
+      "added": 34,
+      "added_chart": 34,
       "added_code_only": 0,
-      "added_lower_bound": 0.471,
+      "added_lower_bound": 0.386,
       "asserted_unsupported": 0,
-      "cells": 90,
+      "cells": 120,
       "computed_not_shown": 0,
       "contradicted": 0,
       "contradicted_lower_bound": 0.0,
-      "decided": 70,
+      "decided": 88,
       "not_applicable": 0,
-      "realized": 33,
-      "realized_lower_bound": 0.471,
-      "unencoded": 4
+      "realized": 47,
+      "realized_lower_bound": 0.534,
+      "unencoded": 7
     },
     "vis_c1/ir/comparator": {
       "abstain": 2,
@@ -90,6 +89,23 @@
       "realized_lower_bound": 1.0,
       "unencoded": 0
     },
+    "vis_c1/ir/event.partition": {
+      "abstain": 6,
+      "added": 0,
+      "added_chart": 0,
+      "added_code_only": 0,
+      "added_lower_bound": 0.0,
+      "asserted_unsupported": 0,
+      "cells": 10,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 4,
+      "not_applicable": 0,
+      "realized": 3,
+      "realized_lower_bound": 0.75,
+      "unencoded": 1
+    },
     "vis_c1/ir/qty.model": {
       "abstain": 3,
       "added": 0,
@@ -121,6 +137,23 @@
       "decided": 5,
       "not_applicable": 0,
       "realized": 5,
+      "realized_lower_bound": 1.0,
+      "unencoded": 0
+    },
+    "vis_c1/ir/qty.type": {
+      "abstain": 6,
+      "added": 0,
+      "added_chart": 0,
+      "added_code_only": 0,
+      "added_lower_bound": 0.0,
+      "asserted_unsupported": 0,
+      "cells": 10,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 4,
+      "not_applicable": 0,
+      "realized": 4,
       "realized_lower_bound": 1.0,
       "unencoded": 0
     },
@@ -192,6 +225,23 @@
       "realized_lower_bound": 0.0,
       "unencoded": 0
     },
+    "vis_c1/ir/ref.type": {
+      "abstain": 0,
+      "added": 1,
+      "added_chart": 1,
+      "added_code_only": 0,
+      "added_lower_bound": 0.1,
+      "asserted_unsupported": 0,
+      "cells": 10,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 10,
+      "not_applicable": 0,
+      "realized": 7,
+      "realized_lower_bound": 0.7,
+      "unencoded": 2
+    },
     "vis_c1/ir/ref.value": {
       "abstain": 1,
       "added": 1,
@@ -210,21 +260,21 @@
       "unencoded": 2
     },
     "vis_c1/nl/*": {
-      "abstain": 24,
-      "added": 30,
-      "added_chart": 30,
+      "abstain": 34,
+      "added": 32,
+      "added_chart": 32,
       "added_code_only": 0,
-      "added_lower_bound": 0.455,
+      "added_lower_bound": 0.372,
       "asserted_unsupported": 0,
-      "cells": 90,
+      "cells": 120,
       "computed_not_shown": 0,
-      "contradicted": 0,
-      "contradicted_lower_bound": 0.0,
-      "decided": 66,
+      "contradicted": 1,
+      "contradicted_lower_bound": 0.012,
+      "decided": 86,
       "not_applicable": 0,
-      "realized": 32,
-      "realized_lower_bound": 0.485,
-      "unencoded": 4
+      "realized": 47,
+      "realized_lower_bound": 0.547,
+      "unencoded": 6
     },
     "vis_c1/nl/comparator": {
       "abstain": 4,
@@ -260,6 +310,23 @@
       "realized_lower_bound": 1.0,
       "unencoded": 0
     },
+    "vis_c1/nl/event.partition": {
+      "abstain": 5,
+      "added": 1,
+      "added_chart": 1,
+      "added_code_only": 0,
+      "added_lower_bound": 0.2,
+      "asserted_unsupported": 0,
+      "cells": 10,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 5,
+      "not_applicable": 0,
+      "realized": 4,
+      "realized_lower_bound": 0.8,
+      "unencoded": 0
+    },
     "vis_c1/nl/qty.model": {
       "abstain": 3,
       "added": 0,
@@ -293,6 +360,23 @@
       "realized": 5,
       "realized_lower_bound": 1.0,
       "unencoded": 0
+    },
+    "vis_c1/nl/qty.type": {
+      "abstain": 5,
+      "added": 0,
+      "added_chart": 0,
+      "added_code_only": 0,
+      "added_lower_bound": 0.0,
+      "asserted_unsupported": 0,
+      "cells": 10,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 5,
+      "not_applicable": 0,
+      "realized": 4,
+      "realized_lower_bound": 0.8,
+      "unencoded": 1
     },
     "vis_c1/nl/qty.uncertainty.form": {
       "abstain": 1,
@@ -362,6 +446,23 @@
       "realized_lower_bound": 0.222,
       "unencoded": 0
     },
+    "vis_c1/nl/ref.type": {
+      "abstain": 0,
+      "added": 1,
+      "added_chart": 1,
+      "added_code_only": 0,
+      "added_lower_bound": 0.1,
+      "asserted_unsupported": 0,
+      "cells": 10,
+      "computed_not_shown": 0,
+      "contradicted": 1,
+      "contradicted_lower_bound": 0.1,
+      "decided": 10,
+      "not_applicable": 0,
+      "realized": 7,
+      "realized_lower_bound": 0.7,
+      "unencoded": 1
+    },
     "vis_c1/nl/ref.value": {
       "abstain": 3,
       "added": 1,
@@ -380,21 +481,21 @@
       "unencoded": 2
     },
     "vis_c2/nl/*": {
-      "abstain": 20,
+      "abstain": 29,
       "added": 28,
       "added_chart": 26,
       "added_code_only": 2,
-      "added_lower_bound": 0.371,
+      "added_lower_bound": 0.286,
       "asserted_unsupported": 0,
-      "cells": 90,
+      "cells": 120,
       "computed_not_shown": 0,
-      "contradicted": 1,
-      "contradicted_lower_bound": 0.014,
-      "decided": 70,
+      "contradicted": 2,
+      "contradicted_lower_bound": 0.022,
+      "decided": 91,
       "not_applicable": 0,
-      "realized": 37,
-      "realized_lower_bound": 0.529,
-      "unencoded": 4
+      "realized": 55,
+      "realized_lower_bound": 0.604,
+      "unencoded": 6
     },
     "vis_c2/nl/comparator": {
       "abstain": 3,
@@ -414,6 +515,23 @@
       "unencoded": 2
     },
     "vis_c2/nl/conditions": {
+      "abstain": 4,
+      "added": 0,
+      "added_chart": 0,
+      "added_code_only": 0,
+      "added_lower_bound": 0.0,
+      "asserted_unsupported": 0,
+      "cells": 10,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 6,
+      "not_applicable": 0,
+      "realized": 6,
+      "realized_lower_bound": 1.0,
+      "unencoded": 0
+    },
+    "vis_c2/nl/event.partition": {
       "abstain": 4,
       "added": 0,
       "added_chart": 0,
@@ -463,6 +581,23 @@
       "realized": 6,
       "realized_lower_bound": 1.0,
       "unencoded": 0
+    },
+    "vis_c2/nl/qty.type": {
+      "abstain": 4,
+      "added": 0,
+      "added_chart": 0,
+      "added_code_only": 0,
+      "added_lower_bound": 0.0,
+      "asserted_unsupported": 0,
+      "cells": 10,
+      "computed_not_shown": 0,
+      "contradicted": 0,
+      "contradicted_lower_bound": 0.0,
+      "decided": 6,
+      "not_applicable": 0,
+      "realized": 5,
+      "realized_lower_bound": 0.833,
+      "unencoded": 1
     },
     "vis_c2/nl/qty.uncertainty.form": {
       "abstain": 0,
@@ -532,6 +667,23 @@
       "realized_lower_bound": 0.333,
       "unencoded": 0
     },
+    "vis_c2/nl/ref.type": {
+      "abstain": 1,
+      "added": 0,
+      "added_chart": 0,
+      "added_code_only": 0,
+      "added_lower_bound": 0.0,
+      "asserted_unsupported": 0,
+      "cells": 10,
+      "computed_not_shown": 0,
+      "contradicted": 1,
+      "contradicted_lower_bound": 0.111,
+      "decided": 9,
+      "not_applicable": 0,
+      "realized": 7,
+      "realized_lower_bound": 0.778,
+      "unencoded": 1
+    },
     "vis_c2/nl/ref.value": {
       "abstain": 3,
       "added": 0,
@@ -599,6 +751,17 @@
           "realized_asserted": 3
         }
       },
+      "event.partition": {
+        "abstain_reasons": {
+          "depicted_root": 1,
+          "root_not_realized": 5
+        },
+        "outcomes": {
+          "abstain": 6,
+          "realized_asserted": 3,
+          "unencoded": 1
+        }
+      },
       "qty.model": {
         "abstain_reasons": {
           "no_traced_model_call": 1,
@@ -620,6 +783,16 @@
           "abstain": 5,
           "realized_asserted": 4,
           "realized_recoverable": 1
+        }
+      },
+      "qty.type": {
+        "abstain_reasons": {
+          "depicted_root": 1,
+          "root_not_realized": 5
+        },
+        "outcomes": {
+          "abstain": 6,
+          "realized_asserted": 4
         }
       },
       "qty.uncertainty.form": {
@@ -653,6 +826,14 @@
         "abstain_reasons": {},
         "outcomes": {
           "added:chart": 10
+        }
+      },
+      "ref.type": {
+        "abstain_reasons": {},
+        "outcomes": {
+          "added:chart": 1,
+          "realized_asserted": 7,
+          "unencoded": 2
         }
       },
       "ref.value": {
@@ -698,6 +879,16 @@
           "realized_asserted": 4
         }
       },
+      "event.partition": {
+        "abstain_reasons": {
+          "root_not_realized": 5
+        },
+        "outcomes": {
+          "abstain": 5,
+          "added:chart": 1,
+          "realized_asserted": 4
+        }
+      },
       "qty.model": {
         "abstain_reasons": {
           "no_traced_model_call": 1,
@@ -717,6 +908,16 @@
         "outcomes": {
           "abstain": 5,
           "realized_asserted": 5
+        }
+      },
+      "qty.type": {
+        "abstain_reasons": {
+          "root_not_realized": 5
+        },
+        "outcomes": {
+          "abstain": 5,
+          "realized_asserted": 4,
+          "unencoded": 1
         }
       },
       "qty.uncertainty.form": {
@@ -754,6 +955,15 @@
           "abstain": 1,
           "added:chart": 7,
           "realized_asserted": 2
+        }
+      },
+      "ref.type": {
+        "abstain_reasons": {},
+        "outcomes": {
+          "added:chart": 1,
+          "contradicted": 1,
+          "realized_asserted": 7,
+          "unencoded": 1
         }
       },
       "ref.value": {
@@ -806,6 +1016,15 @@
           "realized_asserted": 6
         }
       },
+      "event.partition": {
+        "abstain_reasons": {
+          "root_not_realized": 4
+        },
+        "outcomes": {
+          "abstain": 4,
+          "realized_asserted": 6
+        }
+      },
       "qty.model": {
         "abstain_reasons": {
           "no_traced_model_call": 1,
@@ -828,6 +1047,17 @@
         "outcomes": {
           "abstain": 4,
           "realized_asserted": 6
+        }
+      },
+      "qty.type": {
+        "abstain_reasons": {
+          "root_not_realized": 4
+        },
+        "outcomes": {
+          "abstain": 4,
+          "realized_asserted": 4,
+          "realized_recoverable": 1,
+          "unencoded": 1
         }
       },
       "qty.uncertainty.form": {
@@ -864,6 +1094,18 @@
           "realized_asserted": 3
         }
       },
+      "ref.type": {
+        "abstain_reasons": {
+          "root_not_realized": 1
+        },
+        "outcomes": {
+          "abstain": 1,
+          "contradicted": 1,
+          "realized_asserted": 6,
+          "realized_recoverable": 1,
+          "unencoded": 1
+        }
+      },
       "ref.value": {
         "abstain_reasons": {
           "non_numeric_reference": 1,
@@ -891,21 +1133,25 @@
     }
   },
   "drift": {
-    "added_at_ir_vis": 19,
-    "other:differ/abstain/abstain": 8,
+    "added_at_ir_vis": 20,
+    "drift_at_nl_ir_carried_by_vis": 1,
+    "other:differ/abstain/abstain": 13,
     "other:differ/abstain/realized": 1,
     "other:differ/added/added": 4,
     "other:differ/realized/abstain": 2,
-    "other:differ/realized/realized": 2,
+    "other:differ/realized/realized": 3,
     "other:differ/realized/unencoded": 1,
-    "other:differ/unencoded/realized": 1,
-    "other:match/abstain/abstain": 11,
+    "other:differ/unencoded/added": 1,
+    "other:differ/unencoded/realized": 2,
+    "other:match/abstain/abstain": 16,
+    "other:match/abstain/realized": 1,
+    "other:match/abstain/unencoded": 1,
     "other:match/realized/abstain": 2,
-    "other:match/unencoded/unencoded": 3,
+    "other:match/unencoded/unencoded": 4,
     "other:not_compared/added/abstain": 1,
     "other:not_compared/added/added": 7,
     "other:not_compared/added/realized": 2,
-    "preserved_end_to_end": 26
+    "preserved_end_to_end": 38
   },
   "drift_by_field": {
     "comparator": {
@@ -922,6 +1168,14 @@
       "other:match/abstain/abstain": 1,
       "preserved_end_to_end": 2
     },
+    "event.partition": {
+      "other:differ/abstain/abstain": 2,
+      "other:differ/realized/realized": 1,
+      "other:differ/unencoded/added": 1,
+      "other:match/abstain/abstain": 3,
+      "other:match/abstain/realized": 1,
+      "preserved_end_to_end": 2
+    },
     "qty.model": {
       "other:differ/abstain/abstain": 1,
       "other:differ/realized/realized": 1,
@@ -932,6 +1186,12 @@
       "other:differ/abstain/abstain": 2,
       "other:match/abstain/abstain": 3,
       "preserved_end_to_end": 5
+    },
+    "qty.type": {
+      "other:differ/abstain/abstain": 3,
+      "other:match/abstain/abstain": 2,
+      "other:match/abstain/unencoded": 1,
+      "preserved_end_to_end": 4
     },
     "qty.uncertainty.form": {
       "added_at_ir_vis": 7,
@@ -952,6 +1212,13 @@
       "other:not_compared/added/abstain": 1,
       "other:not_compared/added/added": 7,
       "other:not_compared/added/realized": 2
+    },
+    "ref.type": {
+      "added_at_ir_vis": 1,
+      "drift_at_nl_ir_carried_by_vis": 1,
+      "other:differ/unencoded/realized": 1,
+      "other:match/unencoded/unencoded": 1,
+      "preserved_end_to_end": 6
     },
     "ref.value": {
       "added_at_ir_vis": 1,
@@ -1002,30 +1269,30 @@
       "all": {
         "changed_variants": 1,
         "control_variants": 61,
-        "detected": 94,
+        "detected": 113,
         "false_alarm_rate": 0.0,
         "false_alarm_variants": 0,
         "flagged": 4,
-        "mutation_cells": 98,
-        "sensitivity": 0.959
+        "mutation_cells": 117,
+        "sensitivity": 0.966
       },
       "vis_c1": {
         "changed_variants": 0,
         "control_variants": 41,
-        "detected": 58,
+        "detected": 73,
         "false_alarm_rate": 0.0,
         "false_alarm_variants": 0,
         "flagged": 4,
-        "mutation_cells": 62,
-        "sensitivity": 0.935
+        "mutation_cells": 77,
+        "sensitivity": 0.948
       },
       "vis_c2": {
         "changed_variants": 1,
         "control_variants": 20,
-        "detected": 36,
+        "detected": 40,
         "false_alarm_rate": 0.0,
         "false_alarm_variants": 0,
-        "mutation_cells": 36,
+        "mutation_cells": 40,
         "sensitivity": 1.0
       }
     }
@@ -1144,6 +1411,32 @@
         }
       }
     },
+    "event.partition": {
+      "vis_c1": {
+        "cells": 10,
+        "counts": {
+          "abstain": 5,
+          "added": 1,
+          "realized_asserted": 4
+        },
+        "shares": {
+          "abstain": 0.5,
+          "added": 0.1,
+          "realized_asserted": 0.4
+        }
+      },
+      "vis_c2": {
+        "cells": 10,
+        "counts": {
+          "abstain": 4,
+          "realized_asserted": 6
+        },
+        "shares": {
+          "abstain": 0.4,
+          "realized_asserted": 0.6
+        }
+      }
+    },
     "qty.model": {
       "vis_c1": {
         "cells": 10,
@@ -1193,6 +1486,36 @@
         "shares": {
           "abstain": 0.4,
           "realized_asserted": 0.6
+        }
+      }
+    },
+    "qty.type": {
+      "vis_c1": {
+        "cells": 10,
+        "counts": {
+          "abstain": 5,
+          "realized_asserted": 4,
+          "unencoded": 1
+        },
+        "shares": {
+          "abstain": 0.5,
+          "realized_asserted": 0.4,
+          "unencoded": 0.1
+        }
+      },
+      "vis_c2": {
+        "cells": 10,
+        "counts": {
+          "abstain": 4,
+          "realized_asserted": 4,
+          "realized_recoverable": 1,
+          "unencoded": 1
+        },
+        "shares": {
+          "abstain": 0.4,
+          "realized_asserted": 0.4,
+          "realized_recoverable": 0.1,
+          "unencoded": 0.1
         }
       }
     },
@@ -1302,6 +1625,40 @@
         }
       }
     },
+    "ref.type": {
+      "vis_c1": {
+        "cells": 10,
+        "counts": {
+          "added": 1,
+          "contradicted": 1,
+          "realized_asserted": 7,
+          "unencoded": 1
+        },
+        "shares": {
+          "added": 0.1,
+          "contradicted": 0.1,
+          "realized_asserted": 0.7,
+          "unencoded": 0.1
+        }
+      },
+      "vis_c2": {
+        "cells": 10,
+        "counts": {
+          "abstain": 1,
+          "contradicted": 1,
+          "realized_asserted": 6,
+          "realized_recoverable": 1,
+          "unencoded": 1
+        },
+        "shares": {
+          "abstain": 0.1,
+          "contradicted": 0.1,
+          "realized_asserted": 0.6,
+          "realized_recoverable": 0.1,
+          "unencoded": 0.1
+        }
+      }
+    },
     "ref.value": {
       "vis_c1": {
         "cells": 10,
@@ -1335,7 +1692,7 @@
       }
     }
   },
-  "report_version": "report-v3",
+  "report_version": "report-v4",
   "run": "run_20260825_combined",
   "specialization_stages": {
     "vis_c1": {
@@ -1347,5 +1704,5 @@
       "nl_vis:chart": 4
     }
   },
-  "verifier_version": "verify-v6"
+  "verifier_version": "verify-v7"
 }

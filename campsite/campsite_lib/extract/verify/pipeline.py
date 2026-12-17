@@ -28,7 +28,7 @@ from .verifier import VERIFIER_VERSION, verify
 from .witness import FieldVerdict
 
 NOT_VERIFIED = "not verified"
-NOT_CHECKED = "not checked"           # fields with no verifier check (qty.type, event.partition, ref.type)
+NOT_CHECKED = "not checked"           # a field with no verdict (every coded field has a check since verify-v7)
 _VIS_TYPES = ("ir_vis", "nl_vis", "missing_in_vis")
 
 

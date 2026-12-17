@@ -39,7 +39,16 @@ Field checks:
      composes the slot into its field (``compose_slots``): kept open → ``realized_asserted``,
      specialized → ``added``.
 
-``qty.type`` and ``event.partition`` are not verified (see ``derivability``).
+  7. v7 ``qty.type`` / ``ref.type`` / ``event.partition`` (``check_types``), read off the evidence above.
+     qty.type: the kind of cells the root matched. A contrast reference is ``realized_asserted`` when
+     its contrast cell (difference / ratio) is plotted, ``realized_recoverable`` when only its operands
+     are (all of them), ``contradicted`` when only the other kind is; a level reference is
+     contradicted when contrasts between its cells are plotted instead; an association recovered from
+     points needs a trend line. ref.type: referent elements (reference rules, stated inequality
+     claims; rules at the quantity's own values excluded) by lineage: literal = threshold, computed =
+     computed; an absent referent with a drawn / stated one → ``added(chart)``. event.partition:
+     single is realized by the reference cells, omnibus / pairwise / stratified need every partition
+     cell plotted; pooled groups → ``contradicted``, a finer chart partition → ``added(chart)``.
 """
 
 from __future__ import annotations
@@ -67,7 +76,7 @@ from .facts import SCALES
 from .reference import EMPTY, NA, THORN, UNDERSPECIFIED, Cond, Cross, Model, Reference, is_marker, is_open
 from .witness import PRECEDENCE, FieldVerdict, Witness, abstain
 
-VERIFIER_VERSION = "verify-v6"
+VERIFIER_VERSION = "verify-v7"
 FINER = "reference + chart groups"
 REL_TOL = 1e-6
 ALPHA = 0.05
@@ -75,7 +84,8 @@ DECOY_OFFSETS = tuple(sgn * k / 100 for k in range(1, 21) for sgn in (1, -1))
 P_FLOOR = 1e-3
 UNCERTAINTY_FIELDS = ("qty.uncertainty.type", "qty.uncertainty.value", "qty.uncertainty.form",
                       "qty.uncertainty.propagation")
-VERIFIED_FIELDS = ("qty.root", "conditions", "qty.model", *UNCERTAINTY_FIELDS, "ref.value", "comparator")
+TYPE_FIELDS = ("qty.type", "ref.type", "event.partition")          # v7
+VERIFIED_FIELDS = ("qty.root", "conditions", "qty.model", *UNCERTAINTY_FIELDS, "ref.value", "comparator", *TYPE_FIELDS)
 F17_HYPOTHESES = {"H25", "H27", "H33"}          # Flags sheet F17 (data spread vs uncertainty): pending
 _CLAIM = re.compile(r"(>=|<=|≥|≤|!=|≠|>|<|=)\s*(-?\d+(?:\.\d+)?)")
 _CLAIM_CANON = {"≥": ">=", "≤": "<=", "≠": "!="}
@@ -261,6 +271,12 @@ class Context:
         self.code: Optional[str] = None
         self.root: Optional[FieldVerdict] = None          # the qty.root verdict (comparator recoverability, v6)
         self.root_cells: Optional[dict] = None            # reference cells plotted under the reference set (v6)
+        # v7 (qty.type / event.partition): the root's query and reference execution, the match it
+        # was realized by (with the config label), and the contrast kinds of plotted contrast cells
+        self.root_query: Optional[RefQuery] = None
+        self.ref_res: Optional[ExecResult] = None
+        self.root_match: Optional[dict] = None
+        self.contrast_kinds: list = []
 
     @property
     def pools(self) -> dict:
@@ -548,6 +564,7 @@ def check_root_and_conditions(ctx: Context) -> list[FieldVerdict]:
                 out.get("conditions") or abstain("conditions", e.code, "root not executable")]
     unsupported = list(q.unsupported)
     pending = sorted({c.reason for c in unsupported if c.reason.startswith("pending_codebook")})
+    ctx.root_query = q
 
     # depicted roots: recoverability by lineage (lineage implies computed)
     if q.depicted is not None and not (q.arms and q.arms.agg_arms):
@@ -564,6 +581,7 @@ def check_root_and_conditions(ctx: Context) -> list[FieldVerdict]:
 
     pools = ctx.pools
     ref_res = ctx.run(q)
+    ctx.ref_res = ref_res
     if ref_res.status == "unexecutable":
         return [abstain("qty.root", ref_res.reason, ref_res.detail),
                 out.get("conditions") or abstain("conditions", ref_res.reason, ref_res.detail)]
@@ -610,6 +628,8 @@ def check_root_and_conditions(ctx: Context) -> list[FieldVerdict]:
                                                  for x in m2["matched"])]
                 m = {**m2, "contrast": True, "orientations": sorted({c.orientation for c in hit}),
                      "contrast_kinds": sorted({c.kind for c in hit})}
+        if m.get("contrast"):
+            ctx.contrast_kinds = list(m.get("contrast_kinds") or [])
         if m.get("contrast") and len(m.get("orientations") or []) == 1 and len(m.get("contrast_kinds") or []) == 1:
             ctx.orientation = {"orientation": m["orientations"][0], "kind": m["contrast_kinds"][0],
                                "pool": m["pool"]}
@@ -618,6 +638,7 @@ def check_root_and_conditions(ctx: Context) -> list[FieldVerdict]:
     if ref_m is not None:
         note_orientation(ref_m, ref_res)
         ctx.root_cells = _root_cells(ref_m, ref_res, pools)
+        ctx.root_match = {**ref_m, "config": "reference"}
         root = _gate(ctx, "qty.root", "realized_asserted", root_witness(ref_m, "reference"), ref_m["pool"],
                      _grade(q, ref_m["reading"]), ref_m["matched"])
         # (a chart that also plots the complement or other groups shows context; that is not a contradiction)
@@ -644,6 +665,7 @@ def check_root_and_conditions(ctx: Context) -> list[FieldVerdict]:
         if m is None:
             continue
         note_orientation(m, res_kw)
+        ctx.root_match = {**m, "config": label}
         root = _gate(ctx, "qty.root", "realized_asserted", root_witness(m, label), m["pool"],
                      _grade(q, m["reading"]), m["matched"])
         if "conditions" in out:
@@ -1564,12 +1586,317 @@ def verify(facts: dict, evidence, reference: Reference, lf, schema: dict, *, cod
                      abstain("conditions", "verifier_error", repr(e)[:200])]
     ctx.root = next((v for v in verdicts if v.field_id == "qty.root"), None)
     for name, fn in (("qty.model", lambda: [check_model(ctx)]), ("qty.uncertainty", lambda: check_uncertainty(ctx)),
-                     ("ref.value", lambda: check_reference(ctx, code)), ("slot", lambda: detect_slots(ctx))):
+                     ("ref.value", lambda: check_reference(ctx, code)),
+                     ("types", lambda: check_types(ctx, verdicts)), ("slot", lambda: detect_slots(ctx))):
         try:
             verdicts += fn()
         except Exception as e:
             verdicts.append(abstain(f"verifier:{name}", "verifier_error", repr(e)[:200]))
     return compose_slots(verdicts)
+
+
+# ── qty.type / ref.type / event.partition (v7) ────────────────────────────────
+
+_ASSOCIATION_READINGS = {"PEARSON", "SPEARMAN", "OLS_SLOPE"}
+_KIND = {"diff": "difference", "ratio": "ratio"}
+_INEQUALITY = {">", "<", ">=", "<=", "!="}
+PARTITIONS = ("single", "omnibus", "pairwise", "stratified")     # codebook.PARTITIONS
+MAX_PAIRWISE_GROUPS = 60
+
+
+def check_types(ctx: Context, verdicts: list[FieldVerdict]) -> list[FieldVerdict]:
+    """v7: the descriptive fields, read off the evidence the other checks collected."""
+    by = {v.field_id: v for v in verdicts}
+    return [check_qty_type(ctx), check_ref_type(ctx, by.get("ref.value")),
+            check_event_partition(ctx, by.get("conditions"))]
+
+
+def _root_elements(ctx: Context) -> list[str]:
+    w = ctx.root.witness if ctx.root is not None else None
+    return list((w.data.get("elements") or []) if w is not None else [])
+
+
+def _root_not_realized(f: str, ctx: Context) -> FieldVerdict:
+    r = ctx.root
+    why = "no qty.root verdict" if r is None else f"qty.root {r.outcome}" + (f" ({r.reason})" if r.reason else "")
+    return abstain(f, "root_not_realized", why)
+
+
+def _ref_kind(qty_type: Any) -> Optional[str]:
+    """level | association | distribution | difference | ratio (the outer contrast decides)."""
+    t = str(qty_type or "").strip().lower()
+    if not t or is_marker(qty_type):
+        return None
+    if t.endswith("contrast"):
+        return _KIND.get(t.split("-")[0])
+    return t if t in ("level", "association", "distribution") else None
+
+
+def _root_contrast_op(q: Optional[RefQuery]) -> Optional[str]:
+    """``a - b`` / ``a / b`` written in the root itself (no arms): the contrast kind it computes."""
+    from ..values import BinOp, parse_expr
+    if q is None or q.arms is not None:
+        return None
+    node = parse_expr(q.root)
+    return _KIND.get({"-": "diff", "/": "ratio"}.get(getattr(node, "op", None), "")) if isinstance(node, BinOp) else None
+
+
+def check_qty_type(ctx: Context) -> FieldVerdict:
+    f = "qty.type"
+    want = _ref_kind(ctx.ref.get("qty.type"))
+    if f in ctx.ref.issues:
+        return abstain(f, "reference_invalid", ctx.ref.issues[f])
+    if want is None:
+        return abstain(f, "reference_invalid", f"qty.type {ctx.ref.get('qty.type')!r} not in the vocabulary")
+    root, m = ctx.root, ctx.root_match
+    if root is None or root.outcome not in ("realized_asserted", "realized_recoverable"):
+        if want == "level":
+            contra = _level_shown_as_contrast(ctx)
+            if contra is not None:
+                return contra
+        return _root_not_realized(f, ctx)
+    elements = _root_elements(ctx)
+
+    def ok(outcome: str, explanation: str, detail: str = "", **extra) -> FieldVerdict:
+        return FieldVerdict(f, outcome, Witness("type", {"reference": ctx.ref.get("qty.type"), "kind": want,
+                                                          "explanation": explanation, "root_witness": root.witness.id,
+                                                          "elements": elements, **extra}), detail=detail)
+
+    if root.witness.kind == "lineage":                        # depicted root (DISTRIBUTION / bare column)
+        dist = uncertainty_evidence(ctx)["shown"]["distribution_units"]
+        if want == "distribution" and dist:
+            return ok("realized_recoverable", "a distribution mark shows the depicted root",
+                      elements=sorted(set(elements) | {f"unit:{p}" for p in dist}))
+        return abstain(f, "depicted_root", f"depicted root; reference kind {want}")
+    if "recomputed" in root.witness.data:                     # association recovered from plotted points
+        lines = trend_lines(ctx)
+        if want == "association" and lines:
+            return ok("realized_recoverable", "the association is readable from a trend line over the points",
+                      lines=lines, elements=sorted(set(elements) | {x["element"] for x in lines}))
+        if want == "association":
+            return FieldVerdict(f, "unencoded", Witness("search", {
+                "explanation": "points only: no line of best fit or reference line makes the trend readable",
+                "elements": elements}))
+        return abstain(f, "recovered_root", f"root recovered from points; reference kind {want}")
+    if m is None:
+        return abstain(f, "root_not_realized", f"qty.root {root.outcome} without a value match")
+
+    reading = str(m.get("reading") or "")
+    kinds = sorted(set(m.get("contrast_kinds") or []) if m.get("contrast") else set(ctx.contrast_kinds))
+    own_op = _root_contrast_op(ctx.root_query)
+    shown = kinds or ([own_op] if own_op else [])
+    extra = {"reading": reading, "contrast_cells": bool(m.get("contrast")), "kinds_shown": shown,
+             "config": m.get("config")}
+    if want in ("difference", "ratio"):
+        if want in shown:
+            return ok("realized_asserted", f"the chart plots the {want} itself", **extra)
+        if shown:
+            return ok("contradicted", f"the chart plots the {shown[0]}, not the {want}",
+                      detail=f"{'/'.join(shown)} shown, {want} expected", **extra)
+        missing = _unplotted_operands(ctx)
+        if missing:
+            return FieldVerdict(f, "unencoded", Witness("search", {
+                "explanation": f"neither the {want} nor all of its operands are plotted", "missing": missing[:6],
+                "elements": elements, **extra}), detail=f"operand(s) not plotted: {', '.join(missing[:3])}")
+        return ok("realized_recoverable", f"the chart plots the operands; the {want} can be computed from them",
+                  detail="operands only", **extra)
+    if want == "level":
+        if m.get("contrast") or own_op:
+            return ok("contradicted", "the chart plots contrasts, not the levels",
+                      detail=f"{'/'.join(shown)} shown, level expected", **extra)
+        return ok("realized_asserted", "the chart plots the levels", **extra)
+    if want == "association":
+        if reading in _ASSOCIATION_READINGS:
+            return ok("realized_asserted", f"the chart shows the association ({reading})", **extra)
+        return ok("realized_recoverable", "the chart plots group levels; the association across groups can be read "
+                                          "off them", detail="group levels", **extra)
+    return ok("realized_asserted", "the chart shows the reference quantity", **extra)    # distribution
+
+
+def _unplotted_operands(ctx: Context) -> list[str]:
+    """Operand cells (the reference's primary cells, every reading: aggregate arms are separate
+    readings) that no shown pool plots specifically (found, with a chance rate below ALPHA)."""
+    res = ctx.ref_res
+    if res is None or res.status != "ok":
+        return ["(reference not executed)"]
+    out = []
+    for c in res.cells:
+        if c.derived or not math.isfinite(c.value) or c.value == 0:
+            continue
+        if not any(locate(p, c.value) is not None and chance(p, c.value) < ALPHA for p in ctx.pools.values()):
+            out.append(_cell_key(c))
+    return out
+
+
+def _level_shown_as_contrast(ctx: Context) -> Optional[FieldVerdict]:
+    """A level reference whose cells are not plotted, while differences / ratios between them
+    are (computed here from the reference execution, every ordered pair, both kinds)."""
+    from .executor import _contrasts
+    res = ctx.ref_res
+    if res is None or res.status != "ok":
+        return None
+    by_agg = defaultdict(list)
+    for c in res.cells:
+        if not c.derived:
+            by_agg[c.agg].append(c)
+    for agg, cells in sorted(by_agg.items()):
+        if not 2 <= len(cells) <= MAX_PAIRWISE_GROUPS:
+            continue
+        targets = []
+        for i, a in enumerate(cells):
+            for b in cells[i + 1:]:
+                for v, kind, orient in _contrasts(a.value, b.value):
+                    a_, b_ = (a, b) if orient == "primary" else (b, a)
+                    targets.append((f"{kind}:{_cell_key(a_)}|{_cell_key(b_)}", v))
+        m = match_pools(targets, ctx.pools)
+        if m is not None:
+            kinds = sorted({x["cell"].split(":")[0] for x in m["matched"]})
+            return _gate(ctx, "qty.type", "contradicted", Witness("value_match", {
+                "explanation": "the chart plots contrasts between the reference cells, not the cells (levels)",
+                "reading": agg, "kinds_shown": kinds, "pool": m["pool"], "hits": m["hits"], "n": m["n"],
+                "tail": m["tail"], "matched": m["matched"]}), m["pool"],
+                detail=f"{'/'.join(kinds)} between cells shown, level expected", matched=m["matched"])
+    return None
+
+
+def _referent_elements(ctx: Context) -> list[dict]:
+    """Referent elements in the stored chart with their lineage (literal | computed | unknown):
+    reference rules (data rules from their pool's lineage; datum rules literal when the value
+    is a script literal) and stated inequality claims (``>= 0.10``; a statistic reported with
+    ``=`` is not a referent)."""
+    own = _quantity_values(ctx)
+    out = []
+    for r in reference_rules(ctx):
+        if any(_same(r["value"], x) for x in own):
+            continue                                    # a rule at an estimate marks the quantity, not a referent
+        if r["source"] == "data":
+            lin = r.get("lineage") or "unknown"
+        else:
+            lin = "literal" if _contains_literal(ctx, r["value"]) else ctx.lineage("const:datum")
+        out.append({"element": f"unit:{r['unit']}", "value": r["value"], "lineage": lin, "kind": "rule"})
+    for c in value_claims(ctx):
+        if c["op"] in _INEQUALITY and not any(_same(c["value"], x) for x in own):
+            out.append({"element": c["element"], "value": c["value"], "kind": "claim", "text": c["text"][:120],
+                        "lineage": "literal" if c["lineage"] == "literal" else "unknown"})
+    return out
+
+
+def _quantity_values(ctx: Context) -> list[float]:
+    """The quantity's own values: every reference cell (levels and contrasts) and the plotted
+    values the root matched."""
+    vals = [c.value for c in (ctx.ref_res.cells if ctx.ref_res is not None and ctx.ref_res.status == "ok" else [])]
+    vals += [float(x["plotted"]) for x in (ctx.root_match or {}).get("matched") or [] if x.get("plotted") is not None]
+    return [v for v in vals if math.isfinite(v)]
+
+
+def _at_ref_value(ctx: Context, els: list[dict]) -> set[str]:
+    """Referent elements at a numeric ref.value k, read under either operand order (k, -k, 1/k;
+    rules at any scale, claims as stated): which element is the referent does not depend on
+    the orientation, only the reading of the claim does."""
+    k = ctx.ref.get("ref.value")
+    if not isinstance(k, (int, float)) or isinstance(k, bool) or not math.isfinite(k):
+        return set()
+    targets = [k, -k] + ([1.0 / k] if k else [])
+    out = set()
+    for e in els:
+        scales = SCALES if e["kind"] == "rule" else (1.0,)
+        if any(_same(e["value"], t * s) for t in targets for s in scales):
+            out.add(e["element"])
+    return out
+
+
+def check_ref_type(ctx: Context, ref_value: Optional[FieldVerdict]) -> FieldVerdict:
+    f = "ref.type"
+    want = str(ctx.ref.get("ref.type") or "").strip().lower()
+    if f in ctx.ref.issues:
+        return abstain(f, "reference_invalid", ctx.ref.issues[f])
+    if want not in ("threshold", "computed", "absent"):
+        return abstain(f, "reference_invalid", f"ref.type {ctx.ref.get('ref.type')!r} not in the vocabulary")
+    els = _referent_elements(ctx)
+    if ctx.root is None or ctx.root.outcome not in ("realized_asserted", "realized_recoverable"):
+        # the quantity's plotted values are unknown: a computed rule may mark the estimate itself
+        held = [e for e in els if e["lineage"] != "literal"]
+        els = [e for e in els if e["lineage"] == "literal"]
+        if held and not els:
+            return abstain(f, "root_not_realized", f"computed referent candidates {sorted({e['element'] for e in held})[:3]} "
+                                                   "may mark the quantity (qty.root not realized)")
+    context = []
+    at = _at_ref_value(ctx, els)
+    if at:
+        # the elements at the reference value (either operand order) are the referent; other
+        # rules / claims are context
+        context = sorted({e["element"] for e in els if e["element"] not in at})
+        els = [e for e in els if e["element"] in at]
+    ids = sorted({e["element"] for e in els})
+
+    def w(kind: str, explanation: str, **extra) -> Witness:
+        return Witness(kind, {"reference": want, "explanation": explanation, "referents": els[:8],
+                              "elements": ids, **({"context": context} if context else {}), **extra})
+
+    if want == "absent":
+        if not els:
+            return FieldVerdict(f, "realized_asserted", w("search", "the reference has no referent and the chart "
+                                                                    "draws or states none"), detail="confirmed absent")
+        return FieldVerdict(f, "added", w("search", "the reference has no referent; the chart draws or states one",
+                                          where="chart", what=ids), detail=", ".join(ids[:3]))
+    fixed = [e for e in els if e["lineage"] == "literal"]
+    computed = [e for e in els if e["lineage"] == "computed"]
+    match, other = (fixed, computed) if want == "threshold" else (computed, fixed)
+    if match:
+        return FieldVerdict(f, "realized_asserted", w("lineage", f"a {'fixed' if want == 'threshold' else 'computed'}"
+                                                                 " referent is drawn or stated",
+                                                     elements=sorted({e["element"] for e in match})))
+    if other:
+        return FieldVerdict(f, "contradicted", w("lineage", f"the chart's referent is {'computed' if want == 'threshold' else 'a fixed literal'}, "
+                                                            f"the reference's is {want}",
+                                                elements=sorted({e["element"] for e in other})),
+                            detail=f"{'computed' if want == 'threshold' else 'threshold'} shown, {want} expected")
+    if els:
+        return abstain(f, "lineage_unknown", f"referent elements {ids[:3]} have no traced lineage")
+    if ref_value is not None and ref_value.outcome == "realized_recoverable" and "neutral" in (ref_value.detail or ""):
+        return FieldVerdict(f, "realized_recoverable", Witness("recompute", {
+            "reference": want, "explanation": "the neutral threshold is the point at which the plotted cells are "
+                                              "compared (see ref.value)", "ref_value_witness": ref_value.witness.id,
+            "elements": list(ref_value.witness.data.get("elements") or [])}), detail=ref_value.detail)
+    return FieldVerdict(f, "unencoded", w("search", "no referent is drawn or stated"))
+
+
+def check_event_partition(ctx: Context, cond: Optional[FieldVerdict]) -> FieldVerdict:
+    f = "event.partition"
+    want = str(ctx.ref.get("event.partition") or "").strip().lower()
+    if f in ctx.ref.issues:
+        return abstain(f, "reference_invalid", ctx.ref.issues[f])
+    if want not in PARTITIONS:
+        return abstain(f, "reference_invalid", f"event.partition {ctx.ref.get('event.partition')!r} not in the vocabulary")
+    root, m = ctx.root, ctx.root_match
+    if root is not None and root.witness is not None and root.witness.kind == "lineage":
+        return abstain(f, "depicted_root", "depicted root: no cells to count")
+    if root is None or root.outcome not in ("realized_asserted", "realized_recoverable") or m is None:
+        return _root_not_realized(f, ctx)
+    config = m.get("config")
+    relaxed = cond.witness.data.get("relaxation") if cond is not None and cond.witness is not None and \
+        cond.witness.kind == "relaxation" else None
+    elements = _root_elements(ctx)
+    groups = [g.describe() for g in (ctx.root_query.groups if ctx.root_query else [])]
+
+    def v(outcome: str, explanation: str, detail: str = "", **extra) -> FieldVerdict:
+        return FieldVerdict(f, outcome, Witness("type", {"reference": want, "explanation": explanation,
+                                                          "config": config, "coverage": m.get("coverage"),
+                                                          "groups": groups, "root_witness": root.witness.id,
+                                                          "elements": elements, **extra}), detail=detail)
+
+    if config == FINER:
+        return v("added", "the chart splits the reference cells further", detail="finer partition", where="chart",
+                 what=["finer partition"])
+    if want == "single":
+        return v("realized_asserted", "the chart shows the single comparison")
+    # omnibus / pairwise / stratified: a claim over every partition cell (across, every pair, each stratum)
+    if config == "pool groups" or relaxed == "pool groups":
+        return v("contradicted", "the chart pools the partition cells into one", detail="groups pooled")
+    complete = (ctx.root_cells or {}).get("complete") if config == "reference" else m.get("coverage") == 1.0
+    if complete:
+        return v("realized_asserted", "every partition cell is plotted")
+    return v("unencoded", "not every partition cell is plotted", detail=f"coverage {m.get('coverage')}")
 
 
 # ── open slots composed into their field (v6) ─────────────────────────────────

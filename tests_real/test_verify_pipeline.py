@@ -47,6 +47,16 @@ def test_check_artifacts_verifies_by_default(df):
     assert ("conditions", "ir_vis_mismatch") in got
     assert ("conditions", "nl_vis_mismatch") not in got
     assert all(f["violationType"] != "missing_in_vis" for f in r["failures"])
+    assert {"qty.type", "ref.type", "event.partition"} <= set(r["vis"]["fields"])      # v7: checked too
+
+
+def test_type_fields_raise_violations():
+    verdicts = [_v("qty.type", "contradicted"), _v("ref.type", "added"), _v("event.partition", "realized_asserted")]
+    verdicts[1] = FieldVerdict("ref.type", "added", Witness("search", {"where": "chart", "elements": ["unit:$.layer[1]"]}))
+    comps = {c.field_id: c for c in vis_comparisons({}, None, None, {"nl": (None, verdicts)})}
+    assert [v.violation_type.value for v in comps["qty.type"].violations] == ["nl_vis_mismatch"]
+    assert [v.violation_type.value for v in comps["ref.type"].violations] == ["nl_vis_added"]
+    assert comps["event.partition"].nl_vis_pass is True
 
 
 def test_check_artifacts_legacy_flag(df):
